@@ -187,7 +187,7 @@ export default function BranchManagement({ client, ownerEmail }) {
         {branch && <><BranchSettings key={branch.id+branch.name+branch.status} client={client} branch={branch} onSaved={()=>refresh(v=>v+1)}/><InviteLink key={'invite:'+branch.id} branch={branch}/><BranchOwnerControls key={branch.id} client={client} branchId={branch.id} onDecision={()=>refresh(value=>value+1)}/><BranchCatalogForm key={'catalog:'+branch.id} client={client} branchId={branch.id}/><BranchDetails data={detail.data} branch={branch}/></>}
       </>}
     </>}
-  </section>;
+  </section></LocalizedTree>;
 }
 
 function RecordEvent({client, branchId, kinds, onRecorded}) {
