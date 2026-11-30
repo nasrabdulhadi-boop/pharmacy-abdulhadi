@@ -1,6 +1,7 @@
 // Missing legacy branch and daily-activity interface terms.
 // Kept separate so the main translation catalog remains auditable.
 export const BRANCH_EN = Object.freeze({
+  'دليل الفروع':'Branch directory','جارٍ التحميل…':'Loading…','لا توجد فروع مسجّلة.':'No branches have been recorded.','إعدادات حساب العمل':'Work account settings','الأقسام المسموحة':'Permitted sections','لم يمنح المدير صلاحيات أقسام لهذا الحساب.':'The manager has not granted sections to this account.','التشخيص التقني':'Technical diagnostics','اتصال الحساب بالخادم نشط.':'Account connection to the server is active.','تفاصيل يوم':'Day details','دين':'Credit','بدون مورد':'No supplier','بدون ملاحظات':'No notes','بدون اسم':'Unnamed','جديد':'New','جديدة':'New','ملف':'File','تحديث الحركة اليومية':'Refresh daily activity',
   'ترتيب حسب':'Sort by','الاتجاه':'Direction','الأعلى أولاً':'Highest first','الأدنى أولاً':'Lowest first',
   'مقارنة الفروع':'Branch comparison','نتيجة التشغيل المسجّلة تُحسب من البيع والمرتجعات وتكلفتهما والمصروفات. السحب والإيداع يؤثران على رصيد الصندوق.':'Recorded operating result is calculated from sales, returns, their costs, and expenses. Withdrawals and deposits affect the cashbox balance.',
   'أدخل بريداً مختلفاً لمسؤول الفرع.':'Enter a different email address for the branch manager.',
