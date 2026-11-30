@@ -1,5 +1,7 @@
+import {BRANCH_RU} from '../systemBranchLocales.js';
 // Static interface catalog: offline draft with reviewed core UI terms.
 export default {
+  ...BRANCH_RU,
   "دور الحساب": "Роль счета",
   "الاستعادة الكاملة": "Полное восстановление",
   "تغيير كلمة المرور": "Изменить пароль",
