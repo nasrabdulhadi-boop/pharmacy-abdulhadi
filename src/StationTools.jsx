@@ -4,7 +4,7 @@ import React,{useState} from 'react';
 import {makeSetupPackage, normalizeDeviceSetup, printAdminDocument, printKinds, readDeviceSetup, readSetupPackage, saveDeviceSetup} from './adminPrintSettings.js';
 import {uiText} from './systemLocale.js';
 import LocalizedTree from './LocalizedTree.jsx';
-localizeToolsTree = node => <LocalizedTree>{node}</LocalizedTree>;
+const localizeToolsTree = node => <LocalizedTree>{node}</LocalizedTree>;
 import './ADMIN_TOOLS.css';
 const sections=[['training','تمارين الموظفين'],['operations','متابعة العمليات'],['import','الاستيراد الذكي'],['cleanup','تنظيف دليل الأدوية'],['print','قوالب الطباعة'],['devices','إدارة الأجهزة'],['package','حزم إعداد الصيدلية']];
 const label = value => uiText(value);
