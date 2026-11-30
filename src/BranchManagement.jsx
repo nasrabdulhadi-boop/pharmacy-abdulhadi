@@ -288,13 +288,13 @@ function BranchSignIn({ client, branchId }) {
     {sent && <label>رمز التحقق إن وصلك<input value={code} inputMode="numeric" autoComplete="one-time-code" onChange={event => setCode(event.target.value)}/></label>}
     <button type="submit" className="primary" disabled={busy}>{code ? 'تحقق من الرمز' : 'أرسل التحقق إلى بريدي'}</button>
     <p role="status">{status}</p>
-  </form>;
+  </form>);
 }
 
 const configurableSections = branchOperatorSections.filter(item => !item.locked);
 const defaultSections = configurableSections.filter(item=>!item.optIn).map(item => item.id);
 const requestFields = 'id,event_id,action,reason,new_reference,new_amount,new_cash,status,requested_at,invoice_reference,invoice_amount,invoice_cash';
-const requestStatus = {pending:'بانتظار موافقة المدير',approved:'تمت الموافقة والتنفيذ',rejected:'مرفوض'});
+const requestStatus = {pending:'بانتظار موافقة المدير',approved:'تمت الموافقة والتنفيذ',rejected:'مرفوض'};
 
 function useBranchPermissions(client, branchId) {
   const [sections, setSections] = useState(null);
