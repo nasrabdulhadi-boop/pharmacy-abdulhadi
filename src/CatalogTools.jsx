@@ -2,7 +2,7 @@ import React,{useState,useRef,useEffect} from 'react';
 import {catalogFindings,catalogRows,catalogSample,previewCatalogImport,readCatalogCsv} from './adminCatalogTools.js';
 import {uiText as label} from './systemLocale.js';
 import LocalizedTree from './LocalizedTree.jsx';
-localizeCatalogTree = node => <LocalizedTree>{node}</LocalizedTree>;
+const localizeCatalogTree = node => <LocalizedTree>{node}</LocalizedTree>;
 const status = {create:'إضافة', update:'تحديث السعر', unchanged:'بلا تغيير'};
 const fieldLabels = {name:'الاسم', barcode:'الباركود', active_ingredient:'المادة الفعالة', strength:'التركيز', dosage_form:'الشكل الدوائي'};
 function downloadFile(name, content, type) {
