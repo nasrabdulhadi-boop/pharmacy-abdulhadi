@@ -1,6 +1,6 @@
 import React,{useState} from 'react';
 import LocalizedTree from './LocalizedTree.jsx';
-localizeTrainingTree = node => <LocalizedTree>{node}</LocalizedTree>;
+const localizeTrainingTree = node => <LocalizedTree>{node}</LocalizedTree>;
 const exercises=[
  ['بيع آجل','ما نوع التسديد لفاتورة سيسددها الزبون لاحقاً؟','آجل','نقدي'],
  ['شراء','كيف تسجل 10 عبوات مدفوعة وعبوتين مجانيتين؟','10 كمية و2 بونص','12 عبوة مدفوعة'],
