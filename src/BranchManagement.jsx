@@ -570,7 +570,7 @@ function BranchOperations({ client, branchId, userId, renderShell }) {
       .catch(()=>{if(active)setIdentity(false);});
     return ()=>{active=false;};
   },[client,branchId]);
-  if(identity===false) return <BranchDenied client={client}>{uiText('تعذّر فتح الفرع. تأكّد من البريد المدعو.')}</BranchDenied>;
+  if(identity===false) return <BranchDenied client={client}>تعذّر فتح الفرع. تأكّد من البريد المدعو.</BranchDenied>;
   if(!identity || sections===null) return localizeBranchTree(<p role="status" className="panel qaBranchPortal">جارٍ تحميل الفرع والصلاحيات…</p>);
   const canOpen=id=>sections.includes(id);
   return localizeBranchTree(renderShell({id:branchId,userId,client,name:identity.name,permissionsKey:sections.join(','),canOpen,render:id=>{
