@@ -1,12 +1,13 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { uiText, useSystemLanguage, getSystemDirection } from './systemLocale.js';
 import QaBranchManagement from './QaBranchManagement.jsx';
 import { branchKinds, comparisonMetrics, branchMoney, branchNumber, branchToday, orderBranches, branchLink, readBranchDay, branchOperatorSections } from './qaBranchWorkspace.js';
 
 function BranchTable({ title, columns, rows }) {
-  return <div className="qaBranchTable" role="region" tabIndex={0} aria-label={title}>
+  return <div className="qaBranchTable" role="region" tabIndex={0} aria-label={uiText(title)}>
     <table>
-      <caption>{title}</caption>
-      <thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
+      <caption>{uiText(title)}</caption>
+      <thead><tr>{columns.map(column => <th key={column} scope="col">{uiText(column)}</th>)}</tr></thead>
       <tbody>{rows.map(([id, name, ...values]) => <tr key={id}>
         <th scope="row">{name}</th>
         {values.map((value, index) => <td key={columns[index + 1]}>{value}</td>)}
@@ -36,16 +37,16 @@ function Comparison({ branches }) {
   const rows = orderBranches(branches, metric, descending);
   return <>
     <div className="qaBranchControls">
-      <label>ترتيب حسب <select value={metric} onChange={event => setMetric(event.target.value)}>
+      <label>{uiText('ترتيب حسب')} <select value={metric} onChange={event => setMetric(event.target.value)}>
         {Object.entries(comparisonMetrics).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
       </select></label>
-      <label>الاتجاه <select value={descending ? 'desc' : 'asc'} onChange={event => setDescending(event.target.value === 'desc')}>
-        <option value="desc">الأعلى أولاً</option><option value="asc">الأدنى أولاً</option>
+      <label>{uiText('الاتجاه')} <select value={descending ? 'desc' : 'asc'} onChange={event => setDescending(event.target.value === 'desc')}>
+        <option value="desc">{uiText('الأعلى أولاً')}</option><option value="asc">{uiText('الأدنى أولاً')}</option>
       </select></label>
     </div>
-    <BranchTable title="مقارنة الفروع" columns={['الفرع', ...Object.values(comparisonMetrics)]}
+    <BranchTable title={uiText('مقارنة الفروع')} columns={['الفرع', ...Object.values(comparisonMetrics)]}
       rows={rows.map(row => [row.id, row.name, ...Object.keys(comparisonMetrics).map(key => key === 'shortages' ? branchNumber(row[key]) : branchMoney(row[key]))])}/>
-    <p>نتيجة التشغيل المسجّلة تُحسب من البيع والمرتجعات وتكلفتهما والمصروفات. السحب والإيداع يؤثران على رصيد الصندوق.</p>
+    <p>{uiText('نتيجة التشغيل المسجّلة تُحسب من البيع والمرتجعات وتكلفتهما والمصروفات. السحب والإيداع يؤثران على رصيد الصندوق.')}</p>
   </>;
 }
 
@@ -77,12 +78,12 @@ function CreateBranch({ client, ownerEmail, onCreated }) {
     }
   }
   return <form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
-    <h4>إنشاء فرع</h4>
-    <label>اسم الفرع<input name="name" required minLength={2} maxLength={100}/></label>
-    <label>المنطقة أو العنوان<input name="location" required minLength={2} maxLength={140}/></label>
-    <label>بريد مسؤول الفرع التجريبي<input name="email" type="email" required maxLength={254}/></label>
-    <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الإنشاء…' : 'إنشاء الفرع'}</button>
-    {error && <p role="alert">{error}</p>}
+    <h4>{uiText('إنشاء فرع')}</h4>
+    <label>{uiText('اسم الفرع')}<input name="name" required minLength={2} maxLength={100}/></label>
+    <label>{uiText('المنطقة أو العنوان')}<input name="location" required minLength={2} maxLength={140}/></label>
+    <label>{uiText('بريد مسؤول الفرع التجريبي')}<input name="email" type="email" required maxLength={254}/></label>
+    <button type="submit" className="primary" disabled={busy}>{busy ? uiText('جارٍ الإنشاء…') : uiText('إنشاء الفرع')}</button>
+    {error && <p role="alert">{uiText(error)}</p>}
   </form>;
 }
 
@@ -98,14 +99,14 @@ function InviteLink({ branch }) {
     }
   }
   return <div className="qaBranchDetail">
-    <h4>دخول مسؤول الفرع</h4>
-    <p><bdi>{branch.invite_email}</bdi> · {branch.member_id ? 'الحساب مرتبط' : 'بانتظار إثبات البريد'}</p>
-    <label>رابط الفرع<input dir="ltr" value={link} readOnly onFocus={event => event.target.select()}/></label>
+    <h4>{uiText('دخول مسؤول الفرع')}</h4>
+    <p><bdi>{branch.invite_email}</bdi> · {branch.member_id ? uiText('الحساب مرتبط') : uiText('بانتظار إثبات البريد')}</p>
+    <label>{uiText('رابط الفرع')}<input dir="ltr" value={link} readOnly onFocus={event => event.target.select()}/></label>
     <div className="qaBranchControls">
-      <button type="button" onClick={copy}>نسخ رابط الفرع</button>
+      <button type="button" onClick={copy}{uiText('نسخ رابط الفرع')}</button>
       <a href={link} target="_blank" rel="noreferrer">فتح بوابة الفرع</a>
     </div>
-    <p role="status">{status}</p>
+    <p role="status">{uiText(status)}</p>
   </div>;
 }
 
@@ -119,10 +120,10 @@ function BranchDetails({ data, branch }) {
         ['فواتير البيع',branchNumber(branch.invoices)],['عمليات الإرجاع',branchNumber(branch.return_count)],['المشتريات',branchMoney(branch.purchases)],
       ].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     </div>
-    {inventory.length ? <BranchTable title="آخر أرصدة الأصناف المسجّلة حتى اليوم المختار" columns={['الصنف أو الباركود', 'الرصيد', 'حد الطلب', 'الحالة']}
+    {inventory.length ? <BranchTable title={uiText('آخر أرصدة الأصناف المسجّلة حتى اليوم المختار')} columns={['الصنف أو الباركود', 'الرصيد', 'حد الطلب', 'الحالة']}
       rows={inventory.map(item => [item.id,item.reference,branchNumber(item.quantity),branchNumber(item.reorder_level),item.quantity <= item.reorder_level ? 'بلغ حد الطلب' : 'متوفر'])}/>
-      : <p>ما في أرصدة أصناف مسجّلة لهذا الفرع حتى التاريخ المختار.</p>}
-    {movements.length ? <BranchTable title="حركة اليوم · أحدث 100 سجل" columns={['المرجع', 'العملية', 'الوقت', 'القيمة', 'أثر الصندوق', 'التكلفة', 'مسجّل بواسطة']}
+      : <p>{uiText('ما في أرصدة أصناف مسجّلة لهذا الفرع حتى التاريخ المختار.')}</p>}
+    {movements.length ? <BranchTable title={uiText('حركة اليوم · أحدث 100 سجل')} columns={['المرجع', 'العملية', 'الوقت', 'القيمة', 'أثر الصندوق', 'التكلفة', 'مسجّل بواسطة']}
       rows={movements.map(item => [item.id,item.reference,branchKinds[item.kind],
         new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),
         item.kind === 'inventory' ? '—' : branchMoney(item.amount),
@@ -130,7 +131,7 @@ function BranchDetails({ data, branch }) {
         ['sale','return'].includes(item.kind) ? branchMoney(item.cost) : '—',
         item.actor_id === branch.member_id ? 'مسؤول الفرع' : 'حساب المدير',
       ])}/>
-      : <p>ما في حركات مسجّلة بالتاريخ المختار.</p>}
+      : <p>{uiText('ما في حركات مسجّلة بالتاريخ المختار.')}</p>}
   </>;
 }
 
@@ -143,25 +144,25 @@ export default function QaBranchWorkspace({ client, ownerEmail }) {
   const detail = useDay(client, day, selected, revision);
   const branches = overview?.data?.branches ?? [];
   const branch = detail?.data?.branches.find(row => row.id === selected);
-  return <section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
-    <p>QA · استخدم أسماء وعمليات تجريبية. التقارير تُحسب من سجلات الفروع المحفوظة هون.</p>
-    <nav className="qaBranchControls" aria-label="أقسام إدارة الفروع">
+  return <section className="qaBranchCenter" dir="rtl" aria-label={uiText('مركز إدارة الفروع')}>
+    <p>{uiText('QA · استخدم أسماء وعمليات تجريبية. التقارير تُحسب من سجلات الفروع المحفوظة هون.')}</p>
+    <nav className="qaBranchControls" aria-label={uiText('أقسام إدارة الفروع')}>
       {[['branches','الفروع'],['compare','مقارنة بين الفروع'],['example','مثال بخمس صيدليات']].map(([id,label]) =>
-        <button type="button" key={id} aria-pressed={tab === id} className={tab === id ? 'primary' : ''} onClick={() => setTab(id)}>{label}</button>)}
+        <button type="button" key={id} aria-pressed={tab === id} className={tab === id ? 'primary' : ''} onClick={() => setTab(id)}>{uiText(label)}</button>)}
     </nav>
     {tab === 'example' ? <QaBranchManagement/> : <>
       <div className="qaBranchControls">
-        <label>تاريخ التقرير <input type="date" value={day} max={branchToday()} onChange={event => { if (event.target.value) setDay(event.target.value); }}/></label>
-        <button type="button" onClick={() => refresh(value => value + 1)}>تحديث البيانات</button>
+        <label>{uiText('تاريخ التقرير')} <input type="date" value={day} max={branchToday()} onChange={event => { if (event.target.value) setDay(event.target.value); }}/></label>
+        <button type="button" onClick={() => refresh(value => value + 1)}{uiText('تحديث البيانات')}</button>
       </div>
       {tab === 'branches' && <CreateBranch client={client} ownerEmail={ownerEmail} onCreated={id => { setSelected(id); refresh(value => value + 1); }}/>}
       {!overview && <p role="status">جارٍ تحميل الفروع…</p>}
       {overview?.error && <p role="alert">تعذّر تحميل الفروع. حدّث البيانات وحاول مجدداً.</p>}
-      {overview?.data && !branches.length && <p>أنشئ أول فرع من تبويب الفروع لتبدأ.</p>}
+      {overview?.data && !branches.length && <p>{uiText('أنشئ أول فرع من تبويب الفروع لتبدأ.')}</p>}
       {tab === 'compare' && branches.length > 0 && <Comparison branches={branches}/>}
       {tab === 'branches' && branches.length > 0 && <>
-        <label>اختيار الفرع <select value={selected} onChange={event => setSelected(event.target.value)}>
-          <option value="">اختر فرعاً</option>
+        <label>{uiText('اختيار الفرع')} <select value={selected} onChange={event => setSelected(event.target.value)}>
+          <option value="">{uiText('اختر فرعاً')}</option>
           {branches.map(row => <option key={row.id} value={row.id}>{row.name} · {row.location}</option>)}
         </select></label>
         {selected && !detail && <p role="status">جارٍ تحميل تفاصيل الفرع…</p>}
@@ -232,7 +233,7 @@ function RecordEvent({client, branchId, kinds, onRecorded}) {
       {salesCost && <label>تكلفة الأصناف بالليرة<input name="cost" type="number" min="0" max="1000000000000" step="1" required/></label>}
     </>}
     <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'تسجيل الحركة'}</button>
-    <p role="status">{status}</p>
+    <p role="status">{uiText(status)}</p>
   </form>;
 }
 
@@ -268,7 +269,7 @@ function BranchSignIn({ client, branchId }) {
     <label>البريد الإلكتروني<input type="email" required value={email} onChange={event => { setEmail(event.target.value); setCode(''); setSent(false); }}/></label>
     {sent && <label>رمز التحقق إن وصلك<input value={code} inputMode="numeric" autoComplete="one-time-code" onChange={event => setCode(event.target.value)}/></label>}
     <button type="submit" className="primary" disabled={busy}>{code ? 'تحقق من الرمز' : 'أرسل التحقق إلى بريدي'}</button>
-    <p role="status">{status}</p>
+    <p role="status">{uiText(status)}</p>
   </form>;
 }
 
@@ -369,23 +370,23 @@ function BranchOwnerControls({client,branchId,onDecision}) {
   }
   return <div className="qaBranchDetail">
     <form className="qaBranchForm qaBranchCenter" onSubmit={save}>
-      <h4>صلاحيات حساب الفرع</h4>
+      <h4>{uiText('صلاحيات حساب الفرع')}</h4>
       {configurableSections.map(item=><label className="qaBranchCheck" key={item.id}>
         <input type="checkbox" checked={values.includes(item.id)} disabled={sections===null || busy}
           onChange={event=>setDraft(event.target.checked?[...values,item.id]:values.filter(id=>id!==item.id))}/>{item.label}
       </label>)}
-      <button type="submit" className="primary" disabled={sections===null || busy}>حفظ الصلاحيات</button>
+      <button type="submit" className="primary" disabled={sections===null || busy}{uiText('حفظ الصلاحيات')}</button>
     </form>
-    <div className="qaBranchControls"><h4>طلبات تعديل وحذف الفواتير</h4><button type="button" onClick={()=>refresh(value=>value+1)}>تحديث الطلبات</button></div>
-    {!rows.length && <p>ما في طلبات مسجّلة.</p>}
+    <div className="qaBranchControls"><h4>{uiText('طلبات تعديل وحذف الفواتير')}</h4><button type="button" onClick={()=>refresh(value=>value+1)}{uiText('تحديث الطلبات')}</button></div>
+    {!rows.length && <p>{uiText('ما في طلبات مسجّلة.')}</p>}
     {rows.map(row=><div className="qaBranchDetail" key={row.id}>
       <strong>{row.action==='edit'?'تعديل فاتورة':'حذف فاتورة'} · {requestStatus[row.status]}</strong>
       <p>{row.reason}</p>
       <p>{row.invoice_reference} · {branchMoney(row.invoice_amount)} · نقداً {branchMoney(row.invoice_cash)}</p>
       {row.action==='edit'&&<p>{row.new_reference} · {branchMoney(row.new_amount)} · نقداً {branchMoney(row.new_cash)}</p>}
       {row.status==='pending'&&<div className="qaBranchControls">
-        <button type="button" className="primary" disabled={busy} onClick={()=>decide(row,true)}>موافقة وتنفيذ</button>
-        <button type="button" disabled={busy} onClick={()=>decide(row,false)}>رفض</button>
+        <button type="button" className="primary" disabled={busy} onClick={()=>decide(row,true)}{uiText('موافقة وتنفيذ')}</button>
+        <button type="button" disabled={busy} onClick={()=>decide(row,false)}{uiText('رفض')}</button>
       </div>}
     </div>)}
     <p role="status">{message}</p>
@@ -485,18 +486,18 @@ function BranchSuppliers({client, branchId}) {
   }
   return <>
     <form className="qaBranchDetail qaBranchForm" onSubmit={add}>
-      <h4>إضافة مورد للفرع</h4>
-      <label>اسم المورد<input name="name" required minLength={2} maxLength={120}/></label>
-      <label>هاتف المورد (اختياري)<input name="phone" type="tel" maxLength={40}/></label>
-      <button type="submit" className="primary" disabled={busy}>إضافة مورد</button>
+      <h4>{uiText('إضافة مورد للفرع')}</h4>
+      <label>{uiText('اسم المورد')}<input name="name" required minLength={2} maxLength={120}/></label>
+      <label>{uiText('هاتف المورد (اختياري)')}<input name="phone" type="tel" maxLength={40}/></label>
+      <button type="submit" className="primary" disabled={busy}{uiText('إضافة مورد')}</button>
       <p role="status">{message}</p>
     </form>
     {rows === null ? <p role="status">جارٍ تحميل الموردين…</p> : rows.length === 0
-      ? <p>لا يوجد موردون في هذه الصفحة.</p>
+      ? <p>{uiText('لا يوجد موردون في هذه الصفحة.')}</p>
       : <BranchTable title="موردو الفرع" columns={['المورد','الهاتف']} rows={rows.slice(0,pageSize).map(row => [row.id,row.name,row.phone || '—'])}/>}
     {(page > 0 || rows?.length > pageSize) && <div className="qaBranchControls">
-      <button type="button" disabled={page === 0} onClick={() => {setRows(null);setPage(value => value - 1);}}>السابق</button>
-      <button type="button" disabled={!(rows?.length > pageSize)} onClick={() => {setRows(null);setPage(value => value + 1);}}>التالي</button>
+      <button type="button" disabled={page === 0} onClick={() => {setRows(null);setPage(value => value - 1);}}{uiText('السابق')}</button>
+      <button type="button" disabled={!(rows?.length > pageSize)} onClick={() => {setRows(null);setPage(value => value + 1);}}{uiText('التالي')}</button>
     </div>}
   </>;
 }
@@ -506,16 +507,16 @@ function OperatorActivity({data, section, client, branchId}) {
   const [message,setMessage]=useState('');
   const invoices=['pos','returns','purchases'].includes(section.id);
   if (section.id === 'inventory') {
-    return data.inventory.length ? <BranchTable title="أرصدة الأصناف المسجّلة" columns={['الصنف أو الباركود','الرصيد','حد الطلب']}
+    return data.inventory.length ? <BranchTable title={uiText('أرصدة الأصناف المسجّلة')} columns={['الصنف أو الباركود','الرصيد','حد الطلب']}
       rows={data.inventory.map(item => [item.id,item.reference,branchNumber(item.quantity),branchNumber(item.reorder_level)])}/>
-      : <p>ما في أرصدة أصناف مسجّلة لهذا التاريخ.</p>;
+      : <p>{uiText('ما في أرصدة أصناف مسجّلة لهذا التاريخ.')}</p>;
   }
-  return data.movements.length ? <><BranchTable title="أحدث 100 حركة في القسم خلال اليوم المختار" columns={['المرجع','الحركة','قيمة العملية','المبلغ النقدي','الوقت',...(invoices?['الموافقة']:[])]}
+  return data.movements.length ? <><BranchTable title={uiText('أحدث 100 حركة في القسم خلال اليوم المختار')} columns={['المرجع','الحركة','قيمة العملية','المبلغ النقدي','الوقت',...(invoices?['الموافقة']:[])]}
     rows={data.movements.map(item => [item.id,item.reference,branchKinds[item.kind],branchMoney(item.amount),branchMoney(item.cash),
       new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),...(invoices?[<button type="button" onClick={()=>{setSelected(item);setMessage('');}}>طلب تعديل أو حذف</button>]:[])])}/>
     {selected&&<InvoiceRequest key={selected.id} client={client} branchId={branchId} item={selected} onClose={text=>{setSelected(null);setMessage(text);}}/>}
     <p role="status">{message}</p></>
-    : <p>ما في حركات مسجّلة بهذا القسم للتاريخ المختار.</p>;
+    : <p>{uiText('ما في حركات مسجّلة بهذا القسم للتاريخ المختار.')}</p>;
 }
 
 function SignedInBranch({ client, branchId, userId, renderShell }) {
@@ -529,15 +530,15 @@ function SignedInBranch({ client, branchId, userId, renderShell }) {
     });
     return () => { active = false; };
   }, [client, branchId]);
-  if (claim === null) return <p className="panel qaBranchPortal" role="status">جارٍ التحقق من صلاحية الدخول للفرع…</p>;
-  if (claim === false) return <BranchDenied client={client}>تعذّر التحقق من صلاحية الفرع.</BranchDenied>;
+  if (claim === null) return <p className="panel qaBranchPortal" role="status">{uiText('جارٍ التحقق من صلاحية الدخول للفرع…')}</p>;
+  if (claim === false) return <BranchDenied client={client}>{uiText('تعذّر التحقق من صلاحية الفرع.')}</BranchDenied>;
   return <BranchOperations client={client} branchId={branchId} userId={userId} renderShell={renderShell}/>;
 }
 
 function BranchDenied({client, children}) {
   return <main className="panel qaBranchPortal" dir="rtl">
     <p role="alert">{children}</p>
-    <button type="button" onClick={() => client.auth.signOut()}>تسجيل الخروج</button>
+    <button type="button" onClick={() => client.auth.signOut()}>{uiText('تسجيل الخروج')}</button>
   </main>;
 }
 
@@ -551,12 +552,12 @@ function BranchOperations({ client, branchId, userId, renderShell }) {
       .catch(()=>{if(active)setIdentity(false);});
     return ()=>{active=false;};
   },[client,branchId]);
-  if(identity===false) return <BranchDenied client={client}>تعذّر فتح الفرع. تأكّد من البريد المدعو.</BranchDenied>;
-  if(!identity || sections===null) return <p role="status" className="panel qaBranchPortal">جارٍ تحميل الفرع والصلاحيات…</p>;
+  if(identity===false) return <BranchDenied client={client}>{uiText('تعذّر فتح الفرع. تأكّد من البريد المدعو.')}</BranchDenied>;
+  if(!identity || sections===null) return <p role="status" className="panel qaBranchPortal">{uiText('جارٍ تحميل الفرع والصلاحيات…')}</p>;
   const canOpen=id=>sections.includes(id);
   return renderShell({id:branchId,userId,client,name:identity.name,permissionsKey:sections.join(','),canOpen,render:id=>{
     if(!canOpen(id)) return null;
-    if(id==='settings') return <section className="panel qaBranchDetail"><h3>إعدادات الواجهة</h3><p>استخدم خيارات اللغة والوضع الليلي وطي القائمة من الشريط العلوي، مثل حساب المدير.</p></section>;
+    if(id==='settings') return <section className="panel qaBranchDetail"><h3>{uiText('إعدادات الواجهة')}</h3><p>{uiText('استخدم خيارات اللغة والوضع الليلي وطي القائمة من الشريط العلوي، مثل حساب المدير.')}</p></section>;
     if(id==='suppliers') return <section className="panel qaBranchCenter"><BranchSuppliers client={client} branchId={branchId}/></section>;
     const section=configurableSections.find(item=>item.id===id);
     return section && <BranchOperationPanel key={id} client={client} branchId={branchId} section={section}/>;
@@ -571,11 +572,11 @@ function BranchOperationPanel({client,branchId,section}) {
   const {current}=useOperatorData(client,branchId,day,dashboard?dashboardActivity:section,revision);
   return <section className="panel qaBranchCenter" dir="rtl">
     <h3>{section.label}</h3>
-    {dashboard?<p>حركة الفرع ضمن الأقسام المسموح لك فيها.</p>:section.id!=='pos'&&<RecordEvent client={client} branchId={branchId} kinds={section.kinds}
+    {dashboard?<p>{uiText('حركة الفرع ضمن الأقسام المسموح لك فيها.')}</p>:section.id!=='pos'&&<RecordEvent client={client} branchId={branchId} kinds={section.kinds}
       onRecorded={()=>{setDay(branchToday());refresh(value=>value+1);}}/>}
     <div className="qaBranchControls">
-      <label>تاريخ السجل<input type="date" value={day} max={branchToday()} onChange={event=>{if(event.target.value)setDay(event.target.value);}}/></label>
-      <button type="button" onClick={()=>refresh(value=>value+1)}>تحديث السجل</button>
+      <label>{uiText('تاريخ السجل')}<input type="date" value={day} max={branchToday()} onChange={event=>{if(event.target.value)setDay(event.target.value);}}/></label>
+      <button type="button" onClick={()=>refresh(value=>value+1)}{uiText('تحديث السجل')}</button>
     </div>
     {!current && <p role="status">جارٍ تحميل السجل…</p>}
     {current?.error && <p role="alert">تعذّر تحميل السجل.</p>}
@@ -587,7 +588,7 @@ export function QaBranchPortal({client, branchId, user, renderShell}) {
   if (user) return <SignedInBranch key={user.id + branchId} client={client} branchId={branchId} userId={user.id} renderShell={renderShell}/>;
   return <main className="panel qaBranchCenter qaBranchPortal" dir="rtl">
     <header className="qaBranchIntro">
-      <div><h2>بوابة الفرع</h2><p>QA · سجل تشغيل تجريبي مستقل لكل فرع</p></div>
+      <div><h2>{uiText('بوابة الفرع')}</h2><p>{uiText('QA · سجل تشغيل تجريبي مستقل لكل فرع')}</p></div>
     </header>
     <BranchSignIn client={client} branchId={branchId}/>
     <a href="/#admin">العودة إلى دخول الإدارة</a>
