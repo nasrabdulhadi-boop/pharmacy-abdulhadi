@@ -13,7 +13,7 @@ function localize(node) {
   for (const [key, value] of Object.entries(node.props || {})) {
     if (key === 'children') props.children = localize(value);
     else if (key === 'dir' && value === 'rtl') props[key] = getSystemDirection();
-    else if (typeof value === 'string' && ['aria-label','aria-description','placeholder','title','alt'].includes(key)) props[key] = uiText(value);
+    else if (typeof value === 'string' && ['aria-label','aria-description','placeholder','title','alt','label','empty'].includes(key)) props[key] = uiText(value);
     else props[key] = value;
   }
   return React.cloneElement(node, props);
