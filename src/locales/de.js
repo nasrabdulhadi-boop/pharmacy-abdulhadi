@@ -1,5 +1,7 @@
+import {BRANCH_DE} from '../systemBranchLocales.js';
 // Static interface catalog: offline draft with reviewed core UI terms.
 export default {
+  ...BRANCH_DE,
   "دور الحساب": "Konto Rolle",
   "الاستعادة الكاملة": "Vollständige Wiederherstellung",
   "تغيير كلمة المرور": "Passwort ändern",
