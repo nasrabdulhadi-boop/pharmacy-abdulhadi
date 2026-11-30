@@ -37,12 +37,12 @@ export default function StationTools({client,openSection,openProduct,appearance,
   {tab==='devices' && <DeviceSettings setup={setup} save={save}/>}
   {tab==='package' && <SetupPackage setup={setup} appearance={appearance} applyAppearance={applyAppearance} setSetup={setSetup}/>}
   {message && <p role="status">{label(message)}</p>}
- </section>;
+ </section>);
 }
 const sampleDocument = kind => ({
  title:label(printKinds[kind].label), columns:[label('البيان'),label('القيمة')],
  rows:[[label('صنف تجريبي'),'12,500 SYP'],[label('الكمية'),'1']], sample:true,
-}));
+});
 function PrintTemplates({setup, save}) {
  const [kind,setKind]=useState('receipt');
  const [draft,setDraft]=useState(setup.templates);
