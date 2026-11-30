@@ -492,7 +492,7 @@ function BranchSuppliers({client, branchId}) {
       <button type="submit" className="primary" disabled={busy}>{uiText('إضافة مورد')}</button>
       <p role="status">{uiText(message)}</p>
     </form>
-    {rows === null ? <p role="status">جارٍ تحميل الموردين…</p> : rows.length === 0
+    {rows === null ? <p role="status">{uiText('جارٍ تحميل الموردين…')}</p> : rows.length === 0
       ? <p>{uiText('لا يوجد موردون في هذه الصفحة.')}</p>
       : <BranchTable title={uiText('موردو الفرع')} columns={['المورد','الهاتف']} rows={rows.slice(0,pageSize).map(row => [row.id,row.name,row.phone || '—'])}/>}
     {(page > 0 || rows?.length > pageSize) && <div className="qaBranchControls">
@@ -578,8 +578,8 @@ function BranchOperationPanel({client,branchId,section}) {
       <label>{uiText('تاريخ السجل')}<input type="date" value={day} max={branchToday()} onChange={event=>{if(event.target.value)setDay(event.target.value);}}/></label>
       <button type="button" onClick={()=>refresh(value=>value+1)}>{uiText('تحديث السجل')}</button>
     </div>
-    {!current && <p role="status">جارٍ تحميل السجل…</p>}
-    {current?.error && <p role="alert">تعذّر تحميل السجل.</p>}
+    {!current && <p role="status">{uiText('جارٍ تحميل السجل…')}</p>}
+    {current?.error && <p role="alert">{uiText('تعذّر تحميل السجل.')}</p>}
     {current?.data && <OperatorActivity key={day} data={current.data} section={section} client={client} branchId={branchId}/>}
   </section>;
 }
