@@ -1,7 +1,7 @@
 import StaffActivity from './StaffActivity.jsx';
 import React,{useEffect,useState} from 'react';
 import LocalizedTree from './LocalizedTree.jsx';
-localizeStaffTree = node => <LocalizedTree>{node}</LocalizedTree>;
+const localizeStaffTree = node => <LocalizedTree>{node}</LocalizedTree>;
 export const allSections={dashboard:'لوحة التحكم',pos:'نقطة البيع',products:'منتجات الصيدلية',siteProducts:'منتجات الموقع',smart:'المخزون الذكي',inventory:'المخزون',purchases:'سجل المشتريات',suppliers:'الموردون',debtors:'المتدينون والدفعات',supplierDebts:'ديون الموردين',prescriptions:'الوصفات',requests:'طلبات الأدوية',offers:'العروض',orders:'الطلبات',returns:'المرتجعات',customers:'العملاء',cashbox:'الصندوق',financial:'مركز الأرباح',reports:'التقارير',daily:'مركز الحركة اليومي',branches:'دليل الفروع',admin:'إعدادات حساب العمل',operations:'تنفيذ العمليات لحساب الدعم الفني',security:'الأمان والتدقيق',corrections:'السماح بالتصحيحات والحذف في الأقسام المحددة',diagnostics:'التشخيص التقني'};
 
 export async function call(client,body){
