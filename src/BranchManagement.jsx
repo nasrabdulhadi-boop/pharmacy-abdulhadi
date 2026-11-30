@@ -570,19 +570,19 @@ function BranchOperations({ client, branchId, userId, renderShell }) {
       .catch(()=>{if(active)setIdentity(false);});
     return ()=>{active=false;};
   },[client,branchId]);
-  if(identity===false) return <BranchDenied client={client}>تعذّر فتح الفرع. تأكّد من البريد المدعو.</BranchDenied>;
+  if(identity===false) return <BranchDenied client={client}>{uiText('تعذّر فتح الفرع. تأكّد من البريد المدعو.')}</BranchDenied>;
   if(!identity || sections===null) return localizeBranchTree(<p role="status" className="panel qaBranchPortal">جارٍ تحميل الفرع والصلاحيات…</p>);
   const canOpen=id=>sections.includes(id);
-  return renderShell({id:branchId,userId,client,name:identity.name,permissionsKey:sections.join(','),canOpen,render:id=>{
+  return localizeBranchTree(renderShell({id:branchId,userId,client,name:identity.name,permissionsKey:sections.join(','),canOpen,render:id=>{
     if(!canOpen(id)) return null;
-    if(id==='settings') return <section className="panel qaBranchDetail"><h3>إعدادات الواجهة</h3><p>لغة الواجهة العربية. تُدار صلاحيات هذا الحساب من مركز إدارة الفروع.</p></section>;
-    if(id==='suppliers') return <section className="panel qaBranchCenter"><BranchSuppliers client={client} branchId={branchId}/></section>;
+    if(id==='settings') return localizeBranchTree(<section className="panel qaBranchDetail"><h3>إعدادات الواجهة</h3><p>لغة الواجهة العربية. تُدار صلاحيات هذا الحساب من مركز إدارة الفروع.</p></section>);
+    if(id==='suppliers') return localizeBranchTree(<section className="panel qaBranchCenter"><BranchSuppliers client={client} branchId={branchId}/></section>);
     const section=configurableSections.find(item=>item.id===id);
-    return localizeBranchTree(section && <BranchOperationPanel key={id} client={client} branchId={branchId} section={section}/>;
-  }});
+    return section ? <BranchOperationPanel key={id} client={client} branchId={branchId} section={section}/> : null;
+  }}));
 }
 
-const dashboardActivity = {id:'dashboard',kinds:Object.keys(branchKinds)});
+const dashboardActivity = {id:'dashboard',kinds:Object.keys(branchKinds)};
 function BranchOperationPanel({client,branchId,section}) {
   const [day,setDay]=useState(branchToday);
   const [revision,refresh]=useState(0);
