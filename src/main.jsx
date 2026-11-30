@@ -349,7 +349,7 @@ function SystemAdministrationPreview({overviewPanel=null,workspaceRole,openProdu
  const [adminPrefs,setAdminPrefs]=useState(()=>readAdminPreferences(typeof window==='undefined'?null:window.localStorage));
  const changeAdminPref=(field,value)=>{if(field==='language'){setSystemLanguage(value).catch(()=>alert(uiText('تعذر تحميل اللغة. أعد المحاولة.')));return;}const next={...adminPrefs,language:systemLanguage,[field]:value};setAdminPrefs(next);writeAdminPreferences(window.localStorage,next)};
  const adminCenterEnglish=systemLanguage==='en';
- const adminCenterLabels=adminCenterEnglish?{title:'System Administration Center',overview:'Overview',profile:'My Profile',access:'Roles & Access',backup:'Backup & Recovery',preferences:'Language & Appearance',preview:'Safe preview'}:{title:'مركز إدارة النظام',overview:'نظرة عامة',profile:'الملف الشخصي',access:'الأدوار والصلاحيات',backup:'النسخ الاحتياطي',preferences:'اللغة والمظهر',preview:'معاينة آمنة'};
+ const adminCenterLabels={title:uiText('مركز إدارة النظام'),overview:uiText('نظرة عامة'),profile:uiText('الملف الشخصي'),access:uiText('الأدوار والصلاحيات'),backup:uiText('النسخ الاحتياطي'),preferences:uiText('اللغة والمظهر'),preview:uiText('معاينة آمنة')};
  const [sessionUser,setSessionUser]=useState(null);
  const [accountVerification,setAccountVerification]=useState('checking');
  const [newPassword,setNewPassword]=useState('');
@@ -398,8 +398,8 @@ function SystemAdministrationPreview({overviewPanel=null,workspaceRole,openProdu
  const toolsEnabled=isolatedQaWorkspace&&['system_owner','system_admin'].includes(verifiedRole);
  const sections=[['overview',adminCenterLabels.overview],['profile',adminCenterLabels.profile],['access',adminCenterLabels.access],['backup',adminCenterLabels.backup],['preferences',adminCenterLabels.preferences]].filter(([id])=>canViewSystemAdminSection(verifiedRole,id)||id==='overview');
  const canViewBranches=canViewSystemAdminSection(verifiedRole,'branches',isolatedQaWorkspace)&&canViewSystemAdminSection(workspaceRole,'branches',isolatedQaWorkspace);
- if(canViewBranches)sections.push(['branches',adminCenterEnglish?'Branch Management':'مركز إدارة الفروع']);
- if(toolsEnabled)sections.push(['tools','أدوات الإدارة']);
+ if(canViewBranches)sections.push(['branches',uiText('مركز إدارة الفروع')]);
+ if(toolsEnabled)sections.push(['tools',uiText('أدوات الإدارة')]);
  const effectiveSection=(section==='branches'?canViewBranches:canViewSystemAdminSection(verifiedRole,section))?section:'overview';
  return localizeAdminTree(<div className="panel systemAdminModern" data-section={effectiveSection} data-density={adminPrefs.density} dir={getSystemDirection()} style={{padding:adminPrefs.density==='compact'?12:24,maxWidth:1100,margin:'18px auto'}}>
   <header className="systemAdminTopbar"><div className="systemAdminBrand"><span className="systemAdminBrandIcon" aria-hidden="true"><ShieldCheck size={22}/></span><h2>{uiText(adminCenterLabels.title)}</h2></div><span className="systemAdminPreviewPill">QA</span></header>
