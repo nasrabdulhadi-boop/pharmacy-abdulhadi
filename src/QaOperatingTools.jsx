@@ -46,19 +46,19 @@ function Settings({client, emergency=false}) {
  }
  const activePause=history?.[0]?.paused_operation&&Date.parse(history[0].paused_until)>Date.now();
  return <form className="adminSettingsCard adminToolsPanel" onSubmit={save}>
-  <h4>{emergency?'وضع الطوارئ الانتقائي':'سياسات التشغيل'}</h4>
-  {emergency?<><p>{activePause?('متوقف: '+kinds[history[0].paused_operation]+' حتى '+new Date(history[0].paused_until).toLocaleString('ar-SY')):'العمليات متاحة.'}</p>
-   <label>العملية<select value={draft.paused_operation} onChange={e=>set('paused_operation',e.target.value)}><option value="">إتاحة جميع العمليات</option>{Object.entries(kinds).map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
-   {draft.paused_operation&&<label>المدة بالدقائق<input type="number" required min={1} max={1440} value={draft.minutes} onChange={e=>set('minutes',e.target.value)}/></label>}
-  </>:<><label>مهلة المرتجع بالأيام<input type="number" required min={0} max={365} value={draft.return_days} onChange={e=>set('return_days',e.target.value)}/></label>
-   <label>الإجراء بعد المهلة<select value={draft.return_behavior} onChange={e=>set('return_behavior',e.target.value)}><option value="warn">تسجيل تنبيه في سجل العملية</option><option value="block">منع المرتجع</option><option value="approve">اعتماد المدير</option></select></label>
-   <p>سقف الخصم والدين مرتبطان بتفعيل مساري الخصم والبيع الآجل على QA.</p>
+  <h4>{uiText(emergency?'وضع الطوارئ الانتقائي':'سياسات التشغيل')}</h4>
+  {emergency?<><p>{activePause?(uiText('متوقف: ')+uiText(kinds[history[0].paused_operation])+uiText(' حتى ')+new Date(history[0].paused_until).toLocaleString(getSystemDateLocale())):uiText('العمليات متاحة.')}</p>
+   <label>{uiText('العملية')}<select value={draft.paused_operation} onChange={e=>set('paused_operation',e.target.value)}><option value="">{uiText('إتاحة جميع العمليات')}</option>{Object.entries(kinds).map(([key,name])=><option key={key} value={key}>{uiText(name)}</option>)}</select></label>
+   {draft.paused_operation&&<label>{uiText('المدة بالدقائق')}<input type="number" required min={1} max={1440} value={draft.minutes} onChange={e=>set('minutes',e.target.value)}/></label>}
+  </>:<><label>{uiText('مهلة المرتجع بالأيام')}<input type="number" required min={0} max={365} value={draft.return_days} onChange={e=>set('return_days',e.target.value)}/></label>
+   <label>{uiText('الإجراء بعد المهلة')}<select value={draft.return_behavior} onChange={e=>set('return_behavior',e.target.value)}><option value="warn">{uiText('تسجيل تنبيه في سجل العملية')}</option><option value="block">{uiText('منع المرتجع')}</option><option value="approve">{uiText('اعتماد المدير')}</option></select></label>
+   <p>{uiText('سقف الخصم والدين مرتبطان بتفعيل مساري الخصم والبيع الآجل على QA.')}</p>
   </>}
-  <label>سبب التغيير<input required minLength={3} maxLength={400} value={draft.reason} onChange={e=>set('reason',e.target.value)}/></label>
-  <div className="adminToolsActions"><button type="submit" disabled={busy||!history}>اعتماد الإعدادات</button>
-   <button type="button" className="secondaryAction" disabled={busy} onClick={()=>load().catch(()=>setMessage('تعذر إعادة التحميل.'))}>إعادة التحميل</button></div>
-  {message&&<p role="status">{message}</p>}
-  {!!history?.length&&<details><summary>سجل الإصدارات</summary><ul>{history.map(row=><li key={row.version}>#{row.version} · {new Date(row.created_at).toLocaleString('ar-SY')} · {row.return_days} يوم · {row.return_behavior} · {kinds[row.paused_operation]||'متاح'} · {row.reason}{!emergency&&<button type="button" className="secondaryAction" onClick={()=>setDraft(current=>({...current,return_days:row.return_days,return_behavior:row.return_behavior,reason:''}))}>استرجاع الإعدادات للمعاينة</button>}</li>)}</ul></details>}
+  <label>{uiText('سبب التغيير')}<input required minLength={3} maxLength={400} value={draft.reason} onChange={e=>set('reason',e.target.value)}/></label>
+  <div className="adminToolsActions"><button type="submit" disabled={busy||!history}{uiText('اعتماد الإعدادات')}</button>
+   <button type="button" className="secondaryAction" disabled={busy} onClick={()=>load().catch(()=>setMessage('تعذر إعادة التحميل.'))}{uiText('إعادة التحميل')}</button></div>
+  {message&&<p role="status">{uiText(message)}</p>}
+  {!!history?.length&&<details><summary>{uiText('سجل الإصدارات')}</summary><ul>{history.map(row=><li key={row.version}>#{row.version} · {new Date(row.created_at).toLocaleString(getSystemDateLocale())} · {row.return_days} {uiText('يوم')} · {row.return_behavior} · {kinds[row.paused_operation]||'متاح'} · {row.reason}{!emergency&&<button type="button" className="secondaryAction" onClick={()=>setDraft(current=>({...current,return_days:row.return_days,return_behavior:row.return_behavior,reason:''}))}{uiText('استرجاع الإعدادات للمعاينة')}</button>}</li>)}</ul></details>}
  </form>;
 }
 
@@ -92,34 +92,34 @@ function SnapshotTool({client, kind}) {
  });
  const field=(name,value)=>setFilters(previous=>({...previous,[name]:value}));
  return <div className="adminSettingsCard adminToolsPanel">
-  <button type="button" disabled={busy} onClick={load}>تحميل السجل</button>
-  {error&&<p role="status">{error}</p>}
+  <button type="button" disabled={busy} onClick={load}>{uiText('تحميل السجل')}</button>
+  {error&&<p role="status">{uiText(error)}</p>}
   {snapshot&&kind==='corrections'&&<>
-   <label>العملية<select value={id} disabled={busy} onChange={e=>{setId(e.target.value);setImpact(null);}}>
-    <option value="">اختر عملية</option>{doc.map(row=><option key={row.id} value={row.id}>{kinds[row.kind]||row.kind} · {row.id.slice(0,8)} · {row.total} {row.currency}</option>)}
+   <label>{uiText('العملية')}<select value={id} disabled={busy} onChange={e=>{setId(e.target.value);setImpact(null);}}>
+    <option value="">{uiText('اختر عملية')}</option>{doc.map(row=><option key={row.id} value={row.id}>{uiText(kinds[row.kind]||row.kind)} · {row.id.slice(0,8)} · {row.total} {row.currency}</option>)}
    </select></label>
-   <button type="button" disabled={busy||!id} onClick={inspect}>عرض الأثر والتبعيات</button>
-   {impact&&<><p>الإجمالي {number(impact.total)} {impact.currency} · المرتجعات المرتبطة {impact.linked_returns}</p>
-    {impact.ledger&&<p>{impact.ledger.kind==='cash'?'الصندوق':'دين المورد'} {number(impact.ledger.amount)} {impact.ledger.currency}</p>}
-    <ul>{impact.movements.map(row=><li key={row.batch}>دفعة {row.batch.slice(0,8)} · حركة {row.quantity} · تكلفة الوحدة {row.cost} · حركات لاحقة {row.later_links}</li>)}</ul>
-    <p>المراجعة للقراءة فقط. تنفيذ القيود التصحيحية يحتاج مساراً محاسبياً معتمداً.</p></>}
+   <button type="button" disabled={busy||!id} onClick={inspect}{uiText('عرض الأثر والتبعيات')}</button>
+   {impact&&<><p>{uiText('الإجمالي')} {number(impact.total)} {impact.currency} · {uiText('المرتجعات المرتبطة')} {impact.linked_returns}</p>
+    {impact.ledger&&<p>{uiText(impact.ledger.kind==='cash'?'الصندوق':'دين المورد')} {number(impact.ledger.amount)} {impact.ledger.currency}</p>}
+    <ul>{impact.movements.map(row=><li key={row.batch}>{uiText('دفعة')} {row.batch.slice(0,8)} · {uiText('حركة')} {row.quantity} · {uiText('تكلفة الوحدة')} {row.cost} · {uiText('حركات لاحقة')} {row.later_links}</li>)}</ul>
+    <p>{uiText('المراجعة للقراءة فقط. تنفيذ القيود التصحيحية يحتاج مساراً محاسبياً معتمداً.')}</p></>}
   </>}
   {snapshot&&kind==='integrations'&&<>
-   <p>سجل معالجة الطلبات التجريبية</p>
-   <ul>{(snapshot.requests||[]).filter(row=>row.operation==='order_process').map(row=><li key={row.id}>{row.id.slice(0,8)} · {({pending:'معلق',approved:'منفذ',rejected:'مرفوض'})[row.status]||row.status}</li>)}</ul>
-   <p>ربط أخطاء الموقع وإعادة المعالجة يتطلبان سجل استقبال الطلبات.</p>
+   <p>{uiText('سجل معالجة الطلبات التجريبية')}</p>
+   <ul>{(snapshot.requests||[]).filter(row=>row.operation==='order_process').map(row=><li key={row.id}>{row.id.slice(0,8)} · {uiText(({pending:'معلق',approved:'منفذ',rejected:'مرفوض'})[row.status]||row.status)}</li>)}</ul>
+   <p>{uiText('ربط أخطاء الموقع وإعادة المعالجة يتطلبان سجل استقبال الطلبات.')}</p>
   </>}
   {snapshot&&kind==='reports'&&<>
-   <label>العملة<select value={filters.currency} onChange={e=>field('currency',e.target.value)}><option value="">كل العملات</option><option>USD</option><option>SYP</option></select></label>
-   <label>نوع العملية<select value={filters.kind} onChange={e=>field('kind',e.target.value)}><option value="">كل العمليات</option>{Object.entries(kinds).map(([key,name])=><option key={key} value={key}>{name}</option>)}</select></label>
-   <label>من تاريخ<input type="date" value={filters.from} onChange={e=>field('from',e.target.value)}/></label>
-   <label>إلى تاريخ<input type="date" value={filters.to} onChange={e=>field('to',e.target.value)}/></label>
-   <button type="button" onClick={()=>{try{localStorage.setItem(reportsKey,JSON.stringify(filters));setError('حُفظت الفلاتر على هذا المتصفح.');}catch{setError('تعذر حفظ الفلاتر.');}}}>حفظ الفلاتر</button>
+   <label>{uiText('العملة')}<select value={filters.currency} onChange={e=>field('currency',e.target.value)}><option value="">{uiText('كل العملات')}</option><option>USD</option><option>SYP</option></select></label>
+   <label>{uiText('نوع العملية')}<select value={filters.kind} onChange={e=>field('kind',e.target.value)}><option value="">{uiText('كل العمليات')}</option>{Object.entries(kinds).map(([key,name])=><option key={key} value={key}>{uiText(name)}</option>)}</select></label>
+   <label>{uiText('من تاريخ')}<input type="date" value={filters.from} onChange={e=>field('from',e.target.value)}/></label>
+   <label>{uiText('إلى تاريخ')}<input type="date" value={filters.to} onChange={e=>field('to',e.target.value)}/></label>
+   <button type="button" onClick={()=>{try{localStorage.setItem(reportsKey,JSON.stringify(filters));setError('حُفظت الفلاتر على هذا المتصفح.');}catch{setError('تعذر حفظ الفلاتر.');}}}>{uiText('حفظ الفلاتر')}</button>
    {['USD','SYP'].map(currency=><section key={currency}><strong>{currency}</strong><ul>{Object.entries(kinds).map(([kind,name])=>{
     const rows=doc.filter(row=>row.currency===currency&&row.kind===kind);
     return <li key={kind}>{name} · {rows.length} · {number(rows.reduce((sum,row)=>sum+Number(row.total),0))}</li>;
    })}</ul></section>)}
-   <details><summary>السجلات الداخلة في التقرير ({doc.length})</summary><ul>{doc.map(row=><li key={row.id}>{row.id.slice(0,8)} · {kinds[row.kind]||row.kind} · {row.total} {row.currency}</li>)}</ul></details>
+   <details><summary>{uiText('السجلات الداخلة في التقرير')} ({doc.length})</summary><ul>{doc.map(row=><li key={row.id}>{row.id.slice(0,8)} · {uiText(kinds[row.kind]||row.kind)} · {row.total} {row.currency}</li>)}</ul></details>
   </>}
  </div>;
 }
@@ -133,13 +133,13 @@ const exercises=[
 function Training() {
  const [answers,setAnswers]=useState({});
  return <div className="adminSettingsCard adminToolsPanel">
-  <p>تمارين قصيرة على بيانات اصطناعية.</p>
+  <p>{uiText('تمارين قصيرة على بيانات اصطناعية.')}</p>
   {exercises.map(([name,question,right,wrong],i)=><fieldset key={name}>
-   <legend>{name}</legend><p>{question}</p>
-   {(i%2?[wrong,right]:[right,wrong]).map(answer=><button type="button" className="secondaryAction" key={answer} onClick={()=>setAnswers({...answers,[name]:answer===right})}>{answer}</button>)}
-   {name in answers&&<p role="status">{answers[name]?'إجابة صحيحة.':'راجع الإجابة وحاول مرة ثانية.'}</p>}
+   <legend>{uiText(name)}</legend><p>{uiText(question)}</p>
+   {(i%2?[wrong,right]:[right,wrong]).map(answer=><button type="button" className="secondaryAction" key={answer} onClick={()=>setAnswers({...answers,[name]:answer===right})}>{uiText(answer)}</button>)}
+   {name in answers&&<p role="status">{uiText(answers[name]?'إجابة صحيحة.':'راجع الإجابة وحاول مرة ثانية.')}</p>}
   </fieldset>)}
-  <p>الإجابات الصحيحة {Object.values(answers).filter(Boolean).length} / {exercises.length}</p>
+  <p>{uiText('الإجابات الصحيحة')} {Object.values(answers).filter(Boolean).length} / {exercises.length}</p>
  </div>;
 }
 export default function QaOperatingTools({client,kind}) {
