@@ -1,6 +1,7 @@
 import {ADMIN_EN,CAPABILITY_LABELS} from './systemAdminEnglish.js';
 import {SYSTEM_EN} from './systemTranslations.js';
-export const ENGLISH_INTERFACE=Object.freeze({...ADMIN_EN,...SYSTEM_EN,...Object.fromEntries(Object.values(CAPABILITY_LABELS))});
+import {BRANCH_EN} from './systemBranchEnglish.js';
+export const ENGLISH_INTERFACE=Object.freeze({...ADMIN_EN,...SYSTEM_EN,...BRANCH_EN,...Object.fromEntries(Object.values(CAPABILITY_LABELS))});
 const dictionaries={en:ENGLISH_INTERFACE},pending={};
 const loaders={ru:()=>import('./locales/ru.js'),tr:()=>import('./locales/tr.js'),ro:()=>import('./locales/ro.js'),fr:()=>import('./locales/fr.js'),de:()=>import('./locales/de.js')};
 const sourceByEnglish=new Map();for(const [source,value]of Object.entries(ENGLISH_INTERFACE))if(!sourceByEnglish.has(value))sourceByEnglish.set(value,source);
