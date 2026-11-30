@@ -1,5 +1,7 @@
+import {BRANCH_TR} from '../systemBranchLocales.js';
 // Static interface catalog: offline draft with reviewed core UI terms.
 export default {
+  ...BRANCH_TR,
   "دور الحساب": "Hesap Rolü",
   "الاستعادة الكاملة": "Tam geri yükleme",
   "تغيير كلمة المرور": "Parolayı değiştir",
