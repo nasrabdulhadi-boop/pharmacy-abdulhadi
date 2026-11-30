@@ -117,7 +117,7 @@ function BranchDetails({ data, branch }) {
       <h4>{branch.name} · {branch.location}</h4>
       <dl>{[
         ...Object.entries(comparisonMetrics).map(([key,label]) => [uiText(label),key === 'shortages' ? branchNumber(branch[key]) : branchMoney(branch[key])]),
-        ['فواتير البيع',branchNumber(branch.invoices)],['عمليات الإرجاع',branchNumber(branch.return_count)],['المشتريات',branchMoney(branch.purchases)],
+        [uiText('فواتير البيع'),branchNumber(branch.invoices)],[uiText('عمليات الإرجاع'),branchNumber(branch.return_count)],[uiText('المشتريات'),branchMoney(branch.purchases)],
       ].map(([label,value]) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>
     </div>
     {inventory.length ? <BranchTable title={uiText('آخر أرصدة الأصناف المسجّلة حتى اليوم المختار')} columns={['الصنف أو الباركود', 'الرصيد', 'حد الطلب', 'الحالة']}
@@ -358,7 +358,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
     finally { setBusy(false); }
   }
   async function decide(row, approve) {
-    if (approve && !window.confirm('تأكيد تنفيذ الطلب على فاتورة الفرع؟')) return;
+    if (approve && !window.confirm(uiText('تأكيد تنفيذ الطلب على فاتورة الفرع؟'))) return;
     setBusy(true);
     try {
       const {error} = await client.rpc('qa_branch_decide_invoice',{p_request:row.id,p_approve:approve});
