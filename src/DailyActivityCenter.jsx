@@ -1,4 +1,5 @@
 import {uiText} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import './DAILY_ACTIVITY_CENTER.css';
 const sources=[['sales_rows','sale','فواتير البيع'],['purchase_rows','purchase','فواتير الشراء'],['supplier_payment_rows','supplier','دفعات الموردين'],['debt_rows','debt','تحصيل الديون'],['cashbox_rows','cash','السحب والإيداع'],['audit_rows','audit','التعديلات والحذف']];
@@ -163,5 +164,5 @@ export default function DailyActivityCenter({supabase,RefreshButton}){
  </>})()}
  <footer className="dailyActivityDialogFooter"><button type="button" onClick={()=>setDetail(null)}>{uiText("إغلاق")}</button></footer></div></div>}
 
- </section>
+ </section></></LocalizedTree>
 }
