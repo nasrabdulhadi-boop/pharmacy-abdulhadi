@@ -55,10 +55,10 @@ function Settings({client, emergency=false}) {
    <p>{uiText('سقف الخصم والدين مرتبطان بتفعيل مساري الخصم والبيع الآجل على QA.')}</p>
   </>}
   <label>{uiText('سبب التغيير')}<input required minLength={3} maxLength={400} value={draft.reason} onChange={e=>set('reason',e.target.value)}/></label>
-  <div className="adminToolsActions"><button type="submit" disabled={busy||!history}{uiText('اعتماد الإعدادات')}</button>
-   <button type="button" className="secondaryAction" disabled={busy} onClick={()=>load().catch(()=>setMessage('تعذر إعادة التحميل.'))}{uiText('إعادة التحميل')}</button></div>
+  <div className="adminToolsActions"><button type="submit" disabled={busy||!history}>{uiText('اعتماد الإعدادات')}</button>
+   <button type="button" className="secondaryAction" disabled={busy} onClick={()=>load().catch(()=>setMessage('تعذر إعادة التحميل.'))}>{uiText('إعادة التحميل')}</button></div>
   {message&&<p role="status">{uiText(message)}</p>}
-  {!!history?.length&&<details><summary>{uiText('سجل الإصدارات')}</summary><ul>{history.map(row=><li key={row.version}>#{row.version} · {new Date(row.created_at).toLocaleString(getSystemDateLocale())} · {row.return_days} {uiText('يوم')} · {row.return_behavior} · {kinds[row.paused_operation]||'متاح'} · {row.reason}{!emergency&&<button type="button" className="secondaryAction" onClick={()=>setDraft(current=>({...current,return_days:row.return_days,return_behavior:row.return_behavior,reason:''}))}{uiText('استرجاع الإعدادات للمعاينة')}</button>}</li>)}</ul></details>}
+  {!!history?.length&&<details><summary>{uiText('سجل الإصدارات')}</summary><ul>{history.map(row=><li key={row.version}>#{row.version} · {new Date(row.created_at).toLocaleString(getSystemDateLocale())} · {row.return_days} {uiText('يوم')} · {row.return_behavior} · {kinds[row.paused_operation]||'متاح'} · {row.reason}{!emergency&&<button type="button" className="secondaryAction" onClick={()=>setDraft(current=>({...current,return_days:row.return_days,return_behavior:row.return_behavior,reason:''}))}>{uiText('استرجاع الإعدادات للمعاينة')}</button>}</li>)}</ul></details>}
  </form>;
 }
 
@@ -98,7 +98,7 @@ function SnapshotTool({client, kind}) {
    <label>{uiText('العملية')}<select value={id} disabled={busy} onChange={e=>{setId(e.target.value);setImpact(null);}}>
     <option value="">{uiText('اختر عملية')}</option>{doc.map(row=><option key={row.id} value={row.id}>{uiText(kinds[row.kind]||row.kind)} · {row.id.slice(0,8)} · {row.total} {row.currency}</option>)}
    </select></label>
-   <button type="button" disabled={busy||!id} onClick={inspect}{uiText('عرض الأثر والتبعيات')}</button>
+   <button type="button" disabled={busy||!id} onClick={inspect}>{uiText('عرض الأثر والتبعيات')}</button>
    {impact&&<><p>{uiText('الإجمالي')} {number(impact.total)} {impact.currency} · {uiText('المرتجعات المرتبطة')} {impact.linked_returns}</p>
     {impact.ledger&&<p>{uiText(impact.ledger.kind==='cash'?'الصندوق':'دين المورد')} {number(impact.ledger.amount)} {impact.ledger.currency}</p>}
     <ul>{impact.movements.map(row=><li key={row.batch}>{uiText('دفعة')} {row.batch.slice(0,8)} · {uiText('حركة')} {row.quantity} · {uiText('تكلفة الوحدة')} {row.cost} · {uiText('حركات لاحقة')} {row.later_links}</li>)}</ul>
