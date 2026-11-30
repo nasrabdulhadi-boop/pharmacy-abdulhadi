@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BranchManagement.css';
+import LocalizedTree from './LocalizedTree.jsx';
 import { branchKinds, comparisonMetrics, branchMoney, branchNumber, branchToday, orderBranches, branchLink, readBranchDay, branchOperatorSections } from './branchWorkspace.js';
 
 function BranchTable({ title, columns, rows }) {
@@ -160,7 +161,7 @@ export default function BranchManagement({ client, ownerEmail }) {
   const detail = useDay(client, day, selected, revision);
   const branches = overview?.data?.branches ?? [];
   const branch = detail?.data?.branches.find(row => row.id === selected);
-  return <section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
+  return <LocalizedTree><section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
     <p>تُحسب تقارير كل فرع من حركاته المسجّلة.</p>
     <nav className="qaBranchControls" aria-label="أقسام إدارة الفروع">
       {[['branches','الفروع'],['compare','مقارنة بين الفروع']].map(([id,label]) =>
@@ -600,7 +601,7 @@ function BranchOperationPanel({client,branchId,section}) {
   </section>;
 }
 
-export function BranchPortal({client, branchId, user, renderShell}) {
+function BranchPortalContent({client, branchId, user, renderShell}) {
   if (user) return <SignedInBranch key={user.id + branchId} client={client} branchId={branchId} userId={user.id} renderShell={renderShell}/>;
   return <main className="panel qaBranchCenter qaBranchPortal" dir="rtl">
     <header className="qaBranchIntro">
@@ -610,3 +611,5 @@ export function BranchPortal({client, branchId, user, renderShell}) {
     <a href="/#admin">العودة إلى دخول الإدارة</a>
   </main>;
 }
+
+export function BranchPortal(props) { return <LocalizedTree><BranchPortalContent {...props}/></LocalizedTree>; }
