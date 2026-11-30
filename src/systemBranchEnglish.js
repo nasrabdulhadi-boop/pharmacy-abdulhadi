@@ -1,6 +1,8 @@
 // Missing legacy branch and daily-activity interface terms.
 // Kept separate so the main translation catalog remains auditable.
 export const BRANCH_EN = Object.freeze({
+  'حركة معروضة من أصل':'activities displayed out of',
+
   "الفرع": "Branch",
   "إنشاء الفرع": "Create branch",
   "المبلغ النقدي لازم يكون أقل من قيمة العملية أو يساويها.": "Cash amount must be less than or equal to the transaction value.",
