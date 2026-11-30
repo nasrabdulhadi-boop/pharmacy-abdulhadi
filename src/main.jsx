@@ -328,7 +328,7 @@ function SystemClock(){const [now,setNow]=useState(new Date());useEffect(()=>{co
 function StaffBranches(){
  const [rows,setRows]=useState(null),[error,setError]=useState('');
  useEffect(()=>{let live=true;supabase.from('pharmacy_branches').select('name,location,status').order('name').then(r=>{if(live){if(r.error)setError(r.error.message);else setRows(r.data);}});return()=>{live=false;};},[]);
- return <section className="panel"><h3>{uiText('دليل الفروع')}</h3>{error?uiText(error):!rows?uiText('جارٍ التحميل…'):!rows.length?uiText('لا توجد فروع مسجّلة.':rows.map((r,i)=><p key={i}>{r.name} · {r.location} · {uiText(r.status)}</p>))}</section>;
+ return <section className="panel"><h3>{uiText('دليل الفروع')}</h3>{error?uiText(error):!rows?uiText('جارٍ التحميل…'):!rows.length?uiText('لا توجد فروع مسجّلة.'):rows.map((r,i)=><p key={i}>{r.name} · {r.location} · {uiText(r.status)}</p>)}</section>;
 }
 function Admin({onLogout,staff}){
  // The admin shell owns the sidebar and every top-level tab. Subscribe here so
