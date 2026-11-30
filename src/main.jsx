@@ -1849,7 +1849,7 @@ function AdminWelcome({owner,onContinue,startup=false}){
 }
 
 const ownerEmail='drnaser@pharmahadi.com';
-const isAdminSession=session=>session?.user?.email===ownerEmail||session?.user?.app_metadata?.role==='admin';
+const isAdminSession=session=>session?.user?.email===ownerEmail||session?.user?.app_metadata?.role==='admin'||['system_owner','system_admin'].includes(session?.user?.app_metadata?.system_role);
 
 function Root(){
  useSystemLanguage();
