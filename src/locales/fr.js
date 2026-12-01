@@ -2038,4 +2038,6 @@ export default {
   "التكلفة غير مكتملة": "Coût incomplet",
   "آخر الحركات المسجّلة خلال الفترة": "Dernières opérations enregistrées pendant la période",
   "لا توجد حركات في سجل التدقيق لهذه الفترة.": "Aucune activité dans le journal d’audit pour cette période.",
+  "الإدارة": "Administration",
+  "طباعة التقرير الكامل": "Imprimer le rapport complet",
 };
