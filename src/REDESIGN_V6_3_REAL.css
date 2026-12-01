@@ -440,3 +440,31 @@ button,input,select,textarea{font-family:inherit;}
  .adminShell[dir="ltr"] aside{transform:translateX(-100%)!important}
  .adminShell[dir="ltr"] aside.open{transform:none!important}
 }
+
+
+/* LTR layout hardening: make the physical sidebar side follow the selected locale. */
+html[dir="ltr"] .adminShell,
+.adminShell[dir="ltr"]{direction:ltr!important}
+html[dir="ltr"] .adminShell>aside,
+.adminShell[dir="ltr"]>aside{left:0!important;right:auto!important;inset-inline-start:0!important;inset-inline-end:auto!important}
+html[dir="ltr"] .adminShell>.adminMain,
+.adminShell[dir="ltr"]>.adminMain{direction:ltr!important;margin-left:252px!important;margin-right:0!important;width:calc(100% - 252px)!important}
+html[dir="ltr"] .adminShell .navGroup button,
+.adminShell[dir="ltr"] .navGroup button{direction:ltr!important;flex-direction:row!important;text-align:left!important}
+html[dir="ltr"] .adminShell .navGroup button span,
+.adminShell[dir="ltr"] .navGroup button span{text-align:left!important}
+html[dir="ltr"] .adminShell .navActiveDot,
+.adminShell[dir="ltr"] .navActiveDot{left:5px!important;right:auto!important}
+html[dir="ltr"] .adminShell .sideBrand,
+html[dir="ltr"] .adminShell .sideMiniProfile,
+html[dir="ltr"] .adminShell .sideFooter,
+html[dir="ltr"] .adminShell .sideCaption{text-align:left!important;direction:ltr!important}
+html[dir="ltr"] .adminShell .adminTopbar{direction:ltr!important}
+@media(max-width:980px){
+ html[dir="ltr"] .adminShell>aside,
+ .adminShell[dir="ltr"]>aside{left:0!important;right:auto!important;transform:translateX(-100%)!important}
+ html[dir="ltr"] .adminShell>aside.open,
+ .adminShell[dir="ltr"]>aside.open{transform:translateX(0)!important}
+ html[dir="ltr"] .adminShell>.adminMain,
+ .adminShell[dir="ltr"]>.adminMain{margin-left:0!important;margin-right:0!important;width:100%!important}
+}
