@@ -2038,4 +2038,6 @@ export default {
   "التكلفة غير مكتملة": "Kosten unvollständig",
   "آخر الحركات المسجّلة خلال الفترة": "Letzte im Zeitraum erfasste Vorgänge",
   "لا توجد حركات في سجل التدقيق لهذه الفترة.": "Für diesen Zeitraum sind keine Aktivitäten im Prüfprotokoll vorhanden.",
+  "الإدارة": "Verwaltung",
+  "طباعة التقرير الكامل": "Vollständigen Bericht drucken",
 };
