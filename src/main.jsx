@@ -1215,7 +1215,7 @@ function Reports(){
   `;
   const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
   doc.open();
-  doc.write('<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><title>تقرير صيدلية عبدالهادي</title>'+styles+'<style>'+override+'</style></head><body><header class="printHeader"><div><h1>صيدلية عبدالهادي</h1><p>تاريخ ووقت الطباعة: '+esc(localDateTime(new Date()))+'</p><p>الفترة المحاسبية: '+esc(startDate)+' — '+esc(endDate)+'</p><h2>التقارير والمحاسبة</h2></div><img src="/logo.png" alt="شعار الصيدلية"></header><main class="reportWorkspace">'+root.innerHTML+'</main></body></html>');
+  doc.write('<!doctype html><html lang="'+document.documentElement.lang+'" dir="'+getSystemDirection()+'"><head><meta charset="utf-8"><title>'+esc(uiText("تقرير صيدلية عبدالهادي"))+'</title>'+styles+'<style>'+override+'</style></head><body><header class="printHeader"><div><h1>'+esc(uiText("صيدلية عبدالهادي"))+'</h1><p>'+esc(uiText("تاريخ ووقت الطباعة: "))+esc(localDateTime(new Date()))+'</p><p>'+esc(uiText("الفترة المحاسبية: "))+esc(startDate)+' — '+esc(endDate)+'</p><h2>'+esc(uiText("التقارير والمحاسبة"))+'</h2></div><img src="/logo.png" alt="'+esc(uiText("شعار الصيدلية"))+'"></header><main class="reportWorkspace">'+root.innerHTML+'</main></body></html>');
   doc.close();
   const print=()=>{try{frame.contentWindow.focus();frame.contentWindow.print()}finally{setTimeout(()=>frame.remove(),60000)}};
   if(doc.fonts?.ready){doc.fonts.ready.then(()=>setTimeout(print,350))}else{setTimeout(print,700)}
