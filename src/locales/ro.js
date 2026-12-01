@@ -2008,4 +2008,9 @@ export default {
   "تحقق من طول كلمة المرور وتطابق التأكيد.": "Verifică lungimea parolei și potrivirea confirmării.",
   "تم تحديث كلمة المرور.": "Parola a fost actualizată.",
   "تعذّر تغيير كلمة المرور. تحقق من كلمة المرور الحالية ومن الجلسة.": "Parola nu a putut fi schimbată. Verifică parola curentă și sesiunea.",
+  "تقديم": "Mută în sus",
+  "تأخير": "Mută în jos",
+  "نسخة مشفّرة من بيانات الصيدلية": "Backup criptat al datelor farmaciei",
+  "تشمل سجلات قاعدة الصيدلية. ملفات صور الوصفات وحسابات الدخول وإعدادات الاستضافة خارج نطاق هذه النسخة. احتفظ بعبارة التشفير لفتح الملف لاحقاً.": "Include înregistrările bazei de date a farmaciei. Imaginile rețetelor, conturile de autentificare și setările de găzduire nu sunt incluse. Păstrează fraza de criptare pentru a deschide ulterior backupul.",
+  "تم التحقق من الملف المشفّر. عدد الجداول {0}، وعدد السجلات {1}.": "Fișierul criptat a fost verificat. Tabele: {0}; înregistrări: {1}.",
 };
