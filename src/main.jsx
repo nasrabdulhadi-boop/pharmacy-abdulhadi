@@ -357,7 +357,7 @@ function Admin({onLogout,staff}){
  const nav=navGroups.flatMap(g=>g.items);
  const runQuickSearch=()=>{const q=quickSearch.trim().toLowerCase();if(!q)return;const hit=nav.find(x=>String(x[1]).toLowerCase().includes(q)||String(x[0]).toLowerCase().includes(q));if(hit)go(hit[0])};
  useEffect(()=>{const onKey=e=>{if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==='k'){e.preventDefault();document.querySelector('.globalSearch input')?.focus()}};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey)},[]);
- return <div className={`adminShell ${darkMode?'adminDark':''} ${sideCollapsed?'adminSideCollapsed':''}`} dir={getSystemDirection()}>
+ return <LocalizedTree><div className={`adminShell ${darkMode?'adminDark':''} ${sideCollapsed?'adminSideCollapsed':''}`} dir={getSystemDirection()}>
   <div className="pharmacyGlobalPrintHeader" aria-hidden="true"><div className="pharmacyGlobalPrintIdentity"><h1>{uiText("صيدلية عبدالهادي")}</h1><p>{uiText("تاريخ ووقت الطباعة: ")}{localDateTime(new Date())}</p><h2>{nav.find(x=>x[0]===tab)?.[1]||'تقرير الصيدلية'}</h2></div><img src="/logo.png" alt={uiText("شعار الصيدلية")}/></div>
   <aside className={mobile?'open':''}>
    <div className="sideBrand"><img className="sideLogo" src="/logo.png" alt={uiText("شعار صيدلية عبدالهادي")}/><div><b>{uiText("صيدلية عبدالهادي")}</b><span>{uiText("نظام إدارة الصيدلية • V6.3.6")}</span></div></div>
@@ -378,7 +378,7 @@ function Admin({onLogout,staff}){
    {tab==='dashboard'&&<Dashboard go={go}/>} {tab==='pos'&&<POS/>}{tab==='pharmacyProducts'&&<ProductManager mode="pharmacy" catalogId={focus?.catalogId}/>}{tab==='siteProducts'&&<ProductManager mode="site"/>}{tab==='inventory'&&<Inventory focus={focus}/>}{tab==='smart'&&<SmartInventory/>}{tab==='orders'&&<Orders/>}{tab==='prescriptions'&&<Prescriptions/>}{tab==='requests'&&<Requests/>}{tab==='offers'&&<Offers/>}{tab==='dailyActivity'&&<DailyActivityCenter supabase={supabase} RefreshButton={RefreshButton}/>} {tab==='reports'&&<Reports/>}{tab==='profitCenterPreview'&&<ProfitCenterPreview/>}{tab==='cashbox'&&<Cashbox/>}{tab==='debtors'&&<Debtors/>}{tab==='purchases'&&<Purchases focus={focus} go={go}/>} {tab==='supplierDebts'&&<SupplierDebts go={go}/>}{tab==='suppliers'&&<Suppliers/>}{tab==='customers'&&<Customers/>}{tab==='returns'&&<Returns/>}{tab==='security'&&<Security/>}
    </React.Fragment>
   </main>
- </div>
+ </div></LocalizedTree>;
 }
 function Card({title,value,icon:I,meta,alert}){return <div className={`kpi ${alert?'alertKpi':''}`}><div><span>{title}</span><strong>{value}</strong>{meta&&<small>{meta}</small>}</div><I/></div>}
 function DashboardDayDetails({day,dayErr,onClose}){
