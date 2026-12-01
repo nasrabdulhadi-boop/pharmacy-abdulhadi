@@ -6,17 +6,17 @@ const sources=[['sales_rows','sale','فواتير البيع'],['purchase_rows',
 const label={sale:'فاتورة بيع',purchase:'فاتورة شراء',return:'مرتجع',debt:'تحصيل دين',cash:'حركة صندوق مهمة',supplier:'دفعة مورد',audit:'تعديل أو حذف',inventory_count:'جرد معتمد'};
 const actionNames={admin_update_product_price:'تعديل سعر منتج',admin_update_purchase_sale_currency:'تعديل عملة مبيع',admin_delete_purchase:'حذف فاتورة شراء',admin_delete_batch:'حذف دفعة مخزون',admin_delete_order:'حذف طلب',adjust_stock:'تعديل كمية مخزون',correct_usd_product_prices:'تصحيح أسعار',correct_erroneous_purchase_fx:'تصحيح سعر صرف',admin_dispose_stock:'إتلاف مخزون',supplier_credit_note:'إشعار دائن للمورد'};
 const cashNames={withdrawal:'سحب من الصندوق',deposit:'إيداع في الصندوق',expense:'مصروف',income:'إيراد يدوي',adjustment:'تسوية صندوق'};
-const movementName=x=>x.kind==='audit'?(actionNames[x.item.action]||'تعديل أو حذف: '+(x.item.action||'عملية')):x.kind==='cash'?(cashNames[x.item.entry_type]||'حركة صندوق مهمة'):label[x.kind]||'عملية مهمة';
+const movementName=x=>x.kind==='audit'?(uiText(actionNames[x.item.action]||'تعديل أو حذف')+(actionNames[x.item.action]?'':': '+(x.item.action||uiText('عملية')))):x.kind==='cash'?uiText(cashNames[x.item.entry_type]||'حركة صندوق مهمة'):uiText(label[x.kind]||'عملية مهمة');
 const movementRef=x=>{
  const i=x.item||{};
- if(x.kind==='sale')return i.invoice_number!=null?'فاتورة بيع رقم '+String(i.invoice_number).padStart(2,'0'):'رقم فاتورة البيع غير متاح';
- if(x.kind==='purchase')return i.invoice_number||i.receipt_number?'فاتورة شراء رقم '+(i.invoice_number||i.receipt_number):'فاتورة شراء';
- if(x.kind==='audit')return actionNames[i.action]||'تغيير مسجل في '+(i.entity_type||'النظام');
- if(x.kind==='cash')return cashNames[i.entry_type]||'حركة صندوق';
- if(x.kind==='supplier')return 'دفعة مورد'+(i.supplier_name?' — '+i.supplier_name:'');
- if(x.kind==='debt')return 'تحصيل دين'+(i.debtor_name?' — '+i.debtor_name:'');
- if(x.kind==='inventory_count')return 'جرد مخزون';
- return label[x.kind]||'حركة';
+ if(x.kind==='sale')return i.invoice_number!=null?uiText('فاتورة بيع رقم ')+String(i.invoice_number).padStart(2,'0'):uiText('رقم فاتورة البيع غير متاح');
+ if(x.kind==='purchase')return i.invoice_number||i.receipt_number?uiText('فاتورة شراء رقم ')+(i.invoice_number||i.receipt_number):uiText('فاتورة شراء');
+ if(x.kind==='audit')return uiText(actionNames[i.action]||'تغيير مسجل في ')+(actionNames[i.action]?'':(i.entity_type||'النظام'));
+ if(x.kind==='cash')return uiText(cashNames[i.entry_type]||'حركة صندوق');
+ if(x.kind==='supplier')return uiText('دفعة مورد')+(i.supplier_name?' — '+i.supplier_name:'');
+ if(x.kind==='debt')return uiText('تحصيل دين')+(i.debtor_name?' — '+i.debtor_name:'');
+ if(x.kind==='inventory_count')return uiText('جرد مخزون');
+ return uiText(label[x.kind]||'حركة');
 };
 const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(Number(n)||0);
 const when=x=>{const d=new Date(x);return Number.isNaN(d.getTime())?'غير مسجل':new Intl.DateTimeFormat('en-GB',{dateStyle:'short',timeStyle:'medium'}).format(d)};
