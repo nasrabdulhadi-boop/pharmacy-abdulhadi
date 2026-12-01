@@ -29,7 +29,7 @@ export function CenterAppearance({value,save,sections,children}){
  return <div className="appearancePage">
   {children}
   <div className="appearanceFields"><label>{uiText('خط مركز الإدارة')}<select value={value.font} onChange={e=>save({...value,font:e.target.value})}>
-   <option value="plex">IBM Plex عربي</option><option value="alexandria">الإسكندرية</option><option value="kufi">نوتو كوفي</option><option value="naskh">نوتو نسخ</option><option value="sans">نوتو سانس عربي</option></select></label>
+   <option value="plex">IBM Plex Arabic</option><option value="alexandria">Alexandria</option><option value="kufi">Noto Kufi Arabic</option><option value="naskh">Noto Naskh Arabic</option><option value="sans">Noto Sans Arabic</option></select></label>
   <label>{uiText('شكل الأزرار')}<select value={value.shape} onChange={e=>save({...value,shape:e.target.value})}><option value="rounded">{uiText('زوايا ناعمة')}</option><option value="square">{uiText('زوايا خفيفة')}</option><option value="pill">{uiText('دائري')}</option></select></label></div>
   <button ref={openButton} className="appearanceOrderLink" onClick={()=>changePage(true)}><ListOrdered size={22}/><strong>{uiText('ترتيب التبويبات')}</strong><ArrowLeftRight size={17}/></button>
   <button className="appearanceReset" onClick={()=>save(defaults)}>{uiText('استعادة التنسيق الأساسي')}</button>
