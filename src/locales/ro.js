@@ -2038,4 +2038,6 @@ export default {
   "التكلفة غير مكتملة": "Cost incomplet",
   "آخر الحركات المسجّلة خلال الفترة": "Ultimele activități înregistrate în perioadă",
   "لا توجد حركات في سجل التدقيق لهذه الفترة.": "Nu există activități în jurnalul de audit pentru această perioadă.",
+  "الإدارة": "Administrare",
+  "طباعة التقرير الكامل": "Imprimă raportul complet",
 };
