@@ -2008,4 +2008,9 @@ export default {
   "تحقق من طول كلمة المرور وتطابق التأكيد.": "Prüfen Sie die Passwortlänge und die Übereinstimmung der Bestätigung.",
   "تم تحديث كلمة المرور.": "Passwort aktualisiert.",
   "تعذّر تغيير كلمة المرور. تحقق من كلمة المرور الحالية ومن الجلسة.": "Passwort konnte nicht geändert werden. Prüfen Sie das aktuelle Passwort und die Sitzung.",
+  "تقديم": "Nach oben verschieben",
+  "تأخير": "Nach unten verschieben",
+  "نسخة مشفّرة من بيانات الصيدلية": "Verschlüsseltes Backup der Apothekendaten",
+  "تشمل سجلات قاعدة الصيدلية. ملفات صور الوصفات وحسابات الدخول وإعدادات الاستضافة خارج نطاق هذه النسخة. احتفظ بعبارة التشفير لفتح الملف لاحقاً.": "Enthält Datensätze der Apothekendatenbank. Rezeptbilder, Anmeldekonten und Hosting-Einstellungen sind nicht enthalten. Bewahren Sie die Passphrase zum späteren Öffnen des Backups auf.",
+  "تم التحقق من الملف المشفّر. عدد الجداول {0}، وعدد السجلات {1}.": "Verschlüsselte Datei überprüft. Tabellen: {0}; Datensätze: {1}.",
 };
