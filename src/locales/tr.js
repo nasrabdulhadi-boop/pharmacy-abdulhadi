@@ -2008,4 +2008,9 @@ export default {
   "تحقق من طول كلمة المرور وتطابق التأكيد.": "Parola uzunluğunu ve onayın eşleştiğini kontrol edin.",
   "تم تحديث كلمة المرور.": "Parola güncellendi.",
   "تعذّر تغيير كلمة المرور. تحقق من كلمة المرور الحالية ومن الجلسة.": "Parola değiştirilemedi. Geçerli parolayı ve oturumu kontrol edin.",
+  "تقديم": "Yukarı taşı",
+  "تأخير": "Aşağı taşı",
+  "نسخة مشفّرة من بيانات الصيدلية": "Eczane verilerinin şifreli yedeği",
+  "تشمل سجلات قاعدة الصيدلية. ملفات صور الوصفات وحسابات الدخول وإعدادات الاستضافة خارج نطاق هذه النسخة. احتفظ بعبارة التشفير لفتح الملف لاحقاً.": "Eczane veritabanı kayıtlarını içerir. Reçete görselleri, oturum hesapları ve barındırma ayarları bu yedeğe dahil değildir. Yedeği daha sonra açmak için şifreleme parolasını saklayın.",
+  "تم التحقق من الملف المشفّر. عدد الجداول {0}، وعدد السجلات {1}.": "Şifreli dosya doğrulandı. Tablolar: {0}; kayıtlar: {1}.",
 };
