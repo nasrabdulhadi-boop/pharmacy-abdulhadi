@@ -2038,4 +2038,6 @@ export default {
   "التكلفة غير مكتملة": "Maliyet eksik",
   "آخر الحركات المسجّلة خلال الفترة": "Dönem içindeki son kaydedilen işlemler",
   "لا توجد حركات في سجل التدقيق لهذه الفترة.": "Bu dönem için denetim günlüğünde işlem yok.",
+  "الإدارة": "Yönetim",
+  "طباعة التقرير الكامل": "Tam raporu yazdır",
 };
