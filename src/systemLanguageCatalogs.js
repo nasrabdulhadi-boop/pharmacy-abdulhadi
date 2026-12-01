@@ -1,3 +1,5 @@
+ const activityCount=key.match(/^([\d,.]+)(\s+)(?:حركة|حركات)$/);
+ if(activityCount){const count=Number(activityCount[1].replace(/,/g,''));const labels={en:count===1?'activity':'activities',fr:count===1?'activité':'activités',de:count===1?'Aktivität':'Aktivitäten',tr:'hareket',ro:count===1?'activitate':'activități',ru:'операций'};return value.replace(key,activityCount[1]+activityCount[2]+(labels[code]||'activities'));}
 import {ADMIN_EN,CAPABILITY_LABELS} from './systemAdminEnglish.js';
 import {SYSTEM_EN} from './systemTranslations.js';
 import {BRANCH_EN} from './systemBranchEnglish.js';
