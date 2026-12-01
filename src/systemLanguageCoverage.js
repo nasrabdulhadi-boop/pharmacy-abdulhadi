@@ -131,3 +131,22 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "الأرصدة المقدمة ليست شراءً إضافياً أو مصروفاً. استخدامها بفواتير لاحقة لا يكرر خروج النقد.":"Авансы поставщикам не являются дополнительными закупками или расходами. Их использование в последующих счетах не создаёт повторного оттока денежных средств.",
  "رصيد لصالح الصيدلية عند المورد":"Кредит аптеки у поставщика"
 });
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "تغيير مسجل في ":"Recorded change in ","عملية":"operation","عملية مهمة":"Important operation","النظام":"the system"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "تغيير مسجل في ":"Modification enregistrée dans ","عملية":"opération","عملية مهمة":"Opération importante","النظام":"le système"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "تغيير مسجل في ":"Erfasste Änderung in ","عملية":"Vorgang","عملية مهمة":"Wichtiger Vorgang","النظام":"das System"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "تغيير مسجل في ":"Şurada kaydedilen değişiklik: ","عملية":"işlem","عملية مهمة":"Önemli işlem","النظام":"sistem"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "تغيير مسجل في ":"Modificare înregistrată în ","عملية":"operațiune","عملية مهمة":"Operațiune importantă","النظام":"sistem"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "تغيير مسجل في ":"Изменение зарегистрировано в ","عملية":"операция","عملية مهمة":"Важная операция","النظام":"система"
+});
