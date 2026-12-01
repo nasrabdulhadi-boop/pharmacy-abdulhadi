@@ -1,4 +1,4 @@
-import {uiText} from './systemLocale.js';
+import {uiText,uiTemplate} from './systemLocale.js';
 import {createClient} from '@supabase/supabase-js';
 import React,{useEffect,useState} from 'react';
 import {encryptArchive,decryptArchive} from './managerArchive.js';
@@ -46,7 +46,7 @@ export function ManagerArchive({client}){
        setTimeout(()=>URL.revokeObjectURL(url),30000);
      }
      setPass('');setConfirmation('');
-     setMessage('تم التحقق من الملف المشفّر. عدد الجداول '+summary.tables+'، وعدد السجلات '+summary.rows+'.');
+     setMessage({tables:summary.tables,rows:summary.rows});
    }catch{setMessage(file?'تعذّر فتح الملف. تحقق من الملف وعبارة التشفير.':'تعذّر إنشاء نسخة البيانات المشفّرة.');}
    finally{setBusy(false);}
  }
@@ -55,7 +55,7 @@ export function ManagerArchive({client}){
  <label>{uiText("تأكيد عبارة التشفير")}<input type="password" autoComplete="off" value={confirmation} onChange={e=>setConfirmation(e.target.value)}/></label>
  <button type="button" disabled={busy||pass.length<16||pass!==confirmation} onClick={()=>run(null)}>{uiText("تنزيل نسخة مشفّرة")}</button>
  <label>{uiText("التحقق من ملف محفوظ")}<input type="file" accept="application/json,.json" disabled={busy||pass.length<16} onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)run(f);}}/></label>
- <p role="status">{busy?uiText("جارٍ المعالجة…"):uiText(message)}</p></section>;
+ <p role="status">{busy?uiText("جارٍ المعالجة…"):message&&typeof message==='object'?uiTemplate`تم التحقق من الملف المشفّر. عدد الجداول ${message.tables}، وعدد السجلات ${message.rows}.`:uiText(message)}</p></section>;
 }
 
 export function ChangeManagerPassword({client}){
