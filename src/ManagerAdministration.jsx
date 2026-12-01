@@ -5,6 +5,7 @@ import './CenterLayout.css';
 import {ManagerMembers,ManagerArchive,ChangeManagerPassword} from './ManagerServices.jsx';
 import BranchManagement from './BranchManagement.jsx';
 import StationTools from './StationTools.jsx';
+import LocalizedTree from './LocalizedTree.jsx';
 import {SYSTEM_LANGUAGES} from './systemLanguages.js';
 import {uiText,getSystemDirection,setSystemLanguage,useSystemLanguage} from './systemLocale.js';
 import React, {useEffect, useState} from 'react';
@@ -60,7 +61,7 @@ export default function ManagerAdministration({client, darkMode, setDarkMode, op
   }
   if (identity.status !== 'verified') return <p role="status">{identity.status === 'checking' ? uiText("جارٍ التحقق من حساب المدير…") : uiText("تعذّر التحقق من صلاحية المدير.")}</p>;
   const roleLabel = identity.role === 'system_owner' ? 'مالك النظام' : 'مدير النظام';
-  return <VerifiedAppearance identity={identity}>{(appearance,save)=>{
+  return <LocalizedTree><VerifiedAppearance identity={identity}>{(appearance,save)=>{
     const rank=id=>{const i=appearance.order.indexOf(id);return i<0?99:i;};
     const sections=[...defaultSections].sort((a,b)=>rank(a[0])-rank(b[0]));
     return <div className="panel systemAdminModern centerLayout" data-font={appearance.font} data-shape={appearance.shape} dir={getSystemDirection()} data-density={preferences.density}>
@@ -81,8 +82,8 @@ export default function ManagerAdministration({client, darkMode, setDarkMode, op
         setPreferences(next);
       }}/>}
       {section==='preferences'&&<CenterAppearance value={appearance} save={save} sections={sections}>
-        <section className="appearanceFields"><label>{uiText("لغة النظام")}<select value={language} onChange={e=>setSystemLanguage(e.target.value).catch(()=>setMessage('تعذّر تحميل اللغة.'))}>{SYSTEM_LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.name}</option>)}</select></label><label>{uiText("مظهر النظام")}<select value={darkMode ? 'dark' : 'light'} onChange={e => setDarkMode(e.target.value === 'dark')}><option value="light">{uiText("نهاري")}</option><option value="dark">{uiText("ليلي")}</option></select></label><label>{uiText("كثافة عرض المركز")}<select value={preferences.density} onChange={e => changeDensity(e.target.value)}><option value="comfortable">{uiText("مريح")}</option><option value="compact">{uiText("مضغوط")}</option></select></label>{message && <p role="status">{message}</p>}</section>
+        <section className="appearanceFields"><label>{uiText("لغة النظام")}<select value={language} onChange={e=>setSystemLanguage(e.target.value).catch(()=>setMessage('تعذّر تحميل اللغة.'))}>{SYSTEM_LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.name}</option>)}</select></label><label>{uiText("مظهر النظام")}<select value={darkMode ? 'dark' : 'light'} onChange={e => setDarkMode(e.target.value === 'dark')}><option value="light">{uiText("نهاري")}</option><option value="dark">{uiText("ليلي")}</option></select></label><label>{uiText("كثافة عرض المركز")}<select value={preferences.density} onChange={e => changeDensity(e.target.value)}><option value="comfortable">{uiText("مريح")}</option><option value="compact">{uiText("مضغوط")}</option></select></label>{message && <p role="status">{uiText(message)}</p>}</section>
       </CenterAppearance>}
     </div>
-  </div>;}}</VerifiedAppearance>;
+  </div>;}}</VerifiedAppearance></LocalizedTree>;
 }

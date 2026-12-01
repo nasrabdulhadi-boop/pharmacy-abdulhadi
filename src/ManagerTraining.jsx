@@ -1,4 +1,6 @@
 import React,{useState} from 'react';
+import LocalizedTree from './LocalizedTree.jsx';
+const localizeTrainingTree = node => <LocalizedTree>{node}</LocalizedTree>;
 const exercises=[
  ['بيع آجل','ما نوع التسديد لفاتورة سيسددها الزبون لاحقاً؟','آجل','نقدي'],
  ['شراء','كيف تسجل 10 عبوات مدفوعة وعبوتين مجانيتين؟','10 كمية و2 بونص','12 عبوة مدفوعة'],
@@ -7,7 +9,7 @@ const exercises=[
 ];
 export default function Training() {
  const [answers,setAnswers]=useState({});
- return <div className="adminSettingsCard adminToolsPanel">
+ return localizeTrainingTree(<div className="adminSettingsCard adminToolsPanel">
   <p>تمارين قصيرة على بيانات اصطناعية.</p>
   {exercises.map(([name,question,right,wrong],i)=><fieldset key={name}>
    <legend>{name}</legend><p>{question}</p>
@@ -15,5 +17,5 @@ export default function Training() {
    {name in answers&&<p role="status">{answers[name]?'إجابة صحيحة.':'راجع الإجابة وحاول مرة ثانية.'}</p>}
   </fieldset>)}
   <p>الإجابات الصحيحة {Object.values(answers).filter(Boolean).length} / {exercises.length}</p>
- </div>;
+ </div>);
 }

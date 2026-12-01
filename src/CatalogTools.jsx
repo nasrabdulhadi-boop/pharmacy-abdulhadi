@@ -1,6 +1,8 @@
 import React,{useState,useRef,useEffect} from 'react';
 import {catalogFindings,catalogRows,catalogSample,previewCatalogImport,readCatalogCsv} from './adminCatalogTools.js';
 import {uiText as label} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
+const localizeCatalogTree = node => <LocalizedTree>{node}</LocalizedTree>;
 const status = {create:'إضافة', update:'تحديث السعر', unchanged:'بلا تغيير'};
 const fieldLabels = {name:'الاسم', barcode:'الباركود', active_ingredient:'المادة الفعالة', strength:'التركيز', dosage_form:'الشكل الدوائي'};
 function downloadFile(name, content, type) {
@@ -80,7 +82,7 @@ export function CatalogImport({client}) {
   } catch(error){setMessage(error.message || 'تعذر تطبيق الاستيراد.');}
   finally {lock.current=false;setBusy(false);}
  }
- return <div className="adminSettingsCard adminToolsPanel">
+ return localizeCatalogTree(<div className="adminSettingsCard adminToolsPanel">
   <h4>{label('استيراد الأصناف والأسعار')}</h4>
   <p>{label('اختر ملف CSV أو أول ورقة في XLSX. اعرض التغييرات وحدّد الصفوف قبل الحفظ.')}</p>
   <button type="button" className="secondaryAction" onClick={()=>downloadFile('pharmacy-catalog.csv',catalogSample,'text/csv;charset=utf-8')}>{label('تنزيل قالب CSV')}</button>
@@ -99,7 +101,7 @@ export function CatalogImport({client}) {
   </>}
   {busy && <p role="status">{label('جارٍ المعالجة…')}</p>}
   {message && <p role="status">{label(message)}</p>}
- </div>;
+ </div>);
 }
 
 export function CatalogCleanup({client,openProduct}) {
@@ -114,7 +116,7 @@ export function CatalogCleanup({client,openProduct}) {
  const [page,setPage]=useState(0);
  const visible=(issues||[]).filter(issue=>filter==='all'||filter===issue.kind);
  const titles={barcode:'باركود متضارب',similar:'أسماء متشابهة',missing:'حقول ناقصة'};
- return <div className="adminSettingsCard adminToolsPanel">
+ return localizeCatalogTree(<div className="adminSettingsCard adminToolsPanel">
   <h4>{label('مراجعة جودة دليل الأدوية')}</h4>
   <p>{label('افحص الدليل ثم افتح بطاقة الصنف لمراجعة التصحيح.')}</p>
   <button type="button" onClick={scan} disabled={busy}>{label(busy?'جارٍ المعالجة…':'فحص الدليل')}</button>
@@ -128,5 +130,5 @@ export function CatalogCleanup({client,openProduct}) {
     {issue.items.map(item=><button type="button" className="secondaryAction" key={item.id} onClick={()=>openProduct(item)}>{item.name||'—'} · <bdi>{item.barcode}</bdi></button>)}
    </li>)}</ul>
   </>}
- </div>;
+ </div>);
 }

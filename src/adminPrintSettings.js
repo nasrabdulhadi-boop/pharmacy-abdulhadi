@@ -64,15 +64,15 @@ export function printAdminDocument(kind, {title, columns, rows, total, sample=fa
  frame.title = uiText('معاينة الطباعة');
  frame.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
  const logo = new URL('/logo.png', window.location.origin).href;
- const table = rows.map(row => '<tr>'+row.map(cell => '<td>'+escapeHtml(cell)+'</td>').join('')+'</tr>').join('');
+ const table = rows.map(row => '<tr>'+row.map(cell => '<td>'+escapeHtml(uiText(cell))+'</td>').join('')+'</tr>').join('');
  frame.srcdoc = `<!doctype html><html dir="${getSystemDirection()}"><meta charset="utf-8">
  <style>@page{size:${template.paper==='80mm'?'auto':'A4'};margin:${template.paper==='80mm'?'3mm':'12mm'}}
  body{font:14px sans-serif;color:#152922;width:${template.paper==='80mm'?'74mm':'auto'};margin:0}
  header{border-bottom:2px solid #207454;margin-bottom:12px}header img{width:42px;float:inline-end}
  h1{font-size:18px}table{width:100%;border-collapse:collapse;overflow-wrap:anywhere}
  th,td{text-align:start;padding:6px;border-bottom:1px solid #ddd}tr{break-inside:avoid}</style>
- ${printedHeader(template,title,logo)}${sample ? '<p>'+escapeHtml(uiText('نسخة تجريبية للطباعة'))+'</p>' : ''}
- <table><thead><tr>${columns.map(column=>'<th>'+escapeHtml(column)+'</th>').join('')}</tr></thead><tbody>${table}</tbody></table>
+ ${printedHeader(template,uiText(title),logo)}${sample ? '<p>'+escapeHtml(uiText('نسخة تجريبية للطباعة'))+'</p>' : ''}
+ <table><thead><tr>${columns.map(column=>'<th>'+escapeHtml(uiText(column))+'</th>').join('')}</tr></thead><tbody>${table}</tbody></table>
  ${total ? '<p><strong>'+escapeHtml(total)+'</strong></p>' : ''}</html>`;
  const cleanup = () => frame.remove();
  frame.addEventListener('load', () => {

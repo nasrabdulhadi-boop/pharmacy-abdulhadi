@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BranchManagement.css';
+import LocalizedTree from './LocalizedTree.jsx';
+const localizeBranchTree = node => <LocalizedTree>{node}</LocalizedTree>;
 import { branchKinds, comparisonMetrics, branchMoney, branchNumber, branchToday, orderBranches, branchLink, readBranchDay, branchOperatorSections } from './branchWorkspace.js';
 
 function BranchTable({ title, columns, rows }) {
-  return <div className="qaBranchTable" role="region" tabIndex={0} aria-label={title}>
+  return localizeBranchTree(<div className="qaBranchTable" role="region" tabIndex={0} aria-label={title}>
     <table>
       <caption>{title}</caption>
       <thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
@@ -12,7 +14,7 @@ function BranchTable({ title, columns, rows }) {
         {values.map((value, index) => <td key={columns[index + 1]}>{value}</td>)}
       </tr>)}</tbody>
     </table>
-  </div>;
+  </div>);
 }
 
 function useDay(client, day, id, revision) {
@@ -34,7 +36,7 @@ function Comparison({ branches }) {
   const [metric, setMetric] = useState('sales');
   const [descending, setDescending] = useState(true);
   const rows = orderBranches(branches, metric, descending);
-  return <>
+  return localizeBranchTree(<>
     <div className="qaBranchControls">
       <label>ترتيب حسب <select value={metric} onChange={event => setMetric(event.target.value)}>
         {Object.entries(comparisonMetrics).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
@@ -46,7 +48,7 @@ function Comparison({ branches }) {
     <BranchTable title="مقارنة الفروع" columns={['الفرع', ...Object.values(comparisonMetrics)]}
       rows={rows.map(row => [row.id, row.name, ...Object.keys(comparisonMetrics).map(key => key === 'shortages' ? branchNumber(row[key]) : branchMoney(row[key]))])}/>
     <p>نتيجة التشغيل المسجّلة تُحسب من البيع والمرتجعات وتكلفتهما والمصروفات. السحب والإيداع يؤثران على رصيد الصندوق.</p>
-  </>;
+  </>);
 }
 
 function CreateBranch({ client, ownerEmail, onCreated }) {
@@ -76,14 +78,14 @@ function CreateBranch({ client, ownerEmail, onCreated }) {
       setBusy(false);
     }
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
+  return localizeBranchTree(<form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
     <h4>إنشاء فرع</h4>
     <label>اسم الفرع<input name="name" required minLength={2} maxLength={100}/></label>
     <label>المنطقة أو العنوان<input name="location" required minLength={2} maxLength={140}/></label>
     <label>بريد مسؤول الفرع<input name="email" type="email" required maxLength={254}/></label>
     <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الإنشاء…' : 'إنشاء الفرع'}</button>
     {error && <p role="alert">{error}</p>}
-  </form>;
+  </form>);
 }
 
 function BranchSettings({client,branch,onSaved}) {
@@ -97,11 +99,11 @@ function BranchSettings({client,branch,onSaved}) {
       setMessage('تم حفظ إعدادات الفرع.');onSaved();
     }catch{setMessage('تعذّر الحفظ. حدّث بيانات الفرع وحاول مجدداً.');}finally{setBusy(false);}
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={save}>
+  return localizeBranchTree(<form className="qaBranchDetail qaBranchForm" onSubmit={save}>
     <h4>إعدادات الفرع</h4><label>اسم الفرع<input required minLength={2} maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>
     <label>حالة الفرع<select value={status} onChange={e=>setStatus(e.target.value)}>
       <option value="active">نشط</option><option value="paused">موقوف</option><option value="archived">مؤرشف</option></select></label>
-    <button disabled={busy}>حفظ إعدادات الفرع</button><p role="status">{message}</p></form>;
+    <button disabled={busy}>حفظ إعدادات الفرع</button><p role="status">{message}</p></form>);
 }
 function InviteLink({ branch }) {
   const [status, setStatus] = useState('');
@@ -114,7 +116,7 @@ function InviteLink({ branch }) {
       setStatus('حدّد الرابط وانسخه يدوياً.');
     }
   }
-  return <div className="qaBranchDetail">
+  return localizeBranchTree(<div className="qaBranchDetail">
     <h4>دخول مسؤول الفرع</h4>
     <p><bdi>{branch.invite_email}</bdi> · {branch.member_id ? 'الحساب مرتبط' : 'بانتظار إثبات البريد'}</p>
     <label>رابط الفرع<input dir="ltr" value={link} readOnly onFocus={event => event.target.select()}/></label>
@@ -123,12 +125,12 @@ function InviteLink({ branch }) {
       <a href={link} target="_blank" rel="noreferrer">فتح بوابة الفرع</a>
     </div>
     <p role="status">{status}</p>
-  </div>;
+  </div>);
 }
 
 function BranchDetails({ data, branch }) {
   const {movements, inventory} = data;
-  return <>
+  return localizeBranchTree(<>
     <div className="qaBranchDetail">
       <h4>{branch.name} · {branch.location}</h4>
       <dl>{[
@@ -148,7 +150,7 @@ function BranchDetails({ data, branch }) {
         item.actor_id === branch.member_id ? 'مسؤول الفرع' : 'حساب المدير',
       ])}/>
       : <p>ما في حركات مسجّلة بالتاريخ المختار.</p>}
-  </>;
+  </>);
 }
 
 export default function BranchManagement({ client, ownerEmail }) {
@@ -160,7 +162,7 @@ export default function BranchManagement({ client, ownerEmail }) {
   const detail = useDay(client, day, selected, revision);
   const branches = overview?.data?.branches ?? [];
   const branch = detail?.data?.branches.find(row => row.id === selected);
-  return <section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
+  return <LocalizedTree><section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
     <p>تُحسب تقارير كل فرع من حركاته المسجّلة.</p>
     <nav className="qaBranchControls" aria-label="أقسام إدارة الفروع">
       {[['branches','الفروع'],['compare','مقارنة بين الفروع']].map(([id,label]) =>
@@ -186,7 +188,7 @@ export default function BranchManagement({ client, ownerEmail }) {
         {branch && <><BranchSettings key={branch.id+branch.name+branch.status} client={client} branch={branch} onSaved={()=>refresh(v=>v+1)}/><InviteLink key={'invite:'+branch.id} branch={branch}/><BranchOwnerControls key={branch.id} client={client} branchId={branch.id} onDecision={()=>refresh(value=>value+1)}/><BranchCatalogForm key={'catalog:'+branch.id} client={client} branchId={branch.id}/><BranchDetails data={detail.data} branch={branch}/></>}
       </>}
     </>}
-  </section>;
+  </section></LocalizedTree>;
 }
 
 function RecordEvent({client, branchId, kinds, onRecorded}) {
@@ -232,7 +234,7 @@ function RecordEvent({client, branchId, kinds, onRecorded}) {
     }
   }
   const salesCost = ['sale','return'].includes(kind);
-  return <form onSubmit={submit} className="qaBranchDetail qaBranchForm">
+  return localizeBranchTree(<form onSubmit={submit} className="qaBranchDetail qaBranchForm">
     <h4>تسجيل {kinds.length === 1 ? branchKinds[kind] : 'حركة صندوق'}</h4>
     {kinds.length > 1 && <label>نوع الحركة <select value={kind} onChange={event => setKind(event.target.value)}>
       {kinds.map(id => <option key={id} value={id}>{branchKinds[id]}</option>)}
@@ -250,7 +252,7 @@ function RecordEvent({client, branchId, kinds, onRecorded}) {
     </>}
     <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'تسجيل الحركة'}</button>
     <p role="status">{status}</p>
-  </form>;
+  </form>);
 }
 
 function BranchSignIn({ client, branchId }) {
@@ -279,14 +281,14 @@ function BranchSignIn({ client, branchId }) {
       setBusy(false);
     }
   }
-  return <form onSubmit={submit} className="qaBranchDetail qaBranchForm">
+  return localizeBranchTree(<form onSubmit={submit} className="qaBranchDetail qaBranchForm">
     <h3>دخول مسؤول الفرع</h3>
     <p>استخدم البريد الذي سجّله المدير عند إنشاء الفرع.</p>
     <label>البريد الإلكتروني<input type="email" required value={email} onChange={event => { setEmail(event.target.value); setCode(''); setSent(false); }}/></label>
     {sent && <label>رمز التحقق إن وصلك<input value={code} inputMode="numeric" autoComplete="one-time-code" onChange={event => setCode(event.target.value)}/></label>}
     <button type="submit" className="primary" disabled={busy}>{code ? 'تحقق من الرمز' : 'أرسل التحقق إلى بريدي'}</button>
     <p role="status">{status}</p>
-  </form>;
+  </form>);
 }
 
 const configurableSections = branchOperatorSections.filter(item => !item.locked);
@@ -333,7 +335,7 @@ function BranchCatalogForm({client,branchId}) {
     } catch { setMessage('تعذّر حفظ الصنف. راجع الحقول والصلاحية.'); }
     finally { setBusy(false); }
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={save}>
+  return localizeBranchTree(<form className="qaBranchDetail qaBranchForm" onSubmit={save}>
     <h4>أصناف كاشير الفرع</h4>
     <p>الباركود الموجود يحدّث الصنف ورصيده. أدخل الرصيد الفعلي الحالي عند التحديث.</p>
     <label>الباركود<input name="barcode" required maxLength={60}/></label>
@@ -343,7 +345,7 @@ function BranchCatalogForm({client,branchId}) {
     <label>تكلفة العبوة ل.س<input name="cost" type="number" min="0" max="1000000000000" required/></label>
     <button className="primary" type="submit" disabled={busy}>حفظ الصنف للفرع</button>
     <p role="status">{message}</p>
-  </form>;
+  </form>);
 }
 
 function BranchOwnerControls({client,branchId,onDecision}) {
@@ -384,7 +386,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
     } catch { setMessage('تعذّر تنفيذ القرار. راجع الطلب وحالة الفاتورة.'); }
     finally { setBusy(false); }
   }
-  return <div className="qaBranchDetail">
+  return localizeBranchTree(<div className="qaBranchDetail">
     <form className="qaBranchForm qaBranchCenter" onSubmit={save}>
       <h4>صلاحيات حساب الفرع</h4>
       {branchOperatorSections.map(item=><label className="qaBranchCheck" key={item.id}>
@@ -406,7 +408,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
       </div>}
     </div>)}
     <p role="status">{message}</p>
-  </div>;
+  </div>);
 }
 
 function InvoiceRequest({client,branchId,item,onClose}) {
@@ -429,7 +431,7 @@ function InvoiceRequest({client,branchId,item,onClose}) {
     } catch { setMessage('تعذّر تسجيل الطلب. راجع القيم أو تأكّد من عدم وجود طلب معلّق.'); }
     finally { setBusy(false); }
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
+  return localizeBranchTree(<form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
     <h4>طلب موافقة · {item.reference}</h4>
     <label>الإجراء<select value={action} onChange={event=>setAction(event.target.value)}><option value="edit">تعديل الفاتورة</option><option value="delete">حذف الفاتورة</option></select></label>
     {action==='edit'&&<>
@@ -441,7 +443,7 @@ function InvoiceRequest({client,branchId,item,onClose}) {
     <button type="submit" className="primary" disabled={busy}>إرسال طلب للمدير</button>
     <button type="button" onClick={()=>onClose('')}>إلغاء</button>
     <p role="status">{message}</p>
-  </form>;
+  </form>);
 }
 
 function useOperatorData(client, branchId, day, section, revision) {
@@ -500,7 +502,7 @@ function BranchSuppliers({client, branchId}) {
       setBusy(false);
     }
   }
-  return <>
+  return localizeBranchTree(<>
     <form className="qaBranchDetail qaBranchForm" onSubmit={add}>
       <h4>إضافة مورد للفرع</h4>
       <label>اسم المورد<input name="name" required minLength={2} maxLength={120}/></label>
@@ -515,7 +517,7 @@ function BranchSuppliers({client, branchId}) {
       <button type="button" disabled={page === 0} onClick={() => {setRows(null);setPage(value => value - 1);}}>السابق</button>
       <button type="button" disabled={!(rows?.length > pageSize)} onClick={() => {setRows(null);setPage(value => value + 1);}}>التالي</button>
     </div>}
-  </>;
+  </>);
 }
 
 function OperatorActivity({data, section, client, branchId}) {
@@ -523,16 +525,16 @@ function OperatorActivity({data, section, client, branchId}) {
   const [message,setMessage]=useState('');
   const invoices=['pos','returns','purchases'].includes(section.id);
   if (section.id === 'inventory') {
-    return data.inventory.length ? <BranchTable title="أرصدة الأصناف المسجّلة" columns={['الصنف أو الباركود','الرصيد','حد الطلب']}
+    return localizeBranchTree(data.inventory.length ? <BranchTable title="أرصدة الأصناف المسجّلة" columns={['الصنف أو الباركود','الرصيد','حد الطلب']}
       rows={data.inventory.map(item => [item.id,item.reference,branchNumber(item.quantity),branchNumber(item.reorder_level)])}/>
-      : <p>ما في أرصدة أصناف مسجّلة لهذا التاريخ.</p>;
+      : <p>ما في أرصدة أصناف مسجّلة لهذا التاريخ.</p>);
   }
-  return data.movements.length ? <><BranchTable title="أحدث 100 حركة في القسم خلال اليوم المختار" columns={['المرجع','الحركة','قيمة العملية','المبلغ النقدي','الوقت',...(invoices?['الموافقة']:[])]}
+  return localizeBranchTree(data.movements.length ? <><BranchTable title="أحدث 100 حركة في القسم خلال اليوم المختار" columns={['المرجع','الحركة','قيمة العملية','المبلغ النقدي','الوقت',...(invoices?['الموافقة']:[])]}
     rows={data.movements.map(item => [item.id,item.reference,branchKinds[item.kind],branchMoney(item.amount),branchMoney(item.cash),
       new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),...(invoices?[<button type="button" onClick={()=>{setSelected(item);setMessage('');}}>طلب تعديل أو حذف</button>]:[])])}/>
     {selected&&<InvoiceRequest key={selected.id} client={client} branchId={branchId} item={selected} onClose={text=>{setSelected(null);setMessage(text);}}/>}
     <p role="status">{message}</p></>
-    : <p>ما في حركات مسجّلة بهذا القسم للتاريخ المختار.</p>;
+    : <p>ما في حركات مسجّلة بهذا القسم للتاريخ المختار.</p>);
 }
 
 function SignedInBranch({ client, branchId, userId, renderShell }) {
@@ -546,16 +548,16 @@ function SignedInBranch({ client, branchId, userId, renderShell }) {
     });
     return () => { active = false; };
   }, [client, branchId]);
-  if (claim === null) return <p className="panel qaBranchPortal" role="status">جارٍ التحقق من صلاحية الدخول للفرع…</p>;
+  if (claim === null) return localizeBranchTree(<p className="panel qaBranchPortal" role="status">جارٍ التحقق من صلاحية الدخول للفرع…</p>);
   if (claim === false) return <BranchDenied client={client}>تعذّر التحقق من صلاحية الفرع.</BranchDenied>;
-  return <BranchOperations client={client} branchId={branchId} userId={userId} renderShell={renderShell}/>;
+  return localizeBranchTree(<BranchOperations client={client} branchId={branchId} userId={userId} renderShell={renderShell}/>);
 }
 
 function BranchDenied({client, children}) {
-  return <main className="panel qaBranchPortal" dir="rtl">
+  return localizeBranchTree(<main className="panel qaBranchPortal" dir="rtl">
     <p role="alert">{children}</p>
     <button type="button" onClick={() => client.auth.signOut()}>تسجيل الخروج</button>
-  </main>;
+  </main>);
 }
 
 function BranchOperations({ client, branchId, userId, renderShell }) {
@@ -569,15 +571,15 @@ function BranchOperations({ client, branchId, userId, renderShell }) {
     return ()=>{active=false;};
   },[client,branchId]);
   if(identity===false) return <BranchDenied client={client}>تعذّر فتح الفرع. تأكّد من البريد المدعو.</BranchDenied>;
-  if(!identity || sections===null) return <p role="status" className="panel qaBranchPortal">جارٍ تحميل الفرع والصلاحيات…</p>;
+  if(!identity || sections===null) return localizeBranchTree(<p role="status" className="panel qaBranchPortal">جارٍ تحميل الفرع والصلاحيات…</p>);
   const canOpen=id=>sections.includes(id);
-  return renderShell({id:branchId,userId,client,name:identity.name,permissionsKey:sections.join(','),canOpen,render:id=>{
+  return localizeBranchTree(renderShell({id:branchId,userId,client,name:identity.name,permissionsKey:sections.join(','),canOpen,render:id=>{
     if(!canOpen(id)) return null;
-    if(id==='settings') return <section className="panel qaBranchDetail"><h3>إعدادات الواجهة</h3><p>لغة الواجهة العربية. تُدار صلاحيات هذا الحساب من مركز إدارة الفروع.</p></section>;
-    if(id==='suppliers') return <section className="panel qaBranchCenter"><BranchSuppliers client={client} branchId={branchId}/></section>;
+    if(id==='settings') return localizeBranchTree(<section className="panel qaBranchDetail"><h3>إعدادات الواجهة</h3><p>لغة الواجهة العربية. تُدار صلاحيات هذا الحساب من مركز إدارة الفروع.</p></section>);
+    if(id==='suppliers') return localizeBranchTree(<section className="panel qaBranchCenter"><BranchSuppliers client={client} branchId={branchId}/></section>);
     const section=configurableSections.find(item=>item.id===id);
-    return section && <BranchOperationPanel key={id} client={client} branchId={branchId} section={section}/>;
-  }});
+    return section ? <BranchOperationPanel key={id} client={client} branchId={branchId} section={section}/> : null;
+  }}));
 }
 
 const dashboardActivity = {id:'dashboard',kinds:Object.keys(branchKinds)};
@@ -586,7 +588,7 @@ function BranchOperationPanel({client,branchId,section}) {
   const [revision,refresh]=useState(0);
   const dashboard=section.id==='dashboard';
   const {current}=useOperatorData(client,branchId,day,dashboard?dashboardActivity:section,revision);
-  return <section className="panel qaBranchCenter" dir="rtl">
+  return localizeBranchTree(<section className="panel qaBranchCenter" dir="rtl">
     <h3>{section.label}</h3>
     {dashboard?<p>حركة الفرع ضمن الأقسام المسموح لك فيها.</p>:section.id!=='pos'&&<RecordEvent client={client} branchId={branchId} kinds={section.kinds}
       onRecorded={()=>{setDay(branchToday());refresh(value=>value+1);}}/>}
@@ -597,16 +599,18 @@ function BranchOperationPanel({client,branchId,section}) {
     {!current && <p role="status">جارٍ تحميل السجل…</p>}
     {current?.error && <p role="alert">تعذّر تحميل السجل.</p>}
     {current?.data && <OperatorActivity key={day} data={current.data} section={section} client={client} branchId={branchId}/>}
-  </section>;
+  </section>);
 }
 
-export function BranchPortal({client, branchId, user, renderShell}) {
+function BranchPortalContent({client, branchId, user, renderShell}) {
   if (user) return <SignedInBranch key={user.id + branchId} client={client} branchId={branchId} userId={user.id} renderShell={renderShell}/>;
-  return <main className="panel qaBranchCenter qaBranchPortal" dir="rtl">
+  return localizeBranchTree(<main className="panel qaBranchCenter qaBranchPortal" dir="rtl">
     <header className="qaBranchIntro">
       <div><h2>بوابة الفرع</h2><p>سجل تشغيل مستقل لكل فرع</p></div>
     </header>
     <BranchSignIn client={client} branchId={branchId}/>
     <a href="/#admin">العودة إلى دخول الإدارة</a>
-  </main>;
+  </main>);
 }
+
+export function BranchPortal(props) { return <LocalizedTree><BranchPortalContent {...props}/></LocalizedTree>; }

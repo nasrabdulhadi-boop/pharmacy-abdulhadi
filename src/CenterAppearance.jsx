@@ -23,13 +23,13 @@ export function CenterAppearance({value,save,sections,children}){
  if(ordering)return <section className="appearancePage">
   <header className="appearanceHeading"><h4><ListOrdered size={20}/> {uiText('ترتيب التبويبات')}</h4><button ref={backButton} onClick={()=>changePage(false)}>{uiText('العودة إلى المظهر')}</button></header>
   <ol className="appearanceOrder">{sections.map(([id,label],i)=><li key={id}><span>{uiText(label)}</span>
-   <button aria-label={'تقديم '+uiText(label)} disabled={!i} onClick={()=>move(i,-1)}><ArrowUp size={18}/></button>
-   <button aria-label={'تأخير '+uiText(label)} disabled={i===sections.length-1} onClick={()=>move(i,1)}><ArrowDown size={18}/></button></li>)}</ol>
+   <button aria-label={uiText('تقديم')+' '+uiText(label)} disabled={!i} onClick={()=>move(i,-1)}><ArrowUp size={18}/></button>
+   <button aria-label={uiText('تأخير')+' '+uiText(label)} disabled={i===sections.length-1} onClick={()=>move(i,1)}><ArrowDown size={18}/></button></li>)}</ol>
  </section>;
  return <div className="appearancePage">
   {children}
   <div className="appearanceFields"><label>{uiText('خط مركز الإدارة')}<select value={value.font} onChange={e=>save({...value,font:e.target.value})}>
-   <option value="plex">IBM Plex عربي</option><option value="alexandria">الإسكندرية</option><option value="kufi">نوتو كوفي</option><option value="naskh">نوتو نسخ</option><option value="sans">نوتو سانس عربي</option></select></label>
+   <option value="plex">IBM Plex Arabic</option><option value="alexandria">Alexandria</option><option value="kufi">Noto Kufi Arabic</option><option value="naskh">Noto Naskh Arabic</option><option value="sans">Noto Sans Arabic</option></select></label>
   <label>{uiText('شكل الأزرار')}<select value={value.shape} onChange={e=>save({...value,shape:e.target.value})}><option value="rounded">{uiText('زوايا ناعمة')}</option><option value="square">{uiText('زوايا خفيفة')}</option><option value="pill">{uiText('دائري')}</option></select></label></div>
   <button ref={openButton} className="appearanceOrderLink" onClick={()=>changePage(true)}><ListOrdered size={22}/><strong>{uiText('ترتيب التبويبات')}</strong><ArrowLeftRight size={17}/></button>
   <button className="appearanceReset" onClick={()=>save(defaults)}>{uiText('استعادة التنسيق الأساسي')}</button>

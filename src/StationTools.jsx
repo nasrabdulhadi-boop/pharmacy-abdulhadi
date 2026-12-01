@@ -3,6 +3,8 @@ import {CatalogImport,CatalogCleanup} from './CatalogTools.jsx';
 import React,{useState} from 'react';
 import {makeSetupPackage, normalizeDeviceSetup, printAdminDocument, printKinds, readDeviceSetup, readSetupPackage, saveDeviceSetup} from './adminPrintSettings.js';
 import {uiText} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
+const localizeToolsTree = node => <LocalizedTree>{node}</LocalizedTree>;
 import './ADMIN_TOOLS.css';
 const sections=[['training','تمارين الموظفين'],['operations','متابعة العمليات'],['import','الاستيراد الذكي'],['cleanup','تنظيف دليل الأدوية'],['print','قوالب الطباعة'],['devices','إدارة الأجهزة'],['package','حزم إعداد الصيدلية']];
 const label = value => uiText(value);
@@ -23,7 +25,7 @@ export default function StationTools({client,openSection,openProduct,appearance,
   try {saveDeviceSetup(next); setSetup(readDeviceSetup()); setMessage('حُفظت إعدادات هذا المتصفح.');}
   catch {setMessage('تعذر حفظ إعدادات هذا المتصفح.');}
  };
- return <section className="adminTools">
+ return localizeToolsTree(<section className="adminTools">
   <nav aria-label={label('أدوات الإدارة')}>{sections.map(([id,title]) =>
    <button type="button" key={id} className={tab===id?'primary':'secondaryAction'}
     aria-current={tab===id?'page':undefined} onClick={()=>{setTab(id);setMessage('');}}>{label(title)}</button>)}</nav>
@@ -35,7 +37,7 @@ export default function StationTools({client,openSection,openProduct,appearance,
   {tab==='devices' && <DeviceSettings setup={setup} save={save}/>}
   {tab==='package' && <SetupPackage setup={setup} appearance={appearance} applyAppearance={applyAppearance} setSetup={setSetup}/>}
   {message && <p role="status">{label(message)}</p>}
- </section>;
+ </section>);
 }
 const sampleDocument = kind => ({
  title:label(printKinds[kind].label), columns:[label('البيان'),label('القيمة')],
@@ -45,7 +47,7 @@ function PrintTemplates({setup, save}) {
  const [kind,setKind]=useState('receipt');
  const [draft,setDraft]=useState(setup.templates);
  const edit=(field,value)=>setDraft({...draft,[kind]:{...draft[kind],[field]:value}});
- return <div className="adminSettingsCard adminToolsPanel">
+ return localizeToolsTree(<div className="adminSettingsCard adminToolsPanel">
   <h4>{label('قوالب الطباعة')}</h4>
   <label>{label('نوع المستند')}<select value={kind} onChange={e=>setKind(e.target.value)}>{Object.entries(printKinds).map(([id,item])=><option key={id} value={id}>{label(item.label)}</option>)}</select></label>
   <label>{label('عنوان المستند')}<input value={draft[kind].title} maxLength={90} placeholder={label(printKinds[kind].label)} onChange={e=>edit('title',e.target.value)}/></label>
@@ -56,13 +58,13 @@ function PrintTemplates({setup, save}) {
    <button type="button" onClick={()=>save({...setup,templates:draft})}>{label('حفظ القوالب')}</button>
    <button type="button" className="secondaryAction" onClick={()=>printAdminDocument(kind,sampleDocument(kind),{...setup,templates:draft})}>{label('معاينة الطباعة')}</button>
   </div>
- </div>;
+ </div>);
 }
 function DeviceSettings({setup,save}) {
  const [device,setDevice]=useState(setup.device);
  const [barcode,setBarcode]=useState('');
  const [seen,setSeen]=useState('');
- return <div className="adminSettingsCard adminToolsPanel">
+ return localizeToolsTree(<div className="adminSettingsCard adminToolsPanel">
   <h4>{label('ملف محطة البيع')}</h4>
   <p>{label('هذه الإعدادات خاصة بهذا المتصفح. اختر الطابعة الفعلية من نافذة الطباعة.')}</p>
   {[['name','اسم المحطة'],['printer','اسم الطابعة'],['drawer','وصف درج النقد']].map(([id,title])=><label key={id}>{label(title)}<input maxLength={id==='name'?80:100} value={device[id]} onChange={e=>setDevice({...device,[id]:e.target.value})}/></label>)}
@@ -72,7 +74,7 @@ function DeviceSettings({setup,save}) {
    <button type="button" onClick={()=>save({...setup,device})}>{label('حفظ المحطة')}</button>
    <button type="button" className="secondaryAction" onClick={()=>printAdminDocument('receipt',sampleDocument('receipt'),setup)}>{label('طباعة تجريبية')}</button>
   </div>
- </div>;
+ </div>);
 }
 function SetupPackage({setup,appearance,applyAppearance,setSetup}) {
  const [preview,setPreview]=useState(null),[message,setMessage]=useState(''),[busy,setBusy]=useState(false);
@@ -94,7 +96,7 @@ function SetupPackage({setup,appearance,applyAppearance,setSetup}) {
   } catch {setMessage('تعذر إكمال تطبيق الحزمة. راجع إعدادات هذا المتصفح.');}
   finally {setBusy(false);}
  }
- return <div className="adminSettingsCard adminToolsPanel">
+ return localizeToolsTree(<div className="adminSettingsCard adminToolsPanel">
   <h4>{label('حزم إعداد الصيدلية')}</h4>
   <p>{label('الحزمة تشمل اللغة والمظهر وقوالب الطباعة. العملات والأرصدة تحتاج إعداداً منفصلاً.')}</p>
   <button type="button" className="secondaryAction" onClick={()=>downloadFile('pharmacy-setup.json',JSON.stringify(makeSetupPackage(setup,appearance),null,2),'application/json')}>{label('تنزيل حزمة الإعدادات')}</button>
@@ -104,5 +106,5 @@ function SetupPackage({setup,appearance,applyAppearance,setSetup}) {
    <button type="button" disabled={busy} onClick={apply}>{label('اعتماد الحزمة')}</button>
   </>}
   {message && <p role="status">{label(message)}</p>}
- </div>;
+ </div>);
 }
