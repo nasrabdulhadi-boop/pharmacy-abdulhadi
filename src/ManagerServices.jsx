@@ -19,7 +19,7 @@ export function ManagerMembers({client}){
  if(error)return <p role="alert">{uiText("تعذّر تحميل حسابات النظام.")}</p>;
  if(!members)return <p role="status">{uiText("جارٍ تحميل الحسابات…")}</p>;
  const labels={admin:'مدير النظام',system_admin:'مدير النظام',system_owner:'مالك النظام',employee:'موظف',technical_support:'دعم فني'};
- return <table><thead><tr><th>{uiText("البريد الإلكتروني")}</th><th>{uiText("دور الحساب")}</th></tr></thead><tbody>{members.map(member=><tr key={member.email}><td dir="ltr">{member.email}</td><td>{labels[member.role] || 'غير معيّن'}</td></tr>)}</tbody></table>;
+ return <table><thead><tr><th>{uiText("البريد الإلكتروني")}</th><th>{uiText("دور الحساب")}</th></tr></thead><tbody>{members.map(member=><tr key={member.email}><td dir="ltr">{member.email}</td><td>{uiText(labels[member.role] || 'غير معيّن')}</td></tr>)}</tbody></table>;
 }
 
 export function ManagerArchive({client}){
@@ -55,7 +55,7 @@ export function ManagerArchive({client}){
  <label>{uiText("تأكيد عبارة التشفير")}<input type="password" autoComplete="off" value={confirmation} onChange={e=>setConfirmation(e.target.value)}/></label>
  <button type="button" disabled={busy||pass.length<16||pass!==confirmation} onClick={()=>run(null)}>{uiText("تنزيل نسخة مشفّرة")}</button>
  <label>{uiText("التحقق من ملف محفوظ")}<input type="file" accept="application/json,.json" disabled={busy||pass.length<16} onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)run(f);}}/></label>
- <p role="status">{busy?uiText("جارٍ المعالجة…"):message}</p></section>;
+ <p role="status">{busy?uiText("جارٍ المعالجة…"):uiText(message)}</p></section>;
 }
 
 export function ChangeManagerPassword({client}){
@@ -84,5 +84,5 @@ export function ChangeManagerPassword({client}){
  <label>{uiText("كلمة المرور الحالية")}<input autoComplete="current-password" type="password" value={current} required onChange={e=>setCurrent(e.target.value)}/></label>
  <label>{uiText("كلمة المرور الجديدة")}<input autoComplete="new-password" type="password" minLength={12} required value={next} onChange={e=>setNext(e.target.value)}/></label>
  <label>{uiText("تأكيد كلمة المرور")}<input autoComplete="new-password" type="password" required value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>
- <button disabled={busy} type="submit">{uiText("حفظ كلمة المرور")}</button><p role="status">{message}</p></form>;
+ <button disabled={busy} type="submit">{uiText("حفظ كلمة المرور")}</button><p role="status">{uiText(message)}</p></form>;
 }
