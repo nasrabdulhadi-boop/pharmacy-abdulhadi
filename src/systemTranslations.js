@@ -1,4 +1,9 @@
 export const SYSTEM_EN=Object.freeze({
+  "تقديم": "Move up",
+  "تأخير": "Move down",
+  "نسخة مشفّرة من بيانات الصيدلية": "Encrypted pharmacy data backup",
+  "تشمل سجلات قاعدة الصيدلية. ملفات صور الوصفات وحسابات الدخول وإعدادات الاستضافة خارج نطاق هذه النسخة. احتفظ بعبارة التشفير لفتح الملف لاحقاً.": "Includes pharmacy database records. Prescription images, login accounts and hosting settings are not included. Keep the passphrase to open the backup later.",
+  "تم التحقق من الملف المشفّر. عدد الجداول {0}، وعدد السجلات {1}.": "Encrypted file verified. Tables: {0}; records: {1}.",
   "خط مركز الإدارة": "Administration center font",
   "شكل الأزرار": "Button shape",
   "زوايا ناعمة": "Rounded corners",
