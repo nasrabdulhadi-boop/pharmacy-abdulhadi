@@ -1,4 +1,11 @@
 export const SYSTEM_EN=Object.freeze({
+  "استرداد بالبريد الاحتياطي": "Recover with backup email",
+  "دخول الموظفين والدعم": "Employee and support sign-in",
+  "أدخل بريد الحساب أولاً.": "Enter the account email first.",
+  "تعذّر إرسال طلب الاسترداد. حاول مجدداً.": "Could not send the recovery request. Try again.",
+  "إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.": "If the email is linked to an account, you will receive a recovery message.",
+  "تعذّر الاتصال بخدمة الاسترداد.": "Could not connect to the recovery service.",
+
   "من": "From",
   "إلى": "To",
   "من تاريخ": "From date",
