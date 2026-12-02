@@ -252,7 +252,7 @@ function RecordEvent({client, branchId, kinds, onRecorded}) {
     </>}
     <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'تسجيل الحركة'}</button>
     <p role="status">{status}</p>
-  </form></LocalizedTree>;
+  </form>;
 }
 
 function BranchSignIn({ client, branchId }) {
