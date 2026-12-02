@@ -103,7 +103,7 @@ function BranchSettings({client,branch,onSaved}) {
     <h4>إعدادات الفرع</h4><label>اسم الفرع<input required minLength={2} maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>
     <label>حالة الفرع<select value={status} onChange={e=>setStatus(e.target.value)}>
       <option value="active">نشط</option><option value="paused">موقوف</option><option value="archived">مؤرشف</option></select></label>
-    <button disabled={busy}>حفظ إعدادات الفرع</button><p role="status">{message}</p></form>;
+    <button disabled={busy}>حفظ إعدادات الفرع</button><p role="status">{message}</p></form></LocalizedTree>;
 }
 function InviteLink({ branch }) {
   const [status, setStatus] = useState('');
