@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BranchManagement.css';
 import LocalizedTree from './LocalizedTree.jsx';
+import {getSystemDateLocale} from './systemLocale.js';
 import { branchKinds, comparisonMetrics, branchMoney, branchNumber, branchToday, orderBranches, branchLink, readBranchDay, branchOperatorSections } from './branchWorkspace.js';
 
 function BranchTable({ title, columns, rows }) {
@@ -142,7 +143,7 @@ function BranchDetails({ data, branch }) {
       : <p>ما في أرصدة أصناف مسجّلة لهذا الفرع حتى التاريخ المختار.</p>}
     {movements.length ? <BranchTable title="حركة اليوم · أحدث 100 سجل" columns={['المرجع', 'العملية', 'الوقت', 'القيمة', 'أثر الصندوق', 'التكلفة', 'مسجّل بواسطة']}
       rows={movements.map(item => [item.id,item.reference,branchKinds[item.kind],
-        new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),
+        new Intl.DateTimeFormat(getSystemDateLocale(),{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),
         item.kind === 'inventory' ? '—' : branchMoney(item.amount),
         item.kind === 'inventory' ? '—' : branchMoney(BigInt(item.cash) * (['sale','deposit'].includes(item.kind) ? 1n : -1n)),
         ['sale','return'].includes(item.kind) ? branchMoney(item.cost) : '—',
@@ -530,7 +531,7 @@ function OperatorActivity({data, section, client, branchId}) {
   }
   return data.movements.length ? <><BranchTable title="أحدث 100 حركة في القسم خلال اليوم المختار" columns={['المرجع','الحركة','قيمة العملية','المبلغ النقدي','الوقت',...(invoices?['الموافقة']:[])]}
     rows={data.movements.map(item => [item.id,item.reference,branchKinds[item.kind],branchMoney(item.amount),branchMoney(item.cash),
-      new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),...(invoices?[<button type="button" onClick={()=>{setSelected(item);setMessage('');}}>طلب تعديل أو حذف</button>]:[])])}/>
+      new Intl.DateTimeFormat(getSystemDateLocale(),{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),...(invoices?[<button type="button" onClick={()=>{setSelected(item);setMessage('');}}>طلب تعديل أو حذف</button>]:[])])}/>
     {selected&&<InvoiceRequest key={selected.id} client={client} branchId={branchId} item={selected} onClose={text=>{setSelected(null);setMessage(text);}}/>}
     <p role="status">{message}</p></>
     : <p>ما في حركات مسجّلة بهذا القسم للتاريخ المختار.</p>;
