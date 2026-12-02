@@ -36,7 +36,7 @@ function Comparison({ branches }) {
   const [metric, setMetric] = useState('sales');
   const [descending, setDescending] = useState(true);
   const rows = orderBranches(branches, metric, descending);
-  return <>
+  return <LocalizedTree><>
     <div className="qaBranchControls">
       <label>ترتيب حسب <select value={metric} onChange={event => setMetric(event.target.value)}>
         {Object.entries(comparisonMetrics).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
@@ -48,7 +48,7 @@ function Comparison({ branches }) {
     <BranchTable title="مقارنة الفروع" columns={['الفرع', ...Object.values(comparisonMetrics)]}
       rows={rows.map(row => [row.id, row.name, ...Object.keys(comparisonMetrics).map(key => key === 'shortages' ? branchNumber(row[key]) : branchMoney(row[key]))])}/>
     <p>نتيجة التشغيل المسجّلة تُحسب من البيع والمرتجعات وتكلفتهما والمصروفات. السحب والإيداع يؤثران على رصيد الصندوق.</p>
-  </>;
+  </></LocalizedTree>;
 }
 
 function CreateBranch({ client, ownerEmail, onCreated }) {
@@ -78,14 +78,14 @@ function CreateBranch({ client, ownerEmail, onCreated }) {
       setBusy(false);
     }
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
+  return <LocalizedTree><form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
     <h4>إنشاء فرع</h4>
     <label>اسم الفرع<input name="name" required minLength={2} maxLength={100}/></label>
     <label>المنطقة أو العنوان<input name="location" required minLength={2} maxLength={140}/></label>
     <label>بريد مسؤول الفرع<input name="email" type="email" required maxLength={254}/></label>
     <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الإنشاء…' : 'إنشاء الفرع'}</button>
     {error && <p role="alert">{error}</p>}
-  </form>;
+  </form></LocalizedTree>;
 }
 
 function BranchSettings({client,branch,onSaved}) {
@@ -99,7 +99,7 @@ function BranchSettings({client,branch,onSaved}) {
       setMessage('تم حفظ إعدادات الفرع.');onSaved();
     }catch{setMessage('تعذّر الحفظ. حدّث بيانات الفرع وحاول مجدداً.');}finally{setBusy(false);}
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={save}>
+  return <LocalizedTree><form className="qaBranchDetail qaBranchForm" onSubmit={save}>
     <h4>إعدادات الفرع</h4><label>اسم الفرع<input required minLength={2} maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>
     <label>حالة الفرع<select value={status} onChange={e=>setStatus(e.target.value)}>
       <option value="active">نشط</option><option value="paused">موقوف</option><option value="archived">مؤرشف</option></select></label>
@@ -116,7 +116,7 @@ function InviteLink({ branch }) {
       setStatus('حدّد الرابط وانسخه يدوياً.');
     }
   }
-  return <div className="qaBranchDetail">
+  return <LocalizedTree><div className="qaBranchDetail">
     <h4>دخول مسؤول الفرع</h4>
     <p><bdi>{branch.invite_email}</bdi> · {branch.member_id ? 'الحساب مرتبط' : 'بانتظار إثبات البريد'}</p>
     <label>رابط الفرع<input dir="ltr" value={link} readOnly onFocus={event => event.target.select()}/></label>
@@ -125,12 +125,12 @@ function InviteLink({ branch }) {
       <a href={link} target="_blank" rel="noreferrer">فتح بوابة الفرع</a>
     </div>
     <p role="status">{status}</p>
-  </div>;
+  </div></LocalizedTree>;
 }
 
 function BranchDetails({ data, branch }) {
   const {movements, inventory} = data;
-  return <>
+  return <LocalizedTree><>
     <div className="qaBranchDetail">
       <h4>{branch.name} · {branch.location}</h4>
       <dl>{[
@@ -150,7 +150,7 @@ function BranchDetails({ data, branch }) {
         item.actor_id === branch.member_id ? 'مسؤول الفرع' : 'حساب المدير',
       ])}/>
       : <p>ما في حركات مسجّلة بالتاريخ المختار.</p>}
-  </>;
+  </></LocalizedTree>;
 }
 
 export default function BranchManagement({ client, ownerEmail }) {
@@ -252,7 +252,7 @@ function RecordEvent({client, branchId, kinds, onRecorded}) {
     </>}
     <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الحفظ…' : 'تسجيل الحركة'}</button>
     <p role="status">{status}</p>
-  </form>;
+  </form></LocalizedTree>;
 }
 
 function BranchSignIn({ client, branchId }) {
@@ -335,7 +335,7 @@ function BranchCatalogForm({client,branchId}) {
     } catch { setMessage('تعذّر حفظ الصنف. راجع الحقول والصلاحية.'); }
     finally { setBusy(false); }
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={save}>
+  return <LocalizedTree><form className="qaBranchDetail qaBranchForm" onSubmit={save}>
     <h4>أصناف كاشير الفرع</h4>
     <p>الباركود الموجود يحدّث الصنف ورصيده. أدخل الرصيد الفعلي الحالي عند التحديث.</p>
     <label>الباركود<input name="barcode" required maxLength={60}/></label>
@@ -345,7 +345,7 @@ function BranchCatalogForm({client,branchId}) {
     <label>تكلفة العبوة ل.س<input name="cost" type="number" min="0" max="1000000000000" required/></label>
     <button className="primary" type="submit" disabled={busy}>حفظ الصنف للفرع</button>
     <p role="status">{message}</p>
-  </form>;
+  </form></LocalizedTree>;
 }
 
 function BranchOwnerControls({client,branchId,onDecision}) {
@@ -386,7 +386,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
     } catch { setMessage('تعذّر تنفيذ القرار. راجع الطلب وحالة الفاتورة.'); }
     finally { setBusy(false); }
   }
-  return <div className="qaBranchDetail">
+  return <LocalizedTree><div className="qaBranchDetail">
     <form className="qaBranchForm qaBranchCenter" onSubmit={save}>
       <h4>صلاحيات حساب الفرع</h4>
       {branchOperatorSections.map(item=><label className="qaBranchCheck" key={item.id}>
@@ -408,7 +408,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
       </div>}
     </div>)}
     <p role="status">{message}</p>
-  </div>;
+  </div></LocalizedTree>;
 }
 
 function InvoiceRequest({client,branchId,item,onClose}) {
