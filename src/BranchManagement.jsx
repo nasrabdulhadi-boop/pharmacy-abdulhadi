@@ -1,9 +1,10 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BranchManagement.css';
+import LocalizedTree from './LocalizedTree.jsx';
 import { branchKinds, comparisonMetrics, branchMoney, branchNumber, branchToday, orderBranches, branchLink, readBranchDay, branchOperatorSections } from './branchWorkspace.js';
 
 function BranchTable({ title, columns, rows }) {
-  return <div className="qaBranchTable" role="region" tabIndex={0} aria-label={title}>
+  return <LocalizedTree><div className="qaBranchTable" role="region" tabIndex={0} aria-label={title}>
     <table>
       <caption>{title}</caption>
       <thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
@@ -12,7 +13,7 @@ function BranchTable({ title, columns, rows }) {
         {values.map((value, index) => <td key={columns[index + 1]}>{value}</td>)}
       </tr>)}</tbody>
     </table>
-  </div>;
+  </div></LocalizedTree>;
 }
 
 function useDay(client, day, id, revision) {
@@ -160,7 +161,7 @@ export default function BranchManagement({ client, ownerEmail }) {
   const detail = useDay(client, day, selected, revision);
   const branches = overview?.data?.branches ?? [];
   const branch = detail?.data?.branches.find(row => row.id === selected);
-  return <section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
+  return <LocalizedTree><section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
     <p>تُحسب تقارير كل فرع من حركاته المسجّلة.</p>
     <nav className="qaBranchControls" aria-label="أقسام إدارة الفروع">
       {[['branches','الفروع'],['compare','مقارنة بين الفروع']].map(([id,label]) =>
@@ -171,11 +172,11 @@ export default function BranchManagement({ client, ownerEmail }) {
         <label>تاريخ التقرير <input type="date" value={day} max={branchToday()} onChange={event => { if (event.target.value) setDay(event.target.value); }}/></label>
         <button type="button" onClick={() => refresh(value => value + 1)}>تحديث البيانات</button>
       </div>
-      {tab === 'branches' && <CreateBranch client={client} ownerEmail={ownerEmail} onCreated={id => { setSelected(id); refresh(value => value + 1); }}/>}
+      {tab === 'branches' && <LocalizedTree><CreateBranch client={client} ownerEmail={ownerEmail} onCreated={id => { setSelected(id); refresh(value => value + 1); }}/></LocalizedTree>}
       {!overview && <p role="status">جارٍ تحميل الفروع…</p>}
       {overview?.error && <p role="alert">تعذّر تحميل الفروع. حدّث البيانات وحاول مجدداً.</p>}
       {overview?.data && !branches.length && <p>أنشئ أول فرع من تبويب الفروع لتبدأ.</p>}
-      {tab === 'compare' && branches.length > 0 && <Comparison branches={branches}/>}
+      {tab === 'compare' && branches.length > 0 && <LocalizedTree><Comparison branches={branches}/></LocalizedTree>}
       {tab === 'branches' && branches.length > 0 && <>
         <label>اختيار الفرع <select value={selected} onChange={event => setSelected(event.target.value)}>
           <option value="">اختر فرعاً</option>
@@ -183,10 +184,10 @@ export default function BranchManagement({ client, ownerEmail }) {
         </select></label>
         {selected && !detail && <p role="status">جارٍ تحميل تفاصيل الفرع…</p>}
         {selected && detail?.error && <p role="alert">تعذّر تحميل تفاصيل الفرع.</p>}
-        {branch && <><BranchSettings key={branch.id+branch.name+branch.status} client={client} branch={branch} onSaved={()=>refresh(v=>v+1)}/><InviteLink key={'invite:'+branch.id} branch={branch}/><BranchOwnerControls key={branch.id} client={client} branchId={branch.id} onDecision={()=>refresh(value=>value+1)}/><BranchCatalogForm key={'catalog:'+branch.id} client={client} branchId={branch.id}/><BranchDetails data={detail.data} branch={branch}/></>}
+        {branch && <><LocalizedTree><BranchSettings key={branch.id+branch.name+branch.status} client={client} branch={branch} onSaved={()=>refresh(v=>v+1)}/></LocalizedTree><LocalizedTree><InviteLink key={'invite:'+branch.id} branch={branch}/></LocalizedTree><LocalizedTree><BranchOwnerControls key={branch.id} client={client} branchId={branch.id} onDecision={()=>refresh(value=>value+1)}/></LocalizedTree><LocalizedTree><BranchCatalogForm key={'catalog:'+branch.id} client={client} branchId={branch.id}/></LocalizedTree><LocalizedTree><BranchDetails data={detail.data} branch={branch}/></LocalizedTree></>}
       </>}
     </>}
-  </section>;
+  </section></LocalizedTree>;
 }
 
 function RecordEvent({client, branchId, kinds, onRecorded}) {
