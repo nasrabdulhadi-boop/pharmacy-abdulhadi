@@ -1,4 +1,17 @@
 export const SYSTEM_EN=Object.freeze({
+  "من": "From",
+  "إلى": "To",
+  "من تاريخ": "From date",
+  "إلى تاريخ": "To date",
+  "إنشاء حساب دعم فني": "Create technical support account",
+  "دخول الموظفين والدعم": "Employee and support sign-in",
+  "تُحسب تقارير كل فرع من حركاته المسجّلة.": "Each branch report is calculated from its recorded activity.",
+  "تحديث البيانات": "Refresh data",
+  "إنشاء فرع": "Create branch",
+  "اسم الفرع": "Branch name",
+  "المنطقة أو العنوان": "Area or address",
+  "بريد مسؤول الفرع": "Branch manager email",
+
   "تعذّر تحميل بريد الاسترداد.": "Could not load the recovery email.",
   "افتح رابط الرسالة في هذا المتصفح أو أدخل رمزها هنا.": "Open the email link in this browser or enter its code here.",
   "تم تأكيد بريد الاسترداد.": "Recovery email confirmed.",
