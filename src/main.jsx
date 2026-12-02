@@ -1761,11 +1761,11 @@ function Login({onSignIn}){
  const [recoveryMessage,setRecoveryMessage]=useState('');
  const [requestRecovery,recoveryBusy]=useSingleSubmission(async()=>{
    setRecoveryMessage('');
-   if(!email.trim()){setRecoveryMessage('أدخل بريد الحساب أولاً.');return;}
+   if(!email.trim()){setRecoveryMessage(uiText('أدخل بريد الحساب أولاً.'));return;}
    try{
      const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+'/'});
-     setRecoveryMessage(error?'تعذّر إرسال طلب الاسترداد. حاول مجدداً.':'إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.');
-   }catch{setRecoveryMessage('تعذّر الاتصال بخدمة الاسترداد.');}
+     setRecoveryMessage(uiText(error?'تعذّر إرسال طلب الاسترداد. حاول مجدداً.':'إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.'));
+   }catch{setRecoveryMessage(uiText('تعذّر الاتصال بخدمة الاسترداد.'));}
  });
  const [passwordVisible,setPasswordVisible]=useState(false);
  const [animationRun,setAnimationRun]=useState(0);
@@ -1774,7 +1774,7 @@ function Login({onSignIn}){
   const {error}=await onSignIn({email,password});
   if(error)setErr(error.message);
  });
- return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir="rtl">
+ return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
   <a href="#home" className="publicBack">{uiText("العودة للموقع ")}<ChevronLeft size={17} aria-hidden="true"/></a>
   <div className="publicLoginStage">
    <div className="gatewayLayout">
@@ -1789,8 +1789,8 @@ function Login({onSignIn}){
      <h1 id="admin-login-title">{uiText("دخول الإدارة")}</h1>
      <label htmlFor="admin-login-email">{uiText("البريد الإلكتروني")}<span className="publicLoginField"><Mail size={18} aria-hidden="true"/><input id="admin-login-email" type="email" dir="ltr" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></span></label>
      <label htmlFor="admin-login-password">{uiText("كلمة المرور")}<span className="publicLoginField"><ShieldCheck size={18} aria-hidden="true"/><input id="admin-login-password" type={passwordVisible?'text':'password'} dir="ltr" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="gatewayPasswordToggle" aria-controls="admin-login-password" aria-pressed={passwordVisible} onClick={()=>setPasswordVisible(value=>!value)}>{passwordVisible?uiText("إخفاء"):uiText("إظهار")}</button></span></label>
-     <button type="button" onClick={requestRecovery} disabled={busy||recoveryBusy}>{uiText("نسيت كلمة المرور")}</button><a href="/?workspace=recover">استرداد بالبريد الاحتياطي</a><a href="/?workspace=staff">دخول الموظفين والدعم</a>
-     {recoveryMessage&&<p role="status">{uiText(recoveryMessage)}</p>}
+     <button type="button" onClick={requestRecovery} disabled={busy||recoveryBusy}>{uiText("نسيت كلمة المرور")}</button><a href="/?workspace=recover">{uiText("استرداد بالبريد الاحتياطي")}</a><a href="/?workspace=staff">{uiText("دخول الموظفين والدعم")}</a>
+     {recoveryMessage&&<p role="status">{recoveryMessage}</p>}
      {err&&<div className="error" role="alert">{err}</div>}
      <button className="publicPrimary" type="submit" disabled={busy}><span>{busy?uiText("جارٍ الدخول…"):uiText("الدخول إلى لوحة الإدارة")}</span><ChevronLeft size={18} aria-hidden="true"/></button>
     </div>
