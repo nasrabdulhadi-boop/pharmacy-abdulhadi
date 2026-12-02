@@ -7,6 +7,7 @@ import BranchManagement from './BranchManagement.jsx';
 import StationTools from './StationTools.jsx';
 import {SYSTEM_LANGUAGES} from './systemLanguages.js';
 import {uiText,getSystemDirection,setSystemLanguage,useSystemLanguage} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
 import React, {useEffect, useState} from 'react';
 import {Home, Users, ShieldCheck, Sparkles} from 'lucide-react';
 import {verifiedSystemRole} from './systemAdminRoleGate.js';
@@ -71,15 +72,15 @@ export default function ManagerAdministration({client, darkMode, setDarkMode, op
       <h3>{uiText(sections.find(([id]) => id === section)[1])}</h3>
       {section === 'overview' && <section className="systemAdminOverview"><div className="systemAdminMetrics"><article className="systemAdminMetric"><span>{uiText("جلسة الحساب")}</span><strong>{uiText("مؤكدة")}</strong></article><article className="systemAdminMetric"><span>{uiText("دور الحساب")}</span><strong>{uiText(roleLabel)}</strong></article></div><button type="button" onClick={openAudit}>{uiText("فتح الأمان والتدقيق")}</button></section>}
       {section === 'profile' && <div className="adminIdentityCard"><Users/><div><span>{uiText("البريد الإلكتروني")}</span><b dir="ltr">{identity.email}</b></div><span>{uiText(roleLabel)}</span></div>}
-      {section==='profile'&&<><ChangeManagerPassword client={client}/><ManagerRecovery client={client} link/></>}
-      {section==='accounts'&&<><StaffCenter client={client}/><ManagerMembers client={client}/></>}
+      {section==='profile'&&<><LocalizedTree><ChangeManagerPassword client={client}/></LocalizedTree><ManagerRecovery client={client} link/></>}
+      {section==='accounts'&&<><LocalizedTree><StaffCenter client={client}/></LocalizedTree><LocalizedTree><ManagerMembers client={client}/></LocalizedTree></>}
       {section==='branches'&&<BranchManagement client={client} ownerEmail={identity.email}/>}
-      {section==='backup'&&<ManagerArchive client={client}/>}
-      {section==='tools'&&<StationTools client={client} openSection={openSection} openProduct={openProduct} appearance={{...preferences,language}} applyAppearance={async next=>{
+      {section==='backup'&&<LocalizedTree><ManagerArchive client={client}/></LocalizedTree>}
+      {section==='tools'&&<LocalizedTree><StationTools client={client} openSection={openSection} openProduct={openProduct} appearance={{...preferences,language}} applyAppearance={async next=>{
         await setSystemLanguage(next.language);
         if(!writeAdminPreferences(window.localStorage,next))throw Error();
         setPreferences(next);
-      }}/>}
+      }}/></LocalizedTree>}
       {section==='preferences'&&<CenterAppearance value={appearance} save={save} sections={sections}>
         <section className="appearanceFields"><label>{uiText("لغة النظام")}<select value={language} onChange={e=>setSystemLanguage(e.target.value).catch(()=>setMessage('تعذّر تحميل اللغة.'))}>{SYSTEM_LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.name}</option>)}</select></label><label>{uiText("مظهر النظام")}<select value={darkMode ? 'dark' : 'light'} onChange={e => setDarkMode(e.target.value === 'dark')}><option value="light">{uiText("نهاري")}</option><option value="dark">{uiText("ليلي")}</option></select></label><label>{uiText("كثافة عرض المركز")}<select value={preferences.density} onChange={e => changeDensity(e.target.value)}><option value="comfortable">{uiText("مريح")}</option><option value="compact">{uiText("مضغوط")}</option></select></label>{message && <p role="status">{message}</p>}</section>
       </CenterAppearance>}
