@@ -2052,4 +2052,6 @@ export default {
   "الأقسام المسموحة": "İzin verilen bölümler",
   "لم يمنح المدير صلاحيات أقسام لهذا الحساب.": "Yönetici bu hesaba bölüm izni vermedi.",
   "اتصال الحساب بالخادم نشط.": "Hesabın sunucu bağlantısı etkin.",
+  "سطر": "Satır",
+  "تصدير جميع الأصناف CSV": "Tüm ürünleri CSV olarak dışa aktar",
 };
