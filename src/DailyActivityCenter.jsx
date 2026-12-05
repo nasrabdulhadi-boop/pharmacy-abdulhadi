@@ -1,21 +1,22 @@
 import {uiText} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
 import React,{useEffect,useMemo,useState} from 'react';
 import './DAILY_ACTIVITY_CENTER.css';
 const sources=[['sales_rows','sale','فواتير البيع'],['purchase_rows','purchase','فواتير الشراء'],['supplier_payment_rows','supplier','دفعات الموردين'],['debt_rows','debt','تحصيل الديون'],['cashbox_rows','cash','السحب والإيداع'],['audit_rows','audit','التعديلات والحذف']];
 const label={sale:'فاتورة بيع',purchase:'فاتورة شراء',return:'مرتجع',debt:'تحصيل دين',cash:'حركة صندوق مهمة',supplier:'دفعة مورد',audit:'تعديل أو حذف',inventory_count:'جرد معتمد'};
 const actionNames={admin_update_product_price:'تعديل سعر منتج',admin_update_purchase_sale_currency:'تعديل عملة مبيع',admin_delete_purchase:'حذف فاتورة شراء',admin_delete_batch:'حذف دفعة مخزون',admin_delete_order:'حذف طلب',adjust_stock:'تعديل كمية مخزون',correct_usd_product_prices:'تصحيح أسعار',correct_erroneous_purchase_fx:'تصحيح سعر صرف',admin_dispose_stock:'إتلاف مخزون',supplier_credit_note:'إشعار دائن للمورد'};
 const cashNames={withdrawal:'سحب من الصندوق',deposit:'إيداع في الصندوق',expense:'مصروف',income:'إيراد يدوي',adjustment:'تسوية صندوق'};
-const movementName=x=>x.kind==='audit'?(actionNames[x.item.action]||'تعديل أو حذف: '+(x.item.action||'عملية')):x.kind==='cash'?(cashNames[x.item.entry_type]||'حركة صندوق مهمة'):label[x.kind]||'عملية مهمة';
+const movementName=x=>x.kind==='audit'?(uiText(actionNames[x.item.action]||'تعديل أو حذف')+(actionNames[x.item.action]?'':': '+(x.item.action||uiText('عملية')))):x.kind==='cash'?uiText(cashNames[x.item.entry_type]||'حركة صندوق مهمة'):uiText(label[x.kind]||'عملية مهمة');
 const movementRef=x=>{
  const i=x.item||{};
- if(x.kind==='sale')return i.invoice_number!=null?'فاتورة بيع رقم '+String(i.invoice_number).padStart(2,'0'):'رقم فاتورة البيع غير متاح';
- if(x.kind==='purchase')return i.invoice_number||i.receipt_number?'فاتورة شراء رقم '+(i.invoice_number||i.receipt_number):'فاتورة شراء';
- if(x.kind==='audit')return actionNames[i.action]||'تغيير مسجل في '+(i.entity_type||'النظام');
- if(x.kind==='cash')return cashNames[i.entry_type]||'حركة صندوق';
- if(x.kind==='supplier')return 'دفعة مورد'+(i.supplier_name?' — '+i.supplier_name:'');
- if(x.kind==='debt')return 'تحصيل دين'+(i.debtor_name?' — '+i.debtor_name:'');
- if(x.kind==='inventory_count')return 'جرد مخزون';
- return label[x.kind]||'حركة';
+ if(x.kind==='sale')return i.invoice_number!=null?uiText('فاتورة بيع رقم ')+String(i.invoice_number).padStart(2,'0'):uiText('رقم فاتورة البيع غير متاح');
+ if(x.kind==='purchase')return i.invoice_number||i.receipt_number?uiText('فاتورة شراء رقم ')+(i.invoice_number||i.receipt_number):uiText('فاتورة شراء');
+ if(x.kind==='audit')return uiText(actionNames[i.action]||'تغيير مسجل في ')+(actionNames[i.action]?'':(i.entity_type||'النظام'));
+ if(x.kind==='cash')return uiText(cashNames[i.entry_type]||'حركة صندوق');
+ if(x.kind==='supplier')return uiText('دفعة مورد')+(i.supplier_name?' — '+i.supplier_name:'');
+ if(x.kind==='debt')return uiText('تحصيل دين')+(i.debtor_name?' — '+i.debtor_name:'');
+ if(x.kind==='inventory_count')return uiText('جرد مخزون');
+ return uiText(label[x.kind]||'حركة');
 };
 const fmt=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(Number(n)||0);
 const when=x=>{const d=new Date(x);return Number.isNaN(d.getTime())?'غير مسجل':new Intl.DateTimeFormat('en-GB',{dateStyle:'short',timeStyle:'medium'}).format(d)};
@@ -112,7 +113,7 @@ export default function DailyActivityCenter({supabase,RefreshButton}){
  const fields=[['رقم الفاتورة',['invoice_number','receipt_number','id']],['المورد / العميل',['supplier_name','debtor_name','customer_name']],['نوع الدفع',['payment_method','payment_type']],['حالة الفاتورة',['status']],['العملة',['currency','sale_currency']],['سعر الصرف',['fx_rate']],['المجموع قبل الخصم',['subtotal']],['خصم الفاتورة',['discount','discount_amount']],['الإجمالي النهائي',['total']],['المبلغ المدفوع',['paid_amount','amount_paid','paid']],['المبلغ المتبقي / الدين',['due_amount','remaining_amount','balance']],['الدفعة المقدمة / الزيادة',['advance_amount','overpayment','credit_amount']],['الملاحظات',['notes']]];
  const visible=rows.filter(x=>(type==='all'||x.kind===type)&&(!search||JSON.stringify(x.item).toLowerCase().includes(search.toLowerCase())));
 
- return <section className="dailyActivity" dir="rtl"><div className="dailyActivityPrintHeader"><div className="dailyActivityPrintIdentity"><h1>{uiText("صيدلية عبدالهادي")}</h1><div>{uiText("تاريخ التقرير: ")}{date}</div><div>{uiText("وقت الطباعة: ")}{printTimestamp.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><h2>{uiText("مركز الحركة اليومية — التقرير المالي والتشغيلي")}</h2></div><img src="/logo.png" alt={uiText("شعار صيدلية عبدالهادي")} className="dailyActivityPrintLogo"/></div><header className="dailyActivityHead"><div><h1>{uiText("مركز الحركة اليومية")}</h1><p>{uiText("سجل للعمليات المهمة فقط: فواتير البيع والشراء، السحب والإيداع، التعديلات والحذف والجرد المعتمد، دون الحركات التلقائية المكررة.")}</p></div><div className="dailyActivityDate"><label>{uiText("تاريخ الحركة")}<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><RefreshButton refresh={load} disabled={busy} label="تحديث الحركة اليومية"/></div><div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',marginTop:10}}> <button type="button" disabled={!finance} style={{background:"#087f5b",color:"#fff",border:"1px solid #087f5b",borderRadius:10,padding:"10px 16px",fontWeight:700,cursor:finance?"pointer":"not-allowed",boxShadow:"0 3px 10px rgba(8,127,91,.18)"}} onClick={()=>{setPrintTimestamp(new Date());setTimeout(()=>window.print(),80)}}>{uiText("طباعة التقرير")}</button>
+ return <LocalizedTree><section className="dailyActivity" dir="rtl"><div className="dailyActivityPrintHeader"><div className="dailyActivityPrintIdentity"><h1>{uiText("صيدلية عبدالهادي")}</h1><div>{uiText("تاريخ التقرير: ")}{date}</div><div>{uiText("وقت الطباعة: ")}{printTimestamp.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}</div><h2>{uiText("مركز الحركة اليومية — التقرير المالي والتشغيلي")}</h2></div><img src="/logo.png" alt={uiText("شعار صيدلية عبدالهادي")} className="dailyActivityPrintLogo"/></div><header className="dailyActivityHead"><div><h1>{uiText("مركز الحركة اليومية")}</h1><p>{uiText("سجل للعمليات المهمة فقط: فواتير البيع والشراء، السحب والإيداع، التعديلات والحذف والجرد المعتمد، دون الحركات التلقائية المكررة.")}</p></div><div className="dailyActivityDate"><label>{uiText("تاريخ الحركة")}<input type="date" value={date} onChange={e=>setDate(e.target.value)}/></label><RefreshButton refresh={load} disabled={busy} label={uiText("تحديث الحركة اليومية")}/></div><div style={{display:'flex',gap:10,flexWrap:'wrap',alignItems:'center',marginTop:10}}> <button type="button" disabled={!finance} style={{background:"#087f5b",color:"#fff",border:"1px solid #087f5b",borderRadius:10,padding:"10px 16px",fontWeight:700,cursor:finance?"pointer":"not-allowed",boxShadow:"0 3px 10px rgba(8,127,91,.18)"}} onClick={()=>{setPrintTimestamp(new Date());setTimeout(()=>window.print(),80)}}>{uiText("طباعة التقرير")}</button>
  <button type="button" disabled={!finance} style={{background:"#087f5b",color:"#fff",border:"1px solid #087f5b",borderRadius:10,padding:"10px 16px",fontWeight:700,cursor:finance?"pointer":"not-allowed",boxShadow:"0 3px 10px rgba(8,127,91,.18)"}} onClick={()=>{const records=[['النوع','الرقم','التاريخ','القيمة','العملة','المدفوع','المتبقي']];for(const x of finance.sales_invoices||[])records.push(['بيع',invoiceNumberMap[x.id]??'',x.date,x.total,x.currency,x.paid,x.due]);for(const x of finance.purchase_invoices||[])records.push(['شراء',x.invoice_number,x.date,x.total,x.currency,x.paid,x.due]);const content=records.map(row=>row.map(v=>'"'+String(v??'').replaceAll('"','""')+'"').join(',')).join(String.fromCharCode(13,10));const blob=new Blob([String.fromCharCode(65279),content],{type:'text/csv;charset=utf-8'});const url=URL.createObjectURL(blob);const link=document.createElement('a');link.href=url;link.download='daily-invoices-'+date+'.csv';link.click();URL.revokeObjectURL(url)}}>{uiText("تصدير Excel")}</button>
 </div></header>
  {error&&<div className="error">{error}</div>}
@@ -125,7 +126,7 @@ export default function DailyActivityCenter({supabase,RefreshButton}){
  ['المصروفات التشغيلية',finance.cash?.operating_expenses,'ل.س'],['صافي الربح التقديري',finance.net_profit_estimate,'ل.س'],
  ['صافي حركة الصندوق',finance.cash?.net_cash_change,'ل.س'],['رصيد الصندوق الافتتاحي المحسوب',finance.opening_cash,'ل.س'],['رصيد الصندوق الختامي المحسوب',finance.closing_cash,'ل.س'],
  ['مشتريات بالليرة',finance.purchases?.purchases_syp,'ل.س'],['مشتريات بالدولار',finance.purchases?.purchases_usd,'USD']
- ].map(([name,value,currency])=><div className="card" key={name}><small>{name}</small><strong>{value==null?uiText("غير متاح"):fmt(value)+' '+currency}</strong></div>)}</div>
+ ].map(([name,value,currency])=><div className="card" key={name}><small>{uiText(name)}</small><strong>{value==null?uiText("غير متاح"):fmt(value)+' '+uiText(currency)}</strong></div>)}</div>
  <p className="dailyActivityNotice">{uiText("الربح تقديري بناءً على تكلفة الأصناف المسجلة. رصيد الصندوق محسوب من الحركات المسجلة وليس النقد المعدود. السحوبات الشخصية لا تُخصم من الربح. العملات منفصلة.")}</p>
  <div className="dailyActivityCards">{[['مرتجعات العملاء (عدد)',finance.return_summary?.customer_count,'حركة'],['قيمة مرتجعات العملاء',finance.return_summary?.customer_total_syp,'ل.س'],['مرتجعات الموردين (عدد)',finance.return_summary?.supplier_count,'حركة'],['قيمة مرتجعات الموردين',finance.return_summary?.supplier_total_syp,'ل.س'],['فرق قبض البيع المسجل عن فواتير النقد',finance.cash_sale_difference,'ل.س'],['سطور بيع بتكلفة صفرية',finance.cost_quality?.zero_cost_lines,'سطر']].map(([name,value,currency])=><div className="card" key={name}><small>{name}</small><strong>{value==null?uiText("غير متاح"):fmt(value)+' '+currency}</strong></div>)}</div>
  <p className="dailyActivityNotice">{uiText("تنبيه تدقيقي: توجد ")}{finance.cash_missing_amount_entries||0}{uiText(" قيود صندوق بلا قيمة محوّلة موثوقة. يُمنع اعتماد الرصيد النهائي عند وجود قيود ناقصة. المرتجعات معروضة مستقلة، ولم تُخصم مرة ثانية من المبيعات أو الأرباح لتجنب تكرار أثرها قبل التأكد من طريقة تحديث الفواتير الأصلية. فرق القبض مؤشر للمراجعة وليس إثباتاً لوجود خطأ؛ قد يتأثر بتوقيت تسجيل القيود والدفعات الجزئية. أي تكلفة صفرية تستدعي تدقيق الربح.")}</p>
@@ -163,5 +164,5 @@ export default function DailyActivityCenter({supabase,RefreshButton}){
  </>})()}
  <footer className="dailyActivityDialogFooter"><button type="button" onClick={()=>setDetail(null)}>{uiText("إغلاق")}</button></footer></div></div>}
 
- </section>
+ </section></LocalizedTree>
 }

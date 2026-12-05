@@ -1,4 +1,5 @@
 import {uiText} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
 import {createClient} from '@supabase/supabase-js';
 import React,{useEffect,useState} from 'react';
 import {encryptArchive,decryptArchive} from './managerArchive.js';
@@ -19,7 +20,7 @@ export function ManagerMembers({client}){
  if(error)return <p role="alert">{uiText("تعذّر تحميل حسابات النظام.")}</p>;
  if(!members)return <p role="status">{uiText("جارٍ تحميل الحسابات…")}</p>;
  const labels={admin:'مدير النظام',system_admin:'مدير النظام',system_owner:'مالك النظام',employee:'موظف',technical_support:'دعم فني'};
- return <table><thead><tr><th>{uiText("البريد الإلكتروني")}</th><th>{uiText("دور الحساب")}</th></tr></thead><tbody>{members.map(member=><tr key={member.email}><td dir="ltr">{member.email}</td><td>{labels[member.role] || 'غير معيّن'}</td></tr>)}</tbody></table>;
+ return <LocalizedTree><table><thead><tr><th>{uiText("البريد الإلكتروني")}</th><th>{uiText("دور الحساب")}</th></tr></thead><tbody>{members.map(member=><tr key={member.email}><td dir="ltr">{member.email}</td><td>{labels[member.role] || 'غير معيّن'}</td></tr>)}</tbody></table></LocalizedTree>;
 }
 
 export function ManagerArchive({client}){
@@ -50,12 +51,12 @@ export function ManagerArchive({client}){
    }catch{setMessage(file?'تعذّر فتح الملف. تحقق من الملف وعبارة التشفير.':'تعذّر إنشاء نسخة البيانات المشفّرة.');}
    finally{setBusy(false);}
  }
- return <section className="adminSettingsCard"><h4>{uiText("نسخة مشفّرة من بيانات الصيدلية")}</h4><p>{uiText("تشمل سجلات قاعدة الصيدلية. ملفات صور الوصفات وحسابات الدخول وإعدادات الاستضافة خارج نطاق هذه النسخة. احتفظ بعبارة التشفير لفتح الملف لاحقاً.")}</p>
+ return <LocalizedTree><section className="adminSettingsCard"><h4>{uiText("نسخة مشفّرة من بيانات الصيدلية")}</h4><p>{uiText("تشمل سجلات قاعدة الصيدلية. ملفات صور الوصفات وحسابات الدخول وإعدادات الاستضافة خارج نطاق هذه النسخة. احتفظ بعبارة التشفير لفتح الملف لاحقاً.")}</p>
  <label>{uiText("عبارة التشفير")}<input type="password" minLength={16} autoComplete="off" value={pass} onChange={e=>setPass(e.target.value)}/></label>
  <label>{uiText("تأكيد عبارة التشفير")}<input type="password" autoComplete="off" value={confirmation} onChange={e=>setConfirmation(e.target.value)}/></label>
  <button type="button" disabled={busy||pass.length<16||pass!==confirmation} onClick={()=>run(null)}>{uiText("تنزيل نسخة مشفّرة")}</button>
  <label>{uiText("التحقق من ملف محفوظ")}<input type="file" accept="application/json,.json" disabled={busy||pass.length<16} onChange={e=>{const f=e.target.files?.[0];e.target.value='';if(f)run(f);}}/></label>
- <p role="status">{busy?uiText("جارٍ المعالجة…"):message}</p></section>;
+ <p role="status">{busy?uiText("جارٍ المعالجة…"):message}</p></section></LocalizedTree>;
 }
 
 export function ChangeManagerPassword({client}){
@@ -80,9 +81,9 @@ export function ChangeManagerPassword({client}){
    }catch{setMessage('تعذّر تغيير كلمة المرور. تحقق من كلمة المرور الحالية ومن الجلسة.');}
    finally{setBusy(false);}
  }
- return <form className="adminSettingsCard" onSubmit={submit}><h4>{uiText("تغيير كلمة المرور")}</h4>
+ return <LocalizedTree><form className="adminSettingsCard" onSubmit={submit}><h4>{uiText("تغيير كلمة المرور")}</h4>
  <label>{uiText("كلمة المرور الحالية")}<input autoComplete="current-password" type="password" value={current} required onChange={e=>setCurrent(e.target.value)}/></label>
  <label>{uiText("كلمة المرور الجديدة")}<input autoComplete="new-password" type="password" minLength={12} required value={next} onChange={e=>setNext(e.target.value)}/></label>
  <label>{uiText("تأكيد كلمة المرور")}<input autoComplete="new-password" type="password" required value={confirm} onChange={e=>setConfirm(e.target.value)}/></label>
- <button disabled={busy} type="submit">{uiText("حفظ كلمة المرور")}</button><p role="status">{message}</p></form>;
+ <button disabled={busy} type="submit">{uiText("حفظ كلمة المرور")}</button><p role="status">{message}</p></form></LocalizedTree>;
 }

@@ -1,9 +1,11 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BranchManagement.css';
+import LocalizedTree from './LocalizedTree.jsx';
+import {getSystemDateLocale} from './systemLocale.js';
 import { branchKinds, comparisonMetrics, branchMoney, branchNumber, branchToday, orderBranches, branchLink, readBranchDay, branchOperatorSections } from './branchWorkspace.js';
 
 function BranchTable({ title, columns, rows }) {
-  return <div className="qaBranchTable" role="region" tabIndex={0} aria-label={title}>
+  return <LocalizedTree><div className="qaBranchTable" role="region" tabIndex={0} aria-label={title}>
     <table>
       <caption>{title}</caption>
       <thead><tr>{columns.map(column => <th key={column} scope="col">{column}</th>)}</tr></thead>
@@ -12,7 +14,7 @@ function BranchTable({ title, columns, rows }) {
         {values.map((value, index) => <td key={columns[index + 1]}>{value}</td>)}
       </tr>)}</tbody>
     </table>
-  </div>;
+  </div></LocalizedTree>;
 }
 
 function useDay(client, day, id, revision) {
@@ -34,7 +36,7 @@ function Comparison({ branches }) {
   const [metric, setMetric] = useState('sales');
   const [descending, setDescending] = useState(true);
   const rows = orderBranches(branches, metric, descending);
-  return <>
+  return <LocalizedTree><>
     <div className="qaBranchControls">
       <label>ترتيب حسب <select value={metric} onChange={event => setMetric(event.target.value)}>
         {Object.entries(comparisonMetrics).map(([id, label]) => <option key={id} value={id}>{label}</option>)}
@@ -46,7 +48,7 @@ function Comparison({ branches }) {
     <BranchTable title="مقارنة الفروع" columns={['الفرع', ...Object.values(comparisonMetrics)]}
       rows={rows.map(row => [row.id, row.name, ...Object.keys(comparisonMetrics).map(key => key === 'shortages' ? branchNumber(row[key]) : branchMoney(row[key]))])}/>
     <p>نتيجة التشغيل المسجّلة تُحسب من البيع والمرتجعات وتكلفتهما والمصروفات. السحب والإيداع يؤثران على رصيد الصندوق.</p>
-  </>;
+  </></LocalizedTree>;
 }
 
 function CreateBranch({ client, ownerEmail, onCreated }) {
@@ -76,14 +78,14 @@ function CreateBranch({ client, ownerEmail, onCreated }) {
       setBusy(false);
     }
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
+  return <LocalizedTree><form className="qaBranchDetail qaBranchForm" onSubmit={submit}>
     <h4>إنشاء فرع</h4>
     <label>اسم الفرع<input name="name" required minLength={2} maxLength={100}/></label>
     <label>المنطقة أو العنوان<input name="location" required minLength={2} maxLength={140}/></label>
     <label>بريد مسؤول الفرع<input name="email" type="email" required maxLength={254}/></label>
     <button type="submit" className="primary" disabled={busy}>{busy ? 'جارٍ الإنشاء…' : 'إنشاء الفرع'}</button>
     {error && <p role="alert">{error}</p>}
-  </form>;
+  </form></LocalizedTree>;
 }
 
 function BranchSettings({client,branch,onSaved}) {
@@ -97,11 +99,11 @@ function BranchSettings({client,branch,onSaved}) {
       setMessage('تم حفظ إعدادات الفرع.');onSaved();
     }catch{setMessage('تعذّر الحفظ. حدّث بيانات الفرع وحاول مجدداً.');}finally{setBusy(false);}
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={save}>
+  return <LocalizedTree><form className="qaBranchDetail qaBranchForm" onSubmit={save}>
     <h4>إعدادات الفرع</h4><label>اسم الفرع<input required minLength={2} maxLength={100} value={name} onChange={e=>setName(e.target.value)}/></label>
     <label>حالة الفرع<select value={status} onChange={e=>setStatus(e.target.value)}>
       <option value="active">نشط</option><option value="paused">موقوف</option><option value="archived">مؤرشف</option></select></label>
-    <button disabled={busy}>حفظ إعدادات الفرع</button><p role="status">{message}</p></form>;
+    <button disabled={busy}>حفظ إعدادات الفرع</button><p role="status">{message}</p></form></LocalizedTree>;
 }
 function InviteLink({ branch }) {
   const [status, setStatus] = useState('');
@@ -114,7 +116,7 @@ function InviteLink({ branch }) {
       setStatus('حدّد الرابط وانسخه يدوياً.');
     }
   }
-  return <div className="qaBranchDetail">
+  return <LocalizedTree><div className="qaBranchDetail">
     <h4>دخول مسؤول الفرع</h4>
     <p><bdi>{branch.invite_email}</bdi> · {branch.member_id ? 'الحساب مرتبط' : 'بانتظار إثبات البريد'}</p>
     <label>رابط الفرع<input dir="ltr" value={link} readOnly onFocus={event => event.target.select()}/></label>
@@ -123,12 +125,12 @@ function InviteLink({ branch }) {
       <a href={link} target="_blank" rel="noreferrer">فتح بوابة الفرع</a>
     </div>
     <p role="status">{status}</p>
-  </div>;
+  </div></LocalizedTree>;
 }
 
 function BranchDetails({ data, branch }) {
   const {movements, inventory} = data;
-  return <>
+  return <LocalizedTree><>
     <div className="qaBranchDetail">
       <h4>{branch.name} · {branch.location}</h4>
       <dl>{[
@@ -141,14 +143,14 @@ function BranchDetails({ data, branch }) {
       : <p>ما في أرصدة أصناف مسجّلة لهذا الفرع حتى التاريخ المختار.</p>}
     {movements.length ? <BranchTable title="حركة اليوم · أحدث 100 سجل" columns={['المرجع', 'العملية', 'الوقت', 'القيمة', 'أثر الصندوق', 'التكلفة', 'مسجّل بواسطة']}
       rows={movements.map(item => [item.id,item.reference,branchKinds[item.kind],
-        new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),
+        new Intl.DateTimeFormat(getSystemDateLocale(),{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),
         item.kind === 'inventory' ? '—' : branchMoney(item.amount),
         item.kind === 'inventory' ? '—' : branchMoney(BigInt(item.cash) * (['sale','deposit'].includes(item.kind) ? 1n : -1n)),
         ['sale','return'].includes(item.kind) ? branchMoney(item.cost) : '—',
         item.actor_id === branch.member_id ? 'مسؤول الفرع' : 'حساب المدير',
       ])}/>
       : <p>ما في حركات مسجّلة بالتاريخ المختار.</p>}
-  </>;
+  </></LocalizedTree>;
 }
 
 export default function BranchManagement({ client, ownerEmail }) {
@@ -160,7 +162,7 @@ export default function BranchManagement({ client, ownerEmail }) {
   const detail = useDay(client, day, selected, revision);
   const branches = overview?.data?.branches ?? [];
   const branch = detail?.data?.branches.find(row => row.id === selected);
-  return <section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
+  return <LocalizedTree><section className="qaBranchCenter" dir="rtl" aria-label="مركز إدارة الفروع">
     <p>تُحسب تقارير كل فرع من حركاته المسجّلة.</p>
     <nav className="qaBranchControls" aria-label="أقسام إدارة الفروع">
       {[['branches','الفروع'],['compare','مقارنة بين الفروع']].map(([id,label]) =>
@@ -171,11 +173,11 @@ export default function BranchManagement({ client, ownerEmail }) {
         <label>تاريخ التقرير <input type="date" value={day} max={branchToday()} onChange={event => { if (event.target.value) setDay(event.target.value); }}/></label>
         <button type="button" onClick={() => refresh(value => value + 1)}>تحديث البيانات</button>
       </div>
-      {tab === 'branches' && <CreateBranch client={client} ownerEmail={ownerEmail} onCreated={id => { setSelected(id); refresh(value => value + 1); }}/>}
+      {tab === 'branches' && <LocalizedTree><CreateBranch client={client} ownerEmail={ownerEmail} onCreated={id => { setSelected(id); refresh(value => value + 1); }}/></LocalizedTree>}
       {!overview && <p role="status">جارٍ تحميل الفروع…</p>}
       {overview?.error && <p role="alert">تعذّر تحميل الفروع. حدّث البيانات وحاول مجدداً.</p>}
       {overview?.data && !branches.length && <p>أنشئ أول فرع من تبويب الفروع لتبدأ.</p>}
-      {tab === 'compare' && branches.length > 0 && <Comparison branches={branches}/>}
+      {tab === 'compare' && branches.length > 0 && <LocalizedTree><Comparison branches={branches}/></LocalizedTree>}
       {tab === 'branches' && branches.length > 0 && <>
         <label>اختيار الفرع <select value={selected} onChange={event => setSelected(event.target.value)}>
           <option value="">اختر فرعاً</option>
@@ -183,10 +185,10 @@ export default function BranchManagement({ client, ownerEmail }) {
         </select></label>
         {selected && !detail && <p role="status">جارٍ تحميل تفاصيل الفرع…</p>}
         {selected && detail?.error && <p role="alert">تعذّر تحميل تفاصيل الفرع.</p>}
-        {branch && <><BranchSettings key={branch.id+branch.name+branch.status} client={client} branch={branch} onSaved={()=>refresh(v=>v+1)}/><InviteLink key={'invite:'+branch.id} branch={branch}/><BranchOwnerControls key={branch.id} client={client} branchId={branch.id} onDecision={()=>refresh(value=>value+1)}/><BranchCatalogForm key={'catalog:'+branch.id} client={client} branchId={branch.id}/><BranchDetails data={detail.data} branch={branch}/></>}
+        {branch && <><LocalizedTree><BranchSettings key={branch.id+branch.name+branch.status} client={client} branch={branch} onSaved={()=>refresh(v=>v+1)}/></LocalizedTree><LocalizedTree><InviteLink key={'invite:'+branch.id} branch={branch}/></LocalizedTree><LocalizedTree><BranchOwnerControls key={branch.id} client={client} branchId={branch.id} onDecision={()=>refresh(value=>value+1)}/></LocalizedTree><LocalizedTree><BranchCatalogForm key={'catalog:'+branch.id} client={client} branchId={branch.id}/></LocalizedTree><LocalizedTree><BranchDetails data={detail.data} branch={branch}/></LocalizedTree></>}
       </>}
     </>}
-  </section>;
+  </section></LocalizedTree>;
 }
 
 function RecordEvent({client, branchId, kinds, onRecorded}) {
@@ -333,7 +335,7 @@ function BranchCatalogForm({client,branchId}) {
     } catch { setMessage('تعذّر حفظ الصنف. راجع الحقول والصلاحية.'); }
     finally { setBusy(false); }
   }
-  return <form className="qaBranchDetail qaBranchForm" onSubmit={save}>
+  return <LocalizedTree><form className="qaBranchDetail qaBranchForm" onSubmit={save}>
     <h4>أصناف كاشير الفرع</h4>
     <p>الباركود الموجود يحدّث الصنف ورصيده. أدخل الرصيد الفعلي الحالي عند التحديث.</p>
     <label>الباركود<input name="barcode" required maxLength={60}/></label>
@@ -343,7 +345,7 @@ function BranchCatalogForm({client,branchId}) {
     <label>تكلفة العبوة ل.س<input name="cost" type="number" min="0" max="1000000000000" required/></label>
     <button className="primary" type="submit" disabled={busy}>حفظ الصنف للفرع</button>
     <p role="status">{message}</p>
-  </form>;
+  </form></LocalizedTree>;
 }
 
 function BranchOwnerControls({client,branchId,onDecision}) {
@@ -384,7 +386,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
     } catch { setMessage('تعذّر تنفيذ القرار. راجع الطلب وحالة الفاتورة.'); }
     finally { setBusy(false); }
   }
-  return <div className="qaBranchDetail">
+  return <LocalizedTree><div className="qaBranchDetail">
     <form className="qaBranchForm qaBranchCenter" onSubmit={save}>
       <h4>صلاحيات حساب الفرع</h4>
       {branchOperatorSections.map(item=><label className="qaBranchCheck" key={item.id}>
@@ -406,7 +408,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
       </div>}
     </div>)}
     <p role="status">{message}</p>
-  </div>;
+  </div></LocalizedTree>;
 }
 
 function InvoiceRequest({client,branchId,item,onClose}) {
@@ -529,7 +531,7 @@ function OperatorActivity({data, section, client, branchId}) {
   }
   return data.movements.length ? <><BranchTable title="أحدث 100 حركة في القسم خلال اليوم المختار" columns={['المرجع','الحركة','قيمة العملية','المبلغ النقدي','الوقت',...(invoices?['الموافقة']:[])]}
     rows={data.movements.map(item => [item.id,item.reference,branchKinds[item.kind],branchMoney(item.amount),branchMoney(item.cash),
-      new Intl.DateTimeFormat('ar-SY',{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),...(invoices?[<button type="button" onClick={()=>{setSelected(item);setMessage('');}}>طلب تعديل أو حذف</button>]:[])])}/>
+      new Intl.DateTimeFormat(getSystemDateLocale(),{timeZone:'Asia/Damascus',timeStyle:'short'}).format(new Date(item.recorded_at)),...(invoices?[<button type="button" onClick={()=>{setSelected(item);setMessage('');}}>طلب تعديل أو حذف</button>]:[])])}/>
     {selected&&<InvoiceRequest key={selected.id} client={client} branchId={branchId} item={selected} onClose={text=>{setSelected(null);setMessage(text);}}/>}
     <p role="status">{message}</p></>
     : <p>ما في حركات مسجّلة بهذا القسم للتاريخ المختار.</p>;
