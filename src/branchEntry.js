@@ -1,6 +1,6 @@
 import {branchIdFromSearch} from './branchWorkspace.js';
 
-const isVercelPreview=/^pharmacy-abdulhadi-[a-z0-9]{9}-naser9\\.vercel\\.app$/.test(location.hostname);
+const isVercelPreview=/^pharmacy-abdulhadi-[a-z0-9]{9}-naser9\.vercel\.app$/.test(location.hostname);
 const productionSupabase='https://eewjjzgwoaxhojnjvzgq.supabase.co';
 
 // Never silently redirect a preview build to production. Stop an unsafe preview
