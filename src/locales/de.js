@@ -2052,4 +2052,6 @@ export default {
   "الأقسام المسموحة": "Zulässige Bereiche",
   "لم يمنح المدير صلاحيات أقسام لهذا الحساب.": "Der Administrator hat diesem Konto keine Bereichsberechtigungen erteilt.",
   "اتصال الحساب بالخادم نشط.": "Die Serververbindung des Kontos ist aktiv.",
+  "سطر": "Zeile",
+  "تصدير جميع الأصناف CSV": "Alle Artikel als CSV exportieren",
 };
