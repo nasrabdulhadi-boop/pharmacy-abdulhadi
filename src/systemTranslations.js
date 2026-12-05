@@ -1,4 +1,6 @@
 export const SYSTEM_EN=Object.freeze({
+  "تصدير جميع الأصناف CSV": "Export all items CSV",
+  "سطر": "Line",
   "استرداد بالبريد الاحتياطي": "Recover with backup email",
   "دخول الموظفين والدعم": "Employee and support sign-in",
   "أدخل بريد الحساب أولاً.": "Enter the account email first.",
