@@ -2052,4 +2052,6 @@ export default {
   "الأقسام المسموحة": "Secțiuni permise",
   "لم يمنح المدير صلاحيات أقسام لهذا الحساب.": "Managerul nu a acordat acces la secțiuni acestui cont.",
   "اتصال الحساب بالخادم نشط.": "Conexiunea contului la server este activă.",
+  "سطر": "Rând",
+  "تصدير جميع الأصناف CSV": "Exportă toate articolele CSV",
 };
