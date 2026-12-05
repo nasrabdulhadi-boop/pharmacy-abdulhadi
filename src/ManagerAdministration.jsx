@@ -65,7 +65,15 @@ export default function ManagerAdministration({client, darkMode, setDarkMode, op
     const rank=id=>{const i=appearance.order.indexOf(id);return i<0?99:i;};
     const sections=[...defaultSections].sort((a,b)=>rank(a[0])-rank(b[0]));
     return <div className="panel systemAdminModern centerLayout" data-font={appearance.font} data-shape={appearance.shape} dir={getSystemDirection()} data-density={preferences.density}>
-    <header className="systemAdminTopbar"><div className="systemAdminBrand"><ShieldCheck/><h2>{uiText("مركز إدارة النظام")}</h2></div></header>
+    <header className="systemAdminTopbar" style={{display:'flex',alignItems:'center',justifyContent:'space-between',gap:12,flexWrap:'wrap'}}>
+      <div className="systemAdminBrand"><ShieldCheck/><h2>{uiText("مركز إدارة النظام")}</h2></div>
+      <label className="systemAdminLanguageControl" style={{display:'inline-flex',alignItems:'center',gap:8,fontSize:12,fontWeight:700}}>
+        <span>{uiText("لغة النظام")}</span>
+        <select aria-label={uiText("لغة النظام")} value={language} onChange={e=>setSystemLanguage(e.target.value).catch(()=>setMessage(uiText('تعذّر تحميل اللغة.')))} style={{minWidth:132,minHeight:38,padding:'6px 10px',border:'1px solid #d5e4dc',borderRadius:9,background:'#fff',color:'#214638'}}>
+          {SYSTEM_LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.name}</option>)}
+        </select>
+      </label>
+    </header>
     <nav className="systemAdminTabs systemAdminTabsTop" aria-label={uiText("أقسام مركز الإدارة")}>{sections.map(([id, label, Icon]) =>
       <button type="button" key={id} className={section === id ? 'primary' : ''} aria-current={section === id ? 'page' : undefined} onClick={() => setSection(id)}><Icon size={18}/>{uiText(label)}</button>)}</nav>
     <div key={section} className="systemAdminMain" style={{padding: preferences.density === 'compact' ? 12 : 24}}>
