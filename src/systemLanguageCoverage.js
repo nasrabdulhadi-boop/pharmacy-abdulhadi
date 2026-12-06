@@ -242,3 +242,10 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "تكلفة الشراء الأصلية بالليرة":"Первоначальная стоимость закупки в SYP",
  "مبالغ مستحقة من الموردين":"Возмещения к получению от поставщиков"
 });
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{"أرصدة دائنة للعملاء":"Customer credit balances"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{"أرصدة دائنة للعملاء":"Soldes créditeurs des clients"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{"أرصدة دائنة للعملاء":"Kundenguthaben"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{"أرصدة دائنة للعملاء":"Müşteri alacak bakiyeleri"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{"أرصدة دائنة للعملاء":"Solduri creditoare ale clienților"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{"أرصدة دائنة للعملاء":"Кредитовые остатки клиентов"});
