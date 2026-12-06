@@ -92,7 +92,8 @@ export default function PharmacyValuation({supabase}){
     {label:uiText('الربح الإجمالي المتوقع'),value:moneySyp(totals.grossExpectedProfitSyp),icon:Calculator,kind:totals.grossExpectedProfitSyp>=0?'positive':'negative'},
     {label:uiText('هامش الربح من المبيعات'),value:percent(totals.grossMarginPercent),icon:Activity},
     {label:uiText('النقدية في الصندوق'),value:moneySyp(totals.cashSyp),icon:Wallet},
-    {label:uiText('صافي قيمة الصيدلية التقديرية'),value:moneySyp(totals.netFinancialValueSyp),icon:Receipt,kind:'primary'}
+    {label:uiText('صافي قيمة الصيدلية التقديرية'),value:moneySyp(totals.netFinancialValueSyp),icon:Receipt,kind:'primary'},
+    {label:uiText('صافي المبلغ المتوقع بعد بيع المخزون'),value:moneySyp(totals.netLiquidationValueSyp),icon:TrendingUp,kind:'positive'}
   ];
 
   return <section className="pharmacyValuation" dir="rtl">
@@ -110,7 +111,7 @@ export default function PharmacyValuation({supabase}){
         <div className="pv-balance-grid">
           <div className="pv-balance-card assets"><h3><ArrowUpRight size={17}/> {uiText('الأصول')}</h3><div><span>{uiText('المخزون الصالح للبيع — بالتكلفة')}</span><b>{moneySyp(totals.stockCostSyp)}</b></div><div><span>{uiText('رصيد الصندوق')}</span><b>{moneySyp(totals.cashSyp)}</b></div><div><span>{uiText('ذمم العملاء المستحقة')}</span><b>{moneySyp(Math.max(0,totals.receivablesSyp))}</b></div><div><span>{uiText('دفعات مقدمة للموردين (صافي)')}</span><b>{moneySyp(totals.supplierAdvancesSyp)}</b></div><strong><span>{uiText('إجمالي الأصول المعروفة')}</span><b>{moneySyp(totals.stockCostSyp+totals.cashSyp+Math.max(0,totals.receivablesSyp)+totals.supplierAdvancesSyp)}</b></strong></div>
           <div className="pv-balance-card liabilities"><h3><ArrowDownRight size={17}/> {uiText('الالتزامات')}</h3><div><span>{uiText('ديون الموردين بعد خصم الدفعات المقدمة')}</span><b>{moneySyp(totals.supplierPayablesSyp)}</b></div><strong><span>{uiText('إجمالي الالتزامات المعروفة')}</span><b>{moneySyp(totals.supplierPayablesSyp)}</b></strong></div>
-          <div className="pv-net-card"><span>{uiText('صافي المركز المالي التقديري')}</span><strong>{moneySyp(totals.netFinancialValueSyp)}</strong><small>{uiText('الأصول المعروفة − الالتزامات المعروفة. لا يشمل الأصول الثابتة أو الإيجارات أو الالتزامات غير المسجلة.')}</small></div>
+          <div className="pv-net-card"><span>{uiText('صافي المركز المالي التقديري')}</span><strong>{moneySyp(totals.netFinancialValueSyp)}</strong><small>{uiText('الأصول المعروفة − الالتزامات المعروفة. لا يشمل الأصول الثابتة أو الإيجارات أو الالتزامات غير المسجلة.')}</small><div className="pv-net-liquidation"><span>{uiText('صافي المتحصلات التقديرية إذا تم بيع المخزون بالأسعار الحالية')}</span><b>{moneySyp(totals.netLiquidationValueSyp)}</b></div></div>
         </div>
       </section>
       <section className="pv-section">
