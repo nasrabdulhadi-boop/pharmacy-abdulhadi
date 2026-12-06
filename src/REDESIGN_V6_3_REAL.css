@@ -416,3 +416,55 @@ button,input,select,textarea{font-family:inherit;}
 .v6BarItem.selected .v6BarLabel,.v6BarItem.selected .v6BarDate{color:#087443!important;font-weight:900!important}
 .posNetPriceEdit{display:flex!important;flex-direction:column!important;align-items:flex-start!important;gap:2px!important;min-width:105px!important}.posPriceInput{width:105px!important;font-weight:900!important;text-align:center!important}.posNetPriceEdit small{font-size:8px!important;color:#7b8d86!important;white-space:nowrap!important}.posNetPriceEdit small::first-letter{}
 
+
+
+/* Language-aware administration shell: mirror the complete sidebar layout for LTR languages. */
+.adminShell[dir="ltr"]{direction:ltr!important}
+.adminShell[dir="ltr"] aside{direction:ltr!important;inset:0 auto 0 0!important;left:0!important;right:auto!important;box-shadow:10px 0 32px rgba(4,53,38,.10)!important}
+.adminShell[dir="ltr"] .adminMain{direction:ltr!important;margin-right:0!important;margin-left:252px!important;width:calc(100% - 252px)!important}
+.adminShell[dir="ltr"] .sideBrand,
+.adminShell[dir="ltr"] .sideMiniProfile,
+.adminShell[dir="ltr"] .sideFooter,
+.adminShell[dir="ltr"] .navGroup button{direction:ltr!important;text-align:left!important}
+.adminShell[dir="ltr"] .navGroup button span{text-align:left!important}
+.adminShell[dir="ltr"] .navActiveDot{left:5px!important;right:auto!important}
+.adminShell[dir="ltr"] .sideCaption{text-align:left!important}
+.adminShell[dir="ltr"] .adminTopbar{direction:ltr!important}
+.adminShell[dir="ltr"] .topbarTitle{text-align:left!important}
+@media(max-width:980px){
+ .adminShell[dir="ltr"] aside{transform:translateX(-100%)!important;left:0!important;right:auto!important}
+ .adminShell[dir="ltr"] aside.open{transform:translateX(0)!important}
+ .adminShell[dir="ltr"] .adminMain{margin-left:0!important;margin-right:0!important;width:100%!important}
+}
+@media(max-width:900px){
+ .adminShell[dir="ltr"] aside{transform:translateX(-100%)!important}
+ .adminShell[dir="ltr"] aside.open{transform:none!important}
+}
+
+
+/* LTR layout hardening: make the physical sidebar side follow the selected locale. */
+html[dir="ltr"] .adminShell,
+.adminShell[dir="ltr"]{direction:ltr!important}
+html[dir="ltr"] .adminShell>aside,
+.adminShell[dir="ltr"]>aside{left:0!important;right:auto!important;inset-inline-start:0!important;inset-inline-end:auto!important}
+html[dir="ltr"] .adminShell>.adminMain,
+.adminShell[dir="ltr"]>.adminMain{direction:ltr!important;margin-left:252px!important;margin-right:0!important;width:calc(100% - 252px)!important}
+html[dir="ltr"] .adminShell .navGroup button,
+.adminShell[dir="ltr"] .navGroup button{direction:ltr!important;flex-direction:row!important;text-align:left!important}
+html[dir="ltr"] .adminShell .navGroup button span,
+.adminShell[dir="ltr"] .navGroup button span{text-align:left!important}
+html[dir="ltr"] .adminShell .navActiveDot,
+.adminShell[dir="ltr"] .navActiveDot{left:5px!important;right:auto!important}
+html[dir="ltr"] .adminShell .sideBrand,
+html[dir="ltr"] .adminShell .sideMiniProfile,
+html[dir="ltr"] .adminShell .sideFooter,
+html[dir="ltr"] .adminShell .sideCaption{text-align:left!important;direction:ltr!important}
+html[dir="ltr"] .adminShell .adminTopbar{direction:ltr!important}
+@media(max-width:980px){
+ html[dir="ltr"] .adminShell>aside,
+ .adminShell[dir="ltr"]>aside{left:0!important;right:auto!important;transform:translateX(-100%)!important}
+ html[dir="ltr"] .adminShell>aside.open,
+ .adminShell[dir="ltr"]>aside.open{transform:translateX(0)!important}
+ html[dir="ltr"] .adminShell>.adminMain,
+ .adminShell[dir="ltr"]>.adminMain{margin-left:0!important;margin-right:0!important;width:100%!important}
+}
