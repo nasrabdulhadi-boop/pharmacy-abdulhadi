@@ -17,7 +17,7 @@ export default function FinancialValuationCenter({client}){
   try{
    const [products,batches,cash,debts,debtorRows,settings,purchaseItems]=await Promise.all([
     allRows(client,'products','id,name,sale_price,sale_currency,active','name'),
-    allRows(client,'batches','id,product_id,batch_number,expiry_date,quantity,purchase_price,purchase_currency,purchase_fx_rate,original_purchase_price','id'),
+    allRows(client,'batches','id,product_id,batch_number,expiry_date,quantity,purchase_price,purchase_currency,purchase_fx_rate,original_purchase_price,purchase_item_id','id'),
     client.rpc('admin_cashbox_summary_v2',{p_start:null,p_end:null}),
     client.rpc('admin_currency_supplier_debt_list_v1'),
     allRows(client,'debtor_transactions','id,currency,debit,credit,amount_syp,fx_rate','id'),
@@ -26,14 +26,20 @@ export default function FinancialValuationCenter({client}){
    ]);
    for(const [name,r] of [['الصندوق',cash],['ديون الموردين',debts],['حركات ذمم الزبائن',debtorRows],['سعر الصرف',settings]])if(r.error)throw new Error(name+': '+r.error.message);
    const fx=Number(settings.data?.usd_to_syp);if(!(fx>0))throw new Error('سعر تصريف الدولار غير صالح أو غير مسجل');
-   const pmap=new Map(products.map(p=>[p.id,p]));
+   const pmap=new Map(products.map(p=>[p.id,p])),purchaseMap=new Map(purchaseItems.map(x=>[x.id,x]));
    const now=today();
    const detail=batches.map(b=>{
-    const p=pmap.get(b.product_id)||{},qty=Number(b.quantity)||0,unitCost=Number(b.purchase_price)||0;
+    const p=pmap.get(b.product_id)||{},pi=purchaseMap.get(b.purchase_item_id),qty=Number(b.quantity)||0;
+    const lineQty=Number(pi?.quantity)||0,bonusQty=Number(pi?.bonus_quantity)||0,piCurrency=String(pi?.purchase_currency||b.purchase_currency||'SYP').toUpperCase();
+    const piFx=Number(pi?.purchase_fx_rate)||Number(b.purchase_fx_rate)||1;
+    const piUnitSyp=Number(pi?.purchase_price_syp)||(Number(pi?.purchase_price)*(piCurrency==='USD'?piFx:1));
+    const allocFactor=pi&&(lineQty+bonusQty)>0?lineQty/(lineQty+bonusQty):1;
+    const unitCost=pi?piUnitSyp*allocFactor:(Number(b.purchase_price)||0);
+    const originalUnit=pi&&piCurrency==='USD'?(Number(pi.purchase_price)||Number(b.original_purchase_price)||0)*allocFactor:(pi?unitCost:(Number(b.original_purchase_price)||unitCost));
     const cost=qty*unitCost,expired=!!b.expiry_date&&b.expiry_date<now;
     const saleUnit=Number(p.sale_price)||0,saleCurrency=String(p.sale_currency||'SYP').toUpperCase();
     const saleUnitSyp=saleCurrency==='USD'?saleUnit*fx:saleUnit;
-    return {...b,name:p.name||'صنف غير معروف',qty,unitCost,cost,expired,saleUnitSyp,saleValue:expired?0:qty*saleUnitSyp,profit:expired?0:qty*saleUnitSyp-cost,missingProduct:!p.id};
+    return {...b,purchase_currency:piCurrency,original_purchase_price:originalUnit,name:p.name||'صنف غير معروف',qty,unitCost,cost,expired,saleUnitSyp,saleValue:expired?0:qty*saleUnitSyp,profit:expired?0:qty*saleUnitSyp-cost,missingProduct:!p.id};
    }).filter(x=>x.qty!==0);
    const sum=(arr,key)=>arr.reduce((a,x)=>a+(Number(x[key])||0),0);
    const stockCost=sum(detail,'cost'),expiredCost=sum(detail.filter(x=>x.expired),'cost'),usable=detail.filter(x=>!x.expired);
@@ -45,7 +51,7 @@ export default function FinancialValuationCenter({client}){
    const receivables=debtorRows.reduce((a,x)=>{const raw=(Number(x.debit)||0)-(Number(x.credit)||0);const syp=x.amount_syp==null?raw*(String(x.currency||'SYP').toUpperCase()==='USD'?(Number(x.fx_rate)||0):1):Math.sign(raw)*Math.abs(Number(x.amount_syp)||0);return a+syp;},0);
    let supplierRows=debts.data;if(typeof supplierRows==='string'){try{supplierRows=JSON.parse(supplierRows)}catch{supplierRows=[]}}
    if(!Array.isArray(supplierRows))supplierRows=Array.isArray(supplierRows?.rows)?supplierRows.rows:[];
-   const supplierLiabilities=supplierRows.reduce((a,x)=>a+Number(x.net_balance??(Number(x.balance||0)-Number(x.advance_credit||0)))*(String(x.currency||'SYP').toUpperCase()==='USD'?fx:1),0);
+   const supplierLiabilities=supplierRows.reduce((a,x)=>a+(Number(x.net_balance??(Number(x.balance||0)-Number(x.advance_credit||0)))-Number(x.refund_due||0))*(String(x.currency||'SYP').toUpperCase()==='USD'?fx:1),0);
    const bonusLines=purchaseItems.filter(x=>Number(x.bonus_quantity)>0),bonusUnits=bonusLines.reduce((a,x)=>a+Number(x.bonus_quantity||0),0),bonusUnlinked=bonusLines.filter(x=>!x.batch_id).length;
    const profit=saleValue-usableCost,margin=saleValue>0?profit/saleValue*100:0;
    const netFinancial=usableCost+cashBalance+receivables-supplierLiabilities;
