@@ -76,7 +76,9 @@ export default function FinancialValuationCenter({client}){
     <Metric label="صافي المركز المالي التقديري" value={fmt(data.netFinancial)+' ل.س'} sub="مخزون صالح + صندوق + ذمم زبائن − صافي رصيد الموردين (الدين − السلف)" icon={Wallet}/>
    </div>
    <div className="grid kpiGrid">
-    <Metric label="تكلفة المخزون بالدولار الأصلي" value={'
+     <Metric label="تكلفة المخزون بالدولار الأصلي" value={'$'+fmt(data.stockOriginalUsd)} sub="حسب أسعار الشراء الأصلية للدفعات الدولارية"/>
+     <Metric label="تكلفة المخزون بالليرة الأصلية" value={fmt(data.stockOriginalSyp)+' ل.س'} sub="للدفعات المشتراة بالليرة"/>
+     <Metric label="قيمة المخزون بكامل حالته" value={fmt(data.stockCost)+' ل.س'} sub="بعد تحويل تكاليف الدفعات بسعر صرف الشراء المخزن"/>
     <Metric label="تكلفة المنتهي الصلاحية" value={fmt(data.expiredCost)+' ل.س'} sub="مستبعد من قيمة البيع وصافي الأصول"/>
     <Metric label="رصيد الصندوق" value={fmt(data.cashBalance)+' ل.س'} sub="حسب حركات الصندوق المسجلة"/>
     <Metric label="ذمم الزبائن" value={fmt(data.receivables)+' ل.س'} sub="الأرصدة المدينة الموجبة فقط"/>
