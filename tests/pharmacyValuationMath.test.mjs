@@ -1,0 +1,56 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {calculatePharmacyValuation} from '../src/pharmacyValuationMath.js';
+
+test('allocates paid purchase cost across paid and bonus units',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:150,
+    batches:[{id:'paid',product_id:'p1',quantity:4,purchase_price:120,purchase_item_id:'i1',expiry_date:'2027-12-31'},
+      {id:'bonus',product_id:'p1',quantity:2,purchase_price:0,purchase_item_id:'i1',expiry_date:'2027-12-31'}],
+    products:[{id:'p1',name:'Medicine',sale_price:150,sale_currency:'SYP'}],
+    purchaseItems:[{id:'i1',quantity:10,bonus_quantity:2,purchase_price_syp:120,purchase_currency:'SYP'}],
+    today:'2026-12-06'
+  });
+  assert.equal(result.totals.stockCostSyp,600);
+  assert.equal(result.totals.saleValueSyp,900);
+  assert.equal(result.totals.grossExpectedProfitSyp,300);
+  assert.equal(result.totals.bonusUnitsOnHand,1);
+});
+
+test('converts USD sale prices at current rate and excludes expired stock from sale value',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:150,
+    batches:[{id:'a',product_id:'p',quantity:2,purchase_price:100,purchase_currency:'SYP',expiry_date:'2027-01-01'},
+      {id:'b',product_id:'p',quantity:1,purchase_price:100,purchase_currency:'SYP',expiry_date:'2026-01-01'}],
+    products:[{id:'p',name:'USD priced',sale_price:2,sale_currency:'USD'}],
+    today:'2026-12-06'
+  });
+  assert.equal(result.totals.saleValueSyp,600);
+  assert.equal(result.totals.stockCostSyp,200);
+  assert.equal(result.totals.expiredCostSyp,100);
+});
+
+test('calculates net financial value with cash, receivables, supplier debt and supplier advance',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:100,
+    batches:[{id:'a',product_id:'p',quantity:1,purchase_price:100,expiry_date:'2027-01-01'}],
+    products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
+    cashBalance:500,
+    debtorTransactions:[{debit:200,credit:50,currency:'SYP',amount_syp:150}],
+    supplierBalances:[{currency:'SYP',net_balance:100},{currency:'USD',net_balance:-2}]
+  });
+  assert.equal(result.totals.supplierPayablesSyp,100);
+  assert.equal(result.totals.supplierAdvancesSyp,200);
+  assert.equal(result.totals.netFinancialValueSyp,850);
+});
+
+test('flags unpriced stock instead of inventing a sale value',()=>{
+  const result=calculatePharmacyValuation({
+    batches:[{id:'a',product_id:'p',quantity:3,purchase_price:80,expiry_date:'2027-01-01'}],
+    products:[{id:'p',name:'Unpriced',sale_price:0,sale_currency:'SYP'}]
+  });
+  assert.equal(result.totals.stockCostSyp,240);
+  assert.equal(result.totals.saleValueSyp,0);
+  assert.equal(result.totals.unpricedStockCostSyp,240);
+  assert.equal(result.diagnostics.zeroSalePriceCount,1);
+});
