@@ -84,7 +84,7 @@ export function calculatePharmacyValuation({
       // batches linked to the same purchase item share this effective cost.
       if (receivedQty > 0 && lineFx > 0) {
         unitCostSyp = (paidQty * lineUnitCost) / receivedQty;
-        bonusUnitsOnHand += quantity * (bonusQty / receivedQty);
+        if (String(batch.batch_number || '').toUpperCase().includes('BONUS')) bonusUnitsOnHand += quantity;
       } else {
         diagnostics.invalidCostCount += 1;
       }
