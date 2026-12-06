@@ -75,20 +75,18 @@ export default function FinancialValuationCenter({client}){
     <Metric label="الربح الإجمالي المتوقع" value={fmt(data.profit)+' ل.س'} sub={'هامش '+fmt(data.margin)+'% من المبيعات'} icon={Calculator} tone={data.profit>=0?'#16834a':'#c0392b'}/>
     <Metric label="صافي المركز المالي التقديري" value={fmt(data.netFinancial)+' ل.س'} sub="مخزون صالح + صندوق + ذمم زبائن − صافي رصيد الموردين (الدين − السلف)" icon={Wallet}/>
    </div>
-   <div className="grid kpiGrid">
+    <div className="grid kpiGrid">
      <Metric label="تكلفة المخزون بالدولار الأصلي" value={'$'+fmt(data.stockOriginalUsd)} sub="حسب أسعار الشراء الأصلية للدفعات الدولارية"/>
      <Metric label="تكلفة المخزون بالليرة الأصلية" value={fmt(data.stockOriginalSyp)+' ل.س'} sub="للدفعات المشتراة بالليرة"/>
      <Metric label="قيمة المخزون بكامل حالته" value={fmt(data.stockCost)+' ل.س'} sub="بعد تحويل تكاليف الدفعات بسعر صرف الشراء المخزن"/>
-    <Metric label="تكلفة المنتهي الصلاحية" value={fmt(data.expiredCost)+' ل.س'} sub="مستبعد من قيمة البيع وصافي الأصول"/>
-    <Metric label="رصيد الصندوق" value={fmt(data.cashBalance)+' ل.س'} sub="حسب حركات الصندوق المسجلة"/>
-    <Metric label="ذمم الزبائن" value={fmt(data.receivables)+' ل.س'} sub="الأرصدة المدينة الموجبة فقط"/>
-   </div>
-   <div className="grid kpiGrid">
-    <Metric label="صافي ديون الموردين" value={fmt(data.supplierLiabilities)+' ل.س'} sub="بعد احتساب السلف حسب عملة كل مورد"/>
-    <Metric label="عدد الوحدات في الدفعات" value={fmt(data.units)} sub={data.batchCount+' دفعة / '+data.productCount+' صنف'}/>
-    <Metric label="ربح المخزون القابل للبيع" value={fmt(data.profit)+' ل.س'} sub="قيمة البيع ناقص التكلفة"/>
-    <Metric label="هامش الربح" value={fmt(data.margin)+'%'} sub="الربح ÷ قيمة البيع"/>
-   </div>
+     <Metric label="تكلفة المنتهي الصلاحية" value={fmt(data.expiredCost)+' ل.س'} sub="مستبعد من قيمة البيع وصافي الأصول"/>
+    </div>
+    <div className="grid kpiGrid">
+     <Metric label="رصيد الصندوق" value={fmt(data.cashBalance)+' ل.س'} sub="حسب حركات الصندوق المسجلة"/>
+     <Metric label="ذمم الزبائن" value={fmt(data.receivables)+' ل.س'} sub="الأرصدة المدينة الموجبة فقط"/>
+     <Metric label="صافي رصيد الموردين (الدين ناقص السلف)" value={fmt(data.supplierLiabilities)+' ل.س'} sub="بعد تحويل رصيد كل عملة بسعر الصرف الحالي"/>
+     <Metric label="عدد الوحدات في الدفعات" value={fmt(data.units)} sub={data.batchCount+' دفعة / '+data.productCount+' صنف'}/>
+    </div>
    <div className="panel"><h3>فحص جودة بيانات التقييم</h3><div className="grid kpiGrid">
     <Metric label="دفعات منتهية" value={fmt(data.audit.expiredBatches)}/>
     <Metric label="أصناف بلا سعر بيع" value={fmt(data.audit.missingPrices)}/>
