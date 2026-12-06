@@ -170,6 +170,7 @@ export function calculatePharmacyValuation({
   const inventoryAssetsSyp = stockCostSyp;
   const cashSyp = num(cashBalance);
   const netFinancialValueSyp = inventoryAssetsSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp - supplierPayablesSyp;
+  const netLiquidationValueSyp = saleValueSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp - supplierPayablesSyp;
   const grossExpectedProfitSyp = saleValueSyp - (stockCostSyp - unpricedStockCostSyp);
   const grossMarginPercent = saleValueSyp > 0 ? (grossExpectedProfitSyp / saleValueSyp) * 100 : null;
 
@@ -186,6 +187,7 @@ export function calculatePharmacyValuation({
       supplierPayablesSyp: round2(supplierPayablesSyp),
       supplierAdvancesSyp: round2(supplierAdvancesSyp),
       netFinancialValueSyp: round2(netFinancialValueSyp),
+      netLiquidationValueSyp: round2(netLiquidationValueSyp),
       totalUnits: round2(totalUnits),
       expiredUnits: round2(expiredUnits),
       pricedUnits: round2(pricedUnits),
