@@ -39,6 +39,7 @@ export function calculatePharmacyValuation({
     zeroSalePriceCount: 0,
     invalidCostCount: 0,
     missingPurchaseItemCount: 0,
+    negativeBatchCount: 0,
   };
 
   let stockCostSyp = 0;
@@ -53,7 +54,9 @@ export function calculatePharmacyValuation({
   let stockOriginalSyp = 0;
 
   for (const batch of batches) {
-    const quantity = Math.max(0, num(batch.quantity));
+    const rawQuantity = num(batch.quantity);
+    if (rawQuantity < 0) { diagnostics.negativeBatchCount += 1; continue; }
+    const quantity = rawQuantity;
     if (quantity <= 0) continue;
     diagnostics.positiveBatchCount += 1;
     totalUnits += quantity;
