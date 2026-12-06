@@ -186,8 +186,9 @@ export function calculatePharmacyValuation({
 
   const inventoryAssetsSyp = stockCostSyp;
   const cashSyp = num(cashBalance);
-  const netFinancialValueSyp = inventoryAssetsSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp + supplierRefundReceivablesSyp - supplierPayablesSyp;
-  const netLiquidationValueSyp = saleValueSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp + supplierRefundReceivablesSyp - supplierPayablesSyp;
+  const customerCreditsSyp = Math.max(0, -receivablesSyp);
+  const netFinancialValueSyp = inventoryAssetsSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp + supplierRefundReceivablesSyp - supplierPayablesSyp - customerCreditsSyp;
+  const netLiquidationValueSyp = saleValueSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp + supplierRefundReceivablesSyp - supplierPayablesSyp - customerCreditsSyp;
   const grossExpectedProfitSyp = saleValueSyp - (stockCostSyp - unpricedStockCostSyp);
   const grossMarginPercent = saleValueSyp > 0 ? (grossExpectedProfitSyp / saleValueSyp) * 100 : null;
 
@@ -201,6 +202,7 @@ export function calculatePharmacyValuation({
       grossMarginPercent: grossMarginPercent == null ? null : round2(grossMarginPercent),
       cashSyp: round2(cashSyp),
       receivablesSyp: round2(receivablesSyp),
+      customerCreditsSyp: round2(customerCreditsSyp),
       supplierPayablesSyp: round2(supplierPayablesSyp),
       supplierAdvancesSyp: round2(supplierAdvancesSyp),
       supplierRefundReceivablesSyp: round2(supplierRefundReceivablesSyp),
