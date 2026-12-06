@@ -59,6 +59,8 @@ export const EXTRA_INTERFACE_TRANSLATIONS=Object.freeze({
   "دفعات بلا سعر بيع":"Batches without a sale price",
   "لا نخمن أسعاراً لهذه السجلات.":"No prices are guessed for these records.",
   "ل.س":"SYP",
+  "صافي المبلغ المتوقع بعد بيع المخزون":"Estimated net proceeds after selling inventory",
+  "صافي المتحصلات التقديرية إذا تم بيع المخزون بالأسعار الحالية":"Estimated net proceeds if inventory is sold at current prices",
   "رصيد لصالح الصيدلية":"Pharmacy credit balance","المستحق للموردين":"Due to suppliers","المستحق للمورد":"Amount due to supplier","إجمالي المدفوع":"Total paid",
   "لا توجد فواتير بهذه العملة.":"No invoices in this currency.","لا توجد فواتير بهذه العملة":"No invoices in this currency","دفعات الموردين":"Supplier payments",
   "رصيد الصيدلية":"Pharmacy balance","حركة":"Activity","حركات":"Activities","عدد الحركات":"Activity count","قيمة الحركة":"Activity amount","تقرير الحركة":"Activity report",
