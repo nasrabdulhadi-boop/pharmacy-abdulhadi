@@ -39,7 +39,7 @@ export default function PharmacyValuation({supabase}){
     setBusy(true);setError('');
     try{
       const [batches,currencyResult,cashResult,supplierResult,debtorTransactions]=await Promise.all([
-        readAll(supabase,'batches','id,product_id,quantity,purchase_price,purchase_currency,purchase_fx_rate,original_purchase_price,purchase_item_id,expiry_date'),
+        readAll(supabase,'batches','id,product_id,batch_number,quantity,purchase_price,purchase_currency,purchase_fx_rate,original_purchase_price,purchase_item_id,expiry_date'),
         supabase.rpc('admin_get_currency_settings'),
         supabase.rpc('admin_cashbox_summary_v2'),
         supabase.rpc('admin_currency_supplier_debt_list_v1'),
