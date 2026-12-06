@@ -44,11 +44,12 @@ export default function FinancialValuationCenter({client}){
    const usable=detail.filter(x=>!x.expired);
    const saleValue=sum(usable,'saleValue'),usableCost=sum(usable,'cost');
    const cashBalance=Number(cash.data?.balance)||0;
+   if(debtorRows.some(x=>x.amount_syp==null&&String(x.currency||'SYP').toUpperCase()==='USD'&&!(Number(x.fx_rate)>0)))throw new Error('يوجد رصيد زبون بالدولار بلا سعر تحويل محفوظ؛ أوقفنا صافي التقييم حتى لا نظهر رقماً ناقصاً');
    const receivables=debtorRows.reduce((a,x)=>{const raw=(Number(x.debit)||0)-(Number(x.credit)||0);const syp=x.amount_syp==null?raw*(String(x.currency||'SYP').toUpperCase()==='USD'?(Number(x.fx_rate)||0):1):Math.sign(raw)*Math.abs(Number(x.amount_syp)||0);return a+syp;},0);
    let supplierRows=debts.data;
    if(typeof supplierRows==='string'){try{supplierRows=JSON.parse(supplierRows)}catch{supplierRows=[]}}
    if(!Array.isArray(supplierRows))supplierRows=Array.isArray(supplierRows?.rows)?supplierRows.rows:[];
-   const supplierLiabilities=supplierRows.reduce((a,x)=>a+Math.max(0,Number(x.net_balance??(Number(x.balance||0)-Number(x.advance_credit||0))) * (String(x.currency||'SYP').toUpperCase()==='USD'?fx:1)),0);
+   const supplierLiabilities=supplierRows.reduce((a,x)=>a+(Number(x.net_balance??(Number(x.balance||0)-Number(x.advance_credit||0))) * (String(x.currency||'SYP').toUpperCase()==='USD'?fx:1)),0);
    const purchaseMap=new Map(purchaseItems.map(x=>[x.id,x]));
    const bonusLines=purchaseItems.filter(x=>Number(x.bonus_quantity)>0);
    const bonusUnits=bonusLines.reduce((a,x)=>a+Number(x.bonus_quantity||0),0);
@@ -72,7 +73,7 @@ export default function FinancialValuationCenter({client}){
     <Metric label="رأس مال المخزون الصالح" value={fmt(data.usableCost)+' ل.س'} sub="تكلفة الدفعات غير المنتهية" icon={Package}/>
     <Metric label="قيمة البيع المتوقعة" value={fmt(data.saleValue)+' ل.س'} sub="بسعر البيع الحالي وبسعر الصرف الحالي" icon={TrendingUp}/>
     <Metric label="الربح الإجمالي المتوقع" value={fmt(data.profit)+' ل.س'} sub={'هامش '+fmt(data.margin)+'% من المبيعات'} icon={Calculator} tone={data.profit>=0?'#16834a':'#c0392b'}/>
-    <Metric label="صافي المركز المالي التقديري" value={fmt(data.netFinancial)+' ل.س'} sub="مخزون صالح + صندوق + ذمم زبائن − صافي ديون الموردين" icon={Wallet}/>
+    <Metric label="صافي المركز المالي التقديري" value={fmt(data.netFinancial)+' ل.س'} sub="مخزون صالح + صندوق + ذمم زبائن − صافي رصيد الموردين (الدين − السلف)" icon={Wallet}/>
    </div>
    <div className="grid kpiGrid">
     <Metric label="تكلفة المخزون بالدولار الأصلي" value={'
@@ -91,7 +92,7 @@ export default function FinancialValuationCenter({client}){
     <Metric label="أصناف بلا سعر بيع" value={fmt(data.audit.missingPrices)}/>
     <Metric label="دفعات مرتبطة بصنف مفقود" value={fmt(data.audit.missingProduct)}/>
     <Metric label="سطور بونص بلا دفعة مرتبطة" value={fmt(data.audit.missingBatchLink)} sub={fmt(data.audit.bonusUnits)+' وحدة بونص مسجلة'}/>
-   </div><p style={{fontSize:13,opacity:.75}}>تنبيه: لا تتم إضافة البونص مرة ثانية إلى كميات الدفعات؛ تتم مراجعة ارتباطه فقط لتجنب مضاعفة الكميات. الربح هنا تقديري قبل المصاريف التشغيلية والضرائب والخصومات المستقبلية.</p></div>
+   </div><p style={{fontSize:13,opacity:.75}}>تنبيه: لا تتم إضافة البونص مرة ثانية إلى كميات الدفعات؛ تتم مراجعة ارتباطه فقط لتجنب مضاعفة الكميات. لا يوجد في بنية الدفعات حقل مستقل للتالف، لذلك لا يمكن استبعاده تلقائياً من التقييم قبل تسجيله/تمييزه. الربح هنا تقديري قبل المصاريف التشغيلية والضرائب والخصومات المستقبلية.</p></div>
    <div className="panel"><div style={{display:'flex',justifyContent:'space-between',gap:12,alignItems:'center',flexWrap:'wrap'}}><h3>تفاصيل قيمة المخزون حسب الدفعة</h3><button onClick={()=>setShowRows(x=>!x)}>{showRows?'إخفاء التفاصيل':'عرض التفاصيل'}</button></div>{showRows&&<div style={{overflowX:'auto'}}><table className="dataTable"><thead><tr><th>الدواء</th><th>الكمية</th><th>الصلاحية</th><th>تكلفة الوحدة</th><th>عملة الشراء</th><th>التكلفة الأصلية</th><th>تكلفة المخزون</th><th>قيمة البيع</th><th>الربح المتوقع</th></tr></thead><tbody>{rows.map(x=><tr key={x.id}><td>{x.name}</td><td>{fmt(x.qty)}</td><td>{x.expiry_date||'—'} {x.expired?'(منتهي)':''}</td><td>{fmt(x.unitCost)}</td><td>{x.purchase_currency||'SYP'}</td><td>{x.purchase_currency==='USD'?'<td>{fmt(x.saleValue)}</td><td>{fmt(x.profit)}</td></tr>)}</tbody></table></div>}</div>
   </>}
  </section>;
