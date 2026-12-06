@@ -5,8 +5,8 @@ import {calculatePharmacyValuation} from '../src/pharmacyValuationMath.js';
 test('allocates paid purchase cost across paid and bonus units',()=>{
   const result=calculatePharmacyValuation({
     fxRate:150,
-    batches:[{id:'paid',product_id:'p1',quantity:4,purchase_price:120,purchase_item_id:'i1',expiry_date:'2027-12-31'},
-      {id:'bonus',product_id:'p1',quantity:2,purchase_price:0,purchase_item_id:'i1',expiry_date:'2027-12-31'}],
+    batches:[{id:'paid',product_id:'p1',batch_number:'REGULAR',quantity:4,purchase_price:120,purchase_item_id:'i1',expiry_date:'2027-12-31'},
+      {id:'bonus',product_id:'p1',batch_number:'TEST-BONUS',quantity:2,purchase_price:0,purchase_item_id:'i1',expiry_date:'2027-12-31'}],
     products:[{id:'p1',name:'Medicine',sale_price:150,sale_currency:'SYP'}],
     purchaseItems:[{id:'i1',quantity:10,bonus_quantity:2,purchase_price_syp:120,purchase_currency:'SYP'}],
     today:'2026-12-06'
