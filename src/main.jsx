@@ -25,6 +25,7 @@ import './SUPPLIER_LEDGER_PREVIEW.css';
 import './POS_INVOICE_DISCOUNT.css';
 import './POS_COMPACT.css';
 import DailyActivityCenter from './DailyActivityCenter.jsx';
+import PharmacyValuation from './PharmacyValuation.jsx';
 import './ADMIN_NIGHT.css';
 import './PUBLIC_STOREFRONT.css';
 
@@ -348,7 +349,7 @@ function Admin({onLogout,staff}){
   {title:'اليوم',items:[['dashboard','لوحة التحكم',Home],['pos','نقطة البيع',ShoppingCart]]},
   {title:'المخزون والشراء',items:[['pharmacyProducts','منتجات الصيدلية',Package],['siteProducts','منتجات الموقع',ExternalLink],['inventory','المخزون',BarChart3],['smart','المخزون الذكي',Sparkles],['purchases','المشتريات',Receipt],['suppliers','الموردون',Truck],['supplierDebts','ديون الموردين',WalletCards]]},
   {title:'العملاء والخدمات',items:[['orders','الطلبات',ClipboardList],['prescriptions','الوصفات',Upload],['requests','طلبات الأدوية',SearchCheck],['customers','العملاء',Users],['debtors','المتدينين',Users],['offers','العروض',Tag]]},
-  {title:'المال والتقارير',items:[['cashbox','الصندوق',Receipt],['returns','المرتجعات',Receipt],['reports','التقارير',TrendingUp],['profitCenterPreview','مركز الأرباح الذكي',BarChart3],['dailyActivity','مركز الحركة اليومية',Activity]]},
+  {title:'المال والتقارير',items:[['cashbox','الصندوق',Receipt],['returns','المرتجعات',Receipt],['reports','التقارير',TrendingUp],['profitCenterPreview','مركز الأرباح الذكي',BarChart3],['financialValuation','المركز المالي وتقييم الصيدلية',WalletCards],['dailyActivity','مركز الحركة اليومية',Activity]]},
   {title:'الحماية',items:[['managerAdministration','مركز إدارة النظام',ShieldCheck],['security','الأمان والتدقيق',ShieldCheck]]}
  ];
  if(staff)navGroups.push({title:'إدارة الحساب',items:[['branches','دليل الفروع',Home],['admin','إعدادات حساب العمل',Users]]});
@@ -374,7 +375,8 @@ function Admin({onLogout,staff}){
    {staff&&tab==='admin'&&<section className="panel"><h3>{uiText('إعدادات حساب العمل')}</h3><p>{staff.name}</p><h4>{uiText('الأقسام المسموحة')}</h4>{nav.map(([id,label])=><p key={id}>{label}</p>)}</section>}
    {staff&&!tab&&<p>{uiText('لم يمنح المدير صلاحيات أقسام لهذا الحساب.')}</p>}
    {staff&&tab==='diagnostics'&&<section className="panel"><h3>{uiText('التشخيص التقني')}</h3><p>{uiText('اتصال الحساب بالخادم نشط.')}</p></section>}
-   {tab==='managerAdministration' &&<ManagerAdministration openSection={go} openProduct={row=>go('pharmacyProducts',{catalogId:row.id})} client={supabase} darkMode={darkMode} setDarkMode={setDarkMode} openAudit={()=>go('security')}/>}
+   {tab==='financialValuation'&&<PharmacyValuation supabase={supabase}/>}
+    {tab==='managerAdministration' &&<ManagerAdministration openSection={go} openProduct={row=>go('pharmacyProducts',{catalogId:row.id})} client={supabase} darkMode={darkMode} setDarkMode={setDarkMode} openAudit={()=>go('security')}/>}
    {tab==='dashboard'&&<Dashboard go={go}/>} {tab==='pos'&&<POS/>}{tab==='pharmacyProducts'&&<ProductManager mode="pharmacy" catalogId={focus?.catalogId}/>}{tab==='siteProducts'&&<ProductManager mode="site"/>}{tab==='inventory'&&<Inventory focus={focus}/>}{tab==='smart'&&<SmartInventory/>}{tab==='orders'&&<Orders/>}{tab==='prescriptions'&&<Prescriptions/>}{tab==='requests'&&<Requests/>}{tab==='offers'&&<Offers/>}{tab==='dailyActivity'&&<DailyActivityCenter supabase={supabase} RefreshButton={RefreshButton}/>} {tab==='reports'&&<Reports/>}{tab==='profitCenterPreview'&&<ProfitCenterPreview/>}{tab==='cashbox'&&<Cashbox/>}{tab==='debtors'&&<Debtors/>}{tab==='purchases'&&<Purchases focus={focus} go={go}/>} {tab==='supplierDebts'&&<SupplierDebts go={go}/>}{tab==='suppliers'&&<Suppliers/>}{tab==='customers'&&<Customers/>}{tab==='returns'&&<Returns/>}{tab==='security'&&<Security/>}
    </React.Fragment>
   </main>
