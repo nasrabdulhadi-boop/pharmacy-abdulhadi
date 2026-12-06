@@ -211,3 +211,34 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "تغيير مسجل في ":"Изменение зарегистрировано в ","عملية":"операция","عملية مهمة":"Важная операция","النظام":"система"
 });
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "تكلفة الشراء الأصلية بالدولار":"Original purchase cost in USD",
+ "تكلفة الشراء الأصلية بالليرة":"Original purchase cost in SYP",
+ "مبالغ مستحقة من الموردين":"Supplier refunds receivable"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "تكلفة الشراء الأصلية بالدولار":"Coût d'achat d'origine en USD",
+ "تكلفة الشراء الأصلية بالليرة":"Coût d'achat d'origine en SYP",
+ "مبالغ مستحقة من الموردين":"Remboursements dus par les fournisseurs"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "تكلفة الشراء الأصلية بالدولار":"Ursprünglicher Einkaufspreis in USD",
+ "تكلفة الشراء الأصلية بالليرة":"Ursprünglicher Einkaufspreis in SYP",
+ "مبالغ مستحقة من الموردين":"Forderungen aus Lieferantenrückerstattungen"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "تكلفة الشراء الأصلية بالدولار":"USD cinsinden ilk satın alma maliyeti",
+ "تكلفة الشراء الأصلية بالليرة":"SYP cinsinden ilk satın alma maliyeti",
+ "مبالغ مستحقة من الموردين":"Tedarikçilerden alacak iadeler"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "تكلفة الشراء الأصلية بالدولار":"Cost inițial de achiziție în USD",
+ "تكلفة الشراء الأصلية بالليرة":"Cost inițial de achiziție în SYP",
+ "مبالغ مستحقة من الموردين":"Rambursări de primit de la furnizori"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "تكلفة الشراء الأصلية بالدولار":"Первоначальная стоимость закупки в USD",
+ "تكلفة الشراء الأصلية بالليرة":"Первоначальная стоимость закупки в SYP",
+ "مبالغ مستحقة من الموردين":"Возмещения к получению от поставщиков"
+});
