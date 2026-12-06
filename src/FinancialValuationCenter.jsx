@@ -49,10 +49,9 @@ export default function FinancialValuationCenter({client}){
    if(!Array.isArray(supplierRows))supplierRows=Array.isArray(supplierRows?.rows)?supplierRows.rows:[];
    const supplierLiabilities=supplierRows.reduce((a,x)=>a+Math.max(0,Number(x.net_balance??(Number(x.balance||0)-Number(x.advance_credit||0))) * (String(x.currency||'SYP').toUpperCase()==='USD'?fx:1)),0);
    const purchaseMap=new Map(purchaseItems.map(x=>[x.id,x]));
-   const linked=new Set(detail.map(x=>x.id));
    const bonusLines=purchaseItems.filter(x=>Number(x.bonus_quantity)>0);
    const bonusUnits=bonusLines.reduce((a,x)=>a+Number(x.bonus_quantity||0),0);
-   const bonusUnlinked=bonusLines.filter(x=>!x.batch_id||!linked.has(x.batch_id)).length;
+   const bonusUnlinked=bonusLines.filter(x=>!x.batch_id).length;
    const netStock=usableCost;
    const netFinancial=netStock+cashBalance+receivables-supplierLiabilities;
    const audit={negativeQty:detail.filter(x=>x.qty<0).length,missingProduct:detail.filter(x=>x.missingProduct).length,missingBatchLink:bonusUnlinked,bonusLines:bonusLines.length,bonusUnits,expiredBatches:detail.filter(x=>x.expired).length,missingPrices:usable.filter(x=>!(x.saleUnitSyp>0)).length};
