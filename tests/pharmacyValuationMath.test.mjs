@@ -67,9 +67,9 @@ test('allocates original USD cost across paid and bonus units and keeps native c
     purchaseItems:[{id:'i1',quantity:10,bonus_quantity:2,purchase_price:2,purchase_price_syp:300,purchase_currency:'USD',purchase_fx_rate:150}],
     today:'2026-12-06'
   });
-  assert.equal(result.totals.stockOriginalUsd,1);
-  assert.equal(result.totals.stockCostSyp,150);
-  assert.equal(result.rows.find(row=>row.batchId==='bonus').unitCostSyp,25);
+  assert.equal(result.totals.stockOriginalUsd,10);
+  assert.equal(result.totals.stockCostSyp,1500);
+  assert.equal(result.rows.find(row=>row.batchId==='bonus').unitCostSyp,250);
 });
 
 test('counts supplier refunds as a receivable and flags negative batches',()=>{
