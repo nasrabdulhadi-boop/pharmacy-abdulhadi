@@ -67,6 +67,7 @@ export function calculatePharmacyValuation({
 
     if (batch.purchase_item_id && !purchaseItem) {
       diagnostics.missingPurchaseItemCount += 1;
+      if (!(unitCostSyp > 0)) diagnostics.invalidCostCount += 1;
     }
 
     if (purchaseItem) {
