@@ -86,3 +86,16 @@ test('counts supplier refunds as a receivable and flags negative batches',()=>{
   assert.equal(result.totals.netFinancialValueSyp,25);
   assert.equal(result.diagnostics.negativeBatchCount,1);
 });
+
+
+test('treats net customer credit balances as liabilities rather than assets',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:100,
+    batches:[{id:'a',product_id:'p',quantity:1,purchase_price:100,expiry_date:'2027-01-01'}],
+    products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
+    debtorTransactions:[{debit:50,credit:150,currency:'SYP',amount_syp:100}]
+  });
+  assert.equal(result.totals.receivablesSyp,-100);
+  assert.equal(result.totals.customerCreditsSyp,100);
+  assert.equal(result.totals.netFinancialValueSyp,0);
+});
