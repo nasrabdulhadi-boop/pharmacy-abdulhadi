@@ -49,6 +49,8 @@ export function calculatePharmacyValuation({
   let expiredUnits = 0;
   let bonusUnitsOnHand = 0;
   let pricedUnits = 0;
+  let stockOriginalUsd = 0;
+  let stockOriginalSyp = 0;
 
   for (const batch of batches) {
     const quantity = Math.max(0, num(batch.quantity));
@@ -63,6 +65,8 @@ export function calculatePharmacyValuation({
     }
 
     let unitCostSyp = num(batch.purchase_price);
+    let unitCostOriginal = num(batch.original_purchase_price ?? batch.purchase_price);
+    let purchaseCurrency = batch.purchase_currency || 'SYP';
     const purchaseItem = batch.purchase_item_id ? itemMap.get(batch.purchase_item_id) : null;
 
     if (batch.purchase_item_id && !purchaseItem) {
@@ -84,6 +88,8 @@ export function calculatePharmacyValuation({
       // batches linked to the same purchase item share this effective cost.
       if (receivedQty > 0 && lineFx > 0) {
         unitCostSyp = (paidQty * lineUnitCost) / receivedQty;
+        purchaseCurrency = lineCurrency;
+        unitCostOriginal = (paidQty * num(purchaseItem.purchase_price)) / receivedQty;
         if (String(batch.batch_number || '').toUpperCase().includes('BONUS')) bonusUnitsOnHand += quantity;
       } else {
         diagnostics.invalidCostCount += 1;
@@ -95,6 +101,8 @@ export function calculatePharmacyValuation({
       } else if (!(unitCostSyp > 0)) {
         diagnostics.invalidCostCount += 1;
       }
+      purchaseCurrency = 'USD';
+      unitCostOriginal = num(batch.original_purchase_price);
     }
 
     if (!Number.isFinite(unitCostSyp) || unitCostSyp < 0) {
@@ -103,6 +111,8 @@ export function calculatePharmacyValuation({
     }
 
     const cost = quantity * unitCostSyp;
+    if (String(purchaseCurrency).toUpperCase() === 'USD') stockOriginalUsd += quantity * unitCostOriginal;
+    else stockOriginalSyp += quantity * unitCostSyp;
     const isExpired = Boolean(batch.expiry_date && batch.expiry_date < today);
     if (isExpired) {
       diagnostics.expiredBatchCount += 1;
@@ -139,7 +149,9 @@ export function calculatePharmacyValuation({
       expectedProfitSyp: !isExpired && hasSalePrice ? quantity * (saleUnitSyp - unitCostSyp) : null,
       expired: isExpired,
       saleCurrency,
-      purchaseCurrency: purchaseItem?.purchase_currency || batch.purchase_currency || 'SYP',
+      purchaseCurrency,
+      unitCostOriginal,
+      costOriginal: quantity * unitCostOriginal,
     });
   }
 
@@ -157,6 +169,7 @@ export function calculatePharmacyValuation({
 
   let supplierPayablesSyp = 0;
   let supplierAdvancesSyp = 0;
+  let supplierRefundReceivablesSyp = 0;
   const supplierByCurrency = {};
   for (const row of supplierBalances) {
     const currency = row.currency || 'SYP';
@@ -165,12 +178,13 @@ export function calculatePharmacyValuation({
     supplierByCurrency[currency] = (supplierByCurrency[currency] || 0) + net;
     if (net > 0) supplierPayablesSyp += net * nativeToSyp;
     if (net < 0) supplierAdvancesSyp += Math.abs(net) * nativeToSyp;
+    supplierRefundReceivablesSyp += Math.max(0, num(row.refund_due)) * nativeToSyp;
   }
 
   const inventoryAssetsSyp = stockCostSyp;
   const cashSyp = num(cashBalance);
-  const netFinancialValueSyp = inventoryAssetsSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp - supplierPayablesSyp;
-  const netLiquidationValueSyp = saleValueSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp - supplierPayablesSyp;
+  const netFinancialValueSyp = inventoryAssetsSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp + supplierRefundReceivablesSyp - supplierPayablesSyp;
+  const netLiquidationValueSyp = saleValueSyp + cashSyp + Math.max(0, receivablesSyp) + supplierAdvancesSyp + supplierRefundReceivablesSyp - supplierPayablesSyp;
   const grossExpectedProfitSyp = saleValueSyp - (stockCostSyp - unpricedStockCostSyp);
   const grossMarginPercent = saleValueSyp > 0 ? (grossExpectedProfitSyp / saleValueSyp) * 100 : null;
 
@@ -186,6 +200,9 @@ export function calculatePharmacyValuation({
       receivablesSyp: round2(receivablesSyp),
       supplierPayablesSyp: round2(supplierPayablesSyp),
       supplierAdvancesSyp: round2(supplierAdvancesSyp),
+      supplierRefundReceivablesSyp: round2(supplierRefundReceivablesSyp),
+      stockOriginalUsd: round2(stockOriginalUsd),
+      stockOriginalSyp: round2(stockOriginalSyp),
       netFinancialValueSyp: round2(netFinancialValueSyp),
       netLiquidationValueSyp: round2(netLiquidationValueSyp),
       totalUnits: round2(totalUnits),
