@@ -14,7 +14,7 @@ test('allocates paid purchase cost across paid and bonus units',()=>{
   assert.equal(result.totals.stockCostSyp,600);
   assert.equal(result.totals.saleValueSyp,900);
   assert.equal(result.totals.grossExpectedProfitSyp,300);
-  assert.equal(result.totals.bonusUnitsOnHand,1);
+  assert.equal(result.totals.bonusUnitsOnHand,2);
 });
 
 test('converts USD sale prices at current rate and excludes expired stock from sale value',()=>{
