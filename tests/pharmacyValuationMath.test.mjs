@@ -99,3 +99,49 @@ test('treats net customer credit balances as liabilities rather than assets',()=
   assert.equal(result.totals.customerCreditsSyp,100);
   assert.equal(result.totals.netFinancialValueSyp,0);
 });
+
+
+test('revalues discounted USD net purchase cost using the current FX rate',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:200,
+    batches:[
+      {id:'paid',product_id:'p1',batch_number:'REGULAR',quantity:4,purchase_price:337.5,purchase_currency:'USD',purchase_fx_rate:150,purchase_item_id:'i1',expiry_date:'2027-12-31'},
+      {id:'bonus',product_id:'p1',batch_number:'TEST-BONUS',quantity:2,purchase_price:0,purchase_currency:'USD',purchase_fx_rate:150,purchase_item_id:'i1',expiry_date:'2027-12-31'}
+    ],
+    products:[{id:'p1',name:'Discounted USD medicine',sale_price:4,sale_currency:'USD'}],
+    purchaseItems:[{id:'i1',quantity:10,bonus_quantity:2,purchase_price:2,purchase_price_syp:270,purchase_currency:'USD',purchase_fx_rate:150}],
+    today:'2026-12-07'
+  });
+  // Net USD unit cost after invoice discount is 270 / 150 = $1.80.
+  // Six units remain across paid and bonus batches; current FX is 200.
+  assert.equal(result.totals.stockOriginalUsd,9);
+  assert.equal(result.totals.stockUsdConvertedSyp,1800);
+  assert.equal(result.totals.stockCostSyp,1800);
+  assert.equal(result.totals.totalStockCostSyp,1800);
+});
+
+test('reports total physical inventory capital including expired stock separately from sellable stock',()=>{
+  const result=calculatePharmacyValuation({
+    batches:[
+      {id:'valid',product_id:'p1',quantity:2,purchase_price:100,expiry_date:'2027-12-31'},
+      {id:'expired',product_id:'p1',quantity:3,purchase_price:80,expiry_date:'2026-01-01'}
+    ],
+    products:[{id:'p1',name:'Medicine',sale_price:150,sale_currency:'SYP'}],
+    today:'2026-12-07'
+  });
+  assert.equal(result.totals.totalStockCostSyp,440);
+  assert.equal(result.totals.stockCostSyp,200);
+  assert.equal(result.totals.expiredCostSyp,240);
+  assert.equal(result.totals.totalListedSaleValueSyp,750);
+  assert.equal(result.totals.saleValueSyp,300);
+});
+
+test('flags unlinked stock batches for manual cost-source review',()=>{
+  const result=calculatePharmacyValuation({
+    batches:[{id:'legacy',product_id:'p1',quantity:2,purchase_price:50,expiry_date:'2027-12-31'}],
+    products:[{id:'p1',name:'Legacy item',sale_price:80,sale_currency:'SYP'}],
+    today:'2026-12-07'
+  });
+  assert.equal(result.totals.totalStockCostSyp,100);
+  assert.equal(result.diagnostics.missingPurchaseLinkCount,1);
+});
