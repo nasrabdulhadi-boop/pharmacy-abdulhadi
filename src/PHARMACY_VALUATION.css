@@ -55,3 +55,47 @@
 .pv-pagination button{padding:7px 12px;font-size:11px}
 .pv-pagination button:disabled{opacity:.45;cursor:not-allowed}
 .adminDark .pv-pagination{color:#c0d0c5}
+
+
+/* Financial center v2 — compact, modern, responsive layout */
+.pharmacyValuation{gap:20px}
+.pv-head{align-items:center;padding:8px 2px 14px;border-bottom:1px solid var(--border,#dce8df)}
+.pv-head h1{font-size:clamp(25px,3vw,35px);letter-spacing:-.8px}
+.pv-head p{font-size:13px;max-width:680px}
+.pv-meta{background:var(--surface,#fff);box-shadow:0 4px 16px #17352a08;border-radius:15px;gap:9px 20px}
+.pv-tabs{display:flex;gap:8px;flex-wrap:wrap;padding:7px;border:1px solid var(--border,#dce8df);border-radius:16px;background:var(--surface,#fff);width:fit-content;max-width:100%}
+.pv-tab{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:11px;padding:11px 17px;background:transparent;color:var(--muted,#718078);font:inherit;font-size:13px;font-weight:750;cursor:pointer;transition:background .18s ease,color .18s ease,transform .18s ease}
+.pv-tab:hover{background:#edf5ef;color:#236b46;transform:translateY(-1px)}
+.pv-tab.active{background:linear-gradient(135deg,#174c35,#287a50);color:#fff;box-shadow:0 5px 14px #174c3525}
+.pv-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.pv-kpi{padding:19px;border-radius:18px;min-height:136px;justify-content:space-between;box-shadow:0 8px 24px #17352a0b}
+.pv-kpi strong{font-size:clamp(18px,2vw,26px)}
+.pv-section{border:1px solid var(--border,#dce8df);border-radius:20px;padding:20px;background:var(--surface,#fff);box-shadow:0 8px 28px #17352a08}
+.pv-section-title{align-items:center;margin-bottom:16px}
+.pv-section-title h2{display:flex;align-items:center;gap:9px;font-size:18px;font-weight:850}
+.pv-balance-grid{gap:14px}
+.pv-balance-card,.pv-net-card{border-radius:17px;padding:18px}
+.pv-balance-card>div,.pv-balance-card>strong{padding:11px 0}
+.pv-debt-kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pv-debt-kpis article{display:flex;flex-direction:column;gap:7px;padding:18px;border:1px solid var(--border,#dce8df);border-radius:17px;background:var(--surface,#fff);box-shadow:0 6px 20px #17352a09;min-width:0}
+.pv-debt-kpis span{font-size:12px;color:var(--muted,#718078);font-weight:700}
+.pv-debt-kpis strong{font-size:clamp(18px,2vw,25px);font-weight:850;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pv-debt-kpis small{font-size:11px;color:var(--muted,#718078)}
+.pv-debt-grid{display:grid;grid-template-columns:1fr;gap:16px}
+.pv-debt-panel{min-width:0;border:1px solid var(--border,#dce8df);border-radius:18px;padding:17px;background:var(--surface,#fff)}
+.pv-debt-panel .pv-section-title h2{margin:0 0 5px}
+.pv-debt-table{min-width:760px}
+.pv-debt-table th{white-space:nowrap}
+.pv-debt-table td{font-variant-numeric:tabular-nums}
+.pv-debt-table td:first-child{min-width:130px}
+.pv-debt-note{margin:0;padding:13px 16px;border-radius:13px;background:#f1f6f2;color:var(--muted,#62776a);font-size:12px;line-height:1.8}
+.pv-summary-foot{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:14px 17px;border:1px solid var(--border,#dce8df);border-radius:14px;background:var(--surface,#fff);font-size:12px;color:var(--muted,#718078)}
+.pv-summary-foot b{color:var(--text,#17352a);margin-inline-end:14px;font-size:14px}
+.pv-stat-strip{grid-template-columns:repeat(4,minmax(0,1fr))}
+.pv-table-tools{margin:16px 0 12px}
+.pv-table{border-radius:13px;overflow:hidden}
+.pv-pagination{margin-top:12px}
+.pharmacyValuation[dir="ltr"] .pv-head,.pharmacyValuation[dir="ltr"] .pv-section-title{direction:ltr}
+.pharmacyValuation[dir="ltr"] .pv-balance-card{text-align:left}
+@media(max-width:1050px){.pv-kpis,.pv-debt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pharmacyValuation{gap:14px}.pv-section{padding:14px;border-radius:16px}.pv-kpis,.pv-debt-kpis{grid-template-columns:1fr 1fr;gap:9px}.pv-kpi,.pv-debt-kpis article{padding:13px}.pv-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.pv-tab{padding:10px 6px;font-size:11px;gap:5px;flex-direction:column}.pv-head{align-items:stretch}.pv-actions{width:100%}.pv-actions button{flex:1;justify-content:center}.pv-stat-strip{grid-template-columns:1fr 1fr}.pv-meta{font-size:11px}.pv-summary-foot{gap:7px}.pv-summary-foot b{margin-inline-end:5px}}
