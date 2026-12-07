@@ -1,0 +1,51 @@
+.pharmacyValuation{display:grid;gap:18px;padding:4px 2px 28px;color:var(--text,#17352a)}
+.pv-head{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.pv-head h1{margin:4px 0 6px;font-size:clamp(23px,3vw,32px);font-weight:850;letter-spacing:-.6px}
+.pv-head p,.pv-section-title p{margin:0;color:var(--muted,#718078);font-size:13px;line-height:1.8}
+.pv-eyebrow{font-size:10px;font-weight:800;letter-spacing:1.6px;color:#a27b32}
+.pv-actions{display:flex;gap:8px;flex-wrap:wrap}
+.pv-actions button{display:inline-flex;align-items:center;gap:8px}
+.pv-meta{display:flex;gap:10px 22px;flex-wrap:wrap;padding:11px 14px;border:1px solid var(--border,#dce8df);border-radius:13px;background:var(--surface,#fff);color:var(--muted,#718078);font-size:12px}
+.pv-meta b{color:var(--text,#17352a)}
+.pv-kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.pv-kpi{min-width:0;padding:17px;border-radius:17px;border:1px solid var(--border,#dce8df);background:var(--surface,#fff);box-shadow:0 5px 18px #17352a0a;display:flex;flex-direction:column;gap:8px}
+.pv-kpi-icon{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#edf5ef;color:#28724c}
+.pv-kpi>span{font-size:12px;color:var(--muted,#718078);font-weight:650}
+.pv-kpi strong{font-size:clamp(17px,2vw,24px);font-weight:850;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.pv-kpi small{font-size:10px;color:var(--muted,#718078);line-height:1.6}
+.pv-kpi.positive strong{color:#16834f}.pv-kpi.negative strong{color:#c23d46}
+.pv-kpi.primary{border-color:#b9d8c2;background:linear-gradient(145deg,var(--surface,#fff),#f0f8f2)}
+.pv-section{padding:18px;border:1px solid var(--border,#dce8df);border-radius:18px;background:var(--surface,#fff);box-shadow:0 6px 24px #17352a08;display:grid;gap:15px}
+.pv-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.pv-section-title h2{margin:0 0 4px;font-size:19px;font-weight:850}
+.pv-tag{font-size:11px;color:#2d7550;background:#edf7ef;padding:7px 10px;border-radius:30px;font-weight:750}
+.pv-balance-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv-balance-card{padding:16px;border:1px solid var(--border,#e0e9e2);border-radius:14px;display:grid;gap:12px}
+.pv-balance-card h3{margin:0;display:flex;align-items:center;gap:7px;font-size:15px}
+.pv-balance-card.assets h3{color:#21734a}.pv-balance-card.liabilities h3{color:#a34848}
+.pv-balance-card>div,.pv-balance-card>strong{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;font-size:12px}
+.pv-balance-card>div span{color:var(--muted,#718078)}
+.pv-balance-card b{font-variant-numeric:tabular-nums;text-align:left}
+.pv-balance-card>strong{border-top:1px solid var(--border,#e0e9e2);padding-top:12px;font-size:13px}
+.pv-net-card{grid-column:1/-1;border-radius:15px;padding:18px;background:#173f30;color:white;display:grid;gap:7px}
+.pv-net-card span{font-size:13px;color:#d4e7d9}.pv-net-card strong{font-size:clamp(23px,3vw,32px);font-weight:900;font-variant-numeric:tabular-nums}.pv-net-card small{font-size:11px;color:#c3d8ca;line-height:1.7}
+.pv-stat-strip{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.pv-stat-strip>div{padding:12px;border-radius:12px;background:var(--surface-secondary,#f5f8f5);display:grid;gap:6px}
+.pv-stat-strip span{font-size:11px;color:var(--muted,#718078)}.pv-stat-strip b{font-size:14px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.pv-warning,.pv-error{display:flex;align-items:flex-start;gap:10px;padding:13px 15px;border-radius:13px;background:#fff8e9;border:1px solid #efd9a8;color:#805b19;font-size:12px;line-height:1.8}
+.pv-warning svg,.pv-error svg{flex:0 0 auto;margin-top:2px}.pv-warning p{margin:4px 0 0}
+.pv-error{background:#fff1f1;border-color:#efc2c2;color:#9a3434}
+.pv-loading,.pv-empty{padding:25px;text-align:center;color:var(--muted,#718078);font-size:13px}
+.pv-loader{display:inline-block;width:17px;height:17px;border:2px solid #b9d8c2;border-top-color:#28724c;border-radius:50%;vertical-align:middle;animation:pv-spin .8s linear infinite;margin-left:8px}
+.pv-spin{animation:pv-spin .8s linear infinite}@keyframes pv-spin{to{transform:rotate(360deg)}}
+.pv-table-tools{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.pv-search{display:flex;align-items:center;gap:8px;border:1px solid var(--border,#dce8df);border-radius:11px;padding:0 11px;min-width:min(100%,290px);color:var(--muted,#718078)}
+.pv-search input{border:0;outline:0;background:transparent;padding:10px 0;min-width:0;width:100%;color:var(--text,#17352a)}
+.pv-filters{display:flex;gap:5px;flex-wrap:wrap}.pv-filters button{border:1px solid var(--border,#dce8df);border-radius:9px;background:transparent;padding:8px 11px;font-size:11px;color:var(--muted,#718078);cursor:pointer}.pv-filters button.active{background:#eaf4ed;border-color:#b7d5c0;color:#236b43;font-weight:800}
+.pv-table{min-width:850px}.pv-table td small{display:block;color:var(--muted,#718078);font-size:10px;margin-top:3px}.pv-table td em{display:block;color:#b43d3d;font-style:normal;font-size:10px;font-weight:700}.pv-positive{color:#16834f;font-weight:750}.pv-negative{color:#c23d46;font-weight:750}
+.pv-footnote{font-size:11px;color:var(--muted,#718078);line-height:1.8;padding:0 4px}
+.adminDark .pharmacyValuation{color:#e6f0e9}.adminDark .pv-kpi,.adminDark .pv-section,.adminDark .pv-meta{background:#15241d;border-color:#2b4336}.adminDark .pv-kpi.primary{background:#1b3024;border-color:#3b6649}.adminDark .pv-kpi-icon{background:#233e2e;color:#a9dfb9}.adminDark .pv-balance-card{border-color:#2b4336}.adminDark .pv-stat-strip>div{background:#1d3026}.adminDark .pv-search{border-color:#385244}.adminDark .pv-search input{color:#e6f0e9}.adminDark .pv-filters button{border-color:#385244;color:#c0d0c5}.adminDark .pv-filters button.active{background:#244a33;color:#d6f1dc}.adminDark .pv-net-card{background:#0d281b}.adminDark .pv-warning{background:#3b3019;border-color:#695427;color:#f0d99b}
+@media(max-width:900px){.pv-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.pv-kpis,.pv-balance-grid{grid-template-columns:1fr}.pv-net-card{grid-column:auto}.pv-head h1{font-size:23px}.pv-section{padding:13px}.pv-kpi{padding:13px}.pv-kpi strong{font-size:18px}}
+
+.pv-net-liquidation{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid #ffffff35;padding-top:12px;margin-top:3px}.pv-net-liquidation span{font-size:12px;color:#d4e7d9}.pv-net-liquidation b{font-size:19px;color:#d5f3dc;font-variant-numeric:tabular-nums}

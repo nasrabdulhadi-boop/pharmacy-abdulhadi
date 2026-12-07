@@ -1,5 +1,66 @@
 export const EXTRA_INTERFACE_TRANSLATIONS=Object.freeze({
  en:{
+  "المركز المالي وتقييم الصيدلية":"Financial Center & Pharmacy Valuation",
+  "قيمة المخزون، الربح المتوقع، النقدية، الذمم، وصافي المركز المالي — قراءة فقط دون تعديل السجلات":"Stock value, expected profit, cash, receivables and net financial position — read-only",
+  "تصدير التفاصيل":"Export details",
+  "تحديث التقييم":"Refresh valuation",
+  "جارٍ قراءة المخزون والحسابات ومطابقة البيانات...":"Loading stock, accounts and reconciling records...",
+  "رأس مال المخزون الصالح للبيع":"Cost of sellable inventory",
+  "قيمة بيع المخزون المسعّر":"Potential sales value",
+  "الربح الإجمالي المتوقع":"Expected gross profit",
+  "هامش الربح من المبيعات":"Sales margin",
+  "النقدية في الصندوق":"Cash on hand",
+  "صافي قيمة الصيدلية التقديرية":"Estimated net pharmacy value",
+  "قيمة البيع − تكلفة المخزون القابل للبيع ذي سعر بيع معروف":"Sales value minus cost of sellable stock with a known sale price",
+  "تفصيل صافي قيمة الصيدلية":"Net pharmacy valuation breakdown",
+  "حساب الأصول والالتزامات المعروفة في النظام، وليس تقديراً لسعر بيع النشاط التجاري أو السمعة التجارية":"Known assets and liabilities recorded in the system; not a market valuation of the business or goodwill",
+  "تقييم محاسبي تقديري":"Estimated book valuation",
+  "الأصول":"Assets",
+  "المخزون الصالح للبيع — بالتكلفة":"Sellable inventory at cost",
+  "رصيد الصندوق":"Cash balance",
+  "ذمم العملاء المستحقة":"Customer receivables",
+  "دفعات مقدمة للموردين (صافي)":"Supplier advances (net)",
+  "إجمالي الأصول المعروفة":"Total recorded assets",
+  "الالتزامات":"Liabilities",
+  "ديون الموردين بعد خصم الدفعات المقدمة":"Supplier payables after advances",
+  "إجمالي الالتزامات المعروفة":"Total recorded liabilities",
+  "صافي المركز المالي التقديري":"Estimated net financial position",
+  "الأصول المعروفة − الالتزامات المعروفة. لا يشمل الأصول الثابتة أو الإيجارات أو الالتزامات غير المسجلة.":"Recorded assets minus recorded liabilities. Excludes fixed assets, leases and unrecorded liabilities.",
+  "تفاصيل المخزون والربحية":"Inventory & profitability details",
+  "تُحسب تكلفة البونص بتوزيع تكلفة الوحدات المدفوعة على الكمية المدفوعة والمجانية المرتبطة ببند الشراء نفسه.":"Bonus unit cost is allocated across paid and free units linked to the same purchase item.",
+  "إجمالي الوحدات المتبقية":"Total units on hand",
+  "وحدات البونص المقدّرة ضمن الرصيد":"Bonus units remaining",
+  "قيمة المخزون المنتهي بالتكلفة":"Expired stock cost",
+  "تكلفة مخزون بلا سعر بيع":"Cost of stock without a sale price",
+  "توجد سجلات تحتاج مراجعة قبل اعتماد التقييم النهائي":"Some records need review before relying on the final valuation",
+  "ابحث باسم الدواء أو الباركود":"Search by medicine name or barcode",
+  "الكل":"All",
+  "الصالح للبيع":"Sellable",
+  "المنتهي":"Expired",
+  "اسم الدواء":"Medicine",
+  "الكمية":"Quantity",
+  "تكلفة الوحدة الفعلية":"Effective unit cost",
+  "قيمة التكلفة":"Cost value",
+  "قيمة البيع":"Sales value",
+  "الربح المتوقع":"Expected profit",
+  "الصلاحية":"Expiry",
+  "غير مسعّر":"Unpriced",
+  "منتهي":"Expired",
+  "لا توجد نتائج مطابقة.":"No matching results.",
+  "يعرض أول 200 نتيجة. استخدم البحث لتضييق النتائج أو صدّر الملف الكامل.":"Showing the first 200 results. Search to narrow the list or export the full file.",
+  "مصادر البيانات: دفعات المخزون، بنود الشراء، أسعار المنتجات، الصندوق، حركات ديون العملاء، وحسابات الموردين. لا تُجرى أي كتابة على قاعدة البيانات عند فتح هذا المركز.":"Sources: inventory batches, purchase items, product prices, cashbox, customer debt transactions and supplier accounts. Opening this center does not write to the database.",
+  "سعر صرف الدولار المستخدم":"USD exchange rate used",
+  "آخر تحديث":"Last updated",
+  "الأصول":"Assets",
+  "الالتزامات":"Liabilities",
+  "منتجات غير مرتبطة":"Unlinked products",
+  "بنود شراء مفقودة":"Missing purchase items",
+  "تكاليف غير محسومة":"Unresolved costs",
+  "دفعات بلا سعر بيع":"Batches without a sale price",
+  "لا نخمن أسعاراً لهذه السجلات.":"No prices are guessed for these records.",
+  "ل.س":"SYP",
+  "صافي المبلغ المتوقع بعد بيع المخزون":"Estimated net proceeds after selling inventory",
+  "صافي المتحصلات التقديرية إذا تم بيع المخزون بالأسعار الحالية":"Estimated net proceeds if inventory is sold at current prices",
   "رصيد لصالح الصيدلية":"Pharmacy credit balance","المستحق للموردين":"Due to suppliers","المستحق للمورد":"Amount due to supplier","إجمالي المدفوع":"Total paid",
   "لا توجد فواتير بهذه العملة.":"No invoices in this currency.","لا توجد فواتير بهذه العملة":"No invoices in this currency","دفعات الموردين":"Supplier payments",
   "رصيد الصيدلية":"Pharmacy balance","حركة":"Activity","حركات":"Activities","عدد الحركات":"Activity count","قيمة الحركة":"Activity amount","تقرير الحركة":"Activity report",
@@ -150,3 +211,41 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "تغيير مسجل في ":"Изменение зарегистрировано в ","عملية":"операция","عملية مهمة":"Важная операция","النظام":"система"
 });
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "تكلفة الشراء الأصلية بالدولار":"Original purchase cost in USD",
+ "تكلفة الشراء الأصلية بالليرة":"Original purchase cost in SYP",
+ "مبالغ مستحقة من الموردين":"Supplier refunds receivable"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "تكلفة الشراء الأصلية بالدولار":"Coût d'achat d'origine en USD",
+ "تكلفة الشراء الأصلية بالليرة":"Coût d'achat d'origine en SYP",
+ "مبالغ مستحقة من الموردين":"Remboursements dus par les fournisseurs"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "تكلفة الشراء الأصلية بالدولار":"Ursprünglicher Einkaufspreis in USD",
+ "تكلفة الشراء الأصلية بالليرة":"Ursprünglicher Einkaufspreis in SYP",
+ "مبالغ مستحقة من الموردين":"Forderungen aus Lieferantenrückerstattungen"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "تكلفة الشراء الأصلية بالدولار":"USD cinsinden ilk satın alma maliyeti",
+ "تكلفة الشراء الأصلية بالليرة":"SYP cinsinden ilk satın alma maliyeti",
+ "مبالغ مستحقة من الموردين":"Tedarikçilerden alacak iadeler"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "تكلفة الشراء الأصلية بالدولار":"Cost inițial de achiziție în USD",
+ "تكلفة الشراء الأصلية بالليرة":"Cost inițial de achiziție în SYP",
+ "مبالغ مستحقة من الموردين":"Rambursări de primit de la furnizori"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "تكلفة الشراء الأصلية بالدولار":"Первоначальная стоимость закупки в USD",
+ "تكلفة الشراء الأصلية بالليرة":"Первоначальная стоимость закупки в SYP",
+ "مبالغ مستحقة من الموردين":"Возмещения к получению от поставщиков"
+});
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{"أرصدة دائنة للعملاء":"Customer credit balances"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{"أرصدة دائنة للعملاء":"Soldes créditeurs des clients"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{"أرصدة دائنة للعملاء":"Kundenguthaben"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{"أرصدة دائنة للعملاء":"Müşteri alacak bakiyeleri"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{"أرصدة دائنة للعملاء":"Solduri creditoare ale clienților"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{"أرصدة دائنة للعملاء":"Кредитовые остатки клиентов"});
