@@ -43,7 +43,9 @@ export function calculatePharmacyValuation({
   };
 
   let stockCostSyp = 0;
+  let totalStockCostSyp = 0;
   let expiredCostSyp = 0;
+  let totalListedSaleValueSyp = 0;
   let saleValueSyp = 0;
   let unpricedStockCostSyp = 0;
   let totalUnits = 0;
@@ -71,6 +73,7 @@ export function calculatePharmacyValuation({
     let unitCostOriginal = num(batch.original_purchase_price ?? batch.purchase_price);
     let purchaseCurrency = batch.purchase_currency || 'SYP';
     const purchaseItem = batch.purchase_item_id ? itemMap.get(batch.purchase_item_id) : null;
+    if (!batch.purchase_item_id) diagnostics.missingPurchaseLinkCount += 1;
 
     if (batch.purchase_item_id && !purchaseItem) {
       diagnostics.missingPurchaseItemCount += 1;
@@ -81,31 +84,45 @@ export function calculatePharmacyValuation({
       const paidQty = Math.max(0, num(purchaseItem.quantity));
       const bonusQty = Math.max(0, num(purchaseItem.bonus_quantity));
       const receivedQty = paidQty + bonusQty;
-      const lineCurrency = purchaseItem.purchase_currency || batch.purchase_currency || 'SYP';
+      const lineCurrency = String(purchaseItem.purchase_currency || batch.purchase_currency || 'SYP').toUpperCase();
       const lineFx = num(purchaseItem.purchase_fx_rate || batch.purchase_fx_rate || (lineCurrency === 'USD' ? fx : 1));
-      const lineUnitCost = purchaseItem.purchase_price_syp != null
+      const lineStoredSyp = purchaseItem.purchase_price_syp != null
         ? num(purchaseItem.purchase_price_syp)
         : num(purchaseItem.purchase_price) * (lineCurrency === 'USD' ? lineFx : 1);
+      // USD purchase_price_syp is the discounted net cost at the historical
+      // invoice FX. Recover the net USD cost, then revalue it at today's FX.
+      const lineUnitCostOriginal = lineCurrency === 'USD'
+        ? (lineFx > 0 && purchaseItem.purchase_price_syp != null
+          ? lineStoredSyp / lineFx
+          : num(purchaseItem.purchase_price))
+        : lineStoredSyp;
+      const lineUnitCostSyp = lineCurrency === 'USD'
+        ? lineUnitCostOriginal * fx
+        : lineStoredSyp;
 
-      // Allocate the paid line cost over paid + bonus units. All remaining
-      // batches linked to the same purchase item share this effective cost.
-      if (receivedQty > 0 && lineFx > 0) {
-        unitCostSyp = (paidQty * lineUnitCost) / receivedQty;
+      // Allocate the net paid cost across paid + bonus units.
+      if (receivedQty > 0 && Number.isFinite(lineUnitCostSyp) && lineUnitCostSyp >= 0) {
+        unitCostSyp = (paidQty * lineUnitCostSyp) / receivedQty;
         purchaseCurrency = lineCurrency;
-        unitCostOriginal = (paidQty * num(purchaseItem.purchase_price)) / receivedQty;
+        unitCostOriginal = (paidQty * lineUnitCostOriginal) / receivedQty;
         if (String(batch.batch_number || '').toUpperCase().includes('BONUS')) bonusUnitsOnHand += quantity;
       } else {
         diagnostics.invalidCostCount += 1;
       }
-    } else if (batch.purchase_currency === 'USD') {
+    } else if (String(batch.purchase_currency || '').toUpperCase() === 'USD') {
       const historicalFx = num(batch.purchase_fx_rate);
-      if (batch.original_purchase_price != null && historicalFx > 0) {
-        unitCostSyp = num(batch.original_purchase_price) * historicalFx;
-      } else if (!(unitCostSyp > 0)) {
+      // batch.purchase_price is the stored net SYP cost after invoice discounts.
+      // Convert that net cost back to USD before applying the current FX rate.
+      if (historicalFx > 0 && batch.purchase_price != null) {
+        unitCostOriginal = num(batch.purchase_price) / historicalFx;
+        unitCostSyp = unitCostOriginal * fx;
+      } else if (batch.original_purchase_price != null) {
+        unitCostOriginal = num(batch.original_purchase_price);
+        unitCostSyp = unitCostOriginal * fx;
+      } else {
         diagnostics.invalidCostCount += 1;
       }
       purchaseCurrency = 'USD';
-      unitCostOriginal = num(batch.original_purchase_price);
     }
 
     if (!Number.isFinite(unitCostSyp) || unitCostSyp < 0) {
@@ -114,6 +131,7 @@ export function calculatePharmacyValuation({
     }
 
     const cost = quantity * unitCostSyp;
+    totalStockCostSyp += cost;
     if (String(purchaseCurrency).toUpperCase() === 'USD') stockOriginalUsd += quantity * unitCostOriginal;
     else stockOriginalSyp += quantity * unitCostSyp;
     const isExpired = Boolean(batch.expiry_date && batch.expiry_date < today);
@@ -130,6 +148,7 @@ export function calculatePharmacyValuation({
     const saleUnitSyp = salePrice * (saleCurrency === 'USD' ? fx : 1);
     const hasSalePrice = salePrice > 0 && Number.isFinite(saleUnitSyp);
 
+    if (hasSalePrice) totalListedSaleValueSyp += quantity * saleUnitSyp;
     if (!isExpired && hasSalePrice) {
       saleValueSyp += quantity * saleUnitSyp;
       pricedUnits += quantity;
@@ -196,8 +215,11 @@ export function calculatePharmacyValuation({
     fxRate: fx,
     totals: {
       stockCostSyp: round2(stockCostSyp),
+      totalStockCostSyp: round2(totalStockCostSyp),
+      stockUsdConvertedSyp: round2(stockOriginalUsd * fx),
       expiredCostSyp: round2(expiredCostSyp),
       saleValueSyp: round2(saleValueSyp),
+      totalListedSaleValueSyp: round2(totalListedSaleValueSyp),
       grossExpectedProfitSyp: round2(grossExpectedProfitSyp),
       grossMarginPercent: grossMarginPercent == null ? null : round2(grossMarginPercent),
       cashSyp: round2(cashSyp),
