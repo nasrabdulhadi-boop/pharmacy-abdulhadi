@@ -337,7 +337,7 @@ function Admin({onLogout,staff}){
  // language changes in nested settings also re-render this entire navigation tree.
  useSystemLanguage();
  const ids={products:'pharmacyProducts',financial:'profitCenterPreview',daily:'dailyActivity'};
- const allowed=staff?staff.sections.filter(id=>!['corrections','operations'].includes(id)).map(id=>ids[id]||id):null;
+ const allowed=staff?staff.sections.filter(id=>!['corrections','operations','financialValuation'].includes(id)).map(id=>ids[id]||id):null;
  const [chosen,setTab]=useState('dashboard'),[mobile,setMobile]=useState(false),[focus,setFocus]=useState(null),[quickSearch,setQuickSearch]=useState('');
  const [darkMode,setDarkMode]=useState(()=>{try{return localStorage.getItem('abdulhadi-theme')==='dark'}catch{return false}});
  const [sideCollapsed,setSideCollapsed]=useState(()=>{try{return localStorage.getItem('abdulhadi-sidebar')==='collapsed'}catch{return false}});
