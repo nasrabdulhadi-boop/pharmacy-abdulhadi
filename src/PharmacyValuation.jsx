@@ -88,12 +88,11 @@ export default function PharmacyValuation({supabase}){
   // on focus/visibility and poll only while the financial center is visible.
   useEffect(()=>{
     if(!supabase)return;
-    let timer=null;
     const refreshIfVisible=()=>{if(document.visibilityState==='visible')load()};
     const interval=window.setInterval(refreshIfVisible,30000);
     window.addEventListener('focus',refreshIfVisible);
     document.addEventListener('visibilitychange',refreshIfVisible);
-    return()=>{window.clearInterval(interval);window.removeEventListener('focus',refreshIfVisible);document.removeEventListener('visibilitychange',refreshIfVisible);if(timer)window.clearTimeout(timer)};
+    return()=>{window.clearInterval(interval);window.removeEventListener('focus',refreshIfVisible);document.removeEventListener('visibilitychange',refreshIfVisible)};
   },[supabase,load]);
 
   const totals=data?.totals||{};
@@ -150,12 +149,13 @@ export default function PharmacyValuation({supabase}){
           <div className="pv-section-title"><div><h2>{uiText('ملخص الأصول والالتزامات')}</h2><p>{uiText('المخزون بالتكلفة، النقدية والذمم المدينة مقابل ديون الموردين والأرصدة الدائنة للعملاء.')}</p></div><span className="pv-tag">{uiText('تقييم محاسبي تقديري')}</span></div>
           <div className="pv-balance-grid">
             <div className="pv-balance-card assets"><h3><ArrowUpRight size={17}/> {uiText('الأصول')}</h3>
-              <div><span>{uiText('كامل المخزون بالتكلفة، بما فيه المنتهي')}</span><b>{moneySyp(totals.totalStockCostSyp)}</b></div>
+              <div><span>{uiText('المخزون الصالح للبيع — بالتكلفة')}</span><b>{moneySyp(totals.stockCostSyp)}</b></div>
+              <div><span>{uiText('المخزون المنتهي (مُدرج في رأس المال وغير محسوب كأصل قابل للتحصيل)')}</span><b>{moneySyp(totals.expiredCostSyp)}</b></div>
               <div><span>{uiText('رصيد الصندوق')}</span><b>{moneySyp(totals.cashSyp)}</b></div>
               <div><span>{uiText('ذمم العملاء المستحقة')}</span><b>{moneySyp(Math.max(0,totals.receivablesSyp))}</b></div>
               <div><span>{uiText('دفعات مقدمة للموردين')}</span><b>{moneySyp(totals.supplierAdvancesSyp)}</b></div>
               <div><span>{uiText('مبالغ مستحقة من الموردين')}</span><b>{moneySyp(totals.supplierRefundReceivablesSyp)}</b></div>
-              <strong><span>{uiText('إجمالي الأصول المعروفة')}</span><b>{moneySyp(totals.totalStockCostSyp+totals.cashSyp+Math.max(0,totals.receivablesSyp)+totals.supplierAdvancesSyp+totals.supplierRefundReceivablesSyp)}</b></strong>
+              <strong><span>{uiText('إجمالي الأصول المعروفة')}</span><b>{moneySyp(totals.stockCostSyp+totals.cashSyp+Math.max(0,totals.receivablesSyp)+totals.supplierAdvancesSyp+totals.supplierRefundReceivablesSyp)}</b></strong>
             </div>
             <div className="pv-balance-card liabilities"><h3><ArrowDownRight size={17}/> {uiText('الالتزامات')}</h3>
               <div><span>{uiText('ديون الموردين بعد خصم الدفعات المقدمة')}</span><b>{moneySyp(totals.supplierPayablesSyp)}</b></div>
