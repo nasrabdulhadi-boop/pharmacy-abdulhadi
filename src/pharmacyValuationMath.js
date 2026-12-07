@@ -73,6 +73,7 @@ export function calculatePharmacyValuation({
     let unitCostOriginal = num(batch.original_purchase_price ?? batch.purchase_price);
     let purchaseCurrency = batch.purchase_currency || 'SYP';
     const purchaseItem = batch.purchase_item_id ? itemMap.get(batch.purchase_item_id) : null;
+    if (!batch.purchase_item_id) diagnostics.missingPurchaseLinkCount += 1;
 
     if (batch.purchase_item_id && !purchaseItem) {
       diagnostics.missingPurchaseItemCount += 1;
@@ -122,8 +123,6 @@ export function calculatePharmacyValuation({
         diagnostics.invalidCostCount += 1;
       }
       purchaseCurrency = 'USD';
-    } else {
-      diagnostics.missingPurchaseLinkCount += 1;
     }
 
     if (!Number.isFinite(unitCostSyp) || unitCostSyp < 0) {
