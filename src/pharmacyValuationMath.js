@@ -12,6 +12,7 @@ export function calculatePharmacyValuation({
   fxRate = 1,
   cashBalance = 0,
   debtorTransactions = [],
+  debtorBalances = [],
   supplierBalances = [],
   today = new Date().toISOString().slice(0, 10),
 }) {
@@ -179,14 +180,23 @@ export function calculatePharmacyValuation({
 
   let receivablesSyp = 0;
   const receivablesByCurrency = {};
-  for (const tx of debtorTransactions) {
-    const balance = num(tx.debit) - num(tx.credit);
-    const currency = tx.currency || 'SYP';
-    const amountSyp = tx.amount_syp != null
-      ? Math.sign(balance) * Math.abs(num(tx.amount_syp))
-      : balance * (currency === 'USD' ? num(tx.fx_rate) || fx : 1);
-    receivablesByCurrency[currency] = (receivablesByCurrency[currency] || 0) + balance;
-    receivablesSyp += amountSyp;
+  if (debtorBalances.length) {
+    for (const row of debtorBalances) {
+      const currency = String(row.currency || 'SYP').toUpperCase();
+      const balance = num(row.balance_native);
+      receivablesByCurrency[currency] = (receivablesByCurrency[currency] || 0) + balance;
+      receivablesSyp += balance * (currency === 'USD' ? fx : 1);
+    }
+  } else {
+    // Revalue the outstanding native-currency balance at the current FX rate.
+    // Historical amount_syp belongs to the original transaction date and is not
+    // the correct value for today's balance-sheet snapshot.
+    for (const tx of debtorTransactions) {
+      const balance = num(tx.debit) - num(tx.credit);
+      const currency = String(tx.currency || 'SYP').toUpperCase();
+      receivablesByCurrency[currency] = (receivablesByCurrency[currency] || 0) + balance;
+      receivablesSyp += balance * (currency === 'USD' ? fx : 1);
+    }
   }
 
   let supplierPayablesSyp = 0;
@@ -240,6 +250,23 @@ export function calculatePharmacyValuation({
     },
     receivablesByCurrency: Object.fromEntries(Object.entries(receivablesByCurrency).map(([k,v])=>[k,round2(v)])),
     supplierByCurrency: Object.fromEntries(Object.entries(supplierByCurrency).map(([k,v])=>[k,round2(v)])),
+    supplierRows: supplierBalances.map(row => {
+      const currency = String(row.currency || 'SYP').toUpperCase();
+      const rate = currency === 'USD' ? fx : 1;
+      const net = num(row.net_balance ?? (num(row.balance) - num(row.advance_credit)));
+      return {
+        ...row,
+        currency,
+        payable_syp: round2(Math.max(0, net) * rate),
+        advance_syp: round2(Math.max(0, -net) * rate),
+        refund_due_syp: round2(Math.max(0, num(row.refund_due)) * rate),
+      };
+    }),
+    debtorBalances: debtorBalances.map(row => ({
+      ...row,
+      currency: String(row.currency || 'SYP').toUpperCase(),
+      balance_syp: round2(num(row.balance_native) * (String(row.currency || 'SYP').toUpperCase() === 'USD' ? fx : 1)),
+    })),
     rows,
     diagnostics,
   };

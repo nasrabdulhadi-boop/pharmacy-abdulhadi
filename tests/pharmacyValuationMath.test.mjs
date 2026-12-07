@@ -145,3 +145,43 @@ test('flags unlinked stock batches for manual cost-source review',()=>{
   assert.equal(result.totals.totalStockCostSyp,100);
   assert.equal(result.diagnostics.missingPurchaseLinkCount,1);
 });
+
+
+test('revalues outstanding USD customer receivables at the current exchange rate',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:200,
+    debtorBalances:[{debtor_id:'d1',debtor_name:'Customer',currency:'USD',debit_total:10,credit_total:3,balance_native:7,balance_syp:1400,transaction_count:3}],
+  });
+  assert.equal(result.totals.receivablesSyp,1400);
+  assert.equal(result.receivablesByCurrency.USD,7);
+  assert.equal(result.debtorBalances[0].balance_syp,1400);
+});
+
+test('exposes supplier debt and advance balances separately by currency',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:200,
+    supplierBalances:[
+      {id:'s1',name:'Supplier A',currency:'USD',invoice_total:20,paid_total:12,balance:8,advance_credit:2,net_balance:6,refund_due:1},
+      {id:'s2',name:'Supplier B',currency:'SYP',invoice_total:5000,paid_total:4000,balance:1000,advance_credit:0,net_balance:1000,refund_due:0}
+    ]
+  });
+  assert.equal(result.totals.supplierPayablesSyp,2200);
+  assert.equal(result.totals.supplierAdvancesSyp,0);
+  assert.equal(result.totals.supplierRefundReceivablesSyp,200);
+  assert.equal(result.supplierRows[0].payable_syp,1200);
+  assert.equal(result.supplierRows[0].refund_due_syp,200);
+});
+
+test('inventory capital increases with received purchase stock and decreases with sold quantities',()=>{
+  const common={
+    products:[{id:'p1',name:'Medicine',sale_price:700,sale_currency:'SYP'}],
+    purchaseItems:[{id:'pi1',quantity:10,bonus_quantity:0,purchase_price_syp:455,purchase_currency:'SYP'}],
+    today:'2026-12-07'
+  };
+  const before=calculatePharmacyValuation({...common,batches:[{id:'b1',product_id:'p1',quantity:2,purchase_price:455,purchase_item_id:'pi1'}]});
+  const afterPurchase=calculatePharmacyValuation({...common,batches:[{id:'b1',product_id:'p1',quantity:5,purchase_price:455,purchase_item_id:'pi1'}]});
+  const afterSale=calculatePharmacyValuation({...common,batches:[{id:'b1',product_id:'p1',quantity:1,purchase_price:455,purchase_item_id:'pi1'}]});
+  assert.equal(before.totals.totalStockCostSyp,910);
+  assert.equal(afterPurchase.totals.totalStockCostSyp,2275);
+  assert.equal(afterSale.totals.totalStockCostSyp,455);
+});
