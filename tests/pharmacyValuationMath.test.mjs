@@ -181,7 +181,7 @@ test('inventory capital increases with received purchase stock and decreases wit
   const before=calculatePharmacyValuation({...common,batches:[{id:'b1',product_id:'p1',quantity:2,purchase_price:455,purchase_item_id:'pi1'}]});
   const afterPurchase=calculatePharmacyValuation({...common,batches:[{id:'b1',product_id:'p1',quantity:5,purchase_price:455,purchase_item_id:'pi1'}]});
   const afterSale=calculatePharmacyValuation({...common,batches:[{id:'b1',product_id:'p1',quantity:1,purchase_price:455,purchase_item_id:'pi1'}]});
-  assert.equal(before.totals.totalStockCostSyp,91);
-  assert.equal(afterPurchase.totals.totalStockCostSyp,227.5);
-  assert.equal(afterSale.totals.totalStockCostSyp,45.5);
+  assert.equal(before.totals.totalStockCostSyp,910);
+  assert.equal(afterPurchase.totals.totalStockCostSyp,2275);
+  assert.equal(afterSale.totals.totalStockCostSyp,455);
 });
