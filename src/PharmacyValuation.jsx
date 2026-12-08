@@ -170,7 +170,7 @@ export default function PharmacyValuation({supabase}){
       const inventoryData=data.rows.map(row=>[row.productName,row.barcode,fmt(row.quantity),moneySyp(row.unitCostSyp),moneySyp(row.costSyp),row.saleValueSyp==null?uiText('غير مسعّر'):moneySyp(row.saleValueSyp),row.expiryDate||'—']);
       body='<div class="cards"><article><small>'+escapeHtml(uiText('رأس مال المخزون الكامل بالتكلفة'))+'</small><b>'+escapeHtml(moneySyp(totals.totalStockCostSyp))+'</b></article><article><small>'+escapeHtml(uiText('إجمالي الوحدات المتبقية'))+'</small><b>'+escapeHtml(fmt(totals.totalUnits))+'</b></article><article><small>'+escapeHtml(uiText('المنتجات ذات المخزون'))+'</small><b>'+escapeHtml(fmt(data.sourceCounts.products))+'</b></article></div>'+printTable([uiText('اسم الدواء'),'الباركود',uiText('الكمية'),uiText('تكلفة الوحدة الفعلية'),uiText('قيمة التكلفة'),uiText('قيمة البيع'),uiText('الصلاحية')],inventoryData);
     }
-    const printWindow=window.open('','_blank','noopener,noreferrer');
+    const printWindow=window.open('','_blank');
     if(!printWindow){window.alert(uiText('يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة'));return;}
     printWindow.document.open();
     printWindow.document.write('<!doctype html><html lang="ar" dir="'+getSystemDirection()+'"><head><meta charset="utf-8"><title>'+escapeHtml(brand+' — '+title)+'</title><style>'+
