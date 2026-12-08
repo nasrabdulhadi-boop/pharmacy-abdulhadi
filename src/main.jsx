@@ -555,7 +555,19 @@ const catalogUsdPrice = new Intl.NumberFormat('en-US',{maximumFractionDigits:6})
 
 function formatCatalogPurchasePrice(product){
  const batch = product.catalogPurchaseBatch;
- if(product.purchaseCostOverride?.currency)return money(product.purchaseCostOverride.cost_amount)+(product.purchaseCostOverride.currency==='USD'?' 
+ if(product.purchaseCostOverride?.currency){
+  const suffix=product.purchaseCostOverride.currency==='USD'?' $':' ل.س';
+  return money(product.purchaseCostOverride.cost_amount)+suffix;
+ }
+ if(batch?.purchase_currency==='USD'){
+  const price=batch.invoice_purchase_price??batch.original_purchase_price;
+  return price==null?'—':catalogUsdPrice.format(price)+' $';
+ }
+ if(batch?.purchase_currency==='SYP'){
+  return product.sale_currency==='USD'?'⚠️ يحتاج مراجعة تكلفة الشراء':money(batch.original_purchase_price??batch.purchase_price)+' ل.س';
+ }
+ return product.sale_currency==='USD'?'⚠️ يحتاج مراجعة تكلفة الشراء':money(product.purchase_price)+' ل.س';
+}
 
 function ProductManager({mode='pharmacy',catalogId}){
  const empty={name:'',barcode:'',active_ingredient:'',strength:'',dosage_form:'',manufacturer:'',category:'',unit:'piece',reorder_level:1,purchase_price:0,sale_price:0,sale_currency:'SYP',parts_per_unit:1,customer_visible:true};
