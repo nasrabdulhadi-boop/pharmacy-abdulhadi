@@ -213,6 +213,7 @@ export default function PharmacyValuation({supabase}){
           </div>
         </section>
         <div className="pv-summary-foot"><span>{uiText('المنتجات ذات المخزون')}</span><b>{fmt(data.sourceCounts.products)}</b><span>{uiText('إجمالي الوحدات المتبقية')}</span><b>{fmt(totals.totalUnits)}</b><span>{uiText('الدفعات ذات الكمية الموجبة')}</span><b>{fmt(data.sourceCounts.positiveBatches)}</b></div>
+        <aside className="pv-guidance"><b>{uiText('ملاحظات مالية مهمة')}</b><span>{uiText('رأس المال يعتمد على تكلفة الشراء الصافية والكمية المتبقية، وليس على سعر البيع.')}</span><span>{uiText('المنتهي يظهر ضمن قيمة المخزون، لكنه لا يدخل في تقدير المتحصلات من البيع.')}</span></aside>
       </>}
 
       {activeTab==='debts'&&<>
