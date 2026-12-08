@@ -1,9 +1,10 @@
--- Pharmacy Abdelhadi: native purchase-currency boundary
--- Additive schema + auditable recovery. No sales, purchase invoices, batches,
--- stock quantities, supplier balances, or exchange-rate settings are rewritten.
+-- Pharmacy Abdelhadi: preserve purchase prices in their original currency.
+-- Additive, auditable migration. No invoice totals, payments, stock quantities,
+-- batch accounting costs, supplier balances, or exchange-rate settings are changed.
+
 BEGIN;
 SET LOCAL lock_timeout='5s';
-SET LOCAL statement_timeout='90s';
+SET LOCAL statement_timeout='120s';
 
 ALTER TABLE public.products
   ADD COLUMN IF NOT EXISTS purchase_price_currency text DEFAULT 'SYP';
@@ -41,88 +42,107 @@ CREATE POLICY product_purchase_currency_recovery_audit_admin_read
   ON public.product_purchase_currency_recovery_audit
   FOR SELECT TO authenticated USING (public.is_admin());
 
--- Identify the latest USD batch per product and its linked original invoice line.
-CREATE TEMP TABLE ab_latest_usd_product_cost ON COMMIT DROP AS
-SELECT DISTINCT ON (b.product_id)
-  b.product_id, b.purchase_item_id, b.purchase_id,
-  pi.purchase_price AS invoice_price_original,
-  pi.purchase_price_syp AS invoice_price_syp,
-  pi.purchase_currency AS invoice_currency
-FROM public.batches b
-JOIN public.purchase_items pi ON pi.id=b.purchase_item_id
-WHERE b.purchase_currency='USD'
-  AND pi.purchase_currency='USD'
-  AND pi.purchase_price>0
-  AND pi.purchase_price_syp>0
-ORDER BY b.product_id, b.created_at DESC NULLS LAST, b.id DESC;
+-- Determine the latest purchase line per product, independent of remaining stock.
+-- The purchase line stores the original entered amount; purchase_price_syp is the
+-- separate accounting-cost snapshot used by stock valuation.
+CREATE TEMP TABLE ab_latest_product_purchase_line ON COMMIT DROP AS
+SELECT DISTINCT ON (pi.product_id)
+  pi.product_id, pi.id AS purchase_item_id, pi.purchase_currency,
+  pi.purchase_price AS original_price, pi.purchase_price_syp AS syp_snapshot,
+  pu.created_at AS purchase_created_at, pi.created_at AS item_created_at
+FROM public.purchase_items pi
+JOIN public.purchases pu ON pu.id=pi.purchase_id
+WHERE pi.product_id IS NOT NULL
+ORDER BY pi.product_id, pu.created_at DESC NULLS LAST,
+         pi.created_at DESC NULLS LAST, pi.id DESC;
 
--- Save a row-level before/after record before touching any product price.
+-- Capture the exact before/after classification first. No inferred conversion
+-- rate is used: only the saved invoice-line original and its saved SYP snapshot.
 INSERT INTO public.product_purchase_currency_recovery_audit
   (product_id,product_name,old_purchase_price,new_purchase_price,
    old_purchase_price_currency,new_purchase_price_currency,purchase_item_id,classification)
-SELECT
-  p.id,p.name,p.purchase_price,
+SELECT p.id,p.name,p.purchase_price,
   CASE
-    WHEN abs(p.purchase_price-u.invoice_price_syp)<0.00001 THEN u.invoice_price_original
+    WHEN l.purchase_currency='USD'
+     AND l.original_price>0 AND l.syp_snapshot>0
+     AND abs(p.purchase_price-l.syp_snapshot)<0.00001
+      THEN l.original_price
     ELSE p.purchase_price
   END,
   p.purchase_price_currency,
   CASE
-    WHEN abs(p.purchase_price-u.invoice_price_syp)<0.00001 THEN 'USD'
-    WHEN abs(p.purchase_price-u.invoice_price_original)<0.00001 THEN 'USD'
-    ELSE NULL
+    WHEN l.purchase_currency='USD'
+     AND l.original_price>0 AND l.syp_snapshot>0
+     AND (abs(p.purchase_price-l.syp_snapshot)<0.00001
+       OR abs(p.purchase_price-l.original_price)<0.00001)
+      THEN 'USD'
+    WHEN l.purchase_currency='USD' THEN NULL
+    ELSE 'SYP'
   END,
-  u.purchase_item_id,
+  l.purchase_item_id,
   CASE
-    WHEN abs(p.purchase_price-u.invoice_price_syp)<0.00001 THEN 'restored_from_usd_invoice_syp_snapshot'
-    WHEN abs(p.purchase_price-u.invoice_price_original)<0.00001 THEN 'already_original_usd'
-    ELSE 'ambiguous_manual_or_legacy_value_no_numeric_change'
+    WHEN l.purchase_currency='USD'
+     AND l.original_price>0 AND l.syp_snapshot>0
+     AND abs(p.purchase_price-l.syp_snapshot)<0.00001
+      THEN 'restored_from_linked_usd_invoice_original'
+    WHEN l.purchase_currency='USD'
+     AND l.original_price>0 AND l.syp_snapshot>0
+     AND abs(p.purchase_price-l.original_price)<0.00001
+      THEN 'already_original_usd_no_numeric_change'
+    WHEN l.purchase_currency='USD'
+      THEN 'ambiguous_usd_price_left_unchanged'
+    ELSE 'latest_purchase_is_syp_no_numeric_change'
   END
-FROM ab_latest_usd_product_cost u
-JOIN public.products p ON p.id=u.product_id
+FROM ab_latest_product_purchase_line l
+JOIN public.products p ON p.id=l.product_id
 ON CONFLICT(product_id) DO NOTHING;
 
--- Restore only rows whose stored product price exactly matches the SYP snapshot
--- captured on the linked USD invoice item. The original USD value is authoritative.
+-- Restore only values that exactly match the converted SYP snapshot on the
+-- latest USD invoice line. The 2 unmatched legacy values are intentionally
+-- preserved and marked currency-unknown for manual review.
 UPDATE public.products p
-SET purchase_price=u.invoice_price_original,
+SET purchase_price=l.original_price,
     purchase_price_currency='USD',
     updated_at=now()
-FROM ab_latest_usd_product_cost u
-WHERE p.id=u.product_id
-  AND abs(p.purchase_price-u.invoice_price_syp)<0.00001;
+FROM ab_latest_product_purchase_line l
+WHERE l.product_id=p.id
+  AND l.purchase_currency='USD'
+  AND l.original_price>0 AND l.syp_snapshot>0
+  AND abs(p.purchase_price-l.syp_snapshot)<0.00001;
 
--- Products already holding the original invoice USD amount only need the currency tag.
 UPDATE public.products p
 SET purchase_price_currency='USD',
     updated_at=now()
-FROM ab_latest_usd_product_cost u
-WHERE p.id=u.product_id
-  AND abs(p.purchase_price-u.invoice_price_original)<0.00001;
+FROM ab_latest_product_purchase_line l
+WHERE l.product_id=p.id
+  AND l.purchase_currency='USD'
+  AND l.original_price>0 AND l.syp_snapshot>0
+  AND abs(p.purchase_price-l.original_price)<0.00001;
 
--- Two non-matching legacy values are intentionally marked unresolved, not guessed.
 UPDATE public.products p
 SET purchase_price_currency=NULL
-FROM ab_latest_usd_product_cost u
-WHERE p.id=u.product_id
-  AND abs(p.purchase_price-u.invoice_price_syp)>=0.00001
-  AND abs(p.purchase_price-u.invoice_price_original)>=0.00001;
+FROM ab_latest_product_purchase_line l
+WHERE l.product_id=p.id
+  AND l.purchase_currency='USD'
+  AND l.original_price>0 AND l.syp_snapshot>0
+  AND abs(p.purchase_price-l.syp_snapshot)>=0.00001
+  AND abs(p.purchase_price-l.original_price)>=0.00001;
 
--- Every product without USD purchase evidence remains explicitly SYP by default.
-UPDATE public.products
+UPDATE public.products p
 SET purchase_price_currency='SYP'
-WHERE purchase_price_currency IS NULL
-  AND id NOT IN (SELECT product_id FROM ab_latest_usd_product_cost);
+FROM ab_latest_product_purchase_line l
+WHERE l.product_id=p.id AND l.purchase_currency='SYP'
+  AND p.purchase_price_currency IS DISTINCT FROM 'SYP';
 
--- Save product prices in their native currency. Older clients that omit the new
--- property preserve the existing currency; newly created products default to SYP.
+-- Preserve the existing product-save contract and add an independent purchase
+-- currency. Existing clients omitting the new property retain the saved currency.
 CREATE OR REPLACE FUNCTION public.admin_save_pharmacy_product(
   p_product_id uuid DEFAULT NULL,
   p_payload jsonb DEFAULT '{}'::jsonb
 ) RETURNS public.products
 LANGUAGE plpgsql SECURITY DEFINER
-SET search_path=public,auth
-AS $$
+SET search_path TO 'public','auth'
+AS $function$
 DECLARE
   v public.products;
   v_name text; v_barcode text; v_ai text; v_strength text; v_dosage text;
@@ -157,7 +177,7 @@ BEGIN
     v_existing_purchase_currency,'SYP'
   ));
   IF v_sale_currency NOT IN ('SYP','USD') THEN RAISE EXCEPTION 'عملة سعر المبيع غير صحيحة'; END IF;
-  IF v_purchase_currency NOT IN ('SYP','USD') THEN RAISE EXCEPTION 'حدد عملة سعر الشراء بشكل صحيح'; END IF;
+  IF v_purchase_currency NOT IN ('SYP','USD') THEN RAISE EXCEPTION 'عملة سعر الشراء غير صحيحة'; END IF;
 
   IF p_product_id IS NULL THEN
     INSERT INTO public.products(
@@ -180,8 +200,10 @@ BEGIN
   END IF;
   RETURN v;
 END;
-$$;
+$function$;
 
+-- New catalog/search RPCs append purchase_price_currency without changing the
+-- existing return signatures used by older deployed clients.
 CREATE OR REPLACE FUNCTION public.admin_product_catalog_currency_v2(
   p_query text DEFAULT NULL,p_manufacturer text DEFAULT NULL,p_dosage_form text DEFAULT NULL,
   p_category text DEFAULT NULL,p_customer_visible boolean DEFAULT NULL,
@@ -194,8 +216,9 @@ RETURNS TABLE(
   sale_price numeric,parts_per_unit numeric,customer_visible boolean,active boolean,
   total_count bigint,sale_currency text,purchase_price_currency text
 )
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,auth
-AS $$
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
   SELECT c.id,c.name,c.barcode,c.active_ingredient,c.strength,c.dosage_form,
     c.manufacturer,c.category,c.unit,c.reorder_level,c.purchase_price,c.sale_price,
     c.parts_per_unit,c.customer_visible,c.active,c.total_count,
@@ -206,7 +229,7 @@ AS $$
   ) c
   JOIN public.products p ON p.id=c.id
   WHERE public.is_admin();
-$$;
+$function$;
 REVOKE ALL ON FUNCTION public.admin_product_catalog_currency_v2(text,text,text,text,boolean,integer,integer,text,boolean) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_product_catalog_currency_v2(text,text,text,text,boolean,integer,integer,text,boolean) TO authenticated;
 
@@ -219,29 +242,94 @@ RETURNS TABLE(
   parts_per_unit numeric,reorder_level numeric,active boolean,customer_visible boolean,
   sale_currency text,purchase_price_currency text
 )
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,auth
-AS $$
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
   SELECT c.id,c.name,c.barcode,c.active_ingredient,c.strength,c.dosage_form,
     c.manufacturer,c.category,c.unit,c.purchase_price,c.sale_price,c.parts_per_unit,
     c.reorder_level,c.active,c.customer_visible,p.sale_currency,p.purchase_price_currency
   FROM public.admin_search_purchase_products(p_query,p_limit) c
   JOIN public.products p ON p.id=c.id
   WHERE public.is_admin();
-$$;
+$function$;
 REVOKE ALL ON FUNCTION public.admin_search_purchase_products_currency_v2(text,integer) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_search_purchase_products_currency_v2(text,integer) TO authenticated;
 
--- Currency-aware product-price update for the inventory batch editor.
+CREATE OR REPLACE FUNCTION public.admin_search_pos_products_currency_v2(
+  p_query text,p_limit integer DEFAULT 30
+)
+RETURNS TABLE(
+  id uuid,name text,barcode text,active_ingredient text,strength text,dosage_form text,
+  unit text,sale_price numeric,purchase_price numeric,parts_per_unit numeric,stock numeric,
+  expiry_date date,sale_currency text,current_fx_rate numeric,sale_price_syp numeric,
+  purchase_price_currency text
+)
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
+  SELECT p.id,p.name,p.barcode,p.active_ingredient,p.strength,p.dosage_form,p.unit,
+    p.sale_price,p.purchase_price,p.parts_per_unit,
+    COALESCE(SUM(CASE WHEN b.quantity>0 AND (b.expiry_date IS NULL OR b.expiry_date>=CURRENT_DATE)
+      THEN b.quantity ELSE 0 END),0),
+    MIN(CASE WHEN b.quantity>0 AND (b.expiry_date IS NULL OR b.expiry_date>=CURRENT_DATE)
+      THEN b.expiry_date END),
+    p.sale_currency,fx.usd_to_syp,
+    CASE WHEN p.sale_currency='USD' THEN p.sale_price*fx.usd_to_syp ELSE p.sale_price END,
+    p.purchase_price_currency
+  FROM public.products p CROSS JOIN public.pharmacy_currency_settings fx
+  LEFT JOIN public.batches b ON b.product_id=p.id
+  WHERE public.is_admin() AND (
+    COALESCE(p.barcode,'') ILIKE p_query||'%'
+    OR EXISTS (SELECT 1 FROM public.product_barcodes pb WHERE pb.product_id=p.id AND pb.barcode=trim(p_query))
+    OR COALESCE(p.name,'') ILIKE '%'||p_query||'%'
+    OR COALESCE(p.active_ingredient,'') ILIKE '%'||p_query||'%'
+  )
+  GROUP BY p.id,fx.usd_to_syp
+  ORDER BY CASE WHEN p.barcode=p_query THEN 0
+    WHEN lower(COALESCE(p.name,''))=lower(p_query) THEN 1
+    WHEN lower(COALESCE(p.name,'')) LIKE lower(p_query)||'%' THEN 2
+    WHEN COALESCE(p.active_ingredient,'') ILIKE '%'||p_query||'%' THEN 3 ELSE 4 END,
+    MIN(CASE WHEN b.quantity>0 AND (b.expiry_date IS NULL OR b.expiry_date>=CURRENT_DATE)
+      THEN b.expiry_date END) NULLS LAST,p.name
+  LIMIT GREATEST(1,LEAST(COALESCE(p_limit,30),100));
+$function$;
+REVOKE ALL ON FUNCTION public.admin_search_pos_products_currency_v2(text,integer) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_search_pos_products_currency_v2(text,integer) TO authenticated;
+
+CREATE OR REPLACE FUNCTION public.admin_product_batch_trace_currency_v2(p_product_id uuid)
+RETURNS TABLE(
+  id uuid,expiry_date date,quantity numeric,purchase_price numeric,
+  received_date date,supplier_name text,invoice_number text,
+  purchase_currency text,purchase_fx_rate numeric,original_purchase_price numeric
+)
+LANGUAGE sql STABLE SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
+  SELECT b.id,b.expiry_date,b.quantity,b.purchase_price,b.received_date,
+    s.name,p.invoice_number,b.purchase_currency,b.purchase_fx_rate,b.original_purchase_price
+  FROM public.batches b
+  LEFT JOIN public.suppliers s ON s.id=b.supplier_id
+  LEFT JOIN public.purchases p ON p.id=b.purchase_id
+  WHERE public.is_admin() AND b.product_id=p_product_id
+  ORDER BY b.expiry_date ASC NULLS LAST,b.received_date ASC NULLS LAST,b.id;
+$function$;
+REVOKE ALL ON FUNCTION public.admin_product_batch_trace_currency_v2(uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_product_batch_trace_currency_v2(uuid) TO authenticated;
+
+-- Native-currency update for product master prices. The old 3-argument RPC is
+-- retained as a compatibility shim but no longer accepts a converted cost.
 CREATE OR REPLACE FUNCTION public.admin_update_product_prices_currency(
   p_product_id uuid,p_purchase_price numeric,p_sale_price numeric,p_purchase_currency text
 ) RETURNS boolean
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,auth
-AS $$
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
 DECLARE v_currency text:=upper(COALESCE(p_purchase_currency,''));
 BEGIN
   IF NOT public.is_admin() THEN RAISE EXCEPTION 'Admin authorization required'; END IF;
   IF v_currency NOT IN ('USD','SYP') THEN RAISE EXCEPTION 'عملة الشراء غير صحيحة'; END IF;
-  IF p_purchase_price IS NULL OR p_purchase_price<0 OR p_sale_price IS NULL OR p_sale_price<0 THEN
+  IF p_purchase_price IS NULL OR p_purchase_price<0
+    OR p_sale_price IS NULL OR p_sale_price<0 THEN
     RAISE EXCEPTION 'السعر غير صالح';
   END IF;
   UPDATE public.products
@@ -250,58 +338,40 @@ BEGIN
   WHERE id=p_product_id;
   RETURN FOUND;
 END;
-$$;
+$function$;
 REVOKE ALL ON FUNCTION public.admin_update_product_prices_currency(uuid,numeric,numeric,text) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_update_product_prices_currency(uuid,numeric,numeric,text) TO authenticated;
 
--- Compatibility guard: the old 3-argument RPC received an SYP-converted number.
--- It may update the sale price but must no longer overwrite the native purchase price.
 CREATE OR REPLACE FUNCTION public.admin_update_product_prices(
   p_product_id uuid,p_purchase_price numeric,p_sale_price numeric
 ) RETURNS boolean
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,auth
-AS $$
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
 BEGIN
   IF NOT public.is_admin() THEN RAISE EXCEPTION 'Admin authorization required'; END IF;
-  UPDATE public.products SET sale_price=GREATEST(COALESCE(p_sale_price,0),0),updated_at=now()
-  WHERE id=p_product_id;
+  -- Intentionally ignore the legacy purchase argument: old clients passed a
+  -- converted SYP amount while retaining the USD symbol.
+  UPDATE public.products SET sale_price=GREATEST(COALESCE(p_sale_price,0),0),
+    updated_at=now() WHERE id=p_product_id;
   RETURN FOUND;
 END;
-$$;
+$function$;
 
--- Currency-aware batch trace; legacy trace remains available for older clients.
-CREATE OR REPLACE FUNCTION public.admin_product_batch_trace_currency_v2(p_product_id uuid)
-RETURNS TABLE(
-  id uuid,expiry_date date,quantity numeric,purchase_price numeric,
-  purchase_currency text,purchase_fx_rate numeric,original_purchase_price numeric,
-  received_date date,supplier_name text,invoice_number text
-)
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path=public,auth
-AS $$
-  SELECT b.id,b.expiry_date,b.quantity,b.purchase_price,b.purchase_currency,
-    b.purchase_fx_rate,b.original_purchase_price,b.received_date,s.name,p.invoice_number
-  FROM public.batches b
-  LEFT JOIN public.suppliers s ON s.id=b.supplier_id
-  LEFT JOIN public.purchases p ON p.id=b.purchase_id
-  WHERE public.is_admin() AND b.product_id=p_product_id
-  ORDER BY b.expiry_date ASC NULLS LAST,b.received_date ASC NULLS LAST,b.id;
-$$;
-REVOKE ALL ON FUNCTION public.admin_product_batch_trace_currency_v2(uuid) FROM PUBLIC,anon;
-GRANT EXECUTE ON FUNCTION public.admin_product_batch_trace_currency_v2(uuid) TO authenticated;
-
--- Keep the existing batch-edit audit and stock-movement behavior, but interpret
--- the entered price in the batch's own currency and preserve its original amount.
-CREATE OR REPLACE FUNCTION public.admin_update_batch_details(
+-- Batch edits take the entered native price, preserve the batch's historical FX,
+-- and update the product master only when this is its latest batch.
+CREATE OR REPLACE FUNCTION public.admin_update_batch_details_currency(
   p_batch_id uuid,p_quantity numeric,p_expiry_date date,
-  p_purchase_price numeric DEFAULT NULL,p_sale_price numeric DEFAULT NULL
+  p_purchase_price numeric,p_purchase_currency text,p_sale_price numeric
 ) RETURNS numeric
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,auth
-AS $$
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
 DECLARE
   b public.batches%rowtype;
   v_old numeric;v_new numeric;v_product_name text;
   v_currency text;v_fx numeric;v_purchase_syp numeric;
-  v_is_latest boolean;
+  v_is_latest boolean;v_current_fx numeric;
 BEGIN
   IF NOT public.is_admin() THEN RAISE EXCEPTION 'Admin authorization required'; END IF;
   IF p_quantity IS NULL OR p_quantity<0 THEN RAISE EXCEPTION 'الكمية يجب أن تكون صفراً أو أكبر'; END IF;
@@ -311,15 +381,23 @@ BEGIN
   SELECT * INTO b FROM public.batches WHERE id=p_batch_id FOR UPDATE;
   IF NOT FOUND THEN RAISE EXCEPTION 'الدفعة غير موجودة'; END IF;
   v_old:=COALESCE(b.quantity,0);v_new:=p_quantity;
-  v_currency:=COALESCE(b.purchase_currency,'SYP');
-  v_fx:=CASE WHEN v_currency='USD' THEN COALESCE(NULLIF(b.purchase_fx_rate,0),1) ELSE 1 END;
-  IF v_currency='USD' AND v_fx<=0 THEN RAISE EXCEPTION 'سعر الصرف التاريخي للدفعة غير صالح'; END IF;
+  v_currency:=upper(COALESCE(NULLIF(p_purchase_currency,''),b.purchase_currency,'SYP'));
+  IF v_currency NOT IN ('USD','SYP') THEN RAISE EXCEPTION 'عملة الشراء غير صحيحة'; END IF;
+  SELECT usd_to_syp INTO v_current_fx FROM public.pharmacy_currency_settings WHERE id=1;
+  v_fx:=CASE WHEN v_currency='USD'
+    THEN COALESCE(NULLIF(b.purchase_fx_rate,0),NULLIF(v_current_fx,0))
+    ELSE 1 END;
+  IF v_currency='USD' AND (v_fx IS NULL OR v_fx<=1) THEN
+    RAISE EXCEPTION 'سعر الصرف التاريخي للدفعة غير صالح';
+  END IF;
   v_purchase_syp:=CASE WHEN p_purchase_price IS NULL THEN b.purchase_price
     WHEN v_currency='USD' THEN ROUND(p_purchase_price*v_fx,6)
     ELSE p_purchase_price END;
   SELECT name INTO v_product_name FROM public.products WHERE id=b.product_id;
   UPDATE public.batches SET quantity=v_new,expiry_date=p_expiry_date,
     purchase_price=COALESCE(v_purchase_syp,purchase_price),
+    purchase_currency=v_currency,
+    purchase_fx_rate=v_fx,
     original_purchase_price=COALESCE(p_purchase_price,original_purchase_price)
   WHERE id=p_batch_id;
   IF v_new<>v_old THEN
@@ -331,14 +409,14 @@ BEGIN
     WHERE newer.product_id=b.product_id
       AND (newer.created_at,newer.id)>(b.created_at,b.id)
   ) INTO v_is_latest;
-  IF v_is_latest AND (p_purchase_price IS NOT NULL OR p_sale_price IS NOT NULL) THEN
-    UPDATE public.products SET
-      purchase_price=CASE WHEN p_purchase_price IS NOT NULL THEN p_purchase_price ELSE purchase_price END,
-      purchase_price_currency=CASE WHEN p_purchase_price IS NOT NULL THEN v_currency ELSE purchase_price_currency END,
+  IF v_is_latest AND p_purchase_price IS NOT NULL THEN
+    UPDATE public.products SET purchase_price=p_purchase_price,
+      purchase_price_currency=v_currency,
       sale_price=COALESCE(p_sale_price,sale_price),updated_at=now()
     WHERE id=b.product_id;
   ELSIF p_sale_price IS NOT NULL THEN
-    UPDATE public.products SET sale_price=p_sale_price,updated_at=now() WHERE id=b.product_id;
+    UPDATE public.products SET sale_price=p_sale_price,updated_at=now()
+    WHERE id=b.product_id;
   END IF;
   INSERT INTO public.audit_logs(user_id,action,entity_type,entity_id,details)
   VALUES(auth.uid(),'adjust_stock','batch',b.id,jsonb_build_object(
@@ -353,18 +431,22 @@ BEGIN
   ));
   RETURN v_new;
 END;
-$$;
+$function$;
+REVOKE ALL ON FUNCTION public.admin_update_batch_details_currency(uuid,numeric,date,numeric,text,numeric) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_update_batch_details_currency(uuid,numeric,date,numeric,text,numeric) TO authenticated;
 
--- After either USD or SYP invoice creation, the product master stores the invoice
--- line's original native-currency amount; batch accounting cost remains unchanged.
+-- Replace the purchase wrapper with the existing logic unchanged, then restore
+-- product-master purchase prices from the original amount saved on each invoice
+-- line. Batch purchase_price remains the accounting cost in SYP.
 CREATE OR REPLACE FUNCTION public.admin_create_purchase_with_advance_v3(
   p_currency text,p_supplier_id uuid,p_new_supplier jsonb,p_invoice_number text,
   p_invoice_date date,p_notes text,p_items jsonb,p_payment_amount numeric,
   p_payment_method text,p_payment_notes text,p_discount_type text,
   p_discount_value numeric,p_request_id uuid,p_expected_advance numeric
 ) RETURNS jsonb
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=public,auth
-AS $$
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
 DECLARE
   v_base jsonb;v_payment jsonb;v_id uuid;v_supplier uuid;v_used numeric;
   v_rate numeric;v_result jsonb;v_payload jsonb;v_hash text;
@@ -421,15 +503,15 @@ BEGIN
     );
   END IF;
   v_id:=(v_base->>'id')::uuid;
-  -- Restore the native invoice-line amount on the product master after the legacy
-  -- core's SYP accounting-cost update. Historical batch costs remain untouched.
-  UPDATE public.products p
+
+  UPDATE public.products pr
   SET purchase_price=pi.purchase_price,
-      purchase_price_currency=p_currency,
+      purchase_price_currency=pi.purchase_currency,
       updated_at=now()
   FROM public.purchase_items pi
-  WHERE pi.purchase_id=v_id AND pi.product_id=p.id
+  WHERE pi.purchase_id=v_id AND pi.product_id=pr.id
     AND pi.purchase_currency=p_currency;
+
   SELECT supplier_id,fx_rate INTO v_supplier,v_rate FROM public.purchases WHERE id=v_id;
   IF NOT FOUND THEN RAISE EXCEPTION 'تعذر تأكيد إنشاء الفاتورة'; END IF;
   v_used:=public.apply_supplier_advances_to_purchase_v1(v_id);
@@ -455,13 +537,15 @@ BEGIN
       'actual_payment',p_payment_amount,'request_id',p_request_id));
   RETURN v_result;
 END;
-$$;
+$function$;
 
 REVOKE ALL ON FUNCTION public.admin_create_purchase_with_advance_v3(text,uuid,jsonb,text,date,text,jsonb,numeric,text,text,text,numeric,uuid,numeric) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_create_purchase_with_advance_v3(text,uuid,jsonb,text,date,text,jsonb,numeric,text,text,text,numeric,uuid,numeric) TO authenticated;
 
 COMMIT;
 
--- Read-only verification after migration:
+-- Verification queries:
 -- SELECT purchase_price_currency,count(*) FROM public.products GROUP BY 1;
 -- SELECT classification,count(*) FROM public.product_purchase_currency_recovery_audit GROUP BY 1;
+-- SELECT count(*) FROM public.product_purchase_currency_recovery_audit
+-- WHERE classification='ambiguous_usd_price_left_unchanged';
