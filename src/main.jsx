@@ -1863,11 +1863,6 @@ function CustomerOrLogin({onSignIn}){
 }
 createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
 
-
-:uiText("ليرة سورية جديدة")}{')'}<input type="number" min="0" step="0.01" value={form.sale_price??''} onChange={e=>set('sale_price',e.target.value)} required/></label>
-  <label>{uiText("تاريخ الاستلام")}<input type="date" value={form.received_date||localDateKey(new Date())} onChange={e=>set('received_date',e.target.value)} required/></label>
- </div><div className="posBottomActions"><button className="secondaryAction" onClick={close} disabled={busy}>{uiText("إلغاء")}</button><button className="primary" onClick={save} disabled={busy||(form.purchase_currency==='USD'&&!(fxRate>0))}>{busy?uiText("جارٍ الحفظ…"):uiText("حفظ الدفعة")}</button></div></div></div>
-}
 function InventoryCard({product,batches,setBatches,close,refresh,busy}){
  const [editing,setEditing]=useState(null),[saving,setSaving]=useState(false);
  const beginEdit=b=>setEditing({id:b.id,quantity:String(b.quantity??0),expiry_date:b.expiry_date||'',purchase_price:String(b.original_purchase_price??b.purchase_price??0),purchase_currency:b.purchase_currency||'SYP',sale_price:String(product?.sale_price??0)});
