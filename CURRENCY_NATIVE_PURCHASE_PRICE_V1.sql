@@ -74,7 +74,12 @@ SELECT p.id,p.name,p.purchase_price,
     WHEN l.purchase_currency='USD'
      AND l.original_price>0 AND l.syp_snapshot>0
      AND (abs(p.purchase_price-l.syp_snapshot)<0.00001
-       OR abs(p.purchase_price-l.original_price)<0.00001)
+       OR abs(p.purchase_price-l.original_price)<0.00001
+       OR EXISTS (
+         SELECT 1 FROM public.purchase_items h
+         WHERE h.product_id=p.id AND h.purchase_currency='USD'
+           AND abs(h.purchase_price-p.purchase_price)<0.00001
+       ))
       THEN 'USD'
     WHEN l.purchase_currency='USD' THEN NULL
     ELSE 'SYP'
@@ -89,6 +94,13 @@ SELECT p.id,p.name,p.purchase_price,
      AND l.original_price>0 AND l.syp_snapshot>0
      AND abs(p.purchase_price-l.original_price)<0.00001
       THEN 'already_original_usd_no_numeric_change'
+    WHEN l.purchase_currency='USD'
+     AND EXISTS (
+       SELECT 1 FROM public.purchase_items h
+       WHERE h.product_id=p.id AND h.purchase_currency='USD'
+         AND abs(h.purchase_price-p.purchase_price)<0.00001
+     )
+      THEN 'historical_usd_amount_confirmed_no_numeric_change'
     WHEN l.purchase_currency='USD'
       THEN 'ambiguous_usd_price_left_unchanged'
     ELSE 'latest_purchase_is_syp_no_numeric_change'
@@ -120,13 +132,32 @@ WHERE l.product_id=p.id
   AND abs(p.purchase_price-l.original_price)<0.00001;
 
 UPDATE public.products p
+SET purchase_price_currency='USD'
+FROM ab_latest_product_purchase_line l
+WHERE l.product_id=p.id
+  AND l.purchase_currency='USD'
+  AND l.original_price>0 AND l.syp_snapshot>0
+  AND abs(p.purchase_price-l.syp_snapshot)>=0.00001
+  AND abs(p.purchase_price-l.original_price)>=0.00001
+  AND EXISTS (
+    SELECT 1 FROM public.purchase_items h
+    WHERE h.product_id=p.id AND h.purchase_currency='USD'
+      AND abs(h.purchase_price-p.purchase_price)<0.00001
+  );
+
+UPDATE public.products p
 SET purchase_price_currency=NULL
 FROM ab_latest_product_purchase_line l
 WHERE l.product_id=p.id
   AND l.purchase_currency='USD'
   AND l.original_price>0 AND l.syp_snapshot>0
   AND abs(p.purchase_price-l.syp_snapshot)>=0.00001
-  AND abs(p.purchase_price-l.original_price)>=0.00001;
+  AND abs(p.purchase_price-l.original_price)>=0.00001
+  AND NOT EXISTS (
+    SELECT 1 FROM public.purchase_items h
+    WHERE h.product_id=p.id AND h.purchase_currency='USD'
+      AND abs(h.purchase_price-p.purchase_price)<0.00001
+  );
 
 UPDATE public.products p
 SET purchase_price_currency='SYP'
@@ -357,6 +388,108 @@ BEGIN
   RETURN FOUND;
 END;
 $function$;
+
+-- Create or edit an inventory batch and update its product master in one transaction.
+-- The entered purchase price is always native; only the batch accounting-cost
+-- snapshot is converted, using the historical FX for an existing USD batch.
+CREATE OR REPLACE FUNCTION public.admin_save_inventory_batch_currency(
+  p_batch_id uuid,
+  p_product_id uuid,
+  p_expiry_date date,
+  p_quantity numeric,
+  p_purchase_price numeric,
+  p_purchase_currency text,
+  p_purchase_fx_rate numeric,
+  p_sale_price numeric,
+  p_received_date date
+) RETURNS uuid
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path TO 'public','auth'
+AS $function$
+DECLARE
+  v_batch public.batches%rowtype;
+  v_product public.products%rowtype;
+  v_currency text:=upper(COALESCE(p_purchase_currency,''));
+  v_fx numeric;
+  v_cost_syp numeric;
+  v_old_qty numeric:=0;
+  v_id uuid;
+BEGIN
+  IF auth.uid() IS NULL OR NOT public.is_admin() THEN
+    RAISE EXCEPTION 'Admin authorization required';
+  END IF;
+  IF v_currency NOT IN ('USD','SYP') THEN RAISE EXCEPTION 'عملة الشراء غير صحيحة'; END IF;
+  IF p_quantity IS NULL OR p_quantity<=0 OR p_expiry_date IS NULL
+     OR p_purchase_price IS NULL OR p_purchase_price<0
+     OR p_sale_price IS NULL OR p_sale_price<0 THEN
+    RAISE EXCEPTION 'بيانات الدفعة أو الأسعار غير صالحة';
+  END IF;
+  SELECT * INTO v_product FROM public.products WHERE id=p_product_id FOR UPDATE;
+  IF NOT FOUND THEN RAISE EXCEPTION 'المنتج غير موجود'; END IF;
+
+  IF p_batch_id IS NOT NULL THEN
+    SELECT * INTO v_batch FROM public.batches WHERE id=p_batch_id FOR UPDATE;
+    IF NOT FOUND OR v_batch.product_id<>p_product_id THEN
+      RAISE EXCEPTION 'الدفعة غير موجودة أو لا تتبع هذا المنتج';
+    END IF;
+    v_old_qty:=COALESCE(v_batch.quantity,0);
+  END IF;
+
+  IF v_currency='USD' THEN
+    v_fx:=CASE
+      WHEN p_batch_id IS NOT NULL AND v_batch.purchase_currency='USD'
+        THEN COALESCE(NULLIF(v_batch.purchase_fx_rate,0),p_purchase_fx_rate)
+      ELSE p_purchase_fx_rate
+    END;
+    IF v_fx IS NULL OR v_fx<=1 THEN RAISE EXCEPTION 'سعر صرف الدولار غير صالح'; END IF;
+    v_cost_syp:=ROUND(p_purchase_price*v_fx,6);
+  ELSE
+    v_fx:=1;
+    v_cost_syp:=p_purchase_price;
+  END IF;
+
+  IF p_batch_id IS NULL THEN
+    INSERT INTO public.batches(
+      product_id,expiry_date,quantity,purchase_price,purchase_currency,
+      purchase_fx_rate,original_purchase_price,received_date
+    ) VALUES (
+      p_product_id,p_expiry_date,p_quantity,v_cost_syp,v_currency,
+      v_fx,p_purchase_price,COALESCE(p_received_date,CURRENT_DATE)
+    ) RETURNING id INTO v_id;
+  ELSE
+    UPDATE public.batches SET
+      expiry_date=p_expiry_date,quantity=p_quantity,purchase_price=v_cost_syp,
+      purchase_currency=v_currency,purchase_fx_rate=v_fx,
+      original_purchase_price=p_purchase_price,
+      received_date=COALESCE(p_received_date,received_date)
+    WHERE id=p_batch_id
+    RETURNING id INTO v_id;
+    IF p_quantity<>v_old_qty THEN
+      INSERT INTO public.stock_movements(product_id,batch_id,movement_type,quantity,note,created_by)
+      VALUES(p_product_id,p_batch_id,'adjustment',p_quantity-v_old_qty,
+        'تعديل كمية الدفعة',auth.uid());
+    END IF;
+  END IF;
+
+  UPDATE public.products SET
+    purchase_price=p_purchase_price,purchase_price_currency=v_currency,
+    sale_price=p_sale_price,updated_at=now()
+  WHERE id=p_product_id;
+
+  INSERT INTO public.audit_logs(user_id,action,entity_type,entity_id,details)
+  VALUES(auth.uid(),CASE WHEN p_batch_id IS NULL THEN 'create_inventory_batch' ELSE 'adjust_stock' END,
+    'batch',v_id,jsonb_build_object(
+      'product_id',p_product_id,'purchase_price_original',p_purchase_price,
+      'purchase_currency',v_currency,'purchase_fx_rate',v_fx,
+      'purchase_price_syp',v_cost_syp,'old_quantity',v_old_qty,
+      'new_quantity',p_quantity,'expiry_date',p_expiry_date,
+      'sale_price',p_sale_price,'note','حفظ دفعة بعملة الشراء الأصلية'
+    ));
+  RETURN v_id;
+END;
+$function$;
+REVOKE ALL ON FUNCTION public.admin_save_inventory_batch_currency(uuid,uuid,date,numeric,numeric,text,numeric,numeric,date) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_save_inventory_batch_currency(uuid,uuid,date,numeric,numeric,text,numeric,numeric,date) TO authenticated;
 
 -- Batch edits take the entered native price, preserve the batch's historical FX,
 -- and update the product master only when this is its latest batch.
