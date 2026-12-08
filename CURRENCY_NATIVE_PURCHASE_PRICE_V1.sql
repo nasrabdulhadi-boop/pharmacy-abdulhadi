@@ -59,6 +59,17 @@ WHERE pi.product_id IS NOT NULL
 ORDER BY pi.product_id,pu.created_at DESC NULLS LAST,
          pi.created_at DESC NULLS LAST,pi.id DESC;
 
+-- A small set of legacy products has no linked purchase line but does have a
+-- latest SYP batch whose accounting cost exactly equals the product master
+-- price. This is sufficient currency evidence without changing the amount.
+CREATE TEMP TABLE ab_latest_product_batch ON COMMIT DROP AS
+SELECT DISTINCT ON (b.product_id)
+  b.product_id,b.id AS batch_id,b.purchase_currency,
+  b.purchase_price AS batch_cost_syp,b.purchase_fx_rate,
+  b.original_purchase_price,b.purchase_item_id
+FROM public.batches b
+ORDER BY b.product_id,b.created_at DESC NULLS LAST,b.id DESC;
+
 -- Audit every product, including products without invoice evidence. Unknown
 -- historical currencies stay NULL rather than being guessed from price size.
 INSERT INTO public.product_purchase_currency_recovery_audit
@@ -143,7 +154,32 @@ SET purchase_price_currency='SYP',updated_at=now()
 FROM ab_latest_product_purchase_line l
 WHERE l.product_id=p.id AND l.purchase_currency='SYP';
 
--- Existing products without invoice proof intentionally remain unknown. New
+-- Recover currency metadata from a latest standalone SYP batch only when its
+-- saved SYP accounting cost exactly matches the current product master price.
+-- The numeric price, stock quantity, and all invoice/account balances stay put.
+UPDATE public.products p
+SET purchase_price_currency='SYP',updated_at=now()
+FROM ab_latest_product_batch b
+WHERE b.product_id=p.id
+  AND b.purchase_currency='SYP'
+  AND abs(p.purchase_price-b.batch_cost_syp)<0.00001
+  AND NOT EXISTS (
+    SELECT 1 FROM ab_latest_product_purchase_line l WHERE l.product_id=p.id
+  );
+
+UPDATE public.product_purchase_currency_recovery_audit a
+SET new_purchase_price_currency='SYP',
+    classification='latest_syp_batch_exact_match'
+FROM ab_latest_product_batch b
+JOIN public.products p ON p.id=b.product_id
+WHERE a.product_id=p.id
+  AND b.purchase_currency='SYP'
+  AND abs(p.purchase_price-b.batch_cost_syp)<0.00001
+  AND NOT EXISTS (
+    SELECT 1 FROM ab_latest_product_purchase_line l WHERE l.product_id=p.id
+  );
+
+-- Existing products without invoice or matching batch proof intentionally remain unknown. New
 -- products default to SYP unless their creator explicitly selects USD.
 ALTER TABLE public.products
   ALTER COLUMN purchase_price_currency SET DEFAULT 'SYP';
