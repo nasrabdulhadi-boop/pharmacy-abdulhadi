@@ -371,3 +371,15 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{"المخزون المنتهي (�
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{"المخزون المنتهي (مُدرج في رأس المال وغير محسوب كأصل قابل للتحصيل)":"Stoc expirat (inclus în capitalul stocului, exclus din activele recuperabile)"});
 
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{"المخزون المنتهي (مُدرج في رأس المال وغير محسوب كأصل قابل للتحصيل)":"Просроченные запасы (включены в капитал запасов, исключены из возмещаемых активов)"});
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{"طباعة التقرير الحالي":"Print current report","تاريخ الطباعة":"Print date","يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة":"Please allow pop-ups to print the report"});
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{"طباعة التقرير الحالي":"Imprimer le rapport actuel","تاريخ الطباعة":"Date d’impression","يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة":"Veuillez autoriser les fenêtres contextuelles pour imprimer le rapport"});
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{"طباعة التقرير الحالي":"Aktuellen Bericht drucken","تاريخ الطباعة":"Druckdatum","يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة":"Bitte erlauben Sie Pop-ups, um den Bericht zu drucken"});
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{"طباعة التقرير الحالي":"Geçerli raporu yazdır","تاريخ الطباعة":"Yazdırma tarihi","يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة":"Raporu yazdırmak için açılır pencerelere izin verin"});
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{"طباعة التقرير الحالي":"Tipărește raportul curent","تاريخ الطباعة":"Data tipăririi","يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة":"Permiteți ferestrele pop-up pentru a tipări raportul"});
+
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{"طباعة التقرير الحالي":"Печать текущего отчёта","تاريخ الطباعة":"Дата печати","يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة":"Разрешите всплывающие окна для печати отчёта"});
