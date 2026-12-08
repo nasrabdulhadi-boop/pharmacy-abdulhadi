@@ -181,12 +181,20 @@ DECLARE
   v_reorder numeric; v_purchase numeric; v_sale numeric; v_parts numeric;
   v_visible boolean; v_sale_currency text; v_purchase_currency text;
   v_existing_purchase_currency text;
+  v_existing_purchase_price numeric;
 BEGIN
   IF NOT public.is_admin() THEN RAISE EXCEPTION 'غير مصرح'; END IF;
   IF p_product_id IS NOT NULL THEN
-    SELECT purchase_price_currency INTO v_existing_purchase_currency
+    SELECT purchase_price_currency,purchase_price
+      INTO v_existing_purchase_currency,v_existing_purchase_price
     FROM public.products WHERE id=p_product_id FOR UPDATE;
     IF NOT FOUND THEN RAISE EXCEPTION 'المنتج غير موجود'; END IF;
+    IF v_existing_purchase_currency='USD'
+       AND NOT (p_payload ? 'purchase_price_currency')
+       AND p_payload ? 'purchase_price'
+       AND NULLIF(p_payload->>'purchase_price','')::numeric IS DISTINCT FROM v_existing_purchase_price THEN
+      RAISE EXCEPTION 'تحديث آمن مطلوب: أعد تحميل النظام قبل تعديل سعر شراء منتج بالدولار';
+    END IF;
   END IF;
   v_name:=NULLIF(trim(COALESCE(p_payload->>'name','')),'');
   IF v_name IS NULL THEN RAISE EXCEPTION 'اسم المنتج مطلوب'; END IF;
@@ -579,6 +587,25 @@ $function$;
 REVOKE ALL ON FUNCTION public.admin_update_batch_details_currency(uuid,numeric,date,numeric,text,numeric) FROM PUBLIC,anon;
 GRANT EXECUTE ON FUNCTION public.admin_update_batch_details_currency(uuid,numeric,date,numeric,text,numeric) TO authenticated;
 
+-- Compatibility wrapper for older clients: never accept a converted purchase
+-- amount from the old UI. Quantity/expiry and sale price remain editable.
+CREATE OR REPLACE FUNCTION public.admin_update_batch_details(
+  p_batch_id uuid,p_quantity numeric,p_expiry_date date,
+  p_purchase_price numeric DEFAULT NULL,p_sale_price numeric DEFAULT NULL
+) RETURNS numeric
+LANGUAGE plpgsql SECURITY DEFINER
+SET search_path TO ''
+AS $function$
+BEGIN
+  IF NOT public.is_admin() THEN RAISE EXCEPTION 'Admin authorization required'; END IF;
+  RETURN public.admin_update_batch_details_currency(
+    p_batch_id,p_quantity,p_expiry_date,NULL,NULL,p_sale_price
+  );
+END;
+$function$;
+REVOKE ALL ON FUNCTION public.admin_update_batch_details(uuid,numeric,date,numeric,numeric) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_update_batch_details(uuid,numeric,date,numeric,numeric) TO authenticated;
+
 -- Replace the purchase wrapper with the existing logic unchanged, then restore
 -- product-master purchase prices from the original amount saved on each invoice
 -- line. Batch purchase_price remains the accounting cost in SYP.
@@ -586,7 +613,7 @@ CREATE OR REPLACE FUNCTION public.admin_create_purchase_with_advance_v3(
   p_currency text,p_supplier_id uuid,p_new_supplier jsonb,p_invoice_number text,
   p_invoice_date date,p_notes text,p_items jsonb,p_payment_amount numeric,
   p_payment_method text,p_payment_notes text,p_discount_type text,
-  p_discount_value numeric,p_request_id uuid,p_expected_advance numeric
+  p_discount_value numeric,p_request_id uuid,p_expected_advance numeric DEFAULT NULL
 ) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER
 SET search_path TO ''
