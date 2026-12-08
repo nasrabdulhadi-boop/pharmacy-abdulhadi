@@ -99,3 +99,64 @@
 .pharmacyValuation[dir="ltr"] .pv-balance-card{text-align:left}
 @media(max-width:1050px){.pv-kpis,.pv-debt-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.pv-stat-strip{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.pharmacyValuation{gap:14px}.pv-section{padding:14px;border-radius:16px}.pv-kpis,.pv-debt-kpis{grid-template-columns:1fr 1fr;gap:9px}.pv-kpi,.pv-debt-kpis article{padding:13px}.pv-tabs{width:100%;display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.pv-tab{padding:10px 6px;font-size:11px;gap:5px;flex-direction:column}.pv-head{align-items:stretch}.pv-actions{width:100%}.pv-actions button{flex:1;justify-content:center}.pv-stat-strip{grid-template-columns:1fr 1fr}.pv-meta{font-size:11px}.pv-summary-foot{gap:7px}.pv-summary-foot b{margin-inline-end:5px}}
+
+/* Premium financial center polish: consistent color system, motion and dark theme */
+.pharmacyValuation{--pv-green:#18734b;--pv-blue:#4268b8;--pv-violet:#7956b8;--pv-amber:#b77a25;--pv-teal:#188b86}
+.pv-head{border-bottom:1px solid var(--border,#dce8df);padding-bottom:17px}
+.pv-actions{align-items:center}
+.pv-actions button{min-height:40px;border-radius:11px;font-weight:750;transition:transform .2s ease,box-shadow .2s ease,filter .2s ease}
+.pv-actions button:hover:not(:disabled){transform:translateY(-2px);filter:saturate(1.12);box-shadow:0 8px 20px #17352a20}
+.pv-print-btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:10px 15px;border:1px solid #d5b875;background:linear-gradient(135deg,#fffaf0,#f6ebcf);color:#78551d;cursor:pointer}
+.pv-tabs{gap:9px;padding:8px;background:var(--surface,#fff);box-shadow:0 8px 24px #17352a0a}
+.pv-tab{position:relative;isolation:isolate;min-height:46px;border:1px solid transparent;overflow:hidden}
+.pv-tab::before{content:"";position:absolute;inset:0;opacity:.10;z-index:-1;transition:opacity .2s ease}
+.pv-tab-overview{color:#19744c;background:#eff8f2;border-color:#d6ebdc}
+.pv-tab-overview::before{background:linear-gradient(120deg,#1b9a60,#8fd5a8)}
+.pv-tab-debts{color:#536db5;background:#f1f3fc;border-color:#dfe4f8}
+.pv-tab-debts::before{background:linear-gradient(120deg,#6178cf,#a9b5ed)}
+.pv-tab-inventory{color:#a46b20;background:#fff7e9;border-color:#f1e2c6}
+.pv-tab-inventory::before{background:linear-gradient(120deg,#e1a13d,#f4d18e)}
+.pv-tab:hover::before{opacity:.22}
+.pv-tab.active{color:#fff;border-color:transparent;transform:translateY(-1px)}
+.pv-tab-overview.active{background:linear-gradient(120deg,#14613e,#239765);box-shadow:0 7px 18px #18734b30}
+.pv-tab-debts.active{background:linear-gradient(120deg,#4059a4,#687fce);box-shadow:0 7px 18px #536db530}
+.pv-tab-inventory.active{background:linear-gradient(120deg,#98601c,#ce923c);box-shadow:0 7px 18px #b77a2530}
+.pv-kpi,.pv-debt-kpis article,.pv-balance-card,.pv-debt-panel{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.pv-kpi:hover,.pv-debt-kpis article:hover,.pv-balance-card:hover,.pv-debt-panel:hover{transform:translateY(-3px);box-shadow:0 13px 30px #17352a14}
+.pv-kpi:nth-child(1) .pv-kpi-icon{background:#e8f5ed;color:#19744c}
+.pv-kpi:nth-child(2) .pv-kpi-icon{background:#edf1fc;color:#526bb3}
+.pv-kpi:nth-child(3) .pv-kpi-icon{background:#fff5e6;color:#ad7629}
+.pv-kpi:nth-child(4) .pv-kpi-icon{background:#f2ecfa;color:#8059b5}
+.pv-debt-kpis article:nth-child(1){border-top:3px solid #647cc8}
+.pv-debt-kpis article:nth-child(2){border-top:3px solid #21966e}
+.pv-debt-kpis article:nth-child(3){border-top:3px solid #d49a3c}
+.pv-debt-kpis article:nth-child(4){border-top:3px solid #a56ab2}
+.pv-stat-strip>div{border:1px solid var(--border,#dce8df);transition:transform .2s ease,box-shadow .2s ease}
+.pv-stat-strip>div:hover{transform:translateY(-2px);box-shadow:0 8px 18px #17352a10}
+.pv-filters button,.pv-pagination button{transition:all .18s ease}
+.pv-filters button:hover:not(.active){background:var(--surface-secondary,#f3f7f4);transform:translateY(-1px)}
+.pv-section,.pv-kpis,.pv-debt-kpis,.pv-debt-grid,.pv-stat-strip,.pv-summary-foot{animation:pv-rise .38s cubic-bezier(.2,.7,.2,1) both}
+.pv-kpis>*{animation:pv-rise .42s both}
+.pv-kpis>*:nth-child(2){animation-delay:35ms}.pv-kpis>*:nth-child(3){animation-delay:70ms}.pv-kpis>*:nth-child(4){animation-delay:105ms}
+@keyframes pv-rise{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+.pv-table tbody tr{transition:background .16s ease}
+.pv-table tbody tr:hover{background:var(--surface-secondary,#f2f8f4)}
+.pv-debt-note{border-inline-start:4px solid #6c8bc7}
+.adminDark .pv-print-btn{background:linear-gradient(135deg,#3b321f,#514329);border-color:#806b3e;color:#f5dfad}
+.adminDark .pv-tabs{background:#14231c;border-color:#30493a}
+.adminDark .pv-tab-overview{background:#1d3829;border-color:#345d43;color:#a8e1bb}
+.adminDark .pv-tab-debts{background:#202b48;border-color:#3a4b77;color:#bdcafa}
+.adminDark .pv-tab-inventory{background:#40321e;border-color:#6b5129;color:#f0d09a}
+.adminDark .pv-tab.active{color:#fff}
+.adminDark .pv-tab-overview.active{background:linear-gradient(120deg,#15583a,#238455)}
+.adminDark .pv-tab-debts.active{background:linear-gradient(120deg,#344a8d,#536bb9)}
+.adminDark .pv-tab-inventory.active{background:linear-gradient(120deg,#805019,#a97429)}
+.adminDark .pv-kpi:nth-child(1) .pv-kpi-icon{background:#1d3b2a;color:#a9e3bc}
+.adminDark .pv-kpi:nth-child(2) .pv-kpi-icon{background:#252f4b;color:#b9c9fa}
+.adminDark .pv-kpi:nth-child(3) .pv-kpi-icon{background:#44351f;color:#f0cf93}
+.adminDark .pv-kpi:nth-child(4) .pv-kpi-icon{background:#3a2a4d;color:#d9baf4}
+.adminDark .pv-debt-note{background:#1b2c25;color:#c5d5ca;border-inline-start-color:#809cda}
+.adminDark .pv-table tbody tr:hover{background:#20362a}
+@media(max-width:620px){.pv-actions button{min-width:0;padding:9px 10px;font-size:11px}.pv-tab{min-height:58px}.pv-kpi:hover,.pv-debt-kpis article:hover,.pv-balance-card:hover,.pv-debt-panel:hover{transform:none}}
+@media(prefers-reduced-motion:reduce){.pharmacyValuation *,.pharmacyValuation *::before,.pharmacyValuation *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+@media print{.pharmacyValuation .pv-actions,.pharmacyValuation .pv-tabs,.pharmacyValuation .pv-table-tools,.pharmacyValuation .pv-pagination{display:none!important}}
