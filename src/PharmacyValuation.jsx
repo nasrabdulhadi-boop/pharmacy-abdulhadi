@@ -1,5 +1,5 @@
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
-import {AlertTriangle,Download,RefreshCw,Search,Wallet,Package,TrendingUp,Receipt,ArrowDownRight,ArrowUpRight,Users,Building2,Calculator} from 'lucide-react';
+import {AlertTriangle,Download,RefreshCw,Search,Wallet,Package,TrendingUp,Receipt,ArrowDownRight,ArrowUpRight,Users,Building2,Calculator,Printer} from 'lucide-react';
 import {calculatePharmacyValuation} from './pharmacyValuationMath.js';
 import {uiText,getSystemDirection} from './systemLocale.js';
 import './PHARMACY_VALUATION.css';
@@ -24,6 +24,12 @@ const todayKey=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 const moneySyp=value=>fmt(value)+' '+uiText('ل.س');
 const moneyNative=(value,currency)=>String(currency||'SYP').toUpperCase()==='USD'?'$'+fmt(value):moneySyp(value);
 const asRows=value=>Array.isArray(value)?value:Array.isArray(value?.rows)?value.rows:[];
+const escapeHtml=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+function printTable(headers,rows){
+  return '<table><thead><tr>'+headers.map(value=>'<th>'+escapeHtml(value)+'</th>').join('')+'</tr></thead><tbody>'+
+    rows.map(row=>'<tr>'+row.map(value=>'<td>'+escapeHtml(value)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+}
+
 
 export default function PharmacyValuation({supabase}){
   const [data,setData]=useState(null),[busy,setBusy]=useState(true),[error,setError]=useState('');
@@ -131,17 +137,58 @@ export default function PharmacyValuation({supabase}){
   const supplierCredits=supplierRows.filter(row=>Number(row.net_balance)<0);
   const customerReceivables=debtorRows.filter(row=>Number(row.balance_native)>0);
   const customerCredits=debtorRows.filter(row=>Number(row.balance_native)<0);
+  const printCurrentTab=()=>{
+    if(!data)return;
+    const title=activeTab==='overview'?uiText('الملخص المالي'):activeTab==='debts'?uiText('الديون والذمم'):uiText('المخزون ورأس المال');
+    const brand=uiText('صيدلية عبدالهادي');
+    const logo=window.location.origin+'/logo.png';
+    const meta='<div class="meta">'+[
+      uiText('تاريخ الطباعة')+': '+new Date().toLocaleString('en-GB'),
+      uiText('سعر صرف الدولار المستخدم')+': 1 USD = '+fmt(data.fxRate)+' '+uiText('ل.س'),
+      uiText('آخر تحديث')+': '+(updatedAt?.toLocaleString('en-GB')||'—')
+    ].map(escapeHtml).join('　•　')+'</div>';
+    let body='';
+    if(activeTab==='overview'){
+      const assetRows=[
+        [uiText('المخزون الصالح للبيع — بالتكلفة'),moneySyp(totals.stockCostSyp)],
+        [uiText('المخزون المنتهي (مُدرج في رأس المال وغير محسوب كأصل قابل للتحصيل)'),moneySyp(totals.expiredCostSyp)],
+        [uiText('رصيد الصندوق'),moneySyp(totals.cashSyp)],
+        [uiText('ذمم العملاء المستحقة'),moneySyp(Math.max(0,totals.receivablesSyp))],
+        [uiText('دفعات مقدمة للموردين'),moneySyp(totals.supplierAdvancesSyp)],
+        [uiText('مبالغ مستحقة من الموردين'),moneySyp(totals.supplierRefundReceivablesSyp)]
+      ];
+      const liabilityRows=[
+        [uiText('ديون الموردين بعد خصم الدفعات المقدمة'),moneySyp(totals.supplierPayablesSyp)],
+        [uiText('أرصدة دائنة للعملاء'),moneySyp(totals.customerCreditsSyp)]
+      ];
+      body='<div class="cards">'+kpis.map(item=>'<article><small>'+escapeHtml(item.label)+'</small><b>'+escapeHtml(item.value)+'</b></article>').join('')+'</div><h2>'+escapeHtml(uiText('الأصول'))+'</h2>'+printTable([uiText('البند'),uiText('القيمة')],assetRows)+'<h2>'+escapeHtml(uiText('الالتزامات'))+'</h2>'+printTable([uiText('البند'),uiText('القيمة')],liabilityRows)+'<div class="net"><span>'+escapeHtml(uiText('صافي المركز المالي التقديري'))+'</span><b>'+escapeHtml(moneySyp(totals.netFinancialValueSyp))+'</b></div>';
+    }else if(activeTab==='debts'){
+      const supplierData=supplierRows.map(row=>[row.name||'—',row.currency,moneyNative(row.invoice_total,row.currency),moneyNative(row.paid_total,row.currency),moneyNative(row.balance,row.currency),moneyNative(row.advance_credit,row.currency),moneySyp(Number(row.net_balance||0)*(row.currency==='USD'?data.fxRate:1))]);
+      const customerData=debtorRows.map(row=>[row.debtor_name||'—',row.currency,moneyNative(row.debit_total,row.currency),moneyNative(row.credit_total,row.currency),moneyNative(row.balance_native,row.currency),moneySyp(row.balance_syp)]);
+      body='<h2>'+escapeHtml(uiText('ديون الموردين'))+'</h2>'+printTable([uiText('المورد'),uiText('العملة'),uiText('إجمالي الفواتير'),uiText('المدفوع'),uiText('الرصيد المتبقي'),uiText('رصيد مقدم'),uiText('الصافي بالليرة')],supplierData)+'<h2>'+escapeHtml(uiText('ديون العملاء'))+'</h2>'+printTable([uiText('العميل'),uiText('العملة'),uiText('إجمالي المدين'),uiText('إجمالي الدائن'),uiText('الرصيد الصافي'),uiText('المقابل بالليرة')],customerData);
+    }else{
+      const inventoryData=data.rows.map(row=>[row.productName,row.barcode,fmt(row.quantity),moneySyp(row.unitCostSyp),moneySyp(row.costSyp),row.saleValueSyp==null?uiText('غير مسعّر'):moneySyp(row.saleValueSyp),row.expiryDate||'—']);
+      body='<div class="cards"><article><small>'+escapeHtml(uiText('رأس مال المخزون الكامل بالتكلفة'))+'</small><b>'+escapeHtml(moneySyp(totals.totalStockCostSyp))+'</b></article><article><small>'+escapeHtml(uiText('إجمالي الوحدات المتبقية'))+'</small><b>'+escapeHtml(fmt(totals.totalUnits))+'</b></article><article><small>'+escapeHtml(uiText('المنتجات ذات المخزون'))+'</small><b>'+escapeHtml(fmt(data.sourceCounts.products))+'</b></article></div>'+printTable([uiText('اسم الدواء'),'الباركود',uiText('الكمية'),uiText('تكلفة الوحدة الفعلية'),uiText('قيمة التكلفة'),uiText('قيمة البيع'),uiText('الصلاحية')],inventoryData);
+    }
+    const printWindow=window.open('','_blank','noopener,noreferrer');
+    if(!printWindow){window.alert(uiText('يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة'));return;}
+    printWindow.document.open();
+    printWindow.document.write('<!doctype html><html lang="ar" dir="'+getSystemDirection()+'"><head><meta charset="utf-8"><title>'+escapeHtml(brand+' — '+title)+'</title><style>'+
+      'body{font-family:Arial,Tahoma,sans-serif;color:#1c3429;margin:28px;font-size:12px}header{display:flex;align-items:center;gap:14px;border-bottom:3px solid #1f7650;padding-bottom:14px;margin-bottom:16px}header img{width:66px;height:66px;object-fit:contain}h1{font-size:22px;margin:0 0 5px}h2{font-size:16px;margin:24px 0 9px;color:#205c42}.meta{color:#607469;font-size:10px;margin:12px 0 20px;line-height:2}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.cards article{border:1px solid #d6e5dc;border-radius:10px;padding:12px;background:#f6faf7}.cards small{display:block;color:#607469;margin-bottom:8px}.cards b{font-size:17px;color:#174e36}table{border-collapse:collapse;width:100%;margin:8px 0 20px;font-size:10px}th{background:#e8f2eb;color:#174e36;font-weight:700}th,td{border:1px solid #d6e0d9;padding:8px 7px;text-align:start}tr{break-inside:avoid}.net{margin-top:20px;padding:16px;background:#174e36;color:white;border-radius:10px;display:flex;justify-content:space-between;font-size:16px}.net b{font-size:21px}footer{margin-top:24px;border-top:1px solid #d6e0d9;padding-top:10px;color:#708078;font-size:9px}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}}</style></head><body><header><img src="'+escapeHtml(logo)+'" alt="'+escapeHtml(brand)+'"><div><h1>'+escapeHtml(brand)+'</h1><div>'+escapeHtml(uiText('المركز المالي وتقييم الصيدلية'))+' — '+escapeHtml(title)+'</div></div></header>'+meta+body+'<footer>'+escapeHtml(uiText('مصادر البيانات: دفعات المخزون، بنود الشراء، أسعار المنتجات، الصندوق، حركات ديون العملاء، وحسابات الموردين. لا تُجرى أي كتابة على قاعدة البيانات عند فتح هذا المركز.'))+'</footer><script>window.onload=()=>{const img=document.querySelector("header img");if(img.complete){setTimeout(()=>window.print(),250)}else{img.onload=()=>setTimeout(()=>window.print(),250);img.onerror=()=>window.print()}}</script></body></html>');
+    printWindow.document.close();
+  };
+
 
   return <section className="pharmacyValuation" dir={getSystemDirection()}>
     <header className="pv-head">
       <div><span className="pv-eyebrow">PHARMACY FINANCIAL INTELLIGENCE</span><h1>{uiText('المركز المالي وتقييم الصيدلية')}</h1><p>{uiText('رأس المال والمخزون والنقدية والديون — أرقام مرتبطة بحركات النظام الفعلية')}</p></div>
-      <div className="pv-actions"><button type="button" className="secondaryAction" onClick={exportCsv} disabled={!data}><Download size={16}/> {uiText('تصدير التفاصيل')}</button><button type="button" className="primary" onClick={load} disabled={busy}><RefreshCw size={16} className={busy?'pv-spin':''}/> {uiText('تحديث التقييم')}</button></div>
+      <div className="pv-actions"><button type="button" className="pv-print-btn" onClick={printCurrentTab} disabled={!data}><Printer size={16}/> {uiText('طباعة التقرير الحالي')}</button><button type="button" className="secondaryAction" onClick={exportCsv} disabled={!data}><Download size={16}/> {uiText('تصدير التفاصيل')}</button><button type="button" className="primary" onClick={load} disabled={busy}><RefreshCw size={16} className={busy?'pv-spin':''}/> {uiText('تحديث التقييم')}</button></div>
     </header>
     {error&&<div className="pv-error"><AlertTriangle size={18}/><span>{uiText(error)}</span></div>}
     {busy&&!data&&<div className="pv-loading"><span className="pv-loader"/> {uiText('جارٍ قراءة المخزون والحسابات ومطابقة البيانات...')}</div>}
     {data&&<>
       <div className="pv-meta"><span>{uiText('سعر صرف الدولار المستخدم')}: <b>1 USD = {fmt(data.fxRate)} {uiText('ل.س')}</b></span><span>{uiText('آخر تحديث')}: <b>{updatedAt?.toLocaleString('en-GB')||'—'}</b></span><span>{uiText('دفعات المخزون المقروءة')}: <b>{fmt(data.sourceCounts.batches)}</b></span><span>{uiText('دفعات ذات كمية موجبة')}: <b>{fmt(data.sourceCounts.positiveBatches)}</b></span><span>{uiText('منتجات لها مخزون')}: <b>{fmt(data.sourceCounts.products)}</b></span><span>{uiText('تحديث تلقائي كل 30 ثانية عند فتح الصفحة')}</span></div>
-      <nav className="pv-tabs" aria-label={uiText('أقسام المركز المالي')}>{tabs.map(tab=><button type="button" key={tab.id} className={'pv-tab '+(activeTab===tab.id?'active':'')} onClick={()=>setActiveTab(tab.id)}><tab.icon size={17}/><span>{tab.label}</span></button>)}</nav>
+      <nav className="pv-tabs" aria-label={uiText('أقسام المركز المالي')}>{tabs.map(tab=><button type="button" key={tab.id} className={'pv-tab pv-tab-'+tab.id+(activeTab===tab.id?' active':'')} onClick={()=>setActiveTab(tab.id)}><tab.icon size={17}/><span>{tab.label}</span></button>)}</nav>
 
       {activeTab==='overview'&&<>
         <div className="pv-kpis">{kpis.map(item=><article className={'pv-kpi '+(item.kind||'')} key={item.label}><div className="pv-kpi-icon"><item.icon size={19}/></div><span>{item.label}</span><strong>{item.value}</strong></article>)}</div>
