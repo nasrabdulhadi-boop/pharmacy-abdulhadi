@@ -172,7 +172,7 @@ CREATE OR REPLACE FUNCTION public.admin_save_pharmacy_product(
   p_payload jsonb DEFAULT '{}'::jsonb
 ) RETURNS public.products
 LANGUAGE plpgsql SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
 DECLARE
   v public.products;
@@ -232,6 +232,8 @@ BEGIN
   RETURN v;
 END;
 $function$;
+REVOKE ALL ON FUNCTION public.admin_save_pharmacy_product(uuid,jsonb) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_save_pharmacy_product(uuid,jsonb) TO authenticated;
 
 -- New catalog/search RPCs append purchase_price_currency without changing the
 -- existing return signatures used by older deployed clients.
@@ -248,7 +250,7 @@ RETURNS TABLE(
   total_count bigint,sale_currency text,purchase_price_currency text
 )
 LANGUAGE sql STABLE SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
   SELECT c.id,c.name,c.barcode,c.active_ingredient,c.strength,c.dosage_form,
     c.manufacturer,c.category,c.unit,c.reorder_level,c.purchase_price,c.sale_price,
@@ -274,7 +276,7 @@ RETURNS TABLE(
   sale_currency text,purchase_price_currency text
 )
 LANGUAGE sql STABLE SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
   SELECT c.id,c.name,c.barcode,c.active_ingredient,c.strength,c.dosage_form,
     c.manufacturer,c.category,c.unit,c.purchase_price,c.sale_price,c.parts_per_unit,
@@ -296,7 +298,7 @@ RETURNS TABLE(
   purchase_price_currency text
 )
 LANGUAGE sql STABLE SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
   SELECT p.id,p.name,p.barcode,p.active_ingredient,p.strength,p.dosage_form,p.unit,
     p.sale_price,p.purchase_price,p.parts_per_unit,
@@ -334,7 +336,7 @@ RETURNS TABLE(
   purchase_currency text,purchase_fx_rate numeric,original_purchase_price numeric
 )
 LANGUAGE sql STABLE SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
   SELECT b.id,b.expiry_date,b.quantity,b.purchase_price,b.received_date,
     s.name,p.invoice_number,b.purchase_currency,b.purchase_fx_rate,b.original_purchase_price
@@ -353,7 +355,7 @@ CREATE OR REPLACE FUNCTION public.admin_update_product_prices_currency(
   p_product_id uuid,p_purchase_price numeric,p_sale_price numeric,p_purchase_currency text
 ) RETURNS boolean
 LANGUAGE plpgsql SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
 DECLARE v_currency text:=upper(COALESCE(p_purchase_currency,''));
 BEGIN
@@ -377,7 +379,7 @@ CREATE OR REPLACE FUNCTION public.admin_update_product_prices(
   p_product_id uuid,p_purchase_price numeric,p_sale_price numeric
 ) RETURNS boolean
 LANGUAGE plpgsql SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
 BEGIN
   IF NOT public.is_admin() THEN RAISE EXCEPTION 'Admin authorization required'; END IF;
@@ -388,6 +390,8 @@ BEGIN
   RETURN FOUND;
 END;
 $function$;
+REVOKE ALL ON FUNCTION public.admin_update_product_prices(uuid,numeric,numeric) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_update_product_prices(uuid,numeric,numeric) TO authenticated;
 
 -- Create or edit an inventory batch and update its product master in one transaction.
 -- The entered purchase price is always native; only the batch accounting-cost
@@ -404,7 +408,7 @@ CREATE OR REPLACE FUNCTION public.admin_save_inventory_batch_currency(
   p_received_date date
 ) RETURNS uuid
 LANGUAGE plpgsql SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
 DECLARE
   v_batch public.batches%rowtype;
@@ -414,6 +418,7 @@ DECLARE
   v_cost_syp numeric;
   v_old_qty numeric:=0;
   v_id uuid;
+  v_is_latest boolean:=true;
 BEGIN
   IF auth.uid() IS NULL OR NOT public.is_admin() THEN
     RAISE EXCEPTION 'Admin authorization required';
@@ -433,6 +438,11 @@ BEGIN
       RAISE EXCEPTION 'الدفعة غير موجودة أو لا تتبع هذا المنتج';
     END IF;
     v_old_qty:=COALESCE(v_batch.quantity,0);
+    SELECT NOT EXISTS(
+      SELECT 1 FROM public.batches newer
+      WHERE newer.product_id=p_product_id
+        AND (newer.created_at,newer.id)>(v_batch.created_at,v_batch.id)
+    ) INTO v_is_latest;
   END IF;
 
   IF v_currency='USD' THEN
@@ -472,7 +482,8 @@ BEGIN
   END IF;
 
   UPDATE public.products SET
-    purchase_price=p_purchase_price,purchase_price_currency=v_currency,
+    purchase_price=CASE WHEN v_is_latest THEN p_purchase_price ELSE purchase_price END,
+    purchase_price_currency=CASE WHEN v_is_latest THEN v_currency ELSE purchase_price_currency END,
     sale_price=p_sale_price,updated_at=now()
   WHERE id=p_product_id;
 
@@ -498,7 +509,7 @@ CREATE OR REPLACE FUNCTION public.admin_update_batch_details_currency(
   p_purchase_price numeric,p_purchase_currency text,p_sale_price numeric
 ) RETURNS numeric
 LANGUAGE plpgsql SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
 DECLARE
   b public.batches%rowtype;
@@ -578,7 +589,7 @@ CREATE OR REPLACE FUNCTION public.admin_create_purchase_with_advance_v3(
   p_discount_value numeric,p_request_id uuid,p_expected_advance numeric
 ) RETURNS jsonb
 LANGUAGE plpgsql SECURITY DEFINER
-SET search_path TO 'public','auth'
+SET search_path TO ''
 AS $function$
 DECLARE
   v_base jsonb;v_payment jsonb;v_id uuid;v_supplier uuid;v_used numeric;
