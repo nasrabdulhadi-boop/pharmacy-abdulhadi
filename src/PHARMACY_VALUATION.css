@@ -160,3 +160,11 @@
 @media(max-width:620px){.pv-actions button{min-width:0;padding:9px 10px;font-size:11px}.pv-tab{min-height:58px}.pv-kpi:hover,.pv-debt-kpis article:hover,.pv-balance-card:hover,.pv-debt-panel:hover{transform:none}}
 @media(prefers-reduced-motion:reduce){.pharmacyValuation *,.pharmacyValuation *::before,.pharmacyValuation *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
 @media print{.pharmacyValuation .pv-actions,.pharmacyValuation .pv-tabs,.pharmacyValuation .pv-table-tools,.pharmacyValuation .pv-pagination{display:none!important}}
+
+.pv-guidance{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 18px;padding:13px 16px;border:1px solid var(--border,#dce8df);border-radius:14px;background:var(--surface-secondary,#f5f8f5);font-size:11px;line-height:1.75;color:var(--muted,#718078)}
+.pv-guidance b{grid-column:1/-1;color:var(--text,#17352a);font-size:12px}
+.pv-guidance span{position:relative;padding-inline-start:13px}
+.pv-guidance span::before{content:"";position:absolute;inset-inline-start:0;top:.7em;width:5px;height:5px;border-radius:50%;background:#c28a37}
+.adminDark .pv-guidance{background:#1b2c24;border-color:#344d3e;color:#c4d5ca}
+.adminDark .pv-guidance b{color:#e4efe7}
+@media(max-width:620px){.pv-guidance{grid-template-columns:1fr}}
