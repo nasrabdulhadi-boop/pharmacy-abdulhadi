@@ -1676,3 +1676,8 @@ dialog.nativeTopDialog.purchaseInvoiceModal .purchaseProfessionalTable td:nth-ch
 dialog.nativeTopDialog.purchaseInvoiceModal .purchaseSummaryTotal{background:linear-gradient(110deg,#e5f3e9,#f8fcf9)!important}
 dialog.nativeTopDialog.purchaseInvoiceModal .purchaseStickyActions button{border-radius:9px!important;font-weight:750!important}
 @media(max-width:800px){dialog.nativeTopDialog.purchaseInvoiceModal .purchaseProfessionalTable{overflow-x:auto!important}}
+
+/* Per-line purchase discount control: amount or percentage. */
+dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl{display:flex;align-items:center;gap:4px;min-width:132px}
+dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl select{width:58px;min-width:58px;padding:6px 4px}
+dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl input{width:78px;min-width:70px}
