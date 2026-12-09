@@ -28,7 +28,7 @@ BEGIN
  IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='purchase_items_line_discount_amount_check' AND conrelid='public.purchase_items'::regclass) THEN
   ALTER TABLE public.purchase_items ADD CONSTRAINT purchase_items_line_discount_amount_check CHECK (line_discount_amount >= 0);
  END IF;
-END $;
+END $$;
 CREATE OR REPLACE FUNCTION public._ab_create_purchase_usd_core_v1(p_supplier_id uuid, p_new_supplier jsonb, p_invoice_number text, p_invoice_date date, p_notes text, p_items jsonb, p_payment_amount numeric, p_payment_method text, p_payment_notes text, p_discount_type text, p_discount_value numeric)
  RETURNS jsonb
  LANGUAGE plpgsql
