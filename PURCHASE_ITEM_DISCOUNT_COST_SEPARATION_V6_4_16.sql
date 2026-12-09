@@ -3,19 +3,29 @@
 BEGIN;
 SET LOCAL lock_timeout='5s';
 SET LOCAL statement_timeout='90s';
+DO $preflight$
+BEGIN
+ IF to_regprocedure('public._ab_create_purchase_usd_core_v1(uuid,jsonb,text,date,text,jsonb,numeric,text,text,text,numeric)') IS NULL
+ OR to_regprocedure('public._ab_create_purchase_syp_core_v1(uuid,jsonb,text,date,text,jsonb,numeric,text,text,text,numeric)') IS NULL
+ OR to_regprocedure('public.admin_currency_purchase_detail_v1(uuid)') IS NULL
+ OR to_regclass('public.purchase_items') IS NULL OR to_regclass('public.batches') IS NULL
+ THEN RAISE EXCEPTION 'V6.4.16 preflight failed: expected purchase schema/functions are missing; no changes were applied'; END IF;
+END
+$preflight$;
 ALTER TABLE public.purchase_items
+  ADD COLUMN IF NOT EXISTS line_discount_type text NOT NULL DEFAULT 'percent',
+  ADD COLUMN IF NOT EXISTS line_discount_value numeric(14,4) NOT NULL DEFAULT 0,
   ADD COLUMN IF NOT EXISTS line_discount_percent numeric(7,4) NOT NULL DEFAULT 0,
   ADD COLUMN IF NOT EXISTS line_discount_amount numeric(14,2) NOT NULL DEFAULT 0;
 DO $$
 BEGIN
- IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='purchase_items_line_discount_percent_check' AND conrelid='public.purchase_items'::regclass) THEN
-  ALTER TABLE public.purchase_items ADD CONSTRAINT purchase_items_line_discount_percent_check CHECK (line_discount_percent >= 0 AND line_discount_percent < 100);
+ IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='purchase_items_line_discount_type_check' AND conrelid='public.purchase_items'::regclass) THEN
+  ALTER TABLE public.purchase_items ADD CONSTRAINT purchase_items_line_discount_type_check CHECK (line_discount_type IN ('percent','amount'));
  END IF;
- IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='purchase_items_line_discount_amount_check' AND conrelid='public.purchase_items'::regclass) THEN
-  ALTER TABLE public.purchase_items ADD CONSTRAINT purchase_items_line_discount_amount_check CHECK (line_discount_amount >= 0);
+ IF NOT EXISTS (SELECT 1 FROM pg_constraint WHERE conname='purchase_items_line_discount_value_check' AND conrelid='public.purchase_items'::regclass) THEN
+  ALTER TABLE public.purchase_items ADD CONSTRAINT purchase_items_line_discount_value_check CHECK (line_discount_value >= 0);
  END IF;
-END $$;
-CREATE OR REPLACE FUNCTION public._ab_create_purchase_usd_core_v1(p_supplier_id uuid, p_new_supplier jsonb, p_invoice_number text, p_invoice_date date, p_notes text, p_items jsonb, p_payment_amount numeric, p_payment_method text, p_payment_notes text, p_discount_type text, p_discount_value numeric)
+ IF NOT EXISTS (SELECTCREATE OR REPLACE FUNCTION public._ab_create_purchase_usd_core_v1(p_supplier_id uuid, p_new_supplier jsonb, p_invoice_number text, p_invoice_date date, p_notes text, p_items jsonb, p_payment_amount numeric, p_payment_method text, p_payment_notes text, p_discount_type text, p_discount_value numeric)
  RETURNS jsonb
  LANGUAGE plpgsql
  SECURITY DEFINER
@@ -27,7 +37,7 @@ DECLARE
  v_factor numeric; v_due numeric; v_paid numeric:=COALESCE(p_payment_amount,0);
  v_discount_type text:=COALESCE(NULLIF(p_discount_type,''),'none');
  v_discount_value numeric:=COALESCE(p_discount_value,0);
- v_json jsonb; v_product uuid; v_qty numeric; v_bonus numeric; v_net_usd numeric; v_original_usd numeric; v_line_discount numeric; v_line_discount_amount numeric;
+ v_json jsonb; v_product uuid; v_qty numeric; v_bonus numeric; v_net_usd numeric; v_original_usd numeric; v_line_discount numeric; v_line_discount_amount numeric; v_line_discount_type text; v_line_discount_value numeric;
  v_sale_price numeric; v_sale_currency text; v_cost_syp numeric;
  v_expiry date; v_line uuid; v_batch uuid; v_batch_bonus uuid;
  v_payment jsonb:=NULL; v_count int:=0; v_p record; v_seen uuid[]:=ARRAY[]::uuid[];
@@ -59,9 +69,11 @@ BEGIN
    v_qty:=NULLIF(v_json->>'quantity','')::numeric;
    v_bonus:=COALESCE(NULLIF(v_json->>'bonus_quantity','')::numeric,0);
    v_original_usd:=NULLIF(v_json->>'purchase_price','')::numeric;
-   v_line_discount:=COALESCE(NULLIF(v_json->>'line_discount_percent','')::numeric,0);
-   IF v_line_discount<0 OR v_line_discount>=100 THEN RAISE EXCEPTION 'خصم الصنف يجب أن يكون بين 0 و99.99%%'; END IF;
-   v_net_usd:=ROUND(v_original_usd*(1-v_line_discount/100),6);
+   v_line_discount_type:=COALESCE(NULLIF(v_json->>'line_discount_type',''),'percent');
+   v_line_discount_value:=COALESCE(NULLIF(v_json->>'line_discount_value','')::numeric,NULLIF(v_json->>'line_discount_percent','')::numeric,0);
+   IF v_line_discount_type NOT IN ('percent','amount') OR v_line_discount_value<0 OR (v_line_discount_type='percent' AND v_line_discount_value>=100) OR (v_line_discount_type='amount' AND v_line_discount_value>=v_original_usd) THEN RAISE EXCEPTION 'خصم الصنف غير صالح'; END IF;
+   v_net_usd:=ROUND(CASE WHEN v_line_discount_type='amount' THEN v_original_usd-v_line_discount_value ELSE v_original_usd*(1-v_line_discount_value/100) END,6);
+   v_line_discount:=CASE WHEN v_line_discount_type='amount' THEN ROUND(v_line_discount_value/v_original_usd*100,4) ELSE v_line_discount_value END;
    v_sale_price:=NULLIF(v_json->>'sale_price','')::numeric;
    v_expiry:=NULLIF(v_json->>'expiry_date','')::date;
    IF v_product IS NULL OR v_qty IS NULL OR v_qty<=0 OR v_bonus<0 OR v_net_usd IS NULL
@@ -94,9 +106,11 @@ BEGIN
    v_qty:=(v_json->>'quantity')::numeric;
    v_bonus:=COALESCE(NULLIF(v_json->>'bonus_quantity','')::numeric,0);
    v_original_usd:=(v_json->>'purchase_price')::numeric;
-   v_line_discount:=COALESCE(NULLIF(v_json->>'line_discount_percent','')::numeric,0);
-   v_net_usd:=ROUND(v_original_usd*(1-v_line_discount/100),6);
-   v_line_discount_amount:=ROUND(v_original_usd*v_qty*v_line_discount/100,2);
+   v_line_discount_type:=COALESCE(NULLIF(v_json->>'line_discount_type',''),'percent');
+   v_line_discount_value:=COALESCE(NULLIF(v_json->>'line_discount_value','')::numeric,NULLIF(v_json->>'line_discount_percent','')::numeric,0);
+   v_net_usd:=ROUND(CASE WHEN v_line_discount_type='amount' THEN v_original_usd-v_line_discount_value ELSE v_original_usd*(1-v_line_discount_value/100) END,6);
+   v_line_discount:=CASE WHEN v_original_usd>0 THEN ROUND((v_original_usd-v_net_usd)/v_original_usd*100,4) ELSE 0 END;
+   v_line_discount_amount:=ROUND((v_original_usd-v_net_usd)*v_qty,2);
    v_sale_price:=(v_json->>'sale_price')::numeric;
    v_expiry:=(v_json->>'expiry_date')::date;
    SELECT sale_currency INTO v_sale_currency FROM public.products WHERE id=v_product FOR UPDATE;
@@ -104,8 +118,8 @@ BEGIN
    -- Net paid inventory cost per item: after invoice discount, in SYP, rate frozen.
    v_cost_syp:=ROUND(v_net_usd*v_fx*v_factor,6);
    INSERT INTO public.purchase_items(purchase_id,product_id,quantity,bonus_quantity,purchase_price,
-      expiry_date,sale_price,sale_price_currency,purchase_currency,purchase_fx_rate,purchase_price_syp,line_discount_percent,line_discount_amount)
-   VALUES(v_id,v_product,v_qty,v_bonus,v_original_usd,v_expiry,v_sale_price,v_sale_currency,'USD',v_fx,v_cost_syp,v_line_discount,v_line_discount_amount)
+      expiry_date,sale_price,sale_price_currency,purchase_currency,purchase_fx_rate,purchase_price_syp,line_discount_type,line_discount_value,line_discount_percent,line_discount_amount)
+   VALUES(v_id,v_product,v_qty,v_bonus,v_original_usd,v_expiry,v_sale_price,v_sale_currency,'USD',v_fx,v_cost_syp,v_line_discount_type,v_line_discount_value,v_line_discount,v_line_discount_amount)
    RETURNING id INTO v_line;
    v_batch:=gen_random_uuid();
    INSERT INTO public.batches(id,product_id,batch_number,expiry_date,quantity,purchase_price,
@@ -151,7 +165,7 @@ CREATE OR REPLACE FUNCTION public._ab_create_purchase_syp_core_v1(p_supplier_id 
 AS $function$
 DECLARE v_result jsonb;v_purchase_id uuid;v_factor numeric;v_item jsonb;v_pid uuid;
  v_currency text;v_fx numeric;v_sale_price numeric;v_used uuid[]:=ARRAY[]::uuid[];
- v_items_net jsonb:='[]'::jsonb;v_original_price numeric;v_net_price numeric;v_line_discount numeric;
+ v_items_net jsonb:='[]'::jsonb;v_original_price numeric;v_net_price numeric;v_line_discount numeric;v_line_discount_type text;v_line_discount_value numeric;
 BEGIN
  IF NOT public.is_admin() THEN RAISE EXCEPTION 'Admin authorization required'; END IF;
  IF p_items IS NULL OR jsonb_typeof(p_items)<>'array' OR jsonb_array_length(p_items)=0 THEN
@@ -165,9 +179,11 @@ BEGIN
   IF v_sale_price IS NULL OR v_sale_price<=0 THEN RAISE EXCEPTION 'سعر البيع غير صالح'; END IF;
   v_used:=array_append(v_used,v_pid);
   v_original_price:=NULLIF(v_item->>'purchase_price','')::numeric;
-  v_line_discount:=COALESCE(NULLIF(v_item->>'line_discount_percent','')::numeric,0);
-  IF v_original_price IS NULL OR v_original_price<=0 OR v_line_discount<0 OR v_line_discount>=100 THEN RAISE EXCEPTION 'سعر الشراء أو خصم الصنف غير صالح'; END IF;
-  v_net_price:=ROUND(v_original_price*(1-v_line_discount/100),6);
+  v_line_discount_type:=COALESCE(NULLIF(v_item->>'line_discount_type',''),'percent');
+  v_line_discount_value:=COALESCE(NULLIF(v_item->>'line_discount_value','')::numeric,NULLIF(v_item->>'line_discount_percent','')::numeric,0);
+  IF v_original_price IS NULL OR v_original_price<=0 OR v_line_discount_type NOT IN ('percent','amount') OR v_line_discount_value<0 OR (v_line_discount_type='percent' AND v_line_discount_value>=100) OR (v_line_discount_type='amount' AND v_line_discount_value>=v_original_price) THEN RAISE EXCEPTION 'سعر الشراء أو خصم الصنف غير صالح'; END IF;
+  v_net_price:=ROUND(CASE WHEN v_line_discount_type='amount' THEN v_original_price-v_line_discount_value ELSE v_original_price*(1-v_line_discount_value/100) END,6);
+  v_line_discount:=CASE WHEN v_line_discount_type='amount' THEN ROUND(v_line_discount_value/v_original_price*100,4) ELSE v_line_discount_value END;
   v_items_net:=v_items_net||jsonb_build_array(v_item||jsonb_build_object('purchase_price',v_net_price));
  END LOOP;
  SELECT usd_to_syp INTO v_fx FROM public.pharmacy_currency_settings WHERE id=1 FOR SHARE;
@@ -191,8 +207,10 @@ BEGIN
  UPDATE public.purchase_items pi
  SET purchase_price_syp=ROUND(pi.purchase_price*v_factor,6),
      purchase_price=COALESCE(NULLIF(x.item->>'purchase_price','')::numeric,pi.purchase_price),
-     line_discount_percent=COALESCE(NULLIF(x.item->>'line_discount_percent','')::numeric,0),
-     line_discount_amount=ROUND(COALESCE(NULLIF(x.item->>'purchase_price','')::numeric,pi.purchase_price)*pi.quantity*COALESCE(NULLIF(x.item->>'line_discount_percent','')::numeric,0)/100,2),
+     line_discount_type=COALESCE(NULLIF(x.item->>'line_discount_type',''),'percent'),
+     line_discount_value=COALESCE(NULLIF(x.item->>'line_discount_value','')::numeric,NULLIF(x.item->>'line_discount_percent','')::numeric,0),
+     line_discount_percent=CASE WHEN COALESCE(NULLIF(x.item->>'line_discount_type',''),'percent')='amount' THEN ROUND(COALESCE(NULLIF(x.item->>'line_discount_value','')::numeric,0)/NULLIF((x.item->>'purchase_price')::numeric,0)*100,4) ELSE COALESCE(NULLIF(x.item->>'line_discount_value','')::numeric,NULLIF(x.item->>'line_discount_percent','')::numeric,0) END,
+     line_discount_amount=ROUND(((x.item->>'purchase_price')::numeric-pi.purchase_price)*pi.quantity,2),
      purchase_currency='SYP',purchase_fx_rate=1,
      sale_price_currency=upper(COALESCE(NULLIF(x.item->>'sale_currency',''),'SYP'))
  FROM (SELECT value item FROM jsonb_array_elements(p_items)) x
@@ -232,7 +250,7 @@ BEGIN
   'items',COALESCE((SELECT jsonb_agg(jsonb_build_object(
    'id',pi.id,'product_id',pi.product_id,'product_name',pr.name,'barcode',pr.barcode,
    'active_ingredient',pr.active_ingredient,'quantity',pi.quantity,'bonus_quantity',pi.bonus_quantity,
-   'purchase_price',pi.purchase_price,'purchase_price_syp',pi.purchase_price_syp,'line_discount_percent',COALESCE(pi.line_discount_percent,0),'line_discount_amount',COALESCE(pi.line_discount_amount,0),'sale_price',pi.sale_price,
+   'purchase_price',pi.purchase_price,'purchase_price_syp',pi.purchase_price_syp,'line_discount_type',COALESCE(pi.line_discount_type,'percent'),'line_discount_value',COALESCE(pi.line_discount_value,0),'line_discount_percent',COALESCE(pi.line_discount_percent,0),'line_discount_amount',COALESCE(pi.line_discount_amount,0),'sale_price',pi.sale_price,
    'sale_currency',pi.sale_price_currency,'expiry_date',pi.expiry_date,'batch_id',pi.batch_id))
    FROM public.purchase_items pi JOIN public.products pr ON pr.id=pi.product_id
    WHERE pi.purchase_id=p.id),'[]'::jsonb),
@@ -246,5 +264,9 @@ BEGIN
  RETURN v||jsonb_build_object('applied_advance',coalesce((SELECT sum(a.amount) FROM public.supplier_advance_applications a WHERE a.purchase_id=p_purchase_id),0),'advance_created',coalesce((SELECT sum(l.amount) FROM public.supplier_advance_lots l WHERE l.origin_purchase_id=p_purchase_id),0));
 END;
 $function$;
+REVOKE ALL ON FUNCTION public._ab_create_purchase_usd_core_v1(uuid,jsonb,text,date,text,jsonb,numeric,text,text,text,numeric) FROM PUBLIC,anon,authenticated;
+REVOKE ALL ON FUNCTION public._ab_create_purchase_syp_core_v1(uuid,jsonb,text,date,text,jsonb,numeric,text,text,text,numeric) FROM PUBLIC,anon,authenticated;
+REVOKE ALL ON FUNCTION public.admin_currency_purchase_detail_v1(uuid) FROM PUBLIC,anon;
+GRANT EXECUTE ON FUNCTION public.admin_currency_purchase_detail_v1(uuid) TO authenticated;
 NOTIFY pgrst,'reload schema';
 COMMIT;
