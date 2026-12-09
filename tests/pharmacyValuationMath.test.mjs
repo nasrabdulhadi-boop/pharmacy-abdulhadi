@@ -203,3 +203,17 @@ test('keeps the original purchase price while valuing stock at discounted net co
   assert.equal(result.totals.stockCostSyp,1800);
   assert.equal(result.totals.grossExpectedProfitSyp,3000);
 });
+
+test('fixed SYP item discount keeps gross purchase price and calculates net profit cost',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:140,
+    batches:[{id:'b1',product_id:'p1',quantity:1,purchase_price:900,purchase_item_id:'i1',expiry_date:'2027-12-31'}],
+    products:[{id:'p1',name:'Fixed discount medicine',sale_price:1200,sale_currency:'SYP',purchase_price:1000}],
+    // Original price is 1,000 SYP; fixed line discount is 100 SYP; net cost is 900 SYP.
+    purchaseItems:[{id:'i1',quantity:1,bonus_quantity:0,purchase_price:1000,purchase_price_syp:900,purchase_currency:'SYP',purchase_fx_rate:1,line_discount_type:'amount',line_discount_value:100,line_discount_percent:10,line_discount_amount:100}],
+    today:'2026-12-09'
+  });
+  assert.equal(result.totals.stockCostSyp,900);
+  assert.equal(result.totals.saleValueSyp,1200);
+  assert.equal(result.totals.grossExpectedProfitSyp,300);
+});
