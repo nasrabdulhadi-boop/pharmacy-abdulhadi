@@ -185,3 +185,21 @@ test('inventory capital increases with received purchase stock and decreases wit
   assert.equal(afterPurchase.totals.totalStockCostSyp,2275);
   assert.equal(afterSale.totals.totalStockCostSyp,455);
 });
+
+test('keeps the original purchase price while valuing stock at discounted net cost',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:200,
+    batches:[
+      {id:'paid',product_id:'p1',batch_number:'REGULAR',quantity:4,purchase_price:337.5,purchase_currency:'USD',purchase_fx_rate:150,original_purchase_price:2,purchase_item_id:'i1',expiry_date:'2027-12-31'},
+      {id:'bonus',product_id:'p1',batch_number:'REGULAR-BONUS',quantity:2,purchase_price:0,purchase_currency:'USD',purchase_fx_rate:150,original_purchase_price:0,purchase_item_id:'i1',expiry_date:'2027-12-31'}
+    ],
+    products:[{id:'p1',name:'Discounted medicine',sale_price:4,sale_currency:'USD',purchase_price:300}],
+    // purchase_price is the original $2.00; purchase_price_syp is the net $1.80
+    // cost after a 10% line discount, before any invoice-wide discount.
+    purchaseItems:[{id:'i1',quantity:10,bonus_quantity:2,purchase_price:2,purchase_price_syp:270,purchase_currency:'USD',purchase_fx_rate:150}],
+    today:'2026-12-09'
+  });
+  assert.equal(result.totals.stockOriginalUsd,9);
+  assert.equal(result.totals.stockCostSyp,1800);
+  assert.equal(result.totals.grossExpectedProfitSyp,3000);
+});
