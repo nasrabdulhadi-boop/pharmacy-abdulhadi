@@ -1387,7 +1387,7 @@ function expiryMonthToDate(value){
 }
 
 function Purchases({focus,go}){
- const emptyForm={supplier_id:'',invoice_number:'',invoice_date:localDateKey(new Date()),currency:'SYP',notes:''}; const emptyLine={product_id:'',product_name:'',barcode:'',quantity:1,bonus_quantity:0,purchase_price:0,sale_price:0,sale_currency:'SYP',line_discount:0,expiry_date:''};
+ const emptyForm={supplier_id:'',invoice_number:'',invoice_date:localDateKey(new Date()),currency:'SYP',notes:''}; const emptyLine={product_id:'',product_name:'',barcode:'',quantity:1,bonus_quantity:0,purchase_price:0,sale_price:0,sale_currency:'SYP',line_discount_type:'percent',line_discount:0,expiry_date:''};
  const [editProductError,setEditProductError]=useState('');
  const [editProduct,setEditProduct]=useState(null),[editProductAliases,setEditProductAliases]=useState([]),[editProductBusy,setEditProductBusy]=useState(false),[editProductAliasesReady,setEditProductAliasesReady]=useState(false);
  const [autoPriceEnabled,setAutoPriceEnabled]=useState(false),[profitPercent,setProfitPercent]=useState('20');
@@ -1410,7 +1410,7 @@ function Purchases({focus,go}){
 useEffect(()=>{load().catch(e=>notify(e.message))},[]);
  useEffect(()=>{const t=setTimeout(async()=>{const term=productQ.trim();setProductSearchBusy(true);try{const {data,error}=await supabase.rpc('admin_search_purchase_products_cost_v1',{p_query:term||null,p_limit:40});if(error)throw error;const found=Array.isArray(data)?data:[];setProducts(found);setProductCache(prev=>{const m=new Map(prev.map(x=>[x.id,x]));found.forEach(x=>m.set(x.id,x));return [...m.values()].slice(-120)});}catch(e){setProducts([]);console.warn('purchase product search',e)}finally{setProductSearchBusy(false)}},140);return()=>clearTimeout(t)},[productQ]);
  useEffect(()=>{if(!focus)return;if(focus.openNew||focus.supplier_id){setShow(true);if(focus.supplier_id)setForm(x=>({...x,supplier_id:focus.supplier_id}));setSupplierQ('')}},[focus]);
- const addLine=()=>setLines(x=>[...x,{...emptyLine}]); const updateLine=(i,k,v)=>setLines(x=>x.map((r,n)=>{if(n!==i)return r;const next={...r,[k]:v};if(k==='purchase_price'||k==='line_discount'){const net=Number(next.purchase_price||0)*(1-Number(next.line_discount||0)/100);const price=calcProfitPrice(net,form.currency,next.sale_currency);if(price!==null)next.sale_price=price}return next})); const removeLine=i=>setLines(x=>x.length===1?[{...emptyLine}]:x.filter((_,n)=>n!==i));
+ const addLine=()=>setLines(x=>[...x,{...emptyLine}]); const updateLine=(i,k,v)=>setLines(x=>x.map((r,n)=>{if(n!==i)return r;const next={...r,[k]:v};if(k==='purchase_price'||k==='line_discount'||k==='line_discount_type'){const gross=Number(next.purchase_price||0),disc=Number(next.line_discount||0),net=next.line_discount_type==='amount'?Math.max(0,gross-disc):gross*(1-disc/100);const price=calcProfitPrice(net,form.currency,next.sale_currency);if(price!==null)next.sale_price=price}return next})); const removeLine=i=>setLines(x=>x.length===1?[{...emptyLine}]:x.filter((_,n)=>n!==i));
  const addProductToInvoice=p=>{if(!p?.id)return;setProducts(old=>[p,...old.filter(x=>x.id!==p.id)]);setProductCache(old=>[p,...old.filter(x=>x.id!==p.id)].slice(0,120));setLines(x=>{const idx=x.findIndex(r=>r.product_id===p.id);if(idx>=0)return x.map((r,n)=>n===idx?{...r,quantity:Number(r.quantity||0)+1}:r);const blank=x.findIndex(r=>!r.product_id);const next={...emptyLine,product_id:p.id,product_name:p.name||'',barcode:p.barcode||'',purchase_price:(form.currency==='USD'?(p.purchase_cost_usd??0):(p.purchase_price??0)),sale_price:p.sale_price??0,sale_currency:p.sale_currency==='USD'?'USD':'SYP'};if(blank>=0)return x.map((r,n)=>n===blank?next:r);return [...x,next]});setProductQ('')};
  const chooseProduct=(i,id)=>{const p=products.find(x=>x.id===id)||productCache.find(x=>x.id===id);if(!p)return;setLines(x=>x.map((r,n)=>n===i?{...r,product_id:id,product_name:p.name||'',barcode:p.barcode||'',purchase_price:(form.currency==='USD'?(p.purchase_cost_usd??0):(p.purchase_price??0)),sale_price:p.sale_price??0,sale_currency:p.sale_currency==='USD'?'USD':'SYP'}:r));};
  const addByBarcode=async(code)=>{const c=String(code||'').trim();if(!c)return;setProductSearchBusy(true);try{const {data,error}=await supabase.rpc('admin_search_purchase_products_cost_v1',{p_query:c,p_limit:10});if(error)throw error;const {data:resolvedId,error:resolveError}=await supabase.rpc('admin_resolve_product_barcode',{p_barcode:c});if(resolveError)throw resolveError;const p=(data||[]).find(x=>x.id===resolvedId);if(p){addProductToInvoice(p);return}const blankIndex=lines.findIndex(r=>!r.product_id);setNewProduct(x=>({...x,barcode:c}));setNewProductTargetLine(blankIndex>=0?blankIndex:lines.length);setNewProductAliases([]);setNewProductOpen(true);setProductQ('')}catch(e){notify(e?.message||'تعذر البحث عن الدواء')}finally{setProductSearchBusy(false)}};
@@ -1452,11 +1452,12 @@ useEffect(()=>{load().catch(e=>notify(e.message))},[]);
  const openCameraDetector=async(videoId,onValue,onClose)=>{if(!('BarcodeDetector' in window))return notify('المتصفح لا يدعم تصوير الباركود. استخدم قارئ USB أو أدخل الرقم يدوياً.');try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const video=document.getElementById(videoId);if(!video)throw new Error('تعذر فتح نافذة التصوير');video.srcObject=stream;await video.play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','upc_a','upc_e']});const id=setInterval(async()=>{if(!document.getElementById(videoId)){stream.getTracks().forEach(t=>t.stop());clearInterval(id);return}try{const codes=await detector.detect(video);if(codes[0]?.rawValue){clearInterval(id);stream.getTracks().forEach(t=>t.stop());onClose();await onValue(codes[0].rawValue)}}catch{}},450);return()=>{clearInterval(id);stream.getTracks().forEach(t=>t.stop())}}catch{onClose();notify('تعذر تشغيل الكاميرا. تحقق من صلاحيتها.')}};
  const startProductScan=async()=>{setScanOpen(true);await openCameraDetector('purchaseBarcodeVideo',addByBarcode,()=>setScanOpen(false))};
  const startInvoiceScan=async()=>{setInvoiceScanOpen(true);await openCameraDetector('purchaseInvoiceBarcodeVideo',code=>{setForm(x=>({...x,invoice_number:String(code||'').trim()}))},()=>setInvoiceScanOpen(false))};
- const lineNetPrice=x=>Math.round((Number(x.purchase_price||0)*(1-Number(x.line_discount||0)/100)+Number.EPSILON)*1000000)/1000000;
+ const lineNetPrice=x=>{const gross=Number(x.purchase_price||0),discount=Math.max(0,Number(x.line_discount||0));const net=x.line_discount_type==='amount'?Math.max(0,gross-discount):gross*(1-discount/100);return Math.round((net+Number.EPSILON)*1000000)/1000000};
  const lineGrossTotal=x=>Number(x.quantity||0)*Number(x.purchase_price||0);
+ const lineDiscountAmount=x=>Math.round((Math.max(0,Number(x.purchase_price||0)-lineNetPrice(x))*Number(x.quantity||0)+Number.EPSILON)*100)/100;
  const invoiceLines=lines.filter(x=>x.product_id&&Number(x.quantity)>0&&x.expiry_date);
- const lineDiscountTotal=invoiceLines.reduce((a,x)=>a+lineGrossTotal(x)*Number(x.line_discount||0)/100,0); const subtotal=Math.round((invoiceLines.reduce((a,x)=>a+Number(x.quantity||0)*lineNetPrice(x),0)+Number.EPSILON)*100)/100; const bonusTotal=invoiceLines.reduce((a,x)=>a+Math.max(0,Number(x.bonus_quantity||0)),0); const rawDiscountValue=Math.max(0,Number(discountValue)||0); const discountAmount=discountType==='percent'?Math.min(subtotal,Math.round((subtotal*rawDiscountValue/100)*100)/100):discountType==='amount'?Math.min(subtotal,Math.round(rawDiscountValue*100)/100):0; const total=Math.max(0,Math.round((subtotal-discountAmount)*100)/100); const availableCredit=creditKey===form.supplier_id+':'+form.currency?supplierCredit:0; const creditPreview=purchaseAdvancePreview(total,0,availableCredit); const fullCashDue=Math.ceil((Math.max(creditPreview?.cashDue||0,0)-1e-9)*100)/100; const paidAmount=payFull?Math.max(fullCashDue,0):Math.max(0,Math.round(((Number(payment.amount)||0)+Number.EPSILON)*100)/100); const settlementPreview=purchaseAdvancePreview(total,paidAmount,availableCredit); const dueAmount=settlementPreview?.due||0;
- const save=async()=>{const valid=lines.filter(x=>x.product_id&&Number(x.quantity)>0&&x.expiry_date);if(!form.supplier_id&&!newSupplier.name.trim())return notify('اختر المورد أو أضف مورداً جديداً');if(!valid.length)return notify('أضف صنفاً واحداً على الأقل مع الكمية والصلاحية');if(lines.some(x=>(x.product_id||x.barcode||x.product_name||Number(x.purchase_price)>0||Number(x.sale_price)>0||x.expiry_date)&&(!x.product_id||!(Number(x.quantity)>0)||!x.expiry_date)))return notify('يوجد صنف غير مكتمل في الفاتورة. أكمل اسم الصنف والكمية والصلاحية أو احذف السطر قبل الحفظ.');if(valid.some(x=>Number(x.purchase_price)<=0||Number(x.sale_price)<=0))return notify('سعر النت وسعر المبيع يجب أن يكونا أكبر من صفر لكل صنف');if(valid.some(x=>!Number.isFinite(Number(x.line_discount||0))||Number(x.line_discount||0)<0||Number(x.line_discount||0)>=100))return notify('حسم الصنف يجب أن يكون بين 0 و99.99٪');if(discountType==='percent'&&(rawDiscountValue<0||rawDiscountValue>100))return notify('نسبة الخصم يجب أن تكون بين 0 و100٪');if(discountType==='amount'&&rawDiscountValue>subtotal)return notify('قيمة الخصم لا يمكن أن تتجاوز إجمالي الفاتورة');if(paidAmount>0&&!payment.receipt_number.trim())return notify('رقم وصل الاستلام إجباري عند الدفع الكامل أو الجزئي');if(!payFull&&(!Number.isFinite(Number(payment.amount||0))||Number(payment.amount||0)<0))return notify('المبلغ المدفوع غير صالح');if(purchaseSaving.current)return;if(form.supplier_id&&(creditLoading||creditKey!==form.supplier_id+':'+form.currency||creditError))return notify('انتظر تحميل رصيد المورد؛ إذا تعذر، أعد فتح الفاتورة');if(!settlementPreview)return notify('قيمة مالية غير صالحة');purchaseSaving.current=true;setBusy(true);try{const {data,error}=await supabase.rpc('admin_create_purchase_with_advance_v3',{p_currency:form.currency,p_request_id:purchaseRequest.current,p_expected_advance:availableCredit,p_supplier_id:form.supplier_id||null,p_new_supplier:form.supplier_id?null:{name:newSupplier.name.trim(),phone:newSupplier.phone.trim()||null,address:newSupplier.address.trim()||null,notes:newSupplier.notes.trim()||null},p_invoice_number:form.invoice_number.trim()||null,p_invoice_date:form.invoice_date||localDateKey(new Date()),p_notes:[form.notes.trim(),...valid.filter(x=>Number(x.line_discount)>0).map(x=>`حسم صنف: ${x.product_name||x.barcode||x.product_id} | سعر قبل الحسم ${x.purchase_price} ${form.currency} | حسم ${x.line_discount}% | سعر صافي ${lineNetPrice(x)} ${form.currency}`)].filter(Boolean).join('\n')||null,p_items:valid.map(x=>({product_id:x.product_id,quantity:Number(x.quantity),bonus_quantity:Math.max(0,Number(x.bonus_quantity)||0),purchase_price:Number(x.purchase_price)||0,line_discount_percent:Number(x.line_discount||0),sale_price:Number(x.sale_price)||0,sale_currency:x.sale_currency==='USD'?'USD':'SYP',sale_price_currency:x.sale_currency==='USD'?'USD':'SYP',expiry_date:x.expiry_date})),p_payment_amount:paidAmount,p_payment_method:payment.method,p_payment_notes:paidAmount>0?attachReceipt(payment.receipt_number,payment.notes):payment.notes.trim()||null,p_discount_type:discountType,p_discount_value:rawDiscountValue});if(error)throw error;setShow(false);setForm({...emptyForm,invoice_date:localDateKey(new Date())});setLines([{...emptyLine}]);setNewSupplier({name:'',phone:'',address:'',notes:''});setPayment({amount:'',method:'cash',notes:'',receipt_number:''});setPayFull(false);setDiscountType('none');setDiscountValue('');await load();notify(`تم حفظ الفاتورة بنجاح${data?.public_code?` — ${data.public_code}`:''}${Number(data?.discount_amount)>0?` — الخصم ${money(data.discount_amount)} ${form.currency==="USD"?"$":"ل.س"}`:''}${Number(data?.applied_advance)>0?` — مستخدم من رصيدك ${supplierMoney(data.applied_advance)}`:''}${Number(data?.advance_created)>0?` — رصيد زائد لصالح الصيدلية ${supplierMoney(data.advance_created)}`:''}${Number(data?.due_amount)>0?` — المتبقي ${supplierMoney(data.due_amount)} ${form.currency==="USD"?"$":"ل.س"}`:''}`)}catch(e){notify(e.message||'تعذر تسجيل المشتريات')}finally{purchaseSaving.current=false;setBusy(false)}};
+ const lineDiscountTotal=invoiceLines.reduce((a,x)=>a+lineDiscountAmount(x),0); const subtotal=Math.round((invoiceLines.reduce((a,x)=>a+Number(x.quantity||0)*lineNetPrice(x),0)+Number.EPSILON)*100)/100; const bonusTotal=invoiceLines.reduce((a,x)=>a+Math.max(0,Number(x.bonus_quantity||0)),0); const rawDiscountValue=Math.max(0,Number(discountValue)||0); const discountAmount=discountType==='percent'?Math.min(subtotal,Math.round((subtotal*rawDiscountValue/100)*100)/100):discountType==='amount'?Math.min(subtotal,Math.round(rawDiscountValue*100)/100):0; const total=Math.max(0,Math.round((subtotal-discountAmount)*100)/100); const availableCredit=creditKey===form.supplier_id+':'+form.currency?supplierCredit:0; const creditPreview=purchaseAdvancePreview(total,0,availableCredit); const fullCashDue=Math.ceil((Math.max(creditPreview?.cashDue||0,0)-1e-9)*100)/100; const paidAmount=payFull?Math.max(fullCashDue,0):Math.max(0,Math.round(((Number(payment.amount)||0)+Number.EPSILON)*100)/100); const settlementPreview=purchaseAdvancePreview(total,paidAmount,availableCredit); const dueAmount=settlementPreview?.due||0;
+ const save=async()=>{const valid=lines.filter(x=>x.product_id&&Number(x.quantity)>0&&x.expiry_date);if(!form.supplier_id&&!newSupplier.name.trim())return notify('اختر المورد أو أضف مورداً جديداً');if(!valid.length)return notify('أضف صنفاً واحداً على الأقل مع الكمية والصلاحية');if(lines.some(x=>(x.product_id||x.barcode||x.product_name||Number(x.purchase_price)>0||Number(x.sale_price)>0||x.expiry_date)&&(!x.product_id||!(Number(x.quantity)>0)||!x.expiry_date)))return notify('يوجد صنف غير مكتمل في الفاتورة. أكمل اسم الصنف والكمية والصلاحية أو احذف السطر قبل الحفظ.');if(valid.some(x=>Number(x.purchase_price)<=0||Number(x.sale_price)<=0))return notify('سعر النت وسعر المبيع يجب أن يكونا أكبر من صفر لكل صنف');if(valid.some(x=>{const d=Number(x.line_discount||0),g=Number(x.purchase_price||0);return !Number.isFinite(d)||d<0||(x.line_discount_type==='amount'?d>=g:d>=100)}))return notify('خصم الصنف غير صالح؛ يجب أن يكون أقل من سعر الشراء');if(discountType==='percent'&&(rawDiscountValue<0||rawDiscountValue>100))return notify('نسبة الخصم يجب أن تكون بين 0 و100٪');if(discountType==='amount'&&rawDiscountValue>subtotal)return notify('قيمة الخصم لا يمكن أن تتجاوز إجمالي الفاتورة');if(paidAmount>0&&!payment.receipt_number.trim())return notify('رقم وصل الاستلام إجباري عند الدفع الكامل أو الجزئي');if(!payFull&&(!Number.isFinite(Number(payment.amount||0))||Number(payment.amount||0)<0))return notify('المبلغ المدفوع غير صالح');if(purchaseSaving.current)return;if(form.supplier_id&&(creditLoading||creditKey!==form.supplier_id+':'+form.currency||creditError))return notify('انتظر تحميل رصيد المورد؛ إذا تعذر، أعد فتح الفاتورة');if(!settlementPreview)return notify('قيمة مالية غير صالحة');purchaseSaving.current=true;setBusy(true);try{const {data,error}=await supabase.rpc('admin_create_purchase_with_advance_v3',{p_currency:form.currency,p_request_id:purchaseRequest.current,p_expected_advance:availableCredit,p_supplier_id:form.supplier_id||null,p_new_supplier:form.supplier_id?null:{name:newSupplier.name.trim(),phone:newSupplier.phone.trim()||null,address:newSupplier.address.trim()||null,notes:newSupplier.notes.trim()||null},p_invoice_number:form.invoice_number.trim()||null,p_invoice_date:form.invoice_date||localDateKey(new Date()),p_notes:[form.notes.trim(),...valid.filter(x=>Number(x.line_discount)>0).map(x=>`حسم صنف: ${x.product_name||x.barcode||x.product_id} | سعر أصلي ${x.purchase_price} ${form.currency} | الخصم ${x.line_discount_type==='amount'?`${x.line_discount} ${form.currency}`:`${x.line_discount}%`} | صافي ${lineNetPrice(x)} ${form.currency}`)].filter(Boolean).join('\n')||null,p_items:valid.map(x=>({product_id:x.product_id,quantity:Number(x.quantity),bonus_quantity:Math.max(0,Number(x.bonus_quantity)||0),purchase_price:Number(x.purchase_price)||0,line_discount_type:x.line_discount_type==='amount'?'amount':'percent',line_discount_value:Number(x.line_discount||0),sale_price:Number(x.sale_price)||0,sale_currency:x.sale_currency==='USD'?'USD':'SYP',sale_price_currency:x.sale_currency==='USD'?'USD':'SYP',expiry_date:x.expiry_date})),p_payment_amount:paidAmount,p_payment_method:payment.method,p_payment_notes:paidAmount>0?attachReceipt(payment.receipt_number,payment.notes):payment.notes.trim()||null,p_discount_type:discountType,p_discount_value:rawDiscountValue});if(error)throw error;setShow(false);setForm({...emptyForm,invoice_date:localDateKey(new Date())});setLines([{...emptyLine}]);setNewSupplier({name:'',phone:'',address:'',notes:''});setPayment({amount:'',method:'cash',notes:'',receipt_number:''});setPayFull(false);setDiscountType('none');setDiscountValue('');await load();notify(`تم حفظ الفاتورة بنجاح${data?.public_code?` — ${data.public_code}`:''}${Number(data?.discount_amount)>0?` — الخصم ${money(data.discount_amount)} ${form.currency==="USD"?"$":"ل.س"}`:''}${Number(data?.applied_advance)>0?` — مستخدم من رصيدك ${supplierMoney(data.applied_advance)}`:''}${Number(data?.advance_created)>0?` — رصيد زائد لصالح الصيدلية ${supplierMoney(data.advance_created)}`:''}${Number(data?.due_amount)>0?` — المتبقي ${supplierMoney(data.due_amount)} ${form.currency==="USD"?"$":"ل.س"}`:''}`)}catch(e){notify(e.message||'تعذر تسجيل المشتريات')}finally{purchaseSaving.current=false;setBusy(false)}};
  const createSupplierOnly=async()=>{if(!newSupplier.name.trim())return notify('أدخل اسم المورد');const duplicate=suppliers.find(x=>String(x.name||'').trim().toLowerCase()===newSupplier.name.trim().toLowerCase());if(duplicate){setForm(x=>({...x,supplier_id:duplicate.id}));setSupplierQ('');setNewSupplierOpen(false);return notify('هذا المورد موجود مسبقاً، تم اختياره للفاتورة.')}setBusy(true);try{const {data,error}=await supabase.rpc('admin_create_supplier',{p_name:newSupplier.name.trim(),p_phone:newSupplier.phone.trim()||null,p_address:newSupplier.address.trim()||null,p_notes:newSupplier.notes.trim()||null});if(error)throw error;const supplier=Array.isArray(data)?data[0]:data;if(!supplier?.id)throw new Error('لم يُرجع النظام المورد الجديد بشكل صحيح');setSuppliers(x=>[supplier,...x.filter(s=>s.id!==supplier.id)].sort((a,b)=>String(a.name).localeCompare(String(b.name))));setForm(x=>({...x,supplier_id:supplier.id}));setNewSupplier({name:'',phone:'',address:'',notes:''});setNewSupplierOpen(false);notify('تمت إضافة المورد واختياره للفاتورة')}catch(e){notify(e.message||'تعذر إضافة المورد')}finally{setBusy(false)}};
  const openDetail=async r=>{const {data,error}=await supabase.rpc('admin_currency_purchase_detail_v1',{p_purchase_id:r.id});if(error)notify(error.message);else {setDetail(data||null);setDetailCurrencyDrafts({})}}; const saveDetailSaleCurrency=async x=>{const currency=detailCurrencyDrafts[x.id]||x.sale_currency||'SYP';if(currency===(x.sale_currency||'SYP'))return;setDetailCurrencySaving(x.id);try{const {error}=await supabase.rpc('admin_update_purchase_item_sale_currency_v1',{p_purchase_item_id:x.id,p_sale_currency:currency});if(error)throw error;const {data,error:readError}=await supabase.rpc('admin_currency_purchase_detail_v1',{p_purchase_id:detail.id});if(readError)throw readError;setDetail(data);setDetailCurrencyDrafts(v=>{const next={...v};delete next[x.id];return next});setProducts(v=>v.map(p=>p.id===x.product_id?{...p,sale_currency:currency}:p));setProductCache(v=>v.map(p=>p.id===x.product_id?{...p,sale_currency:currency}:p));}catch(e){notify('تعذر تعديل عملة المبيع: '+(e.message||'خطأ غير معروف'))}finally{setDetailCurrencySaving(null)}}; const deletePurchase=async r=>{if(!confirm(`حذف فاتورة ${r.invoice_number||String(r.id).slice(0,8)}؟`))return;setBusy(true);try{const {error}=await supabase.rpc('admin_delete_purchase',{p_purchase_id:r.id});if(error)throw error;setDetail(null);await load();notify('تم حذف الفاتورة وتسجيل العملية')}catch(e){notify(e.message||'تعذر حذف الفاتورة')}finally{setBusy(false)}}; const filtered=rows.filter(r=>(`${r.invoice_number||''} ${r.supplier_name||''}`).toLowerCase().includes(q.toLowerCase())); const visibleSuppliers=suppliers.filter(x=>(x.name||'').toLowerCase().includes(supplierQ.trim().toLowerCase()));
  return <><PageHead title={uiText("المشتريات")} sub={uiText("فاتورة المورد → باركود → دفعة → مخزون")} refresh={load} actions={<><button className="secondaryAction" onClick={()=>go?.('supplierDebts')}>{uiText("💳 ديون الموردين")}</button><button className="primary" onClick={()=>{setForm({...emptyForm,invoice_date:localDateKey(new Date())});setLines([{...emptyLine}]);setProductQ('');setSupplierQ('');setPayment({amount:'',method:'cash',notes:'',receipt_number:''});setPayFull(false);setDiscountType('none');setDiscountValue('');setShow(true)}}><Plus/>{uiText(" فاتورة شراء جديدة")}</button></>}/><div className="purchaseWorkflow"><div><b>1</b><span>{uiText("المورد")}</span></div><div><b>2</b><span>{uiText("الباركود")}</span></div><div><b>3</b><span>{uiText("الدفعات")}</span></div><div><b>4</b><span>{uiText("المخزون")}</span></div></div><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث برقم الفاتورة أو المورد…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الفاتورة")}</th><th>{uiText("المورد")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الأصناف")}</th><th>{uiText("البونص")}</th><th>{uiText("الإجمالي")}</th><th>{uiText("المدفوع")}</th><th>{uiText("المتبقي")}</th><th>{uiText("الحالة")}</th><th></th></tr></thead><tbody>{filtered.map(r=><tr key={r.id} className="clickRow"><td onClick={()=>openDetail(r)}><b>{r.invoice_number||String(r.id).slice(0,8)}</b></td><td>{r.supplier_name||'—'}</td><td>{r.invoice_date||localDateTime(r.created_at)}</td><td>{r.item_count||0}</td><td>{money(r.bonus_quantity||0)}</td><td>{money(r.total)} {r.currency==='USD'?'$':uiText("ل.س")}</td><td>{money(r.paid_amount||0)} {r.currency==='USD'?'$':uiText("ل.س")}</td><td className={Number(r.due_amount)>0?'dangerText':''}>{money(r.due_amount||0)} {r.currency==='USD'?'$':uiText("ل.س")}</td><td><span className={r.payment_status==='paid'?'activePill':Number(r.paid_amount||0)>0?'warnPill':'mutedPill'}>{r.payment_status==='paid'?uiText("مدفوعة بالكامل"):Number(r.paid_amount||0)>0?uiText("مدفوعة جزئياً"):uiText("غير مدفوعة")}</span></td><td><button className="iconBtn" onClick={()=>openDetail(r)}><FileText/></button><button className="iconBtn danger" onClick={()=>deletePurchase(r)} disabled={busy}><Trash2/></button></td></tr>)}</tbody></table></div>
@@ -1496,7 +1497,7 @@ useEffect(()=>{load().catch(e=>notify(e.message))},[]);
 
    <div className="purchaseSection purchaseItemsSection">
     <div className="purchaseSectionHead"><div><b>{uiText("أصناف الفاتورة")}</b><small>{lines.filter(x=>x.product_id).length}{uiText(" صنف مضاف")}</small></div><div className="purchaseSectionHeadActions"><span className="purchaseSectionBadge">3</span><button className="secondaryAction" onClick={addLine}><Plus/>{uiText(" إضافة صنف")}</button><button className="primary purchaseNewProductTopButton" onClick={openNewProductModal}><Plus/>{uiText(" إضافة دواء جديد")}</button></div></div>
-    <div className="card" style={{padding:12,marginBottom:12,display:'flex',gap:14,alignItems:'center',flexWrap:'wrap'}}><label style={{display:'flex',alignItems:'center',gap:8}}><input type="checkbox" checked={autoPriceEnabled} onChange={e=>setAutoPriceEnabled(e.target.checked)}/>{uiText(" التسعير التلقائي التجريبي")}</label><label>{uiText("نسبة الربح % ")}<input type="number" min="0" max="300" step="0.1" value={profitPercent} onChange={e=>setProfitPercent(e.target.value)} style={{maxWidth:100}}/></label><small>{uiText("يحسب سعر المبيع عند تعديل سعر الشراء فقط، إذا تطابقت عملة الشراء والمبيع. يمكنك تعديل سعر المبيع يدوياً. لا يغيّر الأسعار السابقة تلقائياً.")}</small></div><div className="tableWrap purchaseProfessionalTable"><table><thead><tr><th>{uiText("الباركود")}</th><th>{uiText("الدواء")}</th><th>{uiText("المادة الفعالة")}</th><th>{uiText("الكمية")}</th><th>{uiText("البونص")}</th><th>{uiText("إجمالي الداخل")}</th><th>{uiText("سعر الشراء (")}{form.currency==="USD"?"$":uiText("ل.س")})</th><th>{uiText("سعر المبيع")}</th><th>{uiText("حسم الصنف %")}</th><th>{uiText("عملة المبيع")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الإجمالي")}</th><th></th></tr></thead><tbody>{lines.map((x,i)=>{const p=products.find(z=>z.id===x.product_id)||productCache.find(z=>z.id===x.product_id);return <tr key={i}><td><span className="purchaseBarcodeCell">{latinDigits(x.barcode||p?.barcode||'—')}</span></td><td><div className="purchaseProductDisplay"><button type="button" className="purchaseProductEditLink" disabled={!x.product_id||editProductBusy} onClick={()=>openInvoiceProduct(x.product_id)} title={uiText("فتح بطاقة الدواء وتعديل بياناته")}>{latinDigits(x.product_name||p?.name||'اختر الدواء من البحث الرئيسي')}{x.product_id&&<Pencil size={13}/>}</button>{(p?.strength||p?.dosage_form)&&<small>{latinDigits([p?.strength,p?.dosage_form].filter(Boolean).join(' — '))}</small>}</div></td><td><span className="purchaseIngredientCell">{latinDigits(p?.active_ingredient||'—')}</span></td><td><input type="number" min="1" value={x.quantity} onChange={e=>updateLine(i,'quantity',e.target.value)}/></td><td><input type="number" min="0" value={x.bonus_quantity??0} onChange={e=>updateLine(i,'bonus_quantity',e.target.value)}/></td><td><b>{money(Number(x.quantity||0)+Math.max(0,Number(x.bonus_quantity||0)))}</b></td><td><input type="number" min="0" value={x.purchase_price} onChange={e=>updateLine(i,'purchase_price',e.target.value)}/></td><td><input aria-label={uiText("سعر المبيع")} type="number" min="0" value={x.sale_price} onChange={e=>updateLine(i,'sale_price',e.target.value)}/></td><td><input aria-label={uiText("حسم الصنف بالنسبة المئوية")} title={uiText("خصم هذا الصنف فقط، مستقل عن خصم الفاتورة")} type="number" min="0" max="99.99" step="0.01" value={x.line_discount??0} onChange={e=>updateLine(i,'line_discount',e.target.value)}/></td><td><select aria-label={uiText("عملة المبيع")} value={x.sale_currency||'SYP'} onChange={e=>updateLine(i,'sale_currency',e.target.value)}><option value="SYP">{uiText("ل.س")}</option><option value="USD">USD $</option></select></td><td><div className="purchaseExpiryPicker"><button type="button" className={`purchaseExpiryButton ${x.expiry_date?'hasValue':''}`} onClick={e=>{e.preventDefault();e.stopPropagation();openExpiryPicker(i)}}><CalendarDays/><span>{x.expiry_date?`${x.expiry_date.slice(0,7)}`:uiText("اختيار الصلاحية")}</span><ChevronDown/></button>{x.expiry_date&&<small>{uiText("يحفظ: ")}{x.expiry_date}</small>}</div></td><td><b className="purchaseLineTotal">{money(Number(x.quantity||0)*lineNetPrice(x))}</b><small>{form.currency==="USD"?"$":uiText("ل.س")}</small></td><td><button className="iconBtn danger" title={uiText("حذف الصنف")} onClick={()=>removeLine(i)}><Trash2/></button></td></tr>})}</tbody></table></div>
+    <div className="card" style={{padding:12,marginBottom:12,display:'flex',gap:14,alignItems:'center',flexWrap:'wrap'}}><label style={{display:'flex',alignItems:'center',gap:8}}><input type="checkbox" checked={autoPriceEnabled} onChange={e=>setAutoPriceEnabled(e.target.checked)}/>{uiText(" التسعير التلقائي التجريبي")}</label><label>{uiText("نسبة الربح % ")}<input type="number" min="0" max="300" step="0.1" value={profitPercent} onChange={e=>setProfitPercent(e.target.value)} style={{maxWidth:100}}/></label><small>{uiText("يحسب سعر المبيع عند تعديل سعر الشراء فقط، إذا تطابقت عملة الشراء والمبيع. يمكنك تعديل سعر المبيع يدوياً. لا يغيّر الأسعار السابقة تلقائياً.")}</small></div><div className="tableWrap purchaseProfessionalTable"><table><thead><tr><th>{uiText("الباركود")}</th><th>{uiText("الدواء")}</th><th>{uiText("المادة الفعالة")}</th><th>{uiText("الكمية")}</th><th>{uiText("البونص")}</th><th>{uiText("إجمالي الداخل")}</th><th>{uiText("سعر الشراء (")}{form.currency==="USD"?"$":uiText("ل.س")})</th><th>{uiText("سعر المبيع")}</th><th>{uiText("خصم الصنف")}</th><th>{uiText("عملة المبيع")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الإجمالي")}</th><th></th></tr></thead><tbody>{lines.map((x,i)=>{const p=products.find(z=>z.id===x.product_id)||productCache.find(z=>z.id===x.product_id);return <tr key={i}><td><span className="purchaseBarcodeCell">{latinDigits(x.barcode||p?.barcode||'—')}</span></td><td><div className="purchaseProductDisplay"><button type="button" className="purchaseProductEditLink" disabled={!x.product_id||editProductBusy} onClick={()=>openInvoiceProduct(x.product_id)} title={uiText("فتح بطاقة الدواء وتعديل بياناته")}>{latinDigits(x.product_name||p?.name||'اختر الدواء من البحث الرئيسي')}{x.product_id&&<Pencil size={13}/>}</button>{(p?.strength||p?.dosage_form)&&<small>{latinDigits([p?.strength,p?.dosage_form].filter(Boolean).join(' — '))}</small>}</div></td><td><span className="purchaseIngredientCell">{latinDigits(p?.active_ingredient||'—')}</span></td><td><input type="number" min="1" value={x.quantity} onChange={e=>updateLine(i,'quantity',e.target.value)}/></td><td><input type="number" min="0" value={x.bonus_quantity??0} onChange={e=>updateLine(i,'bonus_quantity',e.target.value)}/></td><td><b>{money(Number(x.quantity||0)+Math.max(0,Number(x.bonus_quantity||0)))}</b></td><td><input type="number" min="0" value={x.purchase_price} onChange={e=>updateLine(i,'purchase_price',e.target.value)}/></td><td><input aria-label={uiText("سعر المبيع")} type="number" min="0" value={x.sale_price} onChange={e=>updateLine(i,'sale_price',e.target.value)}/></td><td><div className="purchaseLineDiscountControl"><select aria-label={uiText("نوع خصم الصنف")} value={x.line_discount_type||"percent"} onChange={e=>updateLine(i,"line_discount_type",e.target.value)}><option value="percent">%</option><option value="amount">{form.currency==="USD"?"$":uiText("ل.س")}</option></select><input aria-label={uiText("قيمة خصم الصنف")} title={uiText("خصم هذا الصنف فقط، مستقل عن خصم الفاتورة")} type="number" min="0" step="0.01" max={x.line_discount_type==="amount"?Math.max(0,Number(x.purchase_price||0)-0.01):99.99} value={x.line_discount??0} onChange={e=>updateLine(i,"line_discount",e.target.value)}/></div></td><td><select aria-label={uiText("عملة المبيع")} value={x.sale_currency||'SYP'} onChange={e=>updateLine(i,'sale_currency',e.target.value)}><option value="SYP">{uiText("ل.س")}</option><option value="USD">USD $</option></select></td><td><div className="purchaseExpiryPicker"><button type="button" className={`purchaseExpiryButton ${x.expiry_date?'hasValue':''}`} onClick={e=>{e.preventDefault();e.stopPropagation();openExpiryPicker(i)}}><CalendarDays/><span>{x.expiry_date?`${x.expiry_date.slice(0,7)}`:uiText("اختيار الصلاحية")}</span><ChevronDown/></button>{x.expiry_date&&<small>{uiText("يحفظ: ")}{x.expiry_date}</small>}</div></td><td><b className="purchaseLineTotal">{money(Number(x.quantity||0)*lineNetPrice(x))}</b><small>{form.currency==="USD"?"$":uiText("ل.س")}</small></td><td><button className="iconBtn danger" title={uiText("حذف الصنف")} onClick={()=>removeLine(i)}><Trash2/></button></td></tr>})}</tbody></table></div>
    </div>
   </div>
 
@@ -1918,7 +1919,1807 @@ function CustomerOrLogin({onSignIn}){
 createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
 
 
+:uiText("ل.س")}{Number(x.line_discount_percent)>0&&<small className="muted">{`خصم ${money(x.line_discount_amount)} ${detail.currency==='USD'?'</small>}</td><td>{money(x.sale_price)} {x.sale_currency==='USD'?'$':uiText("ل.س")}</td><td><div className="purchaseDetailCurrencyEdit"><select aria-label={`عملة بيع ${x.product_name}`} disabled={detailCurrencySaving!==null} value={detailCurrencyDrafts[x.id]||x.sale_currency||'SYP'} onChange={e=>setDetailCurrencyDrafts(v=>({...v,[x.id]:e.target.value}))}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار USD")}</option></select><button type="button" className="secondaryAction" disabled={detailCurrencySaving!==null||(detailCurrencyDrafts[x.id]||x.sale_currency||'SYP')===(x.sale_currency||'SYP')} onClick={()=>saveDetailSaleCurrency(x)}>{detailCurrencySaving===x.id?uiText("جارٍ الحفظ…"):uiText("حفظ العملة")}</button></div></td><td>{x.expiry_date||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("وصول استلام الدفعات")}</h3><div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ")}</th><th>{uiText("رقم وصل الاستلام")}</th></tr></thead><tbody>{(detail.payments||[]).map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{getReceipt(p.notes)||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("دفعات الفاتورة")}</h3>{(detail.payments||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ والساعة")}</th><th>{uiText("المحسوم من الفاتورة")}</th><th>{uiText("إجمالي الدفعة الأصلية")}</th><th>{uiText("سعر الصرف")}</th><th>{uiText("طريقة الدفع")}</th><th>{uiText("ملاحظات")}</th></tr></thead><tbody>{detail.payments.map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{p.from_advance&&<small className="supplierCreditBadge">{uiText("مستخدم من دفعة مقدمة")}</small>}{Number(p.advance_created)>0&&<small className="supplierCreditBadge">{uiText("رصيد زائد ")}{supplierMoney(p.advance_created)}</small>}{supplierMoney(p.amount)} {detail.currency==='USD'?'$':uiText("ل.س")}</td><td>{supplierMoney(p.tender_amount??p.amount)} {(p.tender_currency||p.currency||detail.currency)==='USD'?'$':uiText("ل.س")}<small>{uiText("قد تكون موزعة على عدة فواتير")}</small></td><td>{supplierMoney(p.tender_fx_rate??p.fx_rate)}</td><td>{p.payment_method==='cash'?uiText("نقداً — خرج من الصندوق"):uiText("طريقة أخرى")}</td><td>{p.notes||'—'}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لم تسجل دفعة لهذه الفاتورة.")}</div>}<div className="purchaseAuditNote">{uiText("الدفع النقدي المسجل هنا مرتبط بحركة خروج من الصندوق وسجل التدقيق عبر نظام المحاسبة.")}</div></Modal>}
+ </>}
+
+function Customers(){
+ const [rows,setRows]=useState([]),[selected,setSelected]=useState(null),[busy,setBusy]=useState(false),[q,setQ]=useState('');
+ const load=async()=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_profiles');if(error)throw error;setRows(data||[])}catch(e){notify(e.message||'تعذر تحميل العملاء')}finally{setBusy(false)}};
+ useEffect(()=>{load()},[]);
+ const open=async r=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_history',{p_customer_id:r.id});if(error)throw error;setSelected(data)}catch(e){notify(e.message||'تعذر تحميل سجل العميل')}finally{setBusy(false)}};
+ const filtered=rows.filter(r=>(`${r.name||''} ${r.phone||''} ${r.address||''}`).toLowerCase().includes(q.toLowerCase()));
+ return <><PageHead title={uiText("العملاء")} sub={uiText("ملفات العملاء، الطلبات السابقة وإجمالي الإنفاق")} refresh={load}/><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث بالاسم أو الهاتف…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الاسم")}</th><th>{uiText("الهاتف")}</th><th>{uiText("الطلبات")}</th><th>{uiText("إجمالي المشتريات")}</th><th>{uiText("آخر طلب")}</th><th>{uiText("الملف")}</th></tr></thead><tbody>{filtered.map(r=><tr key={r.id}><td><b>{r.name||'—'}</b><small>{r.address||''}</small></td><td>{r.phone||'—'}</td><td>{r.orders_count||0}</td><td>{money(r.total_spent)}{uiText(" ل.س")}</td><td>{r.last_order_at?localDateTime(r.last_order_at):'—'}</td><td><button className="iconBtn" onClick={()=>open(r)}><FileText/></button></td></tr>)}</tbody></table>{!filtered.length&&<div className="emptyCart">{uiText("لا يوجد عملاء مطابقون.")}</div>}</div>{selected&&<Modal onClose={()=>setSelected(null)} title={`ملف العميل: ${selected.customer?.name||'—'}`}><div className="detailGrid"><div><b>{uiText("الهاتف")}</b><span>{selected.customer?.phone||'—'}</span></div><div><b>{uiText("العنوان")}</b><span>{selected.customer?.address||'—'}</span></div></div><h3>{uiText("الطلبات السابقة")}</h3>{(selected.orders||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("الطلب")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الحالة")}</th><th>{uiText("الإجمالي")}</th></tr></thead><tbody>{selected.orders.map(o=><tr key={o.id}><td>{o.public_code||String(o.id).slice(0,8)}</td><td>{localDateTime(o.created_at)}</td><td>{o.status}</td><td>{money(o.total)}{uiText(" ل.س")}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لا توجد طلبات سابقة.")}</div>}</Modal>}</>}
+
+async function readPages(query){
+ const pageSize=500;
+ const rows=[];
+ for(let offset=0;;offset+=pageSize){
+  const {data,error}=await query(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=Array.isArray(data)?data:[];
+  rows.push(...page);
+  if(page.length<pageSize)return rows;
+ }
+}
+
+function SmartInventory(){
+ const [reorder,setReorder]=useState([]),[batches,setBatches]=useState([]),[loading,setLoading]=useState(false),[disposal,setDisposal]=useState(null),[countOpen,setCountOpen]=useState(false),[countId,setCountId]=useState(null),[items,setItems]=useState([]),[qtyDrafts,setQtyDrafts]=useState({}),[productQ,setProductQ]=useState(''),[productResults,setProductResults]=useState([]),[scanOpen,setScanOpen]=useState(false),[selectedProduct,setSelectedProduct]=useState(null),[lastCountResult,setLastCountResult]=useState(null);
+ const [loadErrors,setLoadErrors]=useState([]),[searchState,setSearchState]=useState('idle');
+ const searchInput=useRef(null);
+ const [countProduct,setCountProduct]=useState(null);
+ const countSession=useRef(null);
+ const load=async()=>{
+  setLoading(true);
+  setLoadErrors([]);
+  const today=new Date();
+  const expiryLimit=new Date(today);
+  expiryLimit.setDate(today.getDate()+30);
+  const sections=[
+   ['اقتراحات إعادة الطلب',()=>readPages((from,to)=>supabase.rpc('admin_reorder_recommendations')
+    .gt('reorder_level',0).order('current_stock').order('product_name').order('product_id').range(from,to)),setReorder],
+   ['الدفعات المنتهية والقريبة من الانتهاء',()=>readPages((from,to)=>supabase.rpc('admin_get_inventory')
+    .gt('quantity',0).lte('expiry_date',localDateKey(expiryLimit)).order('expiry_date').order('batch_id').range(from,to)),setBatches],
+   ['نتيجة آخر جرد',async()=>{
+    const {data,error}=await supabase.rpc('admin_latest_inventory_count_result');
+    if(error)throw error;
+    return data;
+   },setLastCountResult]
+  ];
+  const results=await Promise.allSettled(sections.map(async([,fetchSection,update])=>update(await fetchSection())));
+  setLoadErrors(results.flatMap((result,i)=>result.status==='rejected'
+   ? [sections[i][0]+' — '+(result.reason?.message||'تعذر التحميل')] : []));
+  setLoading(false);
+ };
+ useEffect(()=>{load()},[]);
+
+ const selectProduct=product=>{
+  setSelectedProduct(product);
+  setProductQ(product.barcode||product.name||'');
+  setProductResults([]);
+  setSearchState('idle');
+ };
+ const changeProductQuery=value=>{
+  setSelectedProduct(null);
+  setProductQ(value);
+  setProductResults([]);
+  setSearchState(value.trim()?'loading':'idle');
+ };
+ useEffect(()=>{
+  const q=productQ.trim();
+  if(!q||selectedProduct)return;
+  let current=true;
+  const timer=setTimeout(async()=>{
+   try{
+    const {data,error}=await supabase.rpc('admin_search_inventory_products',{p_query:q});
+    if(error)throw error;
+    if(!current)return;
+    const rows=Array.isArray(data)?data:[];
+    setProductResults(rows);
+    setSearchState(rows.length?'ready':'empty');
+    const barcodeCandidate=q.length>=4&&/^[0-9A-Za-z_-]+$/.test(q);
+    if(barcodeCandidate&&rows.length){
+     const exact=rows.find(row=>row.barcode===q);
+     if(exact){selectProduct(exact);return;}
+     const {data:id}=await supabase.rpc('admin_resolve_product_barcode',{p_barcode:q});
+     if(current&&id){
+      const match=rows.find(row=>row.id===id);
+      if(match)selectProduct(match);
+     }
+    }
+   }catch(error){
+    if(current)setSearchState('error');
+   }
+  },150);
+  return()=>{current=false;clearTimeout(timer)};
+ },[productQ,selectedProduct]);
+ const handleProductSearchKeyDown=e=>{
+  if(e.key==='Enter'){
+   e.preventDefault();
+   if(productResults.length)selectProduct(productResults[0]);
+  }
+ };
+ const startScan=async()=>{if(!('BarcodeDetector' in window))return notify('المتصفح لا يدعم تصوير الباركود. أدخل الباركود في البحث أو استخدم قارئ باركود USB.');setScanOpen(true);try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const video=document.getElementById('smartBarcodeVideo');video.srcObject=stream;await video.play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','upc_a','upc_e']});const id=setInterval(async()=>{if(!document.getElementById('smartBarcodeVideo')){stream.getTracks().forEach(t=>t.stop());clearInterval(id);return}try{const codes=await detector.detect(video);if(codes[0]?.rawValue){clearInterval(id);stream.getTracks().forEach(t=>t.stop());setScanOpen(false);changeProductQuery(codes[0].rawValue)}}catch{}},450)}catch{setScanOpen(false);notify('تعذر تشغيل الكاميرا. تحقق من صلاحيتها.')}};
+ const startingCountLock=useRef(false);
+ const startCount=async product=>{
+  if(startingCountLock.current)return;
+  startingCountLock.current=true;
+  try{
+   await openCount(product);
+  }finally{
+   startingCountLock.current=false;
+  }
+ };
+ const openCount=async product=>{
+  const productId=product?.id??null;
+  if(!countSession.current||countSession.current.productId!==productId){
+   const rpc=product?'admin_start_product_inventory_count':'admin_start_inventory_count';
+   const args=product
+    ? {p_product_id:product.id,p_notes:`جرد منفرد: ${product.name}`}
+    : {p_notes:'جرد شامل'};
+   const {data,error}=await supabase.rpc(rpc,args);
+   if(error)throw error;
+   if(!data)throw new Error('تعذر إنشاء جلسة الجرد');
+   countSession.current={id:data,productId};
+  }
+  const id=countSession.current.id;
+  const rows=await readPages((from,to)=>supabase.rpc('admin_inventory_count_items',{p_count_id:id})
+   .order('product_name').order('id').range(from,to));
+  if(!rows.length)throw new Error('لا توجد مواد ضمن جلسة الجرد');
+  setCountId(id);
+  setCountProduct(product);
+  setItems(rows);
+  setQtyDrafts(Object.fromEntries(rows.map(row=>[row.id,row.actual_quantity==null?'':String(row.actual_quantity)])));
+  setCountOpen(true);
+ };
+ const [startProductCount,startingProductCount]=useSingleSubmission(async()=>{
+  if(selectedProduct)await startCount(selectedProduct);
+ });
+ const [startFullCount,startingFullCount]=useSingleSubmission(async()=>{
+  await startCount(null);
+ });
+ const startingCount=startingProductCount||startingFullCount;
+ const setActualDraft=(it,v)=>{if(!/^\d*(?:\.\d*)?$/.test(v))return;setQtyDrafts(d=>({...d,[it.id]:v}));setItems(x=>x.map(i=>i.id===it.id?{...i,actual_quantity:v===''?null:Number(v),difference:v===''?null:Number(v)-Number(i.expected_quantity||0)}:i))};
+ const saveActual=async(it)=>{const raw=qtyDrafts[it.id]??'';if(raw==='')return false;const n=Number(raw);if(!Number.isFinite(n)||n<0)return false;const {error}=await supabase.rpc('admin_set_inventory_count_actual',{p_item_id:it.id,p_actual:n});if(error){notify(error.message);return false}return true};
+ const [complete,completingCount]=useSingleSubmission(async()=>{if(items.some(x=>{const value=qtyDrafts[x.id]??'';return value===''||!Number.isFinite(Number(value))||Number(value)<0}))return notify('أدخل الكمية الفعلية لكل منتج. الصفر مسموح.');try{for(let i=0;i<items.length;i+=8){const saved=await Promise.all(items.slice(i,i+8).map(saveActual));if(saved.includes(false))throw new Error('تعذر حفظ إحدى كميات الجرد');}const {data,error}=await supabase.rpc('admin_complete_inventory_count',{p_count_id:countId});if(error)throw error;countSession.current=null;setCountOpen(false);const readResult=async(name)=>{try{return await supabase.rpc(name,{p_count_id:countId})}catch(error){return {error}}};const [result,salesSnap]=await Promise.all([readResult('admin_inventory_count_result'),readResult('admin_inventory_count_sales_summary')]);const salesRows=Array.isArray(salesSnap.data)?salesSnap.data:[];const salesMap=new Map(salesRows.map(x=>[x.product_id,x]));if(result.error){console.warn('تعذر جلب نتيجة الجرد المحفوظة:',result.error.message);const fallbackRows=items.reduce((acc,it)=>{const key=it.product_id||it.batch_id||it.id;const before=Number(it.expected_quantity||0);const after=Number(it.actual_quantity||0);const existing=acc.find(x=>x.product_id===key);if(existing){existing.before_quantity+=before;existing.after_quantity+=after;existing.expected_after_sales=Math.max(0,existing.before_quantity-Number(existing.sold_quantity||0));existing.difference=existing.after_quantity-existing.expected_after_sales;existing.result=existing.difference===0?'matched':existing.difference<0?'shortage':'surplus';existing.batch_count+=1}else{const snap=salesMap.get(key)||{};const sold=Number(snap.sold_quantity||0);const expected=Math.max(0,before-sold);const difference=after-expected;acc.push({product_id:key,product_name:it.product_name,barcode:it.barcode||'',before_quantity:before,sold_quantity:sold,sales_value:Number(snap.sales_value||0),invoice_count:Number(snap.invoice_count||0),expected_after_sales:expected,after_quantity:after,difference,result:difference===0?'matched':difference<0?'shortage':'surplus',batch_count:1})}return acc},[]);setLastCountResult({count_id:countId,mode:countProduct?'single_product':'full',completed_at:new Date().toISOString(),summary:{total:fallbackRows.length,matched:fallbackRows.filter(x=>x.result==='matched').length,shortage:fallbackRows.filter(x=>x.result==='shortage').length,surplus:fallbackRows.filter(x=>x.result==='surplus').length,net_difference:fallbackRows.reduce((a,x)=>a+x.difference,0),sales_value:fallbackRows.reduce((a,x)=>a+Number(x.sales_value||0),0)},rows:fallbackRows})}else{const payload=result.data||null;if(payload?.rows){payload.rows=payload.rows.map(x=>({...x,sales_value:Number(salesMap.get(x.product_id)?.sales_value||0),invoice_count:Number(salesMap.get(x.product_id)?.invoice_count||0)}));payload.summary={...(payload.summary||{}),sales_value:payload.rows.reduce((a,x)=>a+Number(x.sales_value||0),0)}}setLastCountResult(payload)}setCountOpen(false);setSelectedProduct(null);setProductQ('');setItems([]);setQtyDrafts({});await load();notify('تم اعتماد الجرد');window.scrollTo({top:0,behavior:'smooth'});}catch(e){notify(e.message||'تعذر اعتماد الجرد')}});
+ const [disposeStock,disposingStock]=useSingleSubmission(async()=>{if(!disposal)return;const {error}=await supabase.rpc('admin_dispose_stock',{p_batch_id:disposal.id,p_quantity:Number(disposal.quantity),p_reason:disposal.reason||'تالف/منتهي الصلاحية'});if(error)return notify(error.message);setDisposal(null);await load()});
+ const today=localDateKey(new Date());
+ const exp=batches.filter(x=>x.expiry_date>=today);
+ const expired=batches.filter(x=>x.expiry_date<today);
+ const resultRows=lastCountResult?.rows||[], resultSummary=lastCountResult?.summary||{};
+ const resultLabel=(r)=>r==='matched'?'مطابق':r==='shortage'?'نقص':'زيادة';
+ const resultClass=(r)=>r==='matched'?'good':r==='shortage'?'bad':'warn';
+ return <><PageHead title={uiText("المخزون الذكي")} sub={uiText("إعادة الطلب + جرد كامل أو جرد منتج واحد بالاسم أو الباركود")} refresh={load} actions={<><button className="secondaryAction" onClick={()=>searchInput.current?.focus()}>{uiText("جرد منتج محدد")}</button><button className="primary" onClick={startFullCount} disabled={startingCount||completingCount}><Sparkles/> {startingFullCount?uiText("جارٍ بدء الجرد…"):uiText("جرد شامل")}</button></>}/><div className="card singleCountBox"><div className="cardHead"><div><h2>{uiText("🔎 جرد منتج محدد")}</h2><p>{uiText("ابحث باسم الدواء أو المادة الفعالة أو امسح الباركود ثم اعمل جرد لهذا المنتج فقط.")}</p></div><ScanLine/></div><div className="search"><Search/><input ref={searchInput} value={productQ} onChange={e=>changeProductQuery(e.target.value)} disabled={startingCount||completingCount} onKeyDown={handleProductSearchKeyDown} placeholder={uiText("اسم الدواء أو المادة الفعالة أو الباركود…")} autoComplete="off"/><button className="scanBtn" onClick={startScan}><ScanLine/>{uiText(" باركود")}</button></div>{searchState==='loading'&&<p role="status">{uiText("جارٍ البحث…")}</p>}{searchState==='empty'&&<p>{uiText("ما في منتج مطابق للبحث.")}</p>}{searchState==='error'&&<p role="alert">{uiText("تعذر البحث. أعد إدخال الاسم أو الباركود.")}</p>}{productResults.length&&!selectedProduct?<div className="smartSearchResults">{productResults.map(p=><button key={p.id} disabled={startingCount||completingCount} onClick={()=>selectProduct(p)}><b>{p.name}</b><span>{p.active_ingredient||'—'} • {p.barcode||'بدون باركود'}{uiText(" • الرصيد ")}{money(p.stock)}</span></button>)}</div>:null}{selectedProduct&&<div className="selectedProduct"><div><b>{selectedProduct.name}</b><span>{selectedProduct.barcode||'—'}{uiText(" • الرصيد الحالي ")}{money(selectedProduct.stock)}{uiText(" • إجمالي الداخل ")}{money(selectedProduct.total_received||0)}{uiText(" • إجمالي المبيع ")}{money(selectedProduct.total_sold||0)}</span></div><button className="primary" onClick={startProductCount} disabled={startingCount||completingCount}>{startingProductCount?uiText("جارٍ بدء الجرد…"):uiText("بدء جرد هذا المنتج")}</button><button className="secondaryAction" disabled={startingCount||completingCount} onClick={()=>changeProductQuery('')}>{uiText("إلغاء")}</button></div>}</div>{loadErrors.length>0&&<div className="error" role="alert">{loadErrors.join(" | ")}</div>}{lastCountResult&&<div className="card smartCountResultCard"><div className="cardHead"><div><h2>{uiText("📋 نتيجة آخر جرد")}</h2><p>{lastCountResult.mode==='single_product'?uiText("جرد منتج محدد"):uiText("جرد شامل")}{uiText(" • المباع = إجمالي ما بيع من جميع دفعات المنتج خلال فترة الجرد • بدأ ")}{localDateTime(lastCountResult.started_at)}{uiText(" • اعتمد ")}{localDateTime(lastCountResult.completed_at)}</p></div><span className="activePill">{uiText("تم الاعتماد")}</span></div><div className="smartCountSummary"><div><span>{uiText("المواد المجردة")}</span><b>{resultSummary.total||0}</b></div><div><span>{uiText("مطابق")}</span><b className="good">{resultSummary.matched||0}</b></div><div><span>{uiText("نقص")}</span><b className="bad">{resultSummary.shortage||0}</b></div><div><span>{uiText("زيادة")}</span><b className="warn">{resultSummary.surplus||0}</b></div><div><span>{uiText("صافي الفرق")}</span><b className={Number(resultSummary.net_difference||0)===0?'good':Number(resultSummary.net_difference||0)<0?'bad':'warn'}>{money(resultSummary.net_difference||0)}</b></div><div><span>{uiText("إجمالي قيمة المبيعات")}</span><b>{money(resultSummary.sales_value||0)}{uiText(" ل.س")}</b></div></div><div className="tableWrap smartCountResultTable"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("قبل الجرد")}</th><th>{uiText("إجمالي المباع أثناء الجرد")}</th><th>{uiText("قيمة المبيعات")}</th><th>{uiText("المتوقع بعد البيع")}</th><th>{uiText("الفعلي بعد الجرد")}</th><th>{uiText("الفرق")}</th><th>{uiText("النتيجة")}</th></tr></thead><tbody>{resultRows.map(r=><tr key={r.product_id}><td><b>{r.product_name}</b><small>{r.barcode||'بدون باركود'}{Number(r.batch_count)>1?` • ${r.batch_count} دفعات`:''}</small></td><td>{money(r.before_quantity)}</td><td><b className="soldCount">{money(r.sold_quantity||0)}</b></td><td><b>{money(r.sales_value||0)}{uiText(" ل.س")}</b><small>{Number(r.invoice_count||0)}{uiText(" فاتورة")}</small></td><td>{money(r.expected_after_sales||0)}</td><td>{money(r.after_quantity)}</td><td className={Number(r.difference)===0?'':Number(r.difference)<0?'bad':'warn'}>{Number(r.difference)>0?'+':''}{money(r.difference)}</td><td><span className={`resultPill ${resultClass(r.result)}`}>{resultLabel(r.result)}</span></td></tr>)}</tbody></table>{!resultRows.length&&<div className="emptyCart">{uiText("لا توجد مواد ضمن نتيجة هذا الجرد.")}</div>}</div></div>}<div className="kpis"><Card title={uiText("بحاجة لإعادة طلب")} value={reorder.length} icon={AlertTriangle} alert/><Card title={uiText("تنتهي خلال 30 يوم")} value={exp.length} icon={CalendarClock} alert/><Card title={uiText("دفعات منتهية")} value={expired.length} icon={AlertCircle} alert/><Card title={uiText("اقتراحات شراء")} value={`${money(reorder.reduce((a,x)=>a+Number(x.estimated_cost||0),0))} ل.س`} icon={Truck}/></div><div className="dashboardGrid"><div className="card"><div className="cardHead"><h2>{uiText("🛒 اقتراحات إعادة الطلب")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("المتوفر")}</th><th>{uiText("الحد")}</th><th>{uiText("اقترح")}</th><th>{uiText("التكلفة")}</th><th>{uiText("المورد")}</th></tr></thead><tbody>{reorder.map(x=><tr key={x.product_id}><td><b>{x.product_name}</b><small>{x.barcode||''}</small></td><td>{money(x.current_stock)}</td><td>{money(x.reorder_level)}</td><td>{money(x.suggested_quantity)}</td><td>{money(x.estimated_cost)}{uiText(" ل.س")}</td><td>{x.suggested_supplier||'—'}</td></tr>)}</tbody></table></div></div><div className="card"><div className="cardHead"><h2>{uiText("♻️ منتهٍ / تالف")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الكمية")}</th><th></th></tr></thead><tbody>{expired.slice(0,30).map(x=><tr key={x.batch_id}><td>{x.name||'—'}</td><td>{x.expiry_date}</td><td>{money(x.quantity)}</td><td><button className="dangerBtn" onClick={()=>setDisposal({id:x.batch_id,quantity:1,reason:'منتهي الصلاحية'})}>{uiText("إتلاف")}</button></td></tr>)}</tbody></table></div></div></div>{scanOpen&&<div className="modal"><div className="modalBox"><button className="x" onClick={()=>setScanOpen(false)}>×</button><h2>{uiText("تصوير باركود الجرد")}</h2><video id="smartBarcodeVideo" className="barcodeVideo" playsInline/><p className="muted">{uiText("وجّه الكاميرا نحو باركود المنتج.")}</p></div></div>}{countOpen&&<Modal onClose={()=>{if(!completingCount)setCountOpen(false)}} title={countProduct?`جرد: ${countProduct.name}`:uiText("جرد المخزون")}><p className="muted">{uiText("أدخل الكمية الفعلية لكل منتج. النظام يجمع رصيد دفعات المنتج تلقائياً.")}</p><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الرصيد بالنظام")}</th><th>{uiText("الموجود الفعلي على الرف")}</th><th>{uiText("الفرق")}</th><th>{uiText("إجمالي المبيع")}</th><th>{uiText("قيمة المبيعات")}</th></tr></thead><tbody>{items.map(it=><tr key={it.id}><td><b>{it.product_name}</b><small>{it.barcode||''}</small></td><td>{money(it.expected_quantity)}</td><td><input className="qtyInput smartCountQty" inputMode="decimal" type="text" min="0" value={qtyDrafts[it.id]??''} onChange={e=>setActualDraft(it,e.target.value)} disabled={completingCount} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}}} placeholder="0" aria-label={`الكمية الفعلية لـ ${it.product_name}`}/></td><td>{it.actual_quantity==null?'—':money(it.difference)}</td><td>{countProduct?money(countProduct.total_sold||0):'—'}</td><td>{countProduct?money(countProduct.total_sold_value||0)+' ل.س':'—'}</td></tr>)}</tbody></table></div><button className="primary full" onClick={complete} disabled={completingCount}>{completingCount?uiText("جارٍ اعتماد الجرد…"):uiText("اعتماد الجرد")}</button></Modal>}{disposal&&<Modal onClose={()=>setDisposal(null)} title={uiText("تسجيل إتلاف")}><label>{uiText("الكمية")}<input type="number" min="0.01" value={disposal.quantity} onChange={e=>setDisposal({...disposal,quantity:e.target.value})}/></label><label>{uiText("السبب")}<textarea value={disposal.reason} onChange={e=>setDisposal({...disposal,reason:e.target.value})}/></label><button className="primary full" onClick={disposeStock} disabled={disposingStock||loading}>{uiText("حفظ الإتلاف")}</button></Modal>}</>}
+
+function Returns(){
+ const [rows,setRows]=useState([]),[saleItemId,setSaleItemId]=useState(''),[qty,setQty]=useState(1),[reason,setReason]=useState('مرتجع من الزبون'),[showCustomer,setShowCustomer]=useState(false),[showSupplier,setShowSupplier]=useState(false),[saleItems,setSaleItems]=useState([]),[returnOptions,setReturnOptions]=useState([]),[supplierPurchase,setSupplierPurchase]=useState(''),[supplierMode,setSupplierMode]=useState('count_1'),[supplierSelected,setSupplierSelected]=useState([]),[supplierReason,setSupplierReason]=useState('مرتجع إلى المورد');
+ const load=async()=>{const [r,s,o]=await Promise.all([supabase.rpc('admin_return_list'),supabase.rpc('admin_list_sale_items'),supabase.rpc('admin_supplier_return_options')]);if(r.error)throw r.error;if(s.error)throw s.error;if(o.error)throw o.error;setRows(r.data||[]);setSaleItems(s.data||[]);setReturnOptions(o.data||[])};useEffect(()=>{load().catch(e=>notify(e.message))},[]);
+ const [customerReturn,savingCustomerReturn]=useSingleSubmission(async()=>{const n=Number(qty);if(!saleItemId)return notify('اختر صنف البيع');if(!Number.isFinite(n)||n<=0)return notify('أدخل كمية موجبة');try{const {error}=await supabase.rpc('admin_customer_return',{p_sale_item_id:saleItemId,p_quantity:n,p_reason:reason});if(error)throw error;setShowCustomer(false);setSaleItemId('');setQty(1);await load();notify('تم تسجيل مرتجع الزبون وإعادة الكمية للدفعة')}catch(e){notify(e.message||'تعذر تسجيل المرتجع')}});
+ const purchases=[...new Map(returnOptions.map(x=>[x.purchase_id,x])).values()];
+ const purchaseItems=returnOptions.filter(x=>x.purchase_id===supplierPurchase);
+ const toggleItem=(item)=>{setSupplierSelected(cur=>{const exists=cur.find(x=>x.batch_id===item.batch_id);if(exists)return cur.filter(x=>x.batch_id!==item.batch_id);return [...cur,{batch_id:item.batch_id,quantity:1}]})};
+ const selectedCount=supplierSelected.length;
+ const [supplierReturn,savingSupplierReturn]=useSingleSubmission(async()=>{if(!supplierPurchase)return notify('اختر فاتورة الشراء');if(supplierMode!=='full'&&selectedCount===0)return notify('حدد منتجاً واحداً على الأقل');if(['count_1','count_2','count_3'].includes(supplierMode)&&selectedCount!==Number(supplierMode.split('_')[1]))return notify(`يجب تحديد ${Number(supplierMode.split('_')[1])} منتج`);const items=supplierSelected.map(x=>({...x,quantity:Number(x.quantity)}));if(items.some(x=>!Number.isFinite(x.quantity)||x.quantity<=0))return notify('كل كمية مرتجع يجب أن تكون موجبة');try{const {error}=await supabase.rpc('admin_supplier_return_bundle',{p_purchase_id:supplierPurchase,p_mode:supplierMode,p_items:items,p_reason:supplierReason});if(error)throw error;setShowSupplier(false);setSupplierPurchase('');setSupplierSelected([]);setSupplierMode('count_1');await load();notify('تم تسجيل مرتجع المورد وتحديث المخزون')}catch(e){notify(e.message||'تعذر تسجيل مرتجع المورد')}});
+ return <><PageHead title={uiText("المرتجعات")} sub={uiText("مرتجع من الزبون أو مرتجع إلى المورد مع تحديث المخزون والتدقيق")} refresh={load} actions={<><button className="primary" onClick={()=>setShowCustomer(true)}>{uiText("مرتجع زبون")}</button><button className="secondaryAction" onClick={()=>setShowSupplier(true)}>{uiText("مرتجع للمورد")}</button></>}/><div className="tableWrap"><table><thead><tr><th>{uiText("النوع")}</th><th>{uiText("الدواء")}</th><th>{uiText("الكمية")}</th><th>{uiText("القيمة")}</th><th>{uiText("السبب")}</th><th>{uiText("التاريخ")}</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{r.return_type==='customer'?uiText("من الزبون"):uiText("إلى المورد")}</td><td>{r.product_name}</td><td>{money(r.quantity)}</td><td>{money(r.amount)}{uiText(" ل.س")}</td><td>{r.reason||'—'}</td><td>{localDateTime(r.created_at)}</td></tr>)}</tbody></table>{!rows.length&&<div className="emptyCart">{uiText("لا توجد مرتجعات.")}</div>}</div>{showCustomer&&<Modal onClose={()=>setShowCustomer(false)} title={uiText("مرتجع من الزبون")}><label>{uiText("صنف البيع")}<select value={saleItemId} onChange={e=>setSaleItemId(e.target.value)}><option value="">{uiText("اختر صنف البيع")}</option>{saleItems.map(x=><option key={x.id} value={x.id}>{x.product_name}{uiText(" — كمية ")}{x.quantity} — {localDateTime(x.created_at)}</option>)}</select></label><label>{uiText("الكمية")}<input type="number" min="0.01" value={qty} onChange={e=>setQty(e.target.value)}/></label><label>{uiText("السبب")}<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label><button className="primary full" onClick={customerReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></Modal>}{showSupplier&&<Modal onClose={()=>setShowSupplier(false)} title={uiText("مرتجع إلى المورد")}><label>{uiText("فاتورة الشراء")}<select value={supplierPurchase} onChange={e=>{setSupplierPurchase(e.target.value);setSupplierSelected([])}}><option value="">{uiText("اختر فاتورة الشراء")}</option>{purchases.map(p=><option key={p.purchase_id} value={p.purchase_id}>{p.invoice_number||'بدون رقم'} — {p.supplier_name||'بدون مورد'} — {p.purchase_date||'—'}</option>)}</select></label>{supplierPurchase&&<><label>{uiText("نوع المرتجع")}<select value={supplierMode} onChange={e=>{setSupplierMode(e.target.value);setSupplierSelected([])}}><option value="full">{uiText("الدفعة/الفاتورة كاملة (المتوفر القابل للإرجاع)")}</option><option value="count_1">{uiText("منتج واحد")}</option><option value="count_2">{uiText("منتجان")}</option><option value="count_3">{uiText("ثلاثة منتجات")}</option><option value="selected">{uiText("منتجات محددة")}</option></select></label>{supplierMode!=='full'&&<div className="returnProductPicker">{purchaseItems.map(item=>{const chosen=supplierSelected.find(x=>x.batch_id===item.batch_id);return <div className={`returnProductOption ${chosen?'selected':''}`} key={item.batch_id}><button type="button" onClick={()=>toggleItem(item)}><b>{item.product_name}</b><small>{uiText("المتوفر: ")}{money(item.available_quantity)}{uiText(" • سعر النت: ")}{money(item.purchase_price)}{uiText(" ل.س • الصلاحية: ")}{item.expiry_date||'—'}</small></button>{chosen&&<input type="number" min="0.01" max={item.available_quantity} value={chosen.quantity} onChange={e=>setSupplierSelected(cur=>cur.map(x=>x.batch_id===item.batch_id?{...x,quantity:e.target.value}:x))}/>}</div>})}</div>}<label>{uiText("السبب")}<textarea value={supplierReason} onChange={e=>setSupplierReason(e.target.value)}/></label><button className="primary full" onClick={supplierReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></>}</Modal>}</>}
+function AuditDetailsModal({log,close,actionLabel}){
+ if(!log)return null;
+ const [tab,setTab]=useState('summary');
+ const d=log.details&&typeof log.details==='object'?log.details:{};
+ const items=Array.isArray(d.items)?d.items:[];
+ const labels={
+  supplier_name:'اسم المورد',supplier_id:'معرّف المورد',invoice_number:'رقم الفاتورة',invoice_date:'تاريخ الفاتورة',total:'الإجمالي',items_count:'عدد الأصناف',notes:'ملاحظات',reason:'السبب',quantity:'الكمية',purchase_price:'سعر الشراء',sale_price:'سعر البيع',old_quantity:'الكمية السابقة',new_quantity:'الكمية الجديدة',net_difference:'صافي الفرق',amount:'القيمة',product_name:'اسم الدواء',batch_number:'رقم الدفعة',type:'نوع الحركة',signed_amount:'المبلغ بعد الإشارة',payment_method:'طريقة الدفع',previous_balance:'الرصيد السابق',new_balance:'الرصيد الجديد',mode:'نوع العملية',count_id:'معرّف الجرد',purchase_id:'معرّف الشراء',sale_id:'معرّف البيع',sale_item_id:'معرّف صنف البيع',debtor_name:'اسم المتدين',customer_name:'اسم العميل',cashbox_entry_id:'معرّف حركة الصندوق',supplier_payment_id:'معرّف دفعة المورد'
+ };
+ const action=actionLabel[log.action]||log.action||'تفاصيل العملية';
+ const format=(k,v)=>{
+  if(v==null||v==='')return '—';
+  if(typeof v==='boolean')return v?'نعم':'لا';
+  if(typeof v==='object')return JSON.stringify(v,null,2);
+  if(['amount','total','purchase_price','sale_price','old_quantity','new_quantity','net_difference','quantity','signed_amount','previous_balance','new_balance'].includes(k)&&Number.isFinite(Number(v)))return `${money(v)} ل.س`;
+  return String(v);
+ };
+ return <div className="modal" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modalBox auditModal auditDetailsModal" dir="rtl">
+  <button className="x" onClick={close}>×</button>
+  <div className="auditModalHead"><div><span className="auditEyebrow">{uiText("سجل الأمان والتدقيق")}</span><h2>{action}</h2><p>{localDateTime(log.created_at)} • {log.entity_type||'—'}</p></div><FileText/></div>
+  <div className="auditTabs" role="tablist"><button className={tab==='summary'?'active':''} onClick={()=>setTab('summary')}>{uiText("ملخص العملية")}</button><button className={tab==='items'?'active':''} onClick={()=>setTab('items')}>{uiText("الأصناف والدفعات ")}<b>{items.length}</b></button><button className={tab==='data'?'active':''} onClick={()=>setTab('data')}>{uiText("البيانات والتدقيق")}</button></div>
+  {tab==='summary'&&<div className="auditSummaryPanel"><div className="auditHeroStat"><span>{uiText("نوع العملية")}</span><strong>{action}</strong></div><div className="auditHeroStat"><span>{uiText("التاريخ والوقت")}</span><strong>{localDateTime(log.created_at)}</strong></div><div className="auditHeroStat"><span>{uiText("نوع السجل")}</span><strong>{log.entity_type||'—'}</strong></div><div className="auditHeroStat"><span>{uiText("عدد الأصناف")}</span><strong>{items.length}</strong></div><div className="auditFieldGrid">{Object.entries(d).filter(([k])=>k!=='items').slice(0,8).map(([k,v])=><div className="auditField" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}</div></div>}
+  {tab==='items'&&<div className="auditItemsPanel">{items.length?<div className="auditDetailCards">{items.map((it,i)=><div className="auditItemCard" key={i}><div className="auditItemTitle"><b>{it.product_name||'منتج غير معروف'}</b><span>#{i+1}</span></div><div className="auditItemGrid"><span><b>{uiText("رقم الدفعة")}</b>{it.batch_number||'—'}</span><span><b>{uiText("الكمية")}</b>{it.quantity??'—'}</span><span><b>{uiText("سعر الشراء")}</b>{it.purchase_price!=null?money(it.purchase_price)+' ل.س':'—'}</span><span><b>{uiText("سعر المبيع")}</b>{it.sale_price!=null?money(it.sale_price)+' ل.س':'—'}</span><span><b>{uiText("الصلاحية")}</b>{it.expiry_date||'—'}</span><span><b>{uiText("الباركود")}</b>{it.barcode||'—'}</span></div></div>)}</div>:<div className="auditEmptyState">{uiText("لا توجد أصناف أو دفعات مرتبطة بهذه العملية.")}</div>}</div>}
+  {tab==='data'&&<div className="auditDataPanel"><div className="auditSectionTitle"><b>{uiText("البيانات المسجلة")}</b><span>{uiText("كل القيم كما سُجلت في سجل التدقيق")}</span></div>{Object.entries(d).filter(([k])=>k!=='items').map(([k,v])=><div className="auditField auditFieldWide" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}{!Object.keys(d).length&&<div className="auditEmptyState">{uiText("لا توجد تفاصيل إضافية لهذه العملية.")}</div>}</div>}
+ </div></div>
+}
+function Security(){const [logs,setLogs]=useState([]),[err,setErr]=useState(''),[selected,setSelected]=useState(null),[health,setHealth]=useState(null),[integrity,setIntegrity]=useState(null),[healthBusy,setHealthBusy]=useState(false);const load=async()=>{setErr('');const {data,error}=await supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(150);if(error){setErr(error.message);throw error}
+ const base=data||[];
+ const ids=[...new Set(base.filter(r=>r.entity_type==='sale'&&r.entity_id).map(r=>r.entity_id))];
+ let numbers={};
+ if(ids.length){const result=await supabase.rpc('admin_sale_invoice_numbers_v1',{p_sale_ids:ids});if(!result.error)numbers=result.data||{};}
+ setLogs(base.map(r=>({...r,sale_invoice_number:r.entity_type==='sale'?numbers[r.entity_id]||null:null})))};const checkHealth=async()=>{setHealthBusy(true);try{const [h,i]=await Promise.all([supabase.rpc('admin_system_healthcheck'),supabase.rpc('admin_financial_integrity_check')]);if(h.error)throw h.error;if(i.error)throw i.error;setHealth(h.data);setIntegrity(i.data)}catch(e){notify(e?.message||'تعذر إتمام فحص ترابط النظام')}finally{setHealthBusy(false)}};useEffect(()=>{load().catch(console.warn)},[]);const actionLabel={complete_sale:'إتمام بيع',admin_create_batch:'إضافة دفعة',admin_create_purchase:'إضافة فاتورة شراء',admin_delete_purchase:'حذف فاتورة شراء',create_public_order:'إنشاء طلب',admin_update_order_status:'تغيير حالة طلب',admin_delete_order:'حذف طلب',admin_delete_batch:'حذف دفعة',adjust_stock:'تعديل مخزون',admin_create_supplier:'إضافة مورد',admin_update_supplier:'تعديل مورد',admin_delete_supplier:'حذف مورد',inventory_count_complete:'اعتماد جرد',admin_dispose_stock:'إتلاف مخزون',customer_return:'مرتجع من الزبون',supplier_return:'مرتجع إلى المورد',admin_update_product_price:'تعديل أسعار منتج',supplier_payment:'دفعة لمورد',supplier_payment_currency_v2:'دفعة مورد بعملة مختارة',supplier_payment_advance_v3:'دفعة مورد ورصيد مقدم',supplier_advance_applied:'استخدام رصيد مقدم',purchase_with_supplier_advance:'شراء مع رصيد المورد',debtor_payment:'تحصيل دين',cashbox_entry:'حركة صندوق',cashbox_count:'جرد درج الكاشير',admin_create_debtor:'إضافة متدين'};return <><PageHead title={uiText("الأمان والتدقيق")} sub={uiText("صلاحيات الإدارة وسجل العمليات وفحص ترابط الحسابات")} refresh={load} actions={<button className="secondaryAction" onClick={checkHealth} disabled={healthBusy}><Activity/> {healthBusy?uiText("جارٍ الفحص…"):uiText("فحص ترابط النظام")}</button>}/>{health&&<div className="card securityHealthCard"><div className="cardHead"><div><h2>{uiText("حالة النظام")}</h2><p>{health.admin?uiText("جلسة الإدارة والصلاحيات سليمة"):uiText("تحقق من صلاحية الإدارة")}</p></div><span className={health.admin?'activePill':'mutedPill'}>{health.admin?uiText("سليم"):uiText("يحتاج تحقق")}</span></div><div className="detailGrid"><div><b>{uiText("الجداول الأساسية")}</b><span>{Object.values(health.tables||{}).filter(Boolean).length} / {Object.keys(health.tables||{}).length}</span></div><div><b>{uiText("الأعمدة الأساسية")}</b><span>{Object.values(health.columns||{}).filter(Boolean).length} / {Object.keys(health.columns||{}).length}</span></div><div><b>{uiText("الدوال الأساسية")}</b><span>{Object.values(health.functions||{}).filter(Boolean).length} / {Object.keys(health.functions||{}).length}</span></div></div>{integrity&&<div className="integrityChecksGrid">{[['مبيعات نقدية مرتبطة بالصندوق','missing_cash_sales'],['تحصيل ديون نقدي مرتبط بالصندوق','missing_cash_debtor_payments'],['دفعات موردين نقدية مرتبطة بالصندوق','missing_cash_supplier_payments'],['مرتجعات زبائن نقدية مرتبطة بالاسترداد','missing_customer_refunds'],['فواتير بيع بدون أصناف','sales_without_items'],['فواتير شراء بدون أصناف','purchases_without_items'],['دفعات موردين بدون توزيع على فاتورة','supplier_payments_without_allocations'],['مرتجعات بدون حركة مخزون','returns_without_stock_movement'],['تعارض أرصدة فواتير الموردين','purchase_balance_mismatches'],['تطابق دفعات الموردين مع الصندوق','supplier_payment_cash_mismatches'],['توزيع دفعات الموردين بالكامل','supplier_payment_allocation_mismatches'],['سلامة الدفعات المقدمة واستخدامها','supplier_advance_invalid_balances']].map(([label,key])=><div key={key}><span>{label}</span><b className={Number(integrity[key]||0)===0?'good':'bad'}>{Number(integrity[key]||0)===0?uiText("سليم"):integrity[key]}</b></div>)}</div>}</div>}
+ <div className="card securityIntro"><h2>{uiText("حماية النظام")}</h2><p>{uiText("الوصول الإداري يعتمد على Supabase Auth ودور الإدارة. كل عملية مالية مهمة يجب أن ترتبط بالمخزون أو الصندوق أو الذمم وسجل التدقيق حسب نوعها.")}</p></div>{err&&<div className="error" style={{marginTop:12}}>{err}</div>}<div className="tableWrap"><table><thead><tr><th>{uiText("العملية")}</th><th>{uiText("نوع السجل")}</th><th>{uiText("التاريخ والوقت")}</th><th>{uiText("التفاصيل")}</th></tr></thead><tbody>{logs.map(r=><tr key={r.id}><td>{actionLabel[r.action]||r.action||'—'}{r.sale_invoice_number&&<div style={{fontWeight:700}}>{uiText("فاتورة بيع رقم ")}{r.sale_invoice_number}</div>}</td><td>{r.entity_type||'—'}</td><td>{localDateTime(r.created_at)}</td><td className="auditDetails"><button type="button" className="auditDocBtn" title={uiText("فتح تفاصيل العملية")} aria-label={uiText("فتح تفاصيل العملية")} onClick={(e)=>{e.stopPropagation();setSelected({...r,details:{...(r.details||{}),...(r.sale_invoice_number?{invoice_number:r.sale_invoice_number}:{})}})}}><FileText size={18}/><span>{uiText("التفاصيل")}</span></button></td></tr>)}</tbody></table>{!logs.length&&!err&&<div className="emptyCart">{uiText("لا توجد عمليات مسجلة بعد.")}</div>}</div>{selected&&<AuditDetailsModal log={selected} close={()=>setSelected(null)} actionLabel={actionLabel}/>}</>}
+
+function Login({onSignIn}){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[err,setErr]=useState('');
+ const [recoveryMessage,setRecoveryMessage]=useState('');
+ const [requestRecovery,recoveryBusy]=useSingleSubmission(async()=>{
+   setRecoveryMessage('');
+   if(!email.trim()){setRecoveryMessage(uiText('أدخل بريد الحساب أولاً.'));return;}
+   try{
+     const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+'/'});
+     setRecoveryMessage(uiText(error?'تعذّر إرسال طلب الاسترداد. حاول مجدداً.':'إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.'));
+   }catch{setRecoveryMessage(uiText('تعذّر الاتصال بخدمة الاسترداد.'));}
+ });
+ const [passwordVisible,setPasswordVisible]=useState(false);
+ const [animationRun,setAnimationRun]=useState(0);
+ const [submitLogin,busy]=useSingleSubmission(async()=>{
+  setErr('');
+  const {error}=await onSignIn({email,password});
+  if(error)setErr(error.message);
+ });
+ return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
+  <a href="#home" className="publicBack">{uiText("العودة للموقع ")}<ChevronLeft size={17} aria-hidden="true"/></a>
+  <div className="publicLoginStage">
+   <div className="gatewayLayout">
+    <div className="publicLoginIdentity">
+     <img src="/logo.png" alt={CFG.name} width="80" height="80"/>
+     <strong>{CFG.name}</strong>
+    </div>
+   <div className="gatewayFormStage">
+   <div className="gatewayFrame" aria-hidden="true"/>
+   <form className="publicLoginCard" onSubmit={e=>{e.preventDefault();submitLogin()}} aria-labelledby="admin-login-title">
+    <div className="publicLoginFields">
+     <h1 id="admin-login-title">{uiText("دخول الإدارة")}</h1>
+     <label htmlFor="admin-login-email">{uiText("البريد الإلكتروني")}<span className="publicLoginField"><Mail size={18} aria-hidden="true"/><input id="admin-login-email" type="email" dir="ltr" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></span></label>
+     <label htmlFor="admin-login-password">{uiText("كلمة المرور")}<span className="publicLoginField"><ShieldCheck size={18} aria-hidden="true"/><input id="admin-login-password" type={passwordVisible?'text':'password'} dir="ltr" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="gatewayPasswordToggle" aria-controls="admin-login-password" aria-pressed={passwordVisible} onClick={()=>setPasswordVisible(value=>!value)}>{passwordVisible?uiText("إخفاء"):uiText("إظهار")}</button></span></label>
+     <button type="button" onClick={requestRecovery} disabled={busy||recoveryBusy}>{uiText("نسيت كلمة المرور")}</button><a href="/?workspace=recover">{uiText("استرداد بالبريد الاحتياطي")}</a><a href="/?workspace=staff">{uiText("دخول الموظفين والدعم")}</a>
+     {recoveryMessage&&<p role="status">{recoveryMessage}</p>}
+     {err&&<div className="error" role="alert">{err}</div>}
+     <button className="publicPrimary" type="submit" disabled={busy}><span>{busy?uiText("جارٍ الدخول…"):uiText("الدخول إلى لوحة الإدارة")}</span><ChevronLeft size={18} aria-hidden="true"/></button>
+    </div>
+   </form>
+   <div key={animationRun} className="gatewayAnimation" aria-hidden="true">
+   <div className="publicLoginParticles">
+    {Array.from({length:24},(_,i)=>{
+     const side=Math.floor(i/6), step=(i%6)/5;
+     const x=side===0?step*100:side===1?100:side===2?(1-step)*100:0;
+     const y=side===0?0:side===1?step*100:side===2?100:(1-step)*100;
+     return <i key={i} style={{'--particle-x':`${x}%`,'--particle-y':`${y}%`,'--particle-delay':`${550+(i%6)*48}ms`}}/>;
+    })}
+   </div>
+   <div className="publicLoginCapsule" aria-hidden="true">
+    <span className="publicCapsuleHalf publicCapsuleRight"><span>{CFG.name}</span></span>
+    <span className="publicCapsuleHalf publicCapsuleLeft"><img src="/logo.png" alt=""/></span>
+   </div>
+   </div>
+   </div>
+   </div>
+   <button type="button" className="gatewayReplay" onClick={()=>setAnimationRun(value=>value+1)}><RefreshCw size={15} aria-hidden="true"/>{uiText(" إعادة حركة الدخول")}</button>
+  </div>
+ </main>;
+}
+function AdminWelcome({owner,onContinue,startup=false}){
+ const duration=4200;
+ useEffect(()=>{
+  if(!onContinue)return;
+  const timer=window.setTimeout(onContinue,window.matchMedia('(prefers-reduced-motion: reduce)').matches?1000:duration);
+  return()=>window.clearTimeout(timer);
+ },[onContinue]);
+ const moveLight=event=>{
+  if(event.pointerType!=='mouse'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const screen=event.currentTarget;
+  const bounds=screen.getBoundingClientRect();
+  screen.style.setProperty('--welcome-light-x',`${event.clientX-bounds.left}px`);
+  screen.style.setProperty('--welcome-light-y',`${event.clientY-bounds.top}px`);
+ };
+ return <main className={startup?"publicLogin pharmacyWelcome startupWelcome":"publicLogin pharmacyWelcome"} dir="rtl" onPointerMove={moveLight} style={{'--welcome-duration':`${duration}ms`}}>
+  <div className="pharmacyWelcomeScenery" aria-hidden="true"><i/><i/><i/></div>
+  <div className="pharmacyWelcomeContent">
+   <div className="pharmacyWelcomeEmblem" aria-hidden="true">
+    <span className="pharmacyWelcomeHalo"/>
+    <span className="pharmacyWelcomeSeal"/>
+    <div className="welcomeOpeningCapsule"><i/><i/></div>
+    <div className="welcomePellets">
+     {Array.from({length:12},(_,i)=><i key={i} style={{'--angle':`${i*30}deg`,'--delay':`${640+i*32}ms`}}/>)}
+    </div>
+    <img src="/logo.png" alt="" width="108" height="108"/>
+   </div>
+   <div className="pharmacyWelcomeMessage" role="status">
+    <h1>{startup?uiText("أهلاً بك في صيدلية عبدالهادي"):owner?<><span>{uiText("أهلاً بك، مديرنا")}</span><strong>{uiText("دكتور نصر")}</strong></>:uiText("أهلاً بك في إدارة الصيدلية")}</h1>
+    {startup&&<p className="startupStatus">{uiText("جاري تشغيل النظام…")}</p>}
+   </div>
+  </div>
+ </main>;
+}
+
+const ownerEmail='drnaser@pharmahadi.com';
+const isAdminSession=session=>session?.user?.email===ownerEmail||session?.user?.app_metadata?.role==='admin'||['system_owner','system_admin'].includes(session?.user?.app_metadata?.system_role);
+
+function Root(){
+ useSystemLanguage();
+ const recovery=React.useSyncExternalStore(managerRecovery.subscribe,managerRecovery.getState,managerRecovery.getState);
+ useEffect(()=>{
+   if(recovery!=='pending')return;
+   const timer=setTimeout(()=>managerRecovery.timeout(),12000);
+   return ()=>clearTimeout(timer);
+ },[recovery]);
+ const finishRecovery=()=>{
+   managerRecovery.reset();window.history.replaceState(null,'',window.location.pathname+'#admin');
+ };
+ const [session,setSession]=useState(null);
+ const [checked,setChecked]=useState(false);
+ const [opening,setOpening]=useState(true);
+ useEffect(()=>{const timer=setTimeout(()=>setOpening(false),850);return()=>clearTimeout(timer);},[]);
+ const [welcome,setWelcome]=useState(false);
+ const signingIn=useRef(false);
+ const continueToAdmin=React.useCallback(()=>setWelcome(false),[]);
+
+ useEffect(()=>{
+  let alive=true;
+  if(!supabase){setChecked(true);return;}
+  (async()=>{
+   const {data}=await supabase.auth.getSession();
+   let current=data?.session||null;
+   if(current?.user?.email===ownerEmail&&current.user.app_metadata?.role!=='admin'){
+    try{const result=await supabase.auth.refreshSession();current=result.data?.session||current}catch{}
+   }
+   if(alive){setSession(current);setChecked(true);}
+  })();
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,current)=>{
+   if(!signingIn.current)setSession(current);
+   if(!current)setWelcome(false);
+  });
+  return()=>{alive=false;subscription.unsubscribe()};
+ },[]);
+
+ const signIn=async credentials=>{
+  signingIn.current=true;
+  try{
+   const result=await supabase.auth.signInWithPassword(credentials);
+   if(!result.error){
+    setWelcome(isAdminSession(result.data?.session));
+    setSession(result.data?.session||null);
+   }
+   return result;
+  }finally{signingIn.current=false;}
+ };
+ if(recovery==='ready')return <RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
+ if(recovery==='pending')return <Splash/>;
+ if(recovery==='failed'||recovery==='invalid')return <main className="login"><p role="alert">{uiText("تعذّر التحقق من رابط الاسترداد.")}</p><button onClick={finishRecovery}>{uiText("العودة إلى الدخول")}</button></main>;
+ if(!checked||(opening&&isAdminSession(session)))return <AdminWelcome startup/>;
+ if(isAdminSession(session)){
+  if(welcome)return <AdminWelcome owner={session.user.email===ownerEmail} onContinue={continueToAdmin}/>;
+  return <Admin onLogout={()=>supabase.auth.signOut()}/>;
+ }
+ return <CustomerOrLogin onSignIn={signIn}/>;
+}
+function CustomerOrLogin({onSignIn}){
+ const [login,setLogin]=useState(()=>location.hash==='#admin');
+ useEffect(()=>{
+  const sync=()=>{setLogin(location.hash==='#admin');if(location.hash==='#admin'||location.hash==='#home')window.scrollTo(0,0)};
+  window.addEventListener('hashchange',sync);
+  return()=>window.removeEventListener('hashchange',sync);
+ },[]);
+ return login?<Login onSignIn={onSignIn}/>:<Customer/>;
+}
+createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
+
+
+:uiText("ل.س")}</span></div><div><b>{uiText("حسم الأصناف المستقل")}</b><span>{money((detail.items||[]).reduce((a,x)=>a+Number(x.line_discount_amount||0),0))} {detail.currency==='USD'?'<span>{money(detail.discount_amount||0)} {detail.currency==='USD'?'$':uiText("ل.س")}{detail.discount_type==='percent'&&Number(detail.discount_value)>0?` (${money(detail.discount_value)}٪)`:''}</span></div><div><b>{uiText("بعد الخصم")}</b><span><strong>{money(detail.total)} {detail.currency==='USD'?'$':uiText("ل.س")}</strong></span></div><div><b>{uiText("المدفوع")}</b><span>{money(detail.paid_amount||0)} {detail.currency==='USD'?'$':uiText("ل.س")}</span></div><div><b>{uiText("المتبقي")}</b><span className={Number(detail.due_amount)>0?'dangerText':''}>{money(detail.due_amount||0)} {detail.currency==='USD'?'$':uiText("ل.س")}</span></div><div><b>{uiText("حالة الدفع")}</b><span>{detail.payment_status==='paid'?uiText("مدفوعة بالكامل"):Number(detail.paid_amount||0)>0?uiText("مدفوعة جزئياً"):uiText("غير مدفوعة")}</span></div></div><h3>{uiText("الأصناف")}</h3><p className="muted">{uiText("تعديل عملة المبيع فقط، دون تغيير السعر الرقمي أو الكمية أو المدفوعات. تعتمد نقطة البيع سعر الصرف الحالي.")}</p><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الباركود")}</th><th>{uiText("المادة الفعالة")}</th><th>{uiText("الكمية")}</th><th>{uiText("البونص")}</th><th>{uiText("إجمالي الداخل")}</th><th>{uiText("سعر الشراء (")}{detail.currency==='USD'?'$':uiText("ل.س")})</th><th>{uiText("سعر المبيع")}</th><th>{uiText("عملة المبيع")}</th><th>{uiText("الصلاحية")}</th></tr></thead><tbody>{(detail.items||[]).map(x=><tr key={x.id}><td>{latinDigits(x.product_name)}</td><td>{latinDigits(x.barcode||'—')}</td><td>{x.active_ingredient||'—'}</td><td>{x.quantity}</td><td>{x.bonus_quantity||0}</td><td>{money(Number(x.quantity||0)+Number(x.bonus_quantity||0))}</td><td>{money(x.purchase_price)} {detail.currency==='USD'?' {x.sale_currency==='USD'?'$':uiText("ل.س")}</td><td><div className="purchaseDetailCurrencyEdit"><select aria-label={`عملة بيع ${x.product_name}`} disabled={detailCurrencySaving!==null} value={detailCurrencyDrafts[x.id]||x.sale_currency||'SYP'} onChange={e=>setDetailCurrencyDrafts(v=>({...v,[x.id]:e.target.value}))}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار USD")}</option></select><button type="button" className="secondaryAction" disabled={detailCurrencySaving!==null||(detailCurrencyDrafts[x.id]||x.sale_currency||'SYP')===(x.sale_currency||'SYP')} onClick={()=>saveDetailSaleCurrency(x)}>{detailCurrencySaving===x.id?uiText("جارٍ الحفظ…"):uiText("حفظ العملة")}</button></div></td><td>{x.expiry_date||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("وصول استلام الدفعات")}</h3><div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ")}</th><th>{uiText("رقم وصل الاستلام")}</th></tr></thead><tbody>{(detail.payments||[]).map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{getReceipt(p.notes)||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("دفعات الفاتورة")}</h3>{(detail.payments||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ والساعة")}</th><th>{uiText("المحسوم من الفاتورة")}</th><th>{uiText("إجمالي الدفعة الأصلية")}</th><th>{uiText("سعر الصرف")}</th><th>{uiText("طريقة الدفع")}</th><th>{uiText("ملاحظات")}</th></tr></thead><tbody>{detail.payments.map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{p.from_advance&&<small className="supplierCreditBadge">{uiText("مستخدم من دفعة مقدمة")}</small>}{Number(p.advance_created)>0&&<small className="supplierCreditBadge">{uiText("رصيد زائد ")}{supplierMoney(p.advance_created)}</small>}{supplierMoney(p.amount)} {detail.currency==='USD'?'$':uiText("ل.س")}</td><td>{supplierMoney(p.tender_amount??p.amount)} {(p.tender_currency||p.currency||detail.currency)==='USD'?'$':uiText("ل.س")}<small>{uiText("قد تكون موزعة على عدة فواتير")}</small></td><td>{supplierMoney(p.tender_fx_rate??p.fx_rate)}</td><td>{p.payment_method==='cash'?uiText("نقداً — خرج من الصندوق"):uiText("طريقة أخرى")}</td><td>{p.notes||'—'}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لم تسجل دفعة لهذه الفاتورة.")}</div>}<div className="purchaseAuditNote">{uiText("الدفع النقدي المسجل هنا مرتبط بحركة خروج من الصندوق وسجل التدقيق عبر نظام المحاسبة.")}</div></Modal>}
+ </>}
+
+function Customers(){
+ const [rows,setRows]=useState([]),[selected,setSelected]=useState(null),[busy,setBusy]=useState(false),[q,setQ]=useState('');
+ const load=async()=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_profiles');if(error)throw error;setRows(data||[])}catch(e){notify(e.message||'تعذر تحميل العملاء')}finally{setBusy(false)}};
+ useEffect(()=>{load()},[]);
+ const open=async r=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_history',{p_customer_id:r.id});if(error)throw error;setSelected(data)}catch(e){notify(e.message||'تعذر تحميل سجل العميل')}finally{setBusy(false)}};
+ const filtered=rows.filter(r=>(`${r.name||''} ${r.phone||''} ${r.address||''}`).toLowerCase().includes(q.toLowerCase()));
+ return <><PageHead title={uiText("العملاء")} sub={uiText("ملفات العملاء، الطلبات السابقة وإجمالي الإنفاق")} refresh={load}/><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث بالاسم أو الهاتف…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الاسم")}</th><th>{uiText("الهاتف")}</th><th>{uiText("الطلبات")}</th><th>{uiText("إجمالي المشتريات")}</th><th>{uiText("آخر طلب")}</th><th>{uiText("الملف")}</th></tr></thead><tbody>{filtered.map(r=><tr key={r.id}><td><b>{r.name||'—'}</b><small>{r.address||''}</small></td><td>{r.phone||'—'}</td><td>{r.orders_count||0}</td><td>{money(r.total_spent)}{uiText(" ل.س")}</td><td>{r.last_order_at?localDateTime(r.last_order_at):'—'}</td><td><button className="iconBtn" onClick={()=>open(r)}><FileText/></button></td></tr>)}</tbody></table>{!filtered.length&&<div className="emptyCart">{uiText("لا يوجد عملاء مطابقون.")}</div>}</div>{selected&&<Modal onClose={()=>setSelected(null)} title={`ملف العميل: ${selected.customer?.name||'—'}`}><div className="detailGrid"><div><b>{uiText("الهاتف")}</b><span>{selected.customer?.phone||'—'}</span></div><div><b>{uiText("العنوان")}</b><span>{selected.customer?.address||'—'}</span></div></div><h3>{uiText("الطلبات السابقة")}</h3>{(selected.orders||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("الطلب")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الحالة")}</th><th>{uiText("الإجمالي")}</th></tr></thead><tbody>{selected.orders.map(o=><tr key={o.id}><td>{o.public_code||String(o.id).slice(0,8)}</td><td>{localDateTime(o.created_at)}</td><td>{o.status}</td><td>{money(o.total)}{uiText(" ل.س")}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لا توجد طلبات سابقة.")}</div>}</Modal>}</>}
+
+async function readPages(query){
+ const pageSize=500;
+ const rows=[];
+ for(let offset=0;;offset+=pageSize){
+  const {data,error}=await query(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=Array.isArray(data)?data:[];
+  rows.push(...page);
+  if(page.length<pageSize)return rows;
+ }
+}
+
+function SmartInventory(){
+ const [reorder,setReorder]=useState([]),[batches,setBatches]=useState([]),[loading,setLoading]=useState(false),[disposal,setDisposal]=useState(null),[countOpen,setCountOpen]=useState(false),[countId,setCountId]=useState(null),[items,setItems]=useState([]),[qtyDrafts,setQtyDrafts]=useState({}),[productQ,setProductQ]=useState(''),[productResults,setProductResults]=useState([]),[scanOpen,setScanOpen]=useState(false),[selectedProduct,setSelectedProduct]=useState(null),[lastCountResult,setLastCountResult]=useState(null);
+ const [loadErrors,setLoadErrors]=useState([]),[searchState,setSearchState]=useState('idle');
+ const searchInput=useRef(null);
+ const [countProduct,setCountProduct]=useState(null);
+ const countSession=useRef(null);
+ const load=async()=>{
+  setLoading(true);
+  setLoadErrors([]);
+  const today=new Date();
+  const expiryLimit=new Date(today);
+  expiryLimit.setDate(today.getDate()+30);
+  const sections=[
+   ['اقتراحات إعادة الطلب',()=>readPages((from,to)=>supabase.rpc('admin_reorder_recommendations')
+    .gt('reorder_level',0).order('current_stock').order('product_name').order('product_id').range(from,to)),setReorder],
+   ['الدفعات المنتهية والقريبة من الانتهاء',()=>readPages((from,to)=>supabase.rpc('admin_get_inventory')
+    .gt('quantity',0).lte('expiry_date',localDateKey(expiryLimit)).order('expiry_date').order('batch_id').range(from,to)),setBatches],
+   ['نتيجة آخر جرد',async()=>{
+    const {data,error}=await supabase.rpc('admin_latest_inventory_count_result');
+    if(error)throw error;
+    return data;
+   },setLastCountResult]
+  ];
+  const results=await Promise.allSettled(sections.map(async([,fetchSection,update])=>update(await fetchSection())));
+  setLoadErrors(results.flatMap((result,i)=>result.status==='rejected'
+   ? [sections[i][0]+' — '+(result.reason?.message||'تعذر التحميل')] : []));
+  setLoading(false);
+ };
+ useEffect(()=>{load()},[]);
+
+ const selectProduct=product=>{
+  setSelectedProduct(product);
+  setProductQ(product.barcode||product.name||'');
+  setProductResults([]);
+  setSearchState('idle');
+ };
+ const changeProductQuery=value=>{
+  setSelectedProduct(null);
+  setProductQ(value);
+  setProductResults([]);
+  setSearchState(value.trim()?'loading':'idle');
+ };
+ useEffect(()=>{
+  const q=productQ.trim();
+  if(!q||selectedProduct)return;
+  let current=true;
+  const timer=setTimeout(async()=>{
+   try{
+    const {data,error}=await supabase.rpc('admin_search_inventory_products',{p_query:q});
+    if(error)throw error;
+    if(!current)return;
+    const rows=Array.isArray(data)?data:[];
+    setProductResults(rows);
+    setSearchState(rows.length?'ready':'empty');
+    const barcodeCandidate=q.length>=4&&/^[0-9A-Za-z_-]+$/.test(q);
+    if(barcodeCandidate&&rows.length){
+     const exact=rows.find(row=>row.barcode===q);
+     if(exact){selectProduct(exact);return;}
+     const {data:id}=await supabase.rpc('admin_resolve_product_barcode',{p_barcode:q});
+     if(current&&id){
+      const match=rows.find(row=>row.id===id);
+      if(match)selectProduct(match);
+     }
+    }
+   }catch(error){
+    if(current)setSearchState('error');
+   }
+  },150);
+  return()=>{current=false;clearTimeout(timer)};
+ },[productQ,selectedProduct]);
+ const handleProductSearchKeyDown=e=>{
+  if(e.key==='Enter'){
+   e.preventDefault();
+   if(productResults.length)selectProduct(productResults[0]);
+  }
+ };
+ const startScan=async()=>{if(!('BarcodeDetector' in window))return notify('المتصفح لا يدعم تصوير الباركود. أدخل الباركود في البحث أو استخدم قارئ باركود USB.');setScanOpen(true);try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const video=document.getElementById('smartBarcodeVideo');video.srcObject=stream;await video.play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','upc_a','upc_e']});const id=setInterval(async()=>{if(!document.getElementById('smartBarcodeVideo')){stream.getTracks().forEach(t=>t.stop());clearInterval(id);return}try{const codes=await detector.detect(video);if(codes[0]?.rawValue){clearInterval(id);stream.getTracks().forEach(t=>t.stop());setScanOpen(false);changeProductQuery(codes[0].rawValue)}}catch{}},450)}catch{setScanOpen(false);notify('تعذر تشغيل الكاميرا. تحقق من صلاحيتها.')}};
+ const startingCountLock=useRef(false);
+ const startCount=async product=>{
+  if(startingCountLock.current)return;
+  startingCountLock.current=true;
+  try{
+   await openCount(product);
+  }finally{
+   startingCountLock.current=false;
+  }
+ };
+ const openCount=async product=>{
+  const productId=product?.id??null;
+  if(!countSession.current||countSession.current.productId!==productId){
+   const rpc=product?'admin_start_product_inventory_count':'admin_start_inventory_count';
+   const args=product
+    ? {p_product_id:product.id,p_notes:`جرد منفرد: ${product.name}`}
+    : {p_notes:'جرد شامل'};
+   const {data,error}=await supabase.rpc(rpc,args);
+   if(error)throw error;
+   if(!data)throw new Error('تعذر إنشاء جلسة الجرد');
+   countSession.current={id:data,productId};
+  }
+  const id=countSession.current.id;
+  const rows=await readPages((from,to)=>supabase.rpc('admin_inventory_count_items',{p_count_id:id})
+   .order('product_name').order('id').range(from,to));
+  if(!rows.length)throw new Error('لا توجد مواد ضمن جلسة الجرد');
+  setCountId(id);
+  setCountProduct(product);
+  setItems(rows);
+  setQtyDrafts(Object.fromEntries(rows.map(row=>[row.id,row.actual_quantity==null?'':String(row.actual_quantity)])));
+  setCountOpen(true);
+ };
+ const [startProductCount,startingProductCount]=useSingleSubmission(async()=>{
+  if(selectedProduct)await startCount(selectedProduct);
+ });
+ const [startFullCount,startingFullCount]=useSingleSubmission(async()=>{
+  await startCount(null);
+ });
+ const startingCount=startingProductCount||startingFullCount;
+ const setActualDraft=(it,v)=>{if(!/^\d*(?:\.\d*)?$/.test(v))return;setQtyDrafts(d=>({...d,[it.id]:v}));setItems(x=>x.map(i=>i.id===it.id?{...i,actual_quantity:v===''?null:Number(v),difference:v===''?null:Number(v)-Number(i.expected_quantity||0)}:i))};
+ const saveActual=async(it)=>{const raw=qtyDrafts[it.id]??'';if(raw==='')return false;const n=Number(raw);if(!Number.isFinite(n)||n<0)return false;const {error}=await supabase.rpc('admin_set_inventory_count_actual',{p_item_id:it.id,p_actual:n});if(error){notify(error.message);return false}return true};
+ const [complete,completingCount]=useSingleSubmission(async()=>{if(items.some(x=>{const value=qtyDrafts[x.id]??'';return value===''||!Number.isFinite(Number(value))||Number(value)<0}))return notify('أدخل الكمية الفعلية لكل منتج. الصفر مسموح.');try{for(let i=0;i<items.length;i+=8){const saved=await Promise.all(items.slice(i,i+8).map(saveActual));if(saved.includes(false))throw new Error('تعذر حفظ إحدى كميات الجرد');}const {data,error}=await supabase.rpc('admin_complete_inventory_count',{p_count_id:countId});if(error)throw error;countSession.current=null;setCountOpen(false);const readResult=async(name)=>{try{return await supabase.rpc(name,{p_count_id:countId})}catch(error){return {error}}};const [result,salesSnap]=await Promise.all([readResult('admin_inventory_count_result'),readResult('admin_inventory_count_sales_summary')]);const salesRows=Array.isArray(salesSnap.data)?salesSnap.data:[];const salesMap=new Map(salesRows.map(x=>[x.product_id,x]));if(result.error){console.warn('تعذر جلب نتيجة الجرد المحفوظة:',result.error.message);const fallbackRows=items.reduce((acc,it)=>{const key=it.product_id||it.batch_id||it.id;const before=Number(it.expected_quantity||0);const after=Number(it.actual_quantity||0);const existing=acc.find(x=>x.product_id===key);if(existing){existing.before_quantity+=before;existing.after_quantity+=after;existing.expected_after_sales=Math.max(0,existing.before_quantity-Number(existing.sold_quantity||0));existing.difference=existing.after_quantity-existing.expected_after_sales;existing.result=existing.difference===0?'matched':existing.difference<0?'shortage':'surplus';existing.batch_count+=1}else{const snap=salesMap.get(key)||{};const sold=Number(snap.sold_quantity||0);const expected=Math.max(0,before-sold);const difference=after-expected;acc.push({product_id:key,product_name:it.product_name,barcode:it.barcode||'',before_quantity:before,sold_quantity:sold,sales_value:Number(snap.sales_value||0),invoice_count:Number(snap.invoice_count||0),expected_after_sales:expected,after_quantity:after,difference,result:difference===0?'matched':difference<0?'shortage':'surplus',batch_count:1})}return acc},[]);setLastCountResult({count_id:countId,mode:countProduct?'single_product':'full',completed_at:new Date().toISOString(),summary:{total:fallbackRows.length,matched:fallbackRows.filter(x=>x.result==='matched').length,shortage:fallbackRows.filter(x=>x.result==='shortage').length,surplus:fallbackRows.filter(x=>x.result==='surplus').length,net_difference:fallbackRows.reduce((a,x)=>a+x.difference,0),sales_value:fallbackRows.reduce((a,x)=>a+Number(x.sales_value||0),0)},rows:fallbackRows})}else{const payload=result.data||null;if(payload?.rows){payload.rows=payload.rows.map(x=>({...x,sales_value:Number(salesMap.get(x.product_id)?.sales_value||0),invoice_count:Number(salesMap.get(x.product_id)?.invoice_count||0)}));payload.summary={...(payload.summary||{}),sales_value:payload.rows.reduce((a,x)=>a+Number(x.sales_value||0),0)}}setLastCountResult(payload)}setCountOpen(false);setSelectedProduct(null);setProductQ('');setItems([]);setQtyDrafts({});await load();notify('تم اعتماد الجرد');window.scrollTo({top:0,behavior:'smooth'});}catch(e){notify(e.message||'تعذر اعتماد الجرد')}});
+ const [disposeStock,disposingStock]=useSingleSubmission(async()=>{if(!disposal)return;const {error}=await supabase.rpc('admin_dispose_stock',{p_batch_id:disposal.id,p_quantity:Number(disposal.quantity),p_reason:disposal.reason||'تالف/منتهي الصلاحية'});if(error)return notify(error.message);setDisposal(null);await load()});
+ const today=localDateKey(new Date());
+ const exp=batches.filter(x=>x.expiry_date>=today);
+ const expired=batches.filter(x=>x.expiry_date<today);
+ const resultRows=lastCountResult?.rows||[], resultSummary=lastCountResult?.summary||{};
+ const resultLabel=(r)=>r==='matched'?'مطابق':r==='shortage'?'نقص':'زيادة';
+ const resultClass=(r)=>r==='matched'?'good':r==='shortage'?'bad':'warn';
+ return <><PageHead title={uiText("المخزون الذكي")} sub={uiText("إعادة الطلب + جرد كامل أو جرد منتج واحد بالاسم أو الباركود")} refresh={load} actions={<><button className="secondaryAction" onClick={()=>searchInput.current?.focus()}>{uiText("جرد منتج محدد")}</button><button className="primary" onClick={startFullCount} disabled={startingCount||completingCount}><Sparkles/> {startingFullCount?uiText("جارٍ بدء الجرد…"):uiText("جرد شامل")}</button></>}/><div className="card singleCountBox"><div className="cardHead"><div><h2>{uiText("🔎 جرد منتج محدد")}</h2><p>{uiText("ابحث باسم الدواء أو المادة الفعالة أو امسح الباركود ثم اعمل جرد لهذا المنتج فقط.")}</p></div><ScanLine/></div><div className="search"><Search/><input ref={searchInput} value={productQ} onChange={e=>changeProductQuery(e.target.value)} disabled={startingCount||completingCount} onKeyDown={handleProductSearchKeyDown} placeholder={uiText("اسم الدواء أو المادة الفعالة أو الباركود…")} autoComplete="off"/><button className="scanBtn" onClick={startScan}><ScanLine/>{uiText(" باركود")}</button></div>{searchState==='loading'&&<p role="status">{uiText("جارٍ البحث…")}</p>}{searchState==='empty'&&<p>{uiText("ما في منتج مطابق للبحث.")}</p>}{searchState==='error'&&<p role="alert">{uiText("تعذر البحث. أعد إدخال الاسم أو الباركود.")}</p>}{productResults.length&&!selectedProduct?<div className="smartSearchResults">{productResults.map(p=><button key={p.id} disabled={startingCount||completingCount} onClick={()=>selectProduct(p)}><b>{p.name}</b><span>{p.active_ingredient||'—'} • {p.barcode||'بدون باركود'}{uiText(" • الرصيد ")}{money(p.stock)}</span></button>)}</div>:null}{selectedProduct&&<div className="selectedProduct"><div><b>{selectedProduct.name}</b><span>{selectedProduct.barcode||'—'}{uiText(" • الرصيد الحالي ")}{money(selectedProduct.stock)}{uiText(" • إجمالي الداخل ")}{money(selectedProduct.total_received||0)}{uiText(" • إجمالي المبيع ")}{money(selectedProduct.total_sold||0)}</span></div><button className="primary" onClick={startProductCount} disabled={startingCount||completingCount}>{startingProductCount?uiText("جارٍ بدء الجرد…"):uiText("بدء جرد هذا المنتج")}</button><button className="secondaryAction" disabled={startingCount||completingCount} onClick={()=>changeProductQuery('')}>{uiText("إلغاء")}</button></div>}</div>{loadErrors.length>0&&<div className="error" role="alert">{loadErrors.join(" | ")}</div>}{lastCountResult&&<div className="card smartCountResultCard"><div className="cardHead"><div><h2>{uiText("📋 نتيجة آخر جرد")}</h2><p>{lastCountResult.mode==='single_product'?uiText("جرد منتج محدد"):uiText("جرد شامل")}{uiText(" • المباع = إجمالي ما بيع من جميع دفعات المنتج خلال فترة الجرد • بدأ ")}{localDateTime(lastCountResult.started_at)}{uiText(" • اعتمد ")}{localDateTime(lastCountResult.completed_at)}</p></div><span className="activePill">{uiText("تم الاعتماد")}</span></div><div className="smartCountSummary"><div><span>{uiText("المواد المجردة")}</span><b>{resultSummary.total||0}</b></div><div><span>{uiText("مطابق")}</span><b className="good">{resultSummary.matched||0}</b></div><div><span>{uiText("نقص")}</span><b className="bad">{resultSummary.shortage||0}</b></div><div><span>{uiText("زيادة")}</span><b className="warn">{resultSummary.surplus||0}</b></div><div><span>{uiText("صافي الفرق")}</span><b className={Number(resultSummary.net_difference||0)===0?'good':Number(resultSummary.net_difference||0)<0?'bad':'warn'}>{money(resultSummary.net_difference||0)}</b></div><div><span>{uiText("إجمالي قيمة المبيعات")}</span><b>{money(resultSummary.sales_value||0)}{uiText(" ل.س")}</b></div></div><div className="tableWrap smartCountResultTable"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("قبل الجرد")}</th><th>{uiText("إجمالي المباع أثناء الجرد")}</th><th>{uiText("قيمة المبيعات")}</th><th>{uiText("المتوقع بعد البيع")}</th><th>{uiText("الفعلي بعد الجرد")}</th><th>{uiText("الفرق")}</th><th>{uiText("النتيجة")}</th></tr></thead><tbody>{resultRows.map(r=><tr key={r.product_id}><td><b>{r.product_name}</b><small>{r.barcode||'بدون باركود'}{Number(r.batch_count)>1?` • ${r.batch_count} دفعات`:''}</small></td><td>{money(r.before_quantity)}</td><td><b className="soldCount">{money(r.sold_quantity||0)}</b></td><td><b>{money(r.sales_value||0)}{uiText(" ل.س")}</b><small>{Number(r.invoice_count||0)}{uiText(" فاتورة")}</small></td><td>{money(r.expected_after_sales||0)}</td><td>{money(r.after_quantity)}</td><td className={Number(r.difference)===0?'':Number(r.difference)<0?'bad':'warn'}>{Number(r.difference)>0?'+':''}{money(r.difference)}</td><td><span className={`resultPill ${resultClass(r.result)}`}>{resultLabel(r.result)}</span></td></tr>)}</tbody></table>{!resultRows.length&&<div className="emptyCart">{uiText("لا توجد مواد ضمن نتيجة هذا الجرد.")}</div>}</div></div>}<div className="kpis"><Card title={uiText("بحاجة لإعادة طلب")} value={reorder.length} icon={AlertTriangle} alert/><Card title={uiText("تنتهي خلال 30 يوم")} value={exp.length} icon={CalendarClock} alert/><Card title={uiText("دفعات منتهية")} value={expired.length} icon={AlertCircle} alert/><Card title={uiText("اقتراحات شراء")} value={`${money(reorder.reduce((a,x)=>a+Number(x.estimated_cost||0),0))} ل.س`} icon={Truck}/></div><div className="dashboardGrid"><div className="card"><div className="cardHead"><h2>{uiText("🛒 اقتراحات إعادة الطلب")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("المتوفر")}</th><th>{uiText("الحد")}</th><th>{uiText("اقترح")}</th><th>{uiText("التكلفة")}</th><th>{uiText("المورد")}</th></tr></thead><tbody>{reorder.map(x=><tr key={x.product_id}><td><b>{x.product_name}</b><small>{x.barcode||''}</small></td><td>{money(x.current_stock)}</td><td>{money(x.reorder_level)}</td><td>{money(x.suggested_quantity)}</td><td>{money(x.estimated_cost)}{uiText(" ل.س")}</td><td>{x.suggested_supplier||'—'}</td></tr>)}</tbody></table></div></div><div className="card"><div className="cardHead"><h2>{uiText("♻️ منتهٍ / تالف")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الكمية")}</th><th></th></tr></thead><tbody>{expired.slice(0,30).map(x=><tr key={x.batch_id}><td>{x.name||'—'}</td><td>{x.expiry_date}</td><td>{money(x.quantity)}</td><td><button className="dangerBtn" onClick={()=>setDisposal({id:x.batch_id,quantity:1,reason:'منتهي الصلاحية'})}>{uiText("إتلاف")}</button></td></tr>)}</tbody></table></div></div></div>{scanOpen&&<div className="modal"><div className="modalBox"><button className="x" onClick={()=>setScanOpen(false)}>×</button><h2>{uiText("تصوير باركود الجرد")}</h2><video id="smartBarcodeVideo" className="barcodeVideo" playsInline/><p className="muted">{uiText("وجّه الكاميرا نحو باركود المنتج.")}</p></div></div>}{countOpen&&<Modal onClose={()=>{if(!completingCount)setCountOpen(false)}} title={countProduct?`جرد: ${countProduct.name}`:uiText("جرد المخزون")}><p className="muted">{uiText("أدخل الكمية الفعلية لكل منتج. النظام يجمع رصيد دفعات المنتج تلقائياً.")}</p><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الرصيد بالنظام")}</th><th>{uiText("الموجود الفعلي على الرف")}</th><th>{uiText("الفرق")}</th><th>{uiText("إجمالي المبيع")}</th><th>{uiText("قيمة المبيعات")}</th></tr></thead><tbody>{items.map(it=><tr key={it.id}><td><b>{it.product_name}</b><small>{it.barcode||''}</small></td><td>{money(it.expected_quantity)}</td><td><input className="qtyInput smartCountQty" inputMode="decimal" type="text" min="0" value={qtyDrafts[it.id]??''} onChange={e=>setActualDraft(it,e.target.value)} disabled={completingCount} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}}} placeholder="0" aria-label={`الكمية الفعلية لـ ${it.product_name}`}/></td><td>{it.actual_quantity==null?'—':money(it.difference)}</td><td>{countProduct?money(countProduct.total_sold||0):'—'}</td><td>{countProduct?money(countProduct.total_sold_value||0)+' ل.س':'—'}</td></tr>)}</tbody></table></div><button className="primary full" onClick={complete} disabled={completingCount}>{completingCount?uiText("جارٍ اعتماد الجرد…"):uiText("اعتماد الجرد")}</button></Modal>}{disposal&&<Modal onClose={()=>setDisposal(null)} title={uiText("تسجيل إتلاف")}><label>{uiText("الكمية")}<input type="number" min="0.01" value={disposal.quantity} onChange={e=>setDisposal({...disposal,quantity:e.target.value})}/></label><label>{uiText("السبب")}<textarea value={disposal.reason} onChange={e=>setDisposal({...disposal,reason:e.target.value})}/></label><button className="primary full" onClick={disposeStock} disabled={disposingStock||loading}>{uiText("حفظ الإتلاف")}</button></Modal>}</>}
+
+function Returns(){
+ const [rows,setRows]=useState([]),[saleItemId,setSaleItemId]=useState(''),[qty,setQty]=useState(1),[reason,setReason]=useState('مرتجع من الزبون'),[showCustomer,setShowCustomer]=useState(false),[showSupplier,setShowSupplier]=useState(false),[saleItems,setSaleItems]=useState([]),[returnOptions,setReturnOptions]=useState([]),[supplierPurchase,setSupplierPurchase]=useState(''),[supplierMode,setSupplierMode]=useState('count_1'),[supplierSelected,setSupplierSelected]=useState([]),[supplierReason,setSupplierReason]=useState('مرتجع إلى المورد');
+ const load=async()=>{const [r,s,o]=await Promise.all([supabase.rpc('admin_return_list'),supabase.rpc('admin_list_sale_items'),supabase.rpc('admin_supplier_return_options')]);if(r.error)throw r.error;if(s.error)throw s.error;if(o.error)throw o.error;setRows(r.data||[]);setSaleItems(s.data||[]);setReturnOptions(o.data||[])};useEffect(()=>{load().catch(e=>notify(e.message))},[]);
+ const [customerReturn,savingCustomerReturn]=useSingleSubmission(async()=>{const n=Number(qty);if(!saleItemId)return notify('اختر صنف البيع');if(!Number.isFinite(n)||n<=0)return notify('أدخل كمية موجبة');try{const {error}=await supabase.rpc('admin_customer_return',{p_sale_item_id:saleItemId,p_quantity:n,p_reason:reason});if(error)throw error;setShowCustomer(false);setSaleItemId('');setQty(1);await load();notify('تم تسجيل مرتجع الزبون وإعادة الكمية للدفعة')}catch(e){notify(e.message||'تعذر تسجيل المرتجع')}});
+ const purchases=[...new Map(returnOptions.map(x=>[x.purchase_id,x])).values()];
+ const purchaseItems=returnOptions.filter(x=>x.purchase_id===supplierPurchase);
+ const toggleItem=(item)=>{setSupplierSelected(cur=>{const exists=cur.find(x=>x.batch_id===item.batch_id);if(exists)return cur.filter(x=>x.batch_id!==item.batch_id);return [...cur,{batch_id:item.batch_id,quantity:1}]})};
+ const selectedCount=supplierSelected.length;
+ const [supplierReturn,savingSupplierReturn]=useSingleSubmission(async()=>{if(!supplierPurchase)return notify('اختر فاتورة الشراء');if(supplierMode!=='full'&&selectedCount===0)return notify('حدد منتجاً واحداً على الأقل');if(['count_1','count_2','count_3'].includes(supplierMode)&&selectedCount!==Number(supplierMode.split('_')[1]))return notify(`يجب تحديد ${Number(supplierMode.split('_')[1])} منتج`);const items=supplierSelected.map(x=>({...x,quantity:Number(x.quantity)}));if(items.some(x=>!Number.isFinite(x.quantity)||x.quantity<=0))return notify('كل كمية مرتجع يجب أن تكون موجبة');try{const {error}=await supabase.rpc('admin_supplier_return_bundle',{p_purchase_id:supplierPurchase,p_mode:supplierMode,p_items:items,p_reason:supplierReason});if(error)throw error;setShowSupplier(false);setSupplierPurchase('');setSupplierSelected([]);setSupplierMode('count_1');await load();notify('تم تسجيل مرتجع المورد وتحديث المخزون')}catch(e){notify(e.message||'تعذر تسجيل مرتجع المورد')}});
+ return <><PageHead title={uiText("المرتجعات")} sub={uiText("مرتجع من الزبون أو مرتجع إلى المورد مع تحديث المخزون والتدقيق")} refresh={load} actions={<><button className="primary" onClick={()=>setShowCustomer(true)}>{uiText("مرتجع زبون")}</button><button className="secondaryAction" onClick={()=>setShowSupplier(true)}>{uiText("مرتجع للمورد")}</button></>}/><div className="tableWrap"><table><thead><tr><th>{uiText("النوع")}</th><th>{uiText("الدواء")}</th><th>{uiText("الكمية")}</th><th>{uiText("القيمة")}</th><th>{uiText("السبب")}</th><th>{uiText("التاريخ")}</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{r.return_type==='customer'?uiText("من الزبون"):uiText("إلى المورد")}</td><td>{r.product_name}</td><td>{money(r.quantity)}</td><td>{money(r.amount)}{uiText(" ل.س")}</td><td>{r.reason||'—'}</td><td>{localDateTime(r.created_at)}</td></tr>)}</tbody></table>{!rows.length&&<div className="emptyCart">{uiText("لا توجد مرتجعات.")}</div>}</div>{showCustomer&&<Modal onClose={()=>setShowCustomer(false)} title={uiText("مرتجع من الزبون")}><label>{uiText("صنف البيع")}<select value={saleItemId} onChange={e=>setSaleItemId(e.target.value)}><option value="">{uiText("اختر صنف البيع")}</option>{saleItems.map(x=><option key={x.id} value={x.id}>{x.product_name}{uiText(" — كمية ")}{x.quantity} — {localDateTime(x.created_at)}</option>)}</select></label><label>{uiText("الكمية")}<input type="number" min="0.01" value={qty} onChange={e=>setQty(e.target.value)}/></label><label>{uiText("السبب")}<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label><button className="primary full" onClick={customerReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></Modal>}{showSupplier&&<Modal onClose={()=>setShowSupplier(false)} title={uiText("مرتجع إلى المورد")}><label>{uiText("فاتورة الشراء")}<select value={supplierPurchase} onChange={e=>{setSupplierPurchase(e.target.value);setSupplierSelected([])}}><option value="">{uiText("اختر فاتورة الشراء")}</option>{purchases.map(p=><option key={p.purchase_id} value={p.purchase_id}>{p.invoice_number||'بدون رقم'} — {p.supplier_name||'بدون مورد'} — {p.purchase_date||'—'}</option>)}</select></label>{supplierPurchase&&<><label>{uiText("نوع المرتجع")}<select value={supplierMode} onChange={e=>{setSupplierMode(e.target.value);setSupplierSelected([])}}><option value="full">{uiText("الدفعة/الفاتورة كاملة (المتوفر القابل للإرجاع)")}</option><option value="count_1">{uiText("منتج واحد")}</option><option value="count_2">{uiText("منتجان")}</option><option value="count_3">{uiText("ثلاثة منتجات")}</option><option value="selected">{uiText("منتجات محددة")}</option></select></label>{supplierMode!=='full'&&<div className="returnProductPicker">{purchaseItems.map(item=>{const chosen=supplierSelected.find(x=>x.batch_id===item.batch_id);return <div className={`returnProductOption ${chosen?'selected':''}`} key={item.batch_id}><button type="button" onClick={()=>toggleItem(item)}><b>{item.product_name}</b><small>{uiText("المتوفر: ")}{money(item.available_quantity)}{uiText(" • سعر النت: ")}{money(item.purchase_price)}{uiText(" ل.س • الصلاحية: ")}{item.expiry_date||'—'}</small></button>{chosen&&<input type="number" min="0.01" max={item.available_quantity} value={chosen.quantity} onChange={e=>setSupplierSelected(cur=>cur.map(x=>x.batch_id===item.batch_id?{...x,quantity:e.target.value}:x))}/>}</div>})}</div>}<label>{uiText("السبب")}<textarea value={supplierReason} onChange={e=>setSupplierReason(e.target.value)}/></label><button className="primary full" onClick={supplierReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></>}</Modal>}</>}
+function AuditDetailsModal({log,close,actionLabel}){
+ if(!log)return null;
+ const [tab,setTab]=useState('summary');
+ const d=log.details&&typeof log.details==='object'?log.details:{};
+ const items=Array.isArray(d.items)?d.items:[];
+ const labels={
+  supplier_name:'اسم المورد',supplier_id:'معرّف المورد',invoice_number:'رقم الفاتورة',invoice_date:'تاريخ الفاتورة',total:'الإجمالي',items_count:'عدد الأصناف',notes:'ملاحظات',reason:'السبب',quantity:'الكمية',purchase_price:'سعر الشراء',sale_price:'سعر البيع',old_quantity:'الكمية السابقة',new_quantity:'الكمية الجديدة',net_difference:'صافي الفرق',amount:'القيمة',product_name:'اسم الدواء',batch_number:'رقم الدفعة',type:'نوع الحركة',signed_amount:'المبلغ بعد الإشارة',payment_method:'طريقة الدفع',previous_balance:'الرصيد السابق',new_balance:'الرصيد الجديد',mode:'نوع العملية',count_id:'معرّف الجرد',purchase_id:'معرّف الشراء',sale_id:'معرّف البيع',sale_item_id:'معرّف صنف البيع',debtor_name:'اسم المتدين',customer_name:'اسم العميل',cashbox_entry_id:'معرّف حركة الصندوق',supplier_payment_id:'معرّف دفعة المورد'
+ };
+ const action=actionLabel[log.action]||log.action||'تفاصيل العملية';
+ const format=(k,v)=>{
+  if(v==null||v==='')return '—';
+  if(typeof v==='boolean')return v?'نعم':'لا';
+  if(typeof v==='object')return JSON.stringify(v,null,2);
+  if(['amount','total','purchase_price','sale_price','old_quantity','new_quantity','net_difference','quantity','signed_amount','previous_balance','new_balance'].includes(k)&&Number.isFinite(Number(v)))return `${money(v)} ل.س`;
+  return String(v);
+ };
+ return <div className="modal" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modalBox auditModal auditDetailsModal" dir="rtl">
+  <button className="x" onClick={close}>×</button>
+  <div className="auditModalHead"><div><span className="auditEyebrow">{uiText("سجل الأمان والتدقيق")}</span><h2>{action}</h2><p>{localDateTime(log.created_at)} • {log.entity_type||'—'}</p></div><FileText/></div>
+  <div className="auditTabs" role="tablist"><button className={tab==='summary'?'active':''} onClick={()=>setTab('summary')}>{uiText("ملخص العملية")}</button><button className={tab==='items'?'active':''} onClick={()=>setTab('items')}>{uiText("الأصناف والدفعات ")}<b>{items.length}</b></button><button className={tab==='data'?'active':''} onClick={()=>setTab('data')}>{uiText("البيانات والتدقيق")}</button></div>
+  {tab==='summary'&&<div className="auditSummaryPanel"><div className="auditHeroStat"><span>{uiText("نوع العملية")}</span><strong>{action}</strong></div><div className="auditHeroStat"><span>{uiText("التاريخ والوقت")}</span><strong>{localDateTime(log.created_at)}</strong></div><div className="auditHeroStat"><span>{uiText("نوع السجل")}</span><strong>{log.entity_type||'—'}</strong></div><div className="auditHeroStat"><span>{uiText("عدد الأصناف")}</span><strong>{items.length}</strong></div><div className="auditFieldGrid">{Object.entries(d).filter(([k])=>k!=='items').slice(0,8).map(([k,v])=><div className="auditField" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}</div></div>}
+  {tab==='items'&&<div className="auditItemsPanel">{items.length?<div className="auditDetailCards">{items.map((it,i)=><div className="auditItemCard" key={i}><div className="auditItemTitle"><b>{it.product_name||'منتج غير معروف'}</b><span>#{i+1}</span></div><div className="auditItemGrid"><span><b>{uiText("رقم الدفعة")}</b>{it.batch_number||'—'}</span><span><b>{uiText("الكمية")}</b>{it.quantity??'—'}</span><span><b>{uiText("سعر الشراء")}</b>{it.purchase_price!=null?money(it.purchase_price)+' ل.س':'—'}</span><span><b>{uiText("سعر المبيع")}</b>{it.sale_price!=null?money(it.sale_price)+' ل.س':'—'}</span><span><b>{uiText("الصلاحية")}</b>{it.expiry_date||'—'}</span><span><b>{uiText("الباركود")}</b>{it.barcode||'—'}</span></div></div>)}</div>:<div className="auditEmptyState">{uiText("لا توجد أصناف أو دفعات مرتبطة بهذه العملية.")}</div>}</div>}
+  {tab==='data'&&<div className="auditDataPanel"><div className="auditSectionTitle"><b>{uiText("البيانات المسجلة")}</b><span>{uiText("كل القيم كما سُجلت في سجل التدقيق")}</span></div>{Object.entries(d).filter(([k])=>k!=='items').map(([k,v])=><div className="auditField auditFieldWide" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}{!Object.keys(d).length&&<div className="auditEmptyState">{uiText("لا توجد تفاصيل إضافية لهذه العملية.")}</div>}</div>}
+ </div></div>
+}
+function Security(){const [logs,setLogs]=useState([]),[err,setErr]=useState(''),[selected,setSelected]=useState(null),[health,setHealth]=useState(null),[integrity,setIntegrity]=useState(null),[healthBusy,setHealthBusy]=useState(false);const load=async()=>{setErr('');const {data,error}=await supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(150);if(error){setErr(error.message);throw error}
+ const base=data||[];
+ const ids=[...new Set(base.filter(r=>r.entity_type==='sale'&&r.entity_id).map(r=>r.entity_id))];
+ let numbers={};
+ if(ids.length){const result=await supabase.rpc('admin_sale_invoice_numbers_v1',{p_sale_ids:ids});if(!result.error)numbers=result.data||{};}
+ setLogs(base.map(r=>({...r,sale_invoice_number:r.entity_type==='sale'?numbers[r.entity_id]||null:null})))};const checkHealth=async()=>{setHealthBusy(true);try{const [h,i]=await Promise.all([supabase.rpc('admin_system_healthcheck'),supabase.rpc('admin_financial_integrity_check')]);if(h.error)throw h.error;if(i.error)throw i.error;setHealth(h.data);setIntegrity(i.data)}catch(e){notify(e?.message||'تعذر إتمام فحص ترابط النظام')}finally{setHealthBusy(false)}};useEffect(()=>{load().catch(console.warn)},[]);const actionLabel={complete_sale:'إتمام بيع',admin_create_batch:'إضافة دفعة',admin_create_purchase:'إضافة فاتورة شراء',admin_delete_purchase:'حذف فاتورة شراء',create_public_order:'إنشاء طلب',admin_update_order_status:'تغيير حالة طلب',admin_delete_order:'حذف طلب',admin_delete_batch:'حذف دفعة',adjust_stock:'تعديل مخزون',admin_create_supplier:'إضافة مورد',admin_update_supplier:'تعديل مورد',admin_delete_supplier:'حذف مورد',inventory_count_complete:'اعتماد جرد',admin_dispose_stock:'إتلاف مخزون',customer_return:'مرتجع من الزبون',supplier_return:'مرتجع إلى المورد',admin_update_product_price:'تعديل أسعار منتج',supplier_payment:'دفعة لمورد',supplier_payment_currency_v2:'دفعة مورد بعملة مختارة',supplier_payment_advance_v3:'دفعة مورد ورصيد مقدم',supplier_advance_applied:'استخدام رصيد مقدم',purchase_with_supplier_advance:'شراء مع رصيد المورد',debtor_payment:'تحصيل دين',cashbox_entry:'حركة صندوق',cashbox_count:'جرد درج الكاشير',admin_create_debtor:'إضافة متدين'};return <><PageHead title={uiText("الأمان والتدقيق")} sub={uiText("صلاحيات الإدارة وسجل العمليات وفحص ترابط الحسابات")} refresh={load} actions={<button className="secondaryAction" onClick={checkHealth} disabled={healthBusy}><Activity/> {healthBusy?uiText("جارٍ الفحص…"):uiText("فحص ترابط النظام")}</button>}/>{health&&<div className="card securityHealthCard"><div className="cardHead"><div><h2>{uiText("حالة النظام")}</h2><p>{health.admin?uiText("جلسة الإدارة والصلاحيات سليمة"):uiText("تحقق من صلاحية الإدارة")}</p></div><span className={health.admin?'activePill':'mutedPill'}>{health.admin?uiText("سليم"):uiText("يحتاج تحقق")}</span></div><div className="detailGrid"><div><b>{uiText("الجداول الأساسية")}</b><span>{Object.values(health.tables||{}).filter(Boolean).length} / {Object.keys(health.tables||{}).length}</span></div><div><b>{uiText("الأعمدة الأساسية")}</b><span>{Object.values(health.columns||{}).filter(Boolean).length} / {Object.keys(health.columns||{}).length}</span></div><div><b>{uiText("الدوال الأساسية")}</b><span>{Object.values(health.functions||{}).filter(Boolean).length} / {Object.keys(health.functions||{}).length}</span></div></div>{integrity&&<div className="integrityChecksGrid">{[['مبيعات نقدية مرتبطة بالصندوق','missing_cash_sales'],['تحصيل ديون نقدي مرتبط بالصندوق','missing_cash_debtor_payments'],['دفعات موردين نقدية مرتبطة بالصندوق','missing_cash_supplier_payments'],['مرتجعات زبائن نقدية مرتبطة بالاسترداد','missing_customer_refunds'],['فواتير بيع بدون أصناف','sales_without_items'],['فواتير شراء بدون أصناف','purchases_without_items'],['دفعات موردين بدون توزيع على فاتورة','supplier_payments_without_allocations'],['مرتجعات بدون حركة مخزون','returns_without_stock_movement'],['تعارض أرصدة فواتير الموردين','purchase_balance_mismatches'],['تطابق دفعات الموردين مع الصندوق','supplier_payment_cash_mismatches'],['توزيع دفعات الموردين بالكامل','supplier_payment_allocation_mismatches'],['سلامة الدفعات المقدمة واستخدامها','supplier_advance_invalid_balances']].map(([label,key])=><div key={key}><span>{label}</span><b className={Number(integrity[key]||0)===0?'good':'bad'}>{Number(integrity[key]||0)===0?uiText("سليم"):integrity[key]}</b></div>)}</div>}</div>}
+ <div className="card securityIntro"><h2>{uiText("حماية النظام")}</h2><p>{uiText("الوصول الإداري يعتمد على Supabase Auth ودور الإدارة. كل عملية مالية مهمة يجب أن ترتبط بالمخزون أو الصندوق أو الذمم وسجل التدقيق حسب نوعها.")}</p></div>{err&&<div className="error" style={{marginTop:12}}>{err}</div>}<div className="tableWrap"><table><thead><tr><th>{uiText("العملية")}</th><th>{uiText("نوع السجل")}</th><th>{uiText("التاريخ والوقت")}</th><th>{uiText("التفاصيل")}</th></tr></thead><tbody>{logs.map(r=><tr key={r.id}><td>{actionLabel[r.action]||r.action||'—'}{r.sale_invoice_number&&<div style={{fontWeight:700}}>{uiText("فاتورة بيع رقم ")}{r.sale_invoice_number}</div>}</td><td>{r.entity_type||'—'}</td><td>{localDateTime(r.created_at)}</td><td className="auditDetails"><button type="button" className="auditDocBtn" title={uiText("فتح تفاصيل العملية")} aria-label={uiText("فتح تفاصيل العملية")} onClick={(e)=>{e.stopPropagation();setSelected({...r,details:{...(r.details||{}),...(r.sale_invoice_number?{invoice_number:r.sale_invoice_number}:{})}})}}><FileText size={18}/><span>{uiText("التفاصيل")}</span></button></td></tr>)}</tbody></table>{!logs.length&&!err&&<div className="emptyCart">{uiText("لا توجد عمليات مسجلة بعد.")}</div>}</div>{selected&&<AuditDetailsModal log={selected} close={()=>setSelected(null)} actionLabel={actionLabel}/>}</>}
+
+function Login({onSignIn}){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[err,setErr]=useState('');
+ const [recoveryMessage,setRecoveryMessage]=useState('');
+ const [requestRecovery,recoveryBusy]=useSingleSubmission(async()=>{
+   setRecoveryMessage('');
+   if(!email.trim()){setRecoveryMessage(uiText('أدخل بريد الحساب أولاً.'));return;}
+   try{
+     const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+'/'});
+     setRecoveryMessage(uiText(error?'تعذّر إرسال طلب الاسترداد. حاول مجدداً.':'إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.'));
+   }catch{setRecoveryMessage(uiText('تعذّر الاتصال بخدمة الاسترداد.'));}
+ });
+ const [passwordVisible,setPasswordVisible]=useState(false);
+ const [animationRun,setAnimationRun]=useState(0);
+ const [submitLogin,busy]=useSingleSubmission(async()=>{
+  setErr('');
+  const {error}=await onSignIn({email,password});
+  if(error)setErr(error.message);
+ });
+ return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
+  <a href="#home" className="publicBack">{uiText("العودة للموقع ")}<ChevronLeft size={17} aria-hidden="true"/></a>
+  <div className="publicLoginStage">
+   <div className="gatewayLayout">
+    <div className="publicLoginIdentity">
+     <img src="/logo.png" alt={CFG.name} width="80" height="80"/>
+     <strong>{CFG.name}</strong>
+    </div>
+   <div className="gatewayFormStage">
+   <div className="gatewayFrame" aria-hidden="true"/>
+   <form className="publicLoginCard" onSubmit={e=>{e.preventDefault();submitLogin()}} aria-labelledby="admin-login-title">
+    <div className="publicLoginFields">
+     <h1 id="admin-login-title">{uiText("دخول الإدارة")}</h1>
+     <label htmlFor="admin-login-email">{uiText("البريد الإلكتروني")}<span className="publicLoginField"><Mail size={18} aria-hidden="true"/><input id="admin-login-email" type="email" dir="ltr" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></span></label>
+     <label htmlFor="admin-login-password">{uiText("كلمة المرور")}<span className="publicLoginField"><ShieldCheck size={18} aria-hidden="true"/><input id="admin-login-password" type={passwordVisible?'text':'password'} dir="ltr" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="gatewayPasswordToggle" aria-controls="admin-login-password" aria-pressed={passwordVisible} onClick={()=>setPasswordVisible(value=>!value)}>{passwordVisible?uiText("إخفاء"):uiText("إظهار")}</button></span></label>
+     <button type="button" onClick={requestRecovery} disabled={busy||recoveryBusy}>{uiText("نسيت كلمة المرور")}</button><a href="/?workspace=recover">{uiText("استرداد بالبريد الاحتياطي")}</a><a href="/?workspace=staff">{uiText("دخول الموظفين والدعم")}</a>
+     {recoveryMessage&&<p role="status">{recoveryMessage}</p>}
+     {err&&<div className="error" role="alert">{err}</div>}
+     <button className="publicPrimary" type="submit" disabled={busy}><span>{busy?uiText("جارٍ الدخول…"):uiText("الدخول إلى لوحة الإدارة")}</span><ChevronLeft size={18} aria-hidden="true"/></button>
+    </div>
+   </form>
+   <div key={animationRun} className="gatewayAnimation" aria-hidden="true">
+   <div className="publicLoginParticles">
+    {Array.from({length:24},(_,i)=>{
+     const side=Math.floor(i/6), step=(i%6)/5;
+     const x=side===0?step*100:side===1?100:side===2?(1-step)*100:0;
+     const y=side===0?0:side===1?step*100:side===2?100:(1-step)*100;
+     return <i key={i} style={{'--particle-x':`${x}%`,'--particle-y':`${y}%`,'--particle-delay':`${550+(i%6)*48}ms`}}/>;
+    })}
+   </div>
+   <div className="publicLoginCapsule" aria-hidden="true">
+    <span className="publicCapsuleHalf publicCapsuleRight"><span>{CFG.name}</span></span>
+    <span className="publicCapsuleHalf publicCapsuleLeft"><img src="/logo.png" alt=""/></span>
+   </div>
+   </div>
+   </div>
+   </div>
+   <button type="button" className="gatewayReplay" onClick={()=>setAnimationRun(value=>value+1)}><RefreshCw size={15} aria-hidden="true"/>{uiText(" إعادة حركة الدخول")}</button>
+  </div>
+ </main>;
+}
+function AdminWelcome({owner,onContinue,startup=false}){
+ const duration=4200;
+ useEffect(()=>{
+  if(!onContinue)return;
+  const timer=window.setTimeout(onContinue,window.matchMedia('(prefers-reduced-motion: reduce)').matches?1000:duration);
+  return()=>window.clearTimeout(timer);
+ },[onContinue]);
+ const moveLight=event=>{
+  if(event.pointerType!=='mouse'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const screen=event.currentTarget;
+  const bounds=screen.getBoundingClientRect();
+  screen.style.setProperty('--welcome-light-x',`${event.clientX-bounds.left}px`);
+  screen.style.setProperty('--welcome-light-y',`${event.clientY-bounds.top}px`);
+ };
+ return <main className={startup?"publicLogin pharmacyWelcome startupWelcome":"publicLogin pharmacyWelcome"} dir="rtl" onPointerMove={moveLight} style={{'--welcome-duration':`${duration}ms`}}>
+  <div className="pharmacyWelcomeScenery" aria-hidden="true"><i/><i/><i/></div>
+  <div className="pharmacyWelcomeContent">
+   <div className="pharmacyWelcomeEmblem" aria-hidden="true">
+    <span className="pharmacyWelcomeHalo"/>
+    <span className="pharmacyWelcomeSeal"/>
+    <div className="welcomeOpeningCapsule"><i/><i/></div>
+    <div className="welcomePellets">
+     {Array.from({length:12},(_,i)=><i key={i} style={{'--angle':`${i*30}deg`,'--delay':`${640+i*32}ms`}}/>)}
+    </div>
+    <img src="/logo.png" alt="" width="108" height="108"/>
+   </div>
+   <div className="pharmacyWelcomeMessage" role="status">
+    <h1>{startup?uiText("أهلاً بك في صيدلية عبدالهادي"):owner?<><span>{uiText("أهلاً بك، مديرنا")}</span><strong>{uiText("دكتور نصر")}</strong></>:uiText("أهلاً بك في إدارة الصيدلية")}</h1>
+    {startup&&<p className="startupStatus">{uiText("جاري تشغيل النظام…")}</p>}
+   </div>
+  </div>
+ </main>;
+}
+
+const ownerEmail='drnaser@pharmahadi.com';
+const isAdminSession=session=>session?.user?.email===ownerEmail||session?.user?.app_metadata?.role==='admin'||['system_owner','system_admin'].includes(session?.user?.app_metadata?.system_role);
+
+function Root(){
+ useSystemLanguage();
+ const recovery=React.useSyncExternalStore(managerRecovery.subscribe,managerRecovery.getState,managerRecovery.getState);
+ useEffect(()=>{
+   if(recovery!=='pending')return;
+   const timer=setTimeout(()=>managerRecovery.timeout(),12000);
+   return ()=>clearTimeout(timer);
+ },[recovery]);
+ const finishRecovery=()=>{
+   managerRecovery.reset();window.history.replaceState(null,'',window.location.pathname+'#admin');
+ };
+ const [session,setSession]=useState(null);
+ const [checked,setChecked]=useState(false);
+ const [opening,setOpening]=useState(true);
+ useEffect(()=>{const timer=setTimeout(()=>setOpening(false),850);return()=>clearTimeout(timer);},[]);
+ const [welcome,setWelcome]=useState(false);
+ const signingIn=useRef(false);
+ const continueToAdmin=React.useCallback(()=>setWelcome(false),[]);
+
+ useEffect(()=>{
+  let alive=true;
+  if(!supabase){setChecked(true);return;}
+  (async()=>{
+   const {data}=await supabase.auth.getSession();
+   let current=data?.session||null;
+   if(current?.user?.email===ownerEmail&&current.user.app_metadata?.role!=='admin'){
+    try{const result=await supabase.auth.refreshSession();current=result.data?.session||current}catch{}
+   }
+   if(alive){setSession(current);setChecked(true);}
+  })();
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,current)=>{
+   if(!signingIn.current)setSession(current);
+   if(!current)setWelcome(false);
+  });
+  return()=>{alive=false;subscription.unsubscribe()};
+ },[]);
+
+ const signIn=async credentials=>{
+  signingIn.current=true;
+  try{
+   const result=await supabase.auth.signInWithPassword(credentials);
+   if(!result.error){
+    setWelcome(isAdminSession(result.data?.session));
+    setSession(result.data?.session||null);
+   }
+   return result;
+  }finally{signingIn.current=false;}
+ };
+ if(recovery==='ready')return <RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
+ if(recovery==='pending')return <Splash/>;
+ if(recovery==='failed'||recovery==='invalid')return <main className="login"><p role="alert">{uiText("تعذّر التحقق من رابط الاسترداد.")}</p><button onClick={finishRecovery}>{uiText("العودة إلى الدخول")}</button></main>;
+ if(!checked||(opening&&isAdminSession(session)))return <AdminWelcome startup/>;
+ if(isAdminSession(session)){
+  if(welcome)return <AdminWelcome owner={session.user.email===ownerEmail} onContinue={continueToAdmin}/>;
+  return <Admin onLogout={()=>supabase.auth.signOut()}/>;
+ }
+ return <CustomerOrLogin onSignIn={signIn}/>;
+}
+function CustomerOrLogin({onSignIn}){
+ const [login,setLogin]=useState(()=>location.hash==='#admin');
+ useEffect(()=>{
+  const sync=()=>{setLogin(location.hash==='#admin');if(location.hash==='#admin'||location.hash==='#home')window.scrollTo(0,0)};
+  window.addEventListener('hashchange',sync);
+  return()=>window.removeEventListener('hashchange',sync);
+ },[]);
+ return login?<Login onSignIn={onSignIn}/>:<Customer/>;
+}
+createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
+
+
 :uiText("ل.س")}{Number(x.line_discount_percent)>0&&<small className="muted">{`حسم ${money(x.line_discount_percent)}٪ — الصافي ${money(Number(x.purchase_price)*(1-Number(x.line_discount_percent)/100))}`}</small>}</td><td>{money(x.sale_price)} {x.sale_currency==='USD'?'$':uiText("ل.س")}</td><td><div className="purchaseDetailCurrencyEdit"><select aria-label={`عملة بيع ${x.product_name}`} disabled={detailCurrencySaving!==null} value={detailCurrencyDrafts[x.id]||x.sale_currency||'SYP'} onChange={e=>setDetailCurrencyDrafts(v=>({...v,[x.id]:e.target.value}))}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار USD")}</option></select><button type="button" className="secondaryAction" disabled={detailCurrencySaving!==null||(detailCurrencyDrafts[x.id]||x.sale_currency||'SYP')===(x.sale_currency||'SYP')} onClick={()=>saveDetailSaleCurrency(x)}>{detailCurrencySaving===x.id?uiText("جارٍ الحفظ…"):uiText("حفظ العملة")}</button></div></td><td>{x.expiry_date||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("وصول استلام الدفعات")}</h3><div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ")}</th><th>{uiText("رقم وصل الاستلام")}</th></tr></thead><tbody>{(detail.payments||[]).map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{getReceipt(p.notes)||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("دفعات الفاتورة")}</h3>{(detail.payments||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ والساعة")}</th><th>{uiText("المحسوم من الفاتورة")}</th><th>{uiText("إجمالي الدفعة الأصلية")}</th><th>{uiText("سعر الصرف")}</th><th>{uiText("طريقة الدفع")}</th><th>{uiText("ملاحظات")}</th></tr></thead><tbody>{detail.payments.map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{p.from_advance&&<small className="supplierCreditBadge">{uiText("مستخدم من دفعة مقدمة")}</small>}{Number(p.advance_created)>0&&<small className="supplierCreditBadge">{uiText("رصيد زائد ")}{supplierMoney(p.advance_created)}</small>}{supplierMoney(p.amount)} {detail.currency==='USD'?'$':uiText("ل.س")}</td><td>{supplierMoney(p.tender_amount??p.amount)} {(p.tender_currency||p.currency||detail.currency)==='USD'?'$':uiText("ل.س")}<small>{uiText("قد تكون موزعة على عدة فواتير")}</small></td><td>{supplierMoney(p.tender_fx_rate??p.fx_rate)}</td><td>{p.payment_method==='cash'?uiText("نقداً — خرج من الصندوق"):uiText("طريقة أخرى")}</td><td>{p.notes||'—'}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لم تسجل دفعة لهذه الفاتورة.")}</div>}<div className="purchaseAuditNote">{uiText("الدفع النقدي المسجل هنا مرتبط بحركة خروج من الصندوق وسجل التدقيق عبر نظام المحاسبة.")}</div></Modal>}
+ </>}
+
+function Customers(){
+ const [rows,setRows]=useState([]),[selected,setSelected]=useState(null),[busy,setBusy]=useState(false),[q,setQ]=useState('');
+ const load=async()=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_profiles');if(error)throw error;setRows(data||[])}catch(e){notify(e.message||'تعذر تحميل العملاء')}finally{setBusy(false)}};
+ useEffect(()=>{load()},[]);
+ const open=async r=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_history',{p_customer_id:r.id});if(error)throw error;setSelected(data)}catch(e){notify(e.message||'تعذر تحميل سجل العميل')}finally{setBusy(false)}};
+ const filtered=rows.filter(r=>(`${r.name||''} ${r.phone||''} ${r.address||''}`).toLowerCase().includes(q.toLowerCase()));
+ return <><PageHead title={uiText("العملاء")} sub={uiText("ملفات العملاء، الطلبات السابقة وإجمالي الإنفاق")} refresh={load}/><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث بالاسم أو الهاتف…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الاسم")}</th><th>{uiText("الهاتف")}</th><th>{uiText("الطلبات")}</th><th>{uiText("إجمالي المشتريات")}</th><th>{uiText("آخر طلب")}</th><th>{uiText("الملف")}</th></tr></thead><tbody>{filtered.map(r=><tr key={r.id}><td><b>{r.name||'—'}</b><small>{r.address||''}</small></td><td>{r.phone||'—'}</td><td>{r.orders_count||0}</td><td>{money(r.total_spent)}{uiText(" ل.س")}</td><td>{r.last_order_at?localDateTime(r.last_order_at):'—'}</td><td><button className="iconBtn" onClick={()=>open(r)}><FileText/></button></td></tr>)}</tbody></table>{!filtered.length&&<div className="emptyCart">{uiText("لا يوجد عملاء مطابقون.")}</div>}</div>{selected&&<Modal onClose={()=>setSelected(null)} title={`ملف العميل: ${selected.customer?.name||'—'}`}><div className="detailGrid"><div><b>{uiText("الهاتف")}</b><span>{selected.customer?.phone||'—'}</span></div><div><b>{uiText("العنوان")}</b><span>{selected.customer?.address||'—'}</span></div></div><h3>{uiText("الطلبات السابقة")}</h3>{(selected.orders||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("الطلب")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الحالة")}</th><th>{uiText("الإجمالي")}</th></tr></thead><tbody>{selected.orders.map(o=><tr key={o.id}><td>{o.public_code||String(o.id).slice(0,8)}</td><td>{localDateTime(o.created_at)}</td><td>{o.status}</td><td>{money(o.total)}{uiText(" ل.س")}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لا توجد طلبات سابقة.")}</div>}</Modal>}</>}
+
+async function readPages(query){
+ const pageSize=500;
+ const rows=[];
+ for(let offset=0;;offset+=pageSize){
+  const {data,error}=await query(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=Array.isArray(data)?data:[];
+  rows.push(...page);
+  if(page.length<pageSize)return rows;
+ }
+}
+
+function SmartInventory(){
+ const [reorder,setReorder]=useState([]),[batches,setBatches]=useState([]),[loading,setLoading]=useState(false),[disposal,setDisposal]=useState(null),[countOpen,setCountOpen]=useState(false),[countId,setCountId]=useState(null),[items,setItems]=useState([]),[qtyDrafts,setQtyDrafts]=useState({}),[productQ,setProductQ]=useState(''),[productResults,setProductResults]=useState([]),[scanOpen,setScanOpen]=useState(false),[selectedProduct,setSelectedProduct]=useState(null),[lastCountResult,setLastCountResult]=useState(null);
+ const [loadErrors,setLoadErrors]=useState([]),[searchState,setSearchState]=useState('idle');
+ const searchInput=useRef(null);
+ const [countProduct,setCountProduct]=useState(null);
+ const countSession=useRef(null);
+ const load=async()=>{
+  setLoading(true);
+  setLoadErrors([]);
+  const today=new Date();
+  const expiryLimit=new Date(today);
+  expiryLimit.setDate(today.getDate()+30);
+  const sections=[
+   ['اقتراحات إعادة الطلب',()=>readPages((from,to)=>supabase.rpc('admin_reorder_recommendations')
+    .gt('reorder_level',0).order('current_stock').order('product_name').order('product_id').range(from,to)),setReorder],
+   ['الدفعات المنتهية والقريبة من الانتهاء',()=>readPages((from,to)=>supabase.rpc('admin_get_inventory')
+    .gt('quantity',0).lte('expiry_date',localDateKey(expiryLimit)).order('expiry_date').order('batch_id').range(from,to)),setBatches],
+   ['نتيجة آخر جرد',async()=>{
+    const {data,error}=await supabase.rpc('admin_latest_inventory_count_result');
+    if(error)throw error;
+    return data;
+   },setLastCountResult]
+  ];
+  const results=await Promise.allSettled(sections.map(async([,fetchSection,update])=>update(await fetchSection())));
+  setLoadErrors(results.flatMap((result,i)=>result.status==='rejected'
+   ? [sections[i][0]+' — '+(result.reason?.message||'تعذر التحميل')] : []));
+  setLoading(false);
+ };
+ useEffect(()=>{load()},[]);
+
+ const selectProduct=product=>{
+  setSelectedProduct(product);
+  setProductQ(product.barcode||product.name||'');
+  setProductResults([]);
+  setSearchState('idle');
+ };
+ const changeProductQuery=value=>{
+  setSelectedProduct(null);
+  setProductQ(value);
+  setProductResults([]);
+  setSearchState(value.trim()?'loading':'idle');
+ };
+ useEffect(()=>{
+  const q=productQ.trim();
+  if(!q||selectedProduct)return;
+  let current=true;
+  const timer=setTimeout(async()=>{
+   try{
+    const {data,error}=await supabase.rpc('admin_search_inventory_products',{p_query:q});
+    if(error)throw error;
+    if(!current)return;
+    const rows=Array.isArray(data)?data:[];
+    setProductResults(rows);
+    setSearchState(rows.length?'ready':'empty');
+    const barcodeCandidate=q.length>=4&&/^[0-9A-Za-z_-]+$/.test(q);
+    if(barcodeCandidate&&rows.length){
+     const exact=rows.find(row=>row.barcode===q);
+     if(exact){selectProduct(exact);return;}
+     const {data:id}=await supabase.rpc('admin_resolve_product_barcode',{p_barcode:q});
+     if(current&&id){
+      const match=rows.find(row=>row.id===id);
+      if(match)selectProduct(match);
+     }
+    }
+   }catch(error){
+    if(current)setSearchState('error');
+   }
+  },150);
+  return()=>{current=false;clearTimeout(timer)};
+ },[productQ,selectedProduct]);
+ const handleProductSearchKeyDown=e=>{
+  if(e.key==='Enter'){
+   e.preventDefault();
+   if(productResults.length)selectProduct(productResults[0]);
+  }
+ };
+ const startScan=async()=>{if(!('BarcodeDetector' in window))return notify('المتصفح لا يدعم تصوير الباركود. أدخل الباركود في البحث أو استخدم قارئ باركود USB.');setScanOpen(true);try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const video=document.getElementById('smartBarcodeVideo');video.srcObject=stream;await video.play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','upc_a','upc_e']});const id=setInterval(async()=>{if(!document.getElementById('smartBarcodeVideo')){stream.getTracks().forEach(t=>t.stop());clearInterval(id);return}try{const codes=await detector.detect(video);if(codes[0]?.rawValue){clearInterval(id);stream.getTracks().forEach(t=>t.stop());setScanOpen(false);changeProductQuery(codes[0].rawValue)}}catch{}},450)}catch{setScanOpen(false);notify('تعذر تشغيل الكاميرا. تحقق من صلاحيتها.')}};
+ const startingCountLock=useRef(false);
+ const startCount=async product=>{
+  if(startingCountLock.current)return;
+  startingCountLock.current=true;
+  try{
+   await openCount(product);
+  }finally{
+   startingCountLock.current=false;
+  }
+ };
+ const openCount=async product=>{
+  const productId=product?.id??null;
+  if(!countSession.current||countSession.current.productId!==productId){
+   const rpc=product?'admin_start_product_inventory_count':'admin_start_inventory_count';
+   const args=product
+    ? {p_product_id:product.id,p_notes:`جرد منفرد: ${product.name}`}
+    : {p_notes:'جرد شامل'};
+   const {data,error}=await supabase.rpc(rpc,args);
+   if(error)throw error;
+   if(!data)throw new Error('تعذر إنشاء جلسة الجرد');
+   countSession.current={id:data,productId};
+  }
+  const id=countSession.current.id;
+  const rows=await readPages((from,to)=>supabase.rpc('admin_inventory_count_items',{p_count_id:id})
+   .order('product_name').order('id').range(from,to));
+  if(!rows.length)throw new Error('لا توجد مواد ضمن جلسة الجرد');
+  setCountId(id);
+  setCountProduct(product);
+  setItems(rows);
+  setQtyDrafts(Object.fromEntries(rows.map(row=>[row.id,row.actual_quantity==null?'':String(row.actual_quantity)])));
+  setCountOpen(true);
+ };
+ const [startProductCount,startingProductCount]=useSingleSubmission(async()=>{
+  if(selectedProduct)await startCount(selectedProduct);
+ });
+ const [startFullCount,startingFullCount]=useSingleSubmission(async()=>{
+  await startCount(null);
+ });
+ const startingCount=startingProductCount||startingFullCount;
+ const setActualDraft=(it,v)=>{if(!/^\d*(?:\.\d*)?$/.test(v))return;setQtyDrafts(d=>({...d,[it.id]:v}));setItems(x=>x.map(i=>i.id===it.id?{...i,actual_quantity:v===''?null:Number(v),difference:v===''?null:Number(v)-Number(i.expected_quantity||0)}:i))};
+ const saveActual=async(it)=>{const raw=qtyDrafts[it.id]??'';if(raw==='')return false;const n=Number(raw);if(!Number.isFinite(n)||n<0)return false;const {error}=await supabase.rpc('admin_set_inventory_count_actual',{p_item_id:it.id,p_actual:n});if(error){notify(error.message);return false}return true};
+ const [complete,completingCount]=useSingleSubmission(async()=>{if(items.some(x=>{const value=qtyDrafts[x.id]??'';return value===''||!Number.isFinite(Number(value))||Number(value)<0}))return notify('أدخل الكمية الفعلية لكل منتج. الصفر مسموح.');try{for(let i=0;i<items.length;i+=8){const saved=await Promise.all(items.slice(i,i+8).map(saveActual));if(saved.includes(false))throw new Error('تعذر حفظ إحدى كميات الجرد');}const {data,error}=await supabase.rpc('admin_complete_inventory_count',{p_count_id:countId});if(error)throw error;countSession.current=null;setCountOpen(false);const readResult=async(name)=>{try{return await supabase.rpc(name,{p_count_id:countId})}catch(error){return {error}}};const [result,salesSnap]=await Promise.all([readResult('admin_inventory_count_result'),readResult('admin_inventory_count_sales_summary')]);const salesRows=Array.isArray(salesSnap.data)?salesSnap.data:[];const salesMap=new Map(salesRows.map(x=>[x.product_id,x]));if(result.error){console.warn('تعذر جلب نتيجة الجرد المحفوظة:',result.error.message);const fallbackRows=items.reduce((acc,it)=>{const key=it.product_id||it.batch_id||it.id;const before=Number(it.expected_quantity||0);const after=Number(it.actual_quantity||0);const existing=acc.find(x=>x.product_id===key);if(existing){existing.before_quantity+=before;existing.after_quantity+=after;existing.expected_after_sales=Math.max(0,existing.before_quantity-Number(existing.sold_quantity||0));existing.difference=existing.after_quantity-existing.expected_after_sales;existing.result=existing.difference===0?'matched':existing.difference<0?'shortage':'surplus';existing.batch_count+=1}else{const snap=salesMap.get(key)||{};const sold=Number(snap.sold_quantity||0);const expected=Math.max(0,before-sold);const difference=after-expected;acc.push({product_id:key,product_name:it.product_name,barcode:it.barcode||'',before_quantity:before,sold_quantity:sold,sales_value:Number(snap.sales_value||0),invoice_count:Number(snap.invoice_count||0),expected_after_sales:expected,after_quantity:after,difference,result:difference===0?'matched':difference<0?'shortage':'surplus',batch_count:1})}return acc},[]);setLastCountResult({count_id:countId,mode:countProduct?'single_product':'full',completed_at:new Date().toISOString(),summary:{total:fallbackRows.length,matched:fallbackRows.filter(x=>x.result==='matched').length,shortage:fallbackRows.filter(x=>x.result==='shortage').length,surplus:fallbackRows.filter(x=>x.result==='surplus').length,net_difference:fallbackRows.reduce((a,x)=>a+x.difference,0),sales_value:fallbackRows.reduce((a,x)=>a+Number(x.sales_value||0),0)},rows:fallbackRows})}else{const payload=result.data||null;if(payload?.rows){payload.rows=payload.rows.map(x=>({...x,sales_value:Number(salesMap.get(x.product_id)?.sales_value||0),invoice_count:Number(salesMap.get(x.product_id)?.invoice_count||0)}));payload.summary={...(payload.summary||{}),sales_value:payload.rows.reduce((a,x)=>a+Number(x.sales_value||0),0)}}setLastCountResult(payload)}setCountOpen(false);setSelectedProduct(null);setProductQ('');setItems([]);setQtyDrafts({});await load();notify('تم اعتماد الجرد');window.scrollTo({top:0,behavior:'smooth'});}catch(e){notify(e.message||'تعذر اعتماد الجرد')}});
+ const [disposeStock,disposingStock]=useSingleSubmission(async()=>{if(!disposal)return;const {error}=await supabase.rpc('admin_dispose_stock',{p_batch_id:disposal.id,p_quantity:Number(disposal.quantity),p_reason:disposal.reason||'تالف/منتهي الصلاحية'});if(error)return notify(error.message);setDisposal(null);await load()});
+ const today=localDateKey(new Date());
+ const exp=batches.filter(x=>x.expiry_date>=today);
+ const expired=batches.filter(x=>x.expiry_date<today);
+ const resultRows=lastCountResult?.rows||[], resultSummary=lastCountResult?.summary||{};
+ const resultLabel=(r)=>r==='matched'?'مطابق':r==='shortage'?'نقص':'زيادة';
+ const resultClass=(r)=>r==='matched'?'good':r==='shortage'?'bad':'warn';
+ return <><PageHead title={uiText("المخزون الذكي")} sub={uiText("إعادة الطلب + جرد كامل أو جرد منتج واحد بالاسم أو الباركود")} refresh={load} actions={<><button className="secondaryAction" onClick={()=>searchInput.current?.focus()}>{uiText("جرد منتج محدد")}</button><button className="primary" onClick={startFullCount} disabled={startingCount||completingCount}><Sparkles/> {startingFullCount?uiText("جارٍ بدء الجرد…"):uiText("جرد شامل")}</button></>}/><div className="card singleCountBox"><div className="cardHead"><div><h2>{uiText("🔎 جرد منتج محدد")}</h2><p>{uiText("ابحث باسم الدواء أو المادة الفعالة أو امسح الباركود ثم اعمل جرد لهذا المنتج فقط.")}</p></div><ScanLine/></div><div className="search"><Search/><input ref={searchInput} value={productQ} onChange={e=>changeProductQuery(e.target.value)} disabled={startingCount||completingCount} onKeyDown={handleProductSearchKeyDown} placeholder={uiText("اسم الدواء أو المادة الفعالة أو الباركود…")} autoComplete="off"/><button className="scanBtn" onClick={startScan}><ScanLine/>{uiText(" باركود")}</button></div>{searchState==='loading'&&<p role="status">{uiText("جارٍ البحث…")}</p>}{searchState==='empty'&&<p>{uiText("ما في منتج مطابق للبحث.")}</p>}{searchState==='error'&&<p role="alert">{uiText("تعذر البحث. أعد إدخال الاسم أو الباركود.")}</p>}{productResults.length&&!selectedProduct?<div className="smartSearchResults">{productResults.map(p=><button key={p.id} disabled={startingCount||completingCount} onClick={()=>selectProduct(p)}><b>{p.name}</b><span>{p.active_ingredient||'—'} • {p.barcode||'بدون باركود'}{uiText(" • الرصيد ")}{money(p.stock)}</span></button>)}</div>:null}{selectedProduct&&<div className="selectedProduct"><div><b>{selectedProduct.name}</b><span>{selectedProduct.barcode||'—'}{uiText(" • الرصيد الحالي ")}{money(selectedProduct.stock)}{uiText(" • إجمالي الداخل ")}{money(selectedProduct.total_received||0)}{uiText(" • إجمالي المبيع ")}{money(selectedProduct.total_sold||0)}</span></div><button className="primary" onClick={startProductCount} disabled={startingCount||completingCount}>{startingProductCount?uiText("جارٍ بدء الجرد…"):uiText("بدء جرد هذا المنتج")}</button><button className="secondaryAction" disabled={startingCount||completingCount} onClick={()=>changeProductQuery('')}>{uiText("إلغاء")}</button></div>}</div>{loadErrors.length>0&&<div className="error" role="alert">{loadErrors.join(" | ")}</div>}{lastCountResult&&<div className="card smartCountResultCard"><div className="cardHead"><div><h2>{uiText("📋 نتيجة آخر جرد")}</h2><p>{lastCountResult.mode==='single_product'?uiText("جرد منتج محدد"):uiText("جرد شامل")}{uiText(" • المباع = إجمالي ما بيع من جميع دفعات المنتج خلال فترة الجرد • بدأ ")}{localDateTime(lastCountResult.started_at)}{uiText(" • اعتمد ")}{localDateTime(lastCountResult.completed_at)}</p></div><span className="activePill">{uiText("تم الاعتماد")}</span></div><div className="smartCountSummary"><div><span>{uiText("المواد المجردة")}</span><b>{resultSummary.total||0}</b></div><div><span>{uiText("مطابق")}</span><b className="good">{resultSummary.matched||0}</b></div><div><span>{uiText("نقص")}</span><b className="bad">{resultSummary.shortage||0}</b></div><div><span>{uiText("زيادة")}</span><b className="warn">{resultSummary.surplus||0}</b></div><div><span>{uiText("صافي الفرق")}</span><b className={Number(resultSummary.net_difference||0)===0?'good':Number(resultSummary.net_difference||0)<0?'bad':'warn'}>{money(resultSummary.net_difference||0)}</b></div><div><span>{uiText("إجمالي قيمة المبيعات")}</span><b>{money(resultSummary.sales_value||0)}{uiText(" ل.س")}</b></div></div><div className="tableWrap smartCountResultTable"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("قبل الجرد")}</th><th>{uiText("إجمالي المباع أثناء الجرد")}</th><th>{uiText("قيمة المبيعات")}</th><th>{uiText("المتوقع بعد البيع")}</th><th>{uiText("الفعلي بعد الجرد")}</th><th>{uiText("الفرق")}</th><th>{uiText("النتيجة")}</th></tr></thead><tbody>{resultRows.map(r=><tr key={r.product_id}><td><b>{r.product_name}</b><small>{r.barcode||'بدون باركود'}{Number(r.batch_count)>1?` • ${r.batch_count} دفعات`:''}</small></td><td>{money(r.before_quantity)}</td><td><b className="soldCount">{money(r.sold_quantity||0)}</b></td><td><b>{money(r.sales_value||0)}{uiText(" ل.س")}</b><small>{Number(r.invoice_count||0)}{uiText(" فاتورة")}</small></td><td>{money(r.expected_after_sales||0)}</td><td>{money(r.after_quantity)}</td><td className={Number(r.difference)===0?'':Number(r.difference)<0?'bad':'warn'}>{Number(r.difference)>0?'+':''}{money(r.difference)}</td><td><span className={`resultPill ${resultClass(r.result)}`}>{resultLabel(r.result)}</span></td></tr>)}</tbody></table>{!resultRows.length&&<div className="emptyCart">{uiText("لا توجد مواد ضمن نتيجة هذا الجرد.")}</div>}</div></div>}<div className="kpis"><Card title={uiText("بحاجة لإعادة طلب")} value={reorder.length} icon={AlertTriangle} alert/><Card title={uiText("تنتهي خلال 30 يوم")} value={exp.length} icon={CalendarClock} alert/><Card title={uiText("دفعات منتهية")} value={expired.length} icon={AlertCircle} alert/><Card title={uiText("اقتراحات شراء")} value={`${money(reorder.reduce((a,x)=>a+Number(x.estimated_cost||0),0))} ل.س`} icon={Truck}/></div><div className="dashboardGrid"><div className="card"><div className="cardHead"><h2>{uiText("🛒 اقتراحات إعادة الطلب")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("المتوفر")}</th><th>{uiText("الحد")}</th><th>{uiText("اقترح")}</th><th>{uiText("التكلفة")}</th><th>{uiText("المورد")}</th></tr></thead><tbody>{reorder.map(x=><tr key={x.product_id}><td><b>{x.product_name}</b><small>{x.barcode||''}</small></td><td>{money(x.current_stock)}</td><td>{money(x.reorder_level)}</td><td>{money(x.suggested_quantity)}</td><td>{money(x.estimated_cost)}{uiText(" ل.س")}</td><td>{x.suggested_supplier||'—'}</td></tr>)}</tbody></table></div></div><div className="card"><div className="cardHead"><h2>{uiText("♻️ منتهٍ / تالف")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الكمية")}</th><th></th></tr></thead><tbody>{expired.slice(0,30).map(x=><tr key={x.batch_id}><td>{x.name||'—'}</td><td>{x.expiry_date}</td><td>{money(x.quantity)}</td><td><button className="dangerBtn" onClick={()=>setDisposal({id:x.batch_id,quantity:1,reason:'منتهي الصلاحية'})}>{uiText("إتلاف")}</button></td></tr>)}</tbody></table></div></div></div>{scanOpen&&<div className="modal"><div className="modalBox"><button className="x" onClick={()=>setScanOpen(false)}>×</button><h2>{uiText("تصوير باركود الجرد")}</h2><video id="smartBarcodeVideo" className="barcodeVideo" playsInline/><p className="muted">{uiText("وجّه الكاميرا نحو باركود المنتج.")}</p></div></div>}{countOpen&&<Modal onClose={()=>{if(!completingCount)setCountOpen(false)}} title={countProduct?`جرد: ${countProduct.name}`:uiText("جرد المخزون")}><p className="muted">{uiText("أدخل الكمية الفعلية لكل منتج. النظام يجمع رصيد دفعات المنتج تلقائياً.")}</p><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الرصيد بالنظام")}</th><th>{uiText("الموجود الفعلي على الرف")}</th><th>{uiText("الفرق")}</th><th>{uiText("إجمالي المبيع")}</th><th>{uiText("قيمة المبيعات")}</th></tr></thead><tbody>{items.map(it=><tr key={it.id}><td><b>{it.product_name}</b><small>{it.barcode||''}</small></td><td>{money(it.expected_quantity)}</td><td><input className="qtyInput smartCountQty" inputMode="decimal" type="text" min="0" value={qtyDrafts[it.id]??''} onChange={e=>setActualDraft(it,e.target.value)} disabled={completingCount} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}}} placeholder="0" aria-label={`الكمية الفعلية لـ ${it.product_name}`}/></td><td>{it.actual_quantity==null?'—':money(it.difference)}</td><td>{countProduct?money(countProduct.total_sold||0):'—'}</td><td>{countProduct?money(countProduct.total_sold_value||0)+' ل.س':'—'}</td></tr>)}</tbody></table></div><button className="primary full" onClick={complete} disabled={completingCount}>{completingCount?uiText("جارٍ اعتماد الجرد…"):uiText("اعتماد الجرد")}</button></Modal>}{disposal&&<Modal onClose={()=>setDisposal(null)} title={uiText("تسجيل إتلاف")}><label>{uiText("الكمية")}<input type="number" min="0.01" value={disposal.quantity} onChange={e=>setDisposal({...disposal,quantity:e.target.value})}/></label><label>{uiText("السبب")}<textarea value={disposal.reason} onChange={e=>setDisposal({...disposal,reason:e.target.value})}/></label><button className="primary full" onClick={disposeStock} disabled={disposingStock||loading}>{uiText("حفظ الإتلاف")}</button></Modal>}</>}
+
+function Returns(){
+ const [rows,setRows]=useState([]),[saleItemId,setSaleItemId]=useState(''),[qty,setQty]=useState(1),[reason,setReason]=useState('مرتجع من الزبون'),[showCustomer,setShowCustomer]=useState(false),[showSupplier,setShowSupplier]=useState(false),[saleItems,setSaleItems]=useState([]),[returnOptions,setReturnOptions]=useState([]),[supplierPurchase,setSupplierPurchase]=useState(''),[supplierMode,setSupplierMode]=useState('count_1'),[supplierSelected,setSupplierSelected]=useState([]),[supplierReason,setSupplierReason]=useState('مرتجع إلى المورد');
+ const load=async()=>{const [r,s,o]=await Promise.all([supabase.rpc('admin_return_list'),supabase.rpc('admin_list_sale_items'),supabase.rpc('admin_supplier_return_options')]);if(r.error)throw r.error;if(s.error)throw s.error;if(o.error)throw o.error;setRows(r.data||[]);setSaleItems(s.data||[]);setReturnOptions(o.data||[])};useEffect(()=>{load().catch(e=>notify(e.message))},[]);
+ const [customerReturn,savingCustomerReturn]=useSingleSubmission(async()=>{const n=Number(qty);if(!saleItemId)return notify('اختر صنف البيع');if(!Number.isFinite(n)||n<=0)return notify('أدخل كمية موجبة');try{const {error}=await supabase.rpc('admin_customer_return',{p_sale_item_id:saleItemId,p_quantity:n,p_reason:reason});if(error)throw error;setShowCustomer(false);setSaleItemId('');setQty(1);await load();notify('تم تسجيل مرتجع الزبون وإعادة الكمية للدفعة')}catch(e){notify(e.message||'تعذر تسجيل المرتجع')}});
+ const purchases=[...new Map(returnOptions.map(x=>[x.purchase_id,x])).values()];
+ const purchaseItems=returnOptions.filter(x=>x.purchase_id===supplierPurchase);
+ const toggleItem=(item)=>{setSupplierSelected(cur=>{const exists=cur.find(x=>x.batch_id===item.batch_id);if(exists)return cur.filter(x=>x.batch_id!==item.batch_id);return [...cur,{batch_id:item.batch_id,quantity:1}]})};
+ const selectedCount=supplierSelected.length;
+ const [supplierReturn,savingSupplierReturn]=useSingleSubmission(async()=>{if(!supplierPurchase)return notify('اختر فاتورة الشراء');if(supplierMode!=='full'&&selectedCount===0)return notify('حدد منتجاً واحداً على الأقل');if(['count_1','count_2','count_3'].includes(supplierMode)&&selectedCount!==Number(supplierMode.split('_')[1]))return notify(`يجب تحديد ${Number(supplierMode.split('_')[1])} منتج`);const items=supplierSelected.map(x=>({...x,quantity:Number(x.quantity)}));if(items.some(x=>!Number.isFinite(x.quantity)||x.quantity<=0))return notify('كل كمية مرتجع يجب أن تكون موجبة');try{const {error}=await supabase.rpc('admin_supplier_return_bundle',{p_purchase_id:supplierPurchase,p_mode:supplierMode,p_items:items,p_reason:supplierReason});if(error)throw error;setShowSupplier(false);setSupplierPurchase('');setSupplierSelected([]);setSupplierMode('count_1');await load();notify('تم تسجيل مرتجع المورد وتحديث المخزون')}catch(e){notify(e.message||'تعذر تسجيل مرتجع المورد')}});
+ return <><PageHead title={uiText("المرتجعات")} sub={uiText("مرتجع من الزبون أو مرتجع إلى المورد مع تحديث المخزون والتدقيق")} refresh={load} actions={<><button className="primary" onClick={()=>setShowCustomer(true)}>{uiText("مرتجع زبون")}</button><button className="secondaryAction" onClick={()=>setShowSupplier(true)}>{uiText("مرتجع للمورد")}</button></>}/><div className="tableWrap"><table><thead><tr><th>{uiText("النوع")}</th><th>{uiText("الدواء")}</th><th>{uiText("الكمية")}</th><th>{uiText("القيمة")}</th><th>{uiText("السبب")}</th><th>{uiText("التاريخ")}</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{r.return_type==='customer'?uiText("من الزبون"):uiText("إلى المورد")}</td><td>{r.product_name}</td><td>{money(r.quantity)}</td><td>{money(r.amount)}{uiText(" ل.س")}</td><td>{r.reason||'—'}</td><td>{localDateTime(r.created_at)}</td></tr>)}</tbody></table>{!rows.length&&<div className="emptyCart">{uiText("لا توجد مرتجعات.")}</div>}</div>{showCustomer&&<Modal onClose={()=>setShowCustomer(false)} title={uiText("مرتجع من الزبون")}><label>{uiText("صنف البيع")}<select value={saleItemId} onChange={e=>setSaleItemId(e.target.value)}><option value="">{uiText("اختر صنف البيع")}</option>{saleItems.map(x=><option key={x.id} value={x.id}>{x.product_name}{uiText(" — كمية ")}{x.quantity} — {localDateTime(x.created_at)}</option>)}</select></label><label>{uiText("الكمية")}<input type="number" min="0.01" value={qty} onChange={e=>setQty(e.target.value)}/></label><label>{uiText("السبب")}<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label><button className="primary full" onClick={customerReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></Modal>}{showSupplier&&<Modal onClose={()=>setShowSupplier(false)} title={uiText("مرتجع إلى المورد")}><label>{uiText("فاتورة الشراء")}<select value={supplierPurchase} onChange={e=>{setSupplierPurchase(e.target.value);setSupplierSelected([])}}><option value="">{uiText("اختر فاتورة الشراء")}</option>{purchases.map(p=><option key={p.purchase_id} value={p.purchase_id}>{p.invoice_number||'بدون رقم'} — {p.supplier_name||'بدون مورد'} — {p.purchase_date||'—'}</option>)}</select></label>{supplierPurchase&&<><label>{uiText("نوع المرتجع")}<select value={supplierMode} onChange={e=>{setSupplierMode(e.target.value);setSupplierSelected([])}}><option value="full">{uiText("الدفعة/الفاتورة كاملة (المتوفر القابل للإرجاع)")}</option><option value="count_1">{uiText("منتج واحد")}</option><option value="count_2">{uiText("منتجان")}</option><option value="count_3">{uiText("ثلاثة منتجات")}</option><option value="selected">{uiText("منتجات محددة")}</option></select></label>{supplierMode!=='full'&&<div className="returnProductPicker">{purchaseItems.map(item=>{const chosen=supplierSelected.find(x=>x.batch_id===item.batch_id);return <div className={`returnProductOption ${chosen?'selected':''}`} key={item.batch_id}><button type="button" onClick={()=>toggleItem(item)}><b>{item.product_name}</b><small>{uiText("المتوفر: ")}{money(item.available_quantity)}{uiText(" • سعر النت: ")}{money(item.purchase_price)}{uiText(" ل.س • الصلاحية: ")}{item.expiry_date||'—'}</small></button>{chosen&&<input type="number" min="0.01" max={item.available_quantity} value={chosen.quantity} onChange={e=>setSupplierSelected(cur=>cur.map(x=>x.batch_id===item.batch_id?{...x,quantity:e.target.value}:x))}/>}</div>})}</div>}<label>{uiText("السبب")}<textarea value={supplierReason} onChange={e=>setSupplierReason(e.target.value)}/></label><button className="primary full" onClick={supplierReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></>}</Modal>}</>}
+function AuditDetailsModal({log,close,actionLabel}){
+ if(!log)return null;
+ const [tab,setTab]=useState('summary');
+ const d=log.details&&typeof log.details==='object'?log.details:{};
+ const items=Array.isArray(d.items)?d.items:[];
+ const labels={
+  supplier_name:'اسم المورد',supplier_id:'معرّف المورد',invoice_number:'رقم الفاتورة',invoice_date:'تاريخ الفاتورة',total:'الإجمالي',items_count:'عدد الأصناف',notes:'ملاحظات',reason:'السبب',quantity:'الكمية',purchase_price:'سعر الشراء',sale_price:'سعر البيع',old_quantity:'الكمية السابقة',new_quantity:'الكمية الجديدة',net_difference:'صافي الفرق',amount:'القيمة',product_name:'اسم الدواء',batch_number:'رقم الدفعة',type:'نوع الحركة',signed_amount:'المبلغ بعد الإشارة',payment_method:'طريقة الدفع',previous_balance:'الرصيد السابق',new_balance:'الرصيد الجديد',mode:'نوع العملية',count_id:'معرّف الجرد',purchase_id:'معرّف الشراء',sale_id:'معرّف البيع',sale_item_id:'معرّف صنف البيع',debtor_name:'اسم المتدين',customer_name:'اسم العميل',cashbox_entry_id:'معرّف حركة الصندوق',supplier_payment_id:'معرّف دفعة المورد'
+ };
+ const action=actionLabel[log.action]||log.action||'تفاصيل العملية';
+ const format=(k,v)=>{
+  if(v==null||v==='')return '—';
+  if(typeof v==='boolean')return v?'نعم':'لا';
+  if(typeof v==='object')return JSON.stringify(v,null,2);
+  if(['amount','total','purchase_price','sale_price','old_quantity','new_quantity','net_difference','quantity','signed_amount','previous_balance','new_balance'].includes(k)&&Number.isFinite(Number(v)))return `${money(v)} ل.س`;
+  return String(v);
+ };
+ return <div className="modal" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modalBox auditModal auditDetailsModal" dir="rtl">
+  <button className="x" onClick={close}>×</button>
+  <div className="auditModalHead"><div><span className="auditEyebrow">{uiText("سجل الأمان والتدقيق")}</span><h2>{action}</h2><p>{localDateTime(log.created_at)} • {log.entity_type||'—'}</p></div><FileText/></div>
+  <div className="auditTabs" role="tablist"><button className={tab==='summary'?'active':''} onClick={()=>setTab('summary')}>{uiText("ملخص العملية")}</button><button className={tab==='items'?'active':''} onClick={()=>setTab('items')}>{uiText("الأصناف والدفعات ")}<b>{items.length}</b></button><button className={tab==='data'?'active':''} onClick={()=>setTab('data')}>{uiText("البيانات والتدقيق")}</button></div>
+  {tab==='summary'&&<div className="auditSummaryPanel"><div className="auditHeroStat"><span>{uiText("نوع العملية")}</span><strong>{action}</strong></div><div className="auditHeroStat"><span>{uiText("التاريخ والوقت")}</span><strong>{localDateTime(log.created_at)}</strong></div><div className="auditHeroStat"><span>{uiText("نوع السجل")}</span><strong>{log.entity_type||'—'}</strong></div><div className="auditHeroStat"><span>{uiText("عدد الأصناف")}</span><strong>{items.length}</strong></div><div className="auditFieldGrid">{Object.entries(d).filter(([k])=>k!=='items').slice(0,8).map(([k,v])=><div className="auditField" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}</div></div>}
+  {tab==='items'&&<div className="auditItemsPanel">{items.length?<div className="auditDetailCards">{items.map((it,i)=><div className="auditItemCard" key={i}><div className="auditItemTitle"><b>{it.product_name||'منتج غير معروف'}</b><span>#{i+1}</span></div><div className="auditItemGrid"><span><b>{uiText("رقم الدفعة")}</b>{it.batch_number||'—'}</span><span><b>{uiText("الكمية")}</b>{it.quantity??'—'}</span><span><b>{uiText("سعر الشراء")}</b>{it.purchase_price!=null?money(it.purchase_price)+' ل.س':'—'}</span><span><b>{uiText("سعر المبيع")}</b>{it.sale_price!=null?money(it.sale_price)+' ل.س':'—'}</span><span><b>{uiText("الصلاحية")}</b>{it.expiry_date||'—'}</span><span><b>{uiText("الباركود")}</b>{it.barcode||'—'}</span></div></div>)}</div>:<div className="auditEmptyState">{uiText("لا توجد أصناف أو دفعات مرتبطة بهذه العملية.")}</div>}</div>}
+  {tab==='data'&&<div className="auditDataPanel"><div className="auditSectionTitle"><b>{uiText("البيانات المسجلة")}</b><span>{uiText("كل القيم كما سُجلت في سجل التدقيق")}</span></div>{Object.entries(d).filter(([k])=>k!=='items').map(([k,v])=><div className="auditField auditFieldWide" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}{!Object.keys(d).length&&<div className="auditEmptyState">{uiText("لا توجد تفاصيل إضافية لهذه العملية.")}</div>}</div>}
+ </div></div>
+}
+function Security(){const [logs,setLogs]=useState([]),[err,setErr]=useState(''),[selected,setSelected]=useState(null),[health,setHealth]=useState(null),[integrity,setIntegrity]=useState(null),[healthBusy,setHealthBusy]=useState(false);const load=async()=>{setErr('');const {data,error}=await supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(150);if(error){setErr(error.message);throw error}
+ const base=data||[];
+ const ids=[...new Set(base.filter(r=>r.entity_type==='sale'&&r.entity_id).map(r=>r.entity_id))];
+ let numbers={};
+ if(ids.length){const result=await supabase.rpc('admin_sale_invoice_numbers_v1',{p_sale_ids:ids});if(!result.error)numbers=result.data||{};}
+ setLogs(base.map(r=>({...r,sale_invoice_number:r.entity_type==='sale'?numbers[r.entity_id]||null:null})))};const checkHealth=async()=>{setHealthBusy(true);try{const [h,i]=await Promise.all([supabase.rpc('admin_system_healthcheck'),supabase.rpc('admin_financial_integrity_check')]);if(h.error)throw h.error;if(i.error)throw i.error;setHealth(h.data);setIntegrity(i.data)}catch(e){notify(e?.message||'تعذر إتمام فحص ترابط النظام')}finally{setHealthBusy(false)}};useEffect(()=>{load().catch(console.warn)},[]);const actionLabel={complete_sale:'إتمام بيع',admin_create_batch:'إضافة دفعة',admin_create_purchase:'إضافة فاتورة شراء',admin_delete_purchase:'حذف فاتورة شراء',create_public_order:'إنشاء طلب',admin_update_order_status:'تغيير حالة طلب',admin_delete_order:'حذف طلب',admin_delete_batch:'حذف دفعة',adjust_stock:'تعديل مخزون',admin_create_supplier:'إضافة مورد',admin_update_supplier:'تعديل مورد',admin_delete_supplier:'حذف مورد',inventory_count_complete:'اعتماد جرد',admin_dispose_stock:'إتلاف مخزون',customer_return:'مرتجع من الزبون',supplier_return:'مرتجع إلى المورد',admin_update_product_price:'تعديل أسعار منتج',supplier_payment:'دفعة لمورد',supplier_payment_currency_v2:'دفعة مورد بعملة مختارة',supplier_payment_advance_v3:'دفعة مورد ورصيد مقدم',supplier_advance_applied:'استخدام رصيد مقدم',purchase_with_supplier_advance:'شراء مع رصيد المورد',debtor_payment:'تحصيل دين',cashbox_entry:'حركة صندوق',cashbox_count:'جرد درج الكاشير',admin_create_debtor:'إضافة متدين'};return <><PageHead title={uiText("الأمان والتدقيق")} sub={uiText("صلاحيات الإدارة وسجل العمليات وفحص ترابط الحسابات")} refresh={load} actions={<button className="secondaryAction" onClick={checkHealth} disabled={healthBusy}><Activity/> {healthBusy?uiText("جارٍ الفحص…"):uiText("فحص ترابط النظام")}</button>}/>{health&&<div className="card securityHealthCard"><div className="cardHead"><div><h2>{uiText("حالة النظام")}</h2><p>{health.admin?uiText("جلسة الإدارة والصلاحيات سليمة"):uiText("تحقق من صلاحية الإدارة")}</p></div><span className={health.admin?'activePill':'mutedPill'}>{health.admin?uiText("سليم"):uiText("يحتاج تحقق")}</span></div><div className="detailGrid"><div><b>{uiText("الجداول الأساسية")}</b><span>{Object.values(health.tables||{}).filter(Boolean).length} / {Object.keys(health.tables||{}).length}</span></div><div><b>{uiText("الأعمدة الأساسية")}</b><span>{Object.values(health.columns||{}).filter(Boolean).length} / {Object.keys(health.columns||{}).length}</span></div><div><b>{uiText("الدوال الأساسية")}</b><span>{Object.values(health.functions||{}).filter(Boolean).length} / {Object.keys(health.functions||{}).length}</span></div></div>{integrity&&<div className="integrityChecksGrid">{[['مبيعات نقدية مرتبطة بالصندوق','missing_cash_sales'],['تحصيل ديون نقدي مرتبط بالصندوق','missing_cash_debtor_payments'],['دفعات موردين نقدية مرتبطة بالصندوق','missing_cash_supplier_payments'],['مرتجعات زبائن نقدية مرتبطة بالاسترداد','missing_customer_refunds'],['فواتير بيع بدون أصناف','sales_without_items'],['فواتير شراء بدون أصناف','purchases_without_items'],['دفعات موردين بدون توزيع على فاتورة','supplier_payments_without_allocations'],['مرتجعات بدون حركة مخزون','returns_without_stock_movement'],['تعارض أرصدة فواتير الموردين','purchase_balance_mismatches'],['تطابق دفعات الموردين مع الصندوق','supplier_payment_cash_mismatches'],['توزيع دفعات الموردين بالكامل','supplier_payment_allocation_mismatches'],['سلامة الدفعات المقدمة واستخدامها','supplier_advance_invalid_balances']].map(([label,key])=><div key={key}><span>{label}</span><b className={Number(integrity[key]||0)===0?'good':'bad'}>{Number(integrity[key]||0)===0?uiText("سليم"):integrity[key]}</b></div>)}</div>}</div>}
+ <div className="card securityIntro"><h2>{uiText("حماية النظام")}</h2><p>{uiText("الوصول الإداري يعتمد على Supabase Auth ودور الإدارة. كل عملية مالية مهمة يجب أن ترتبط بالمخزون أو الصندوق أو الذمم وسجل التدقيق حسب نوعها.")}</p></div>{err&&<div className="error" style={{marginTop:12}}>{err}</div>}<div className="tableWrap"><table><thead><tr><th>{uiText("العملية")}</th><th>{uiText("نوع السجل")}</th><th>{uiText("التاريخ والوقت")}</th><th>{uiText("التفاصيل")}</th></tr></thead><tbody>{logs.map(r=><tr key={r.id}><td>{actionLabel[r.action]||r.action||'—'}{r.sale_invoice_number&&<div style={{fontWeight:700}}>{uiText("فاتورة بيع رقم ")}{r.sale_invoice_number}</div>}</td><td>{r.entity_type||'—'}</td><td>{localDateTime(r.created_at)}</td><td className="auditDetails"><button type="button" className="auditDocBtn" title={uiText("فتح تفاصيل العملية")} aria-label={uiText("فتح تفاصيل العملية")} onClick={(e)=>{e.stopPropagation();setSelected({...r,details:{...(r.details||{}),...(r.sale_invoice_number?{invoice_number:r.sale_invoice_number}:{})}})}}><FileText size={18}/><span>{uiText("التفاصيل")}</span></button></td></tr>)}</tbody></table>{!logs.length&&!err&&<div className="emptyCart">{uiText("لا توجد عمليات مسجلة بعد.")}</div>}</div>{selected&&<AuditDetailsModal log={selected} close={()=>setSelected(null)} actionLabel={actionLabel}/>}</>}
+
+function Login({onSignIn}){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[err,setErr]=useState('');
+ const [recoveryMessage,setRecoveryMessage]=useState('');
+ const [requestRecovery,recoveryBusy]=useSingleSubmission(async()=>{
+   setRecoveryMessage('');
+   if(!email.trim()){setRecoveryMessage(uiText('أدخل بريد الحساب أولاً.'));return;}
+   try{
+     const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+'/'});
+     setRecoveryMessage(uiText(error?'تعذّر إرسال طلب الاسترداد. حاول مجدداً.':'إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.'));
+   }catch{setRecoveryMessage(uiText('تعذّر الاتصال بخدمة الاسترداد.'));}
+ });
+ const [passwordVisible,setPasswordVisible]=useState(false);
+ const [animationRun,setAnimationRun]=useState(0);
+ const [submitLogin,busy]=useSingleSubmission(async()=>{
+  setErr('');
+  const {error}=await onSignIn({email,password});
+  if(error)setErr(error.message);
+ });
+ return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
+  <a href="#home" className="publicBack">{uiText("العودة للموقع ")}<ChevronLeft size={17} aria-hidden="true"/></a>
+  <div className="publicLoginStage">
+   <div className="gatewayLayout">
+    <div className="publicLoginIdentity">
+     <img src="/logo.png" alt={CFG.name} width="80" height="80"/>
+     <strong>{CFG.name}</strong>
+    </div>
+   <div className="gatewayFormStage">
+   <div className="gatewayFrame" aria-hidden="true"/>
+   <form className="publicLoginCard" onSubmit={e=>{e.preventDefault();submitLogin()}} aria-labelledby="admin-login-title">
+    <div className="publicLoginFields">
+     <h1 id="admin-login-title">{uiText("دخول الإدارة")}</h1>
+     <label htmlFor="admin-login-email">{uiText("البريد الإلكتروني")}<span className="publicLoginField"><Mail size={18} aria-hidden="true"/><input id="admin-login-email" type="email" dir="ltr" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></span></label>
+     <label htmlFor="admin-login-password">{uiText("كلمة المرور")}<span className="publicLoginField"><ShieldCheck size={18} aria-hidden="true"/><input id="admin-login-password" type={passwordVisible?'text':'password'} dir="ltr" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="gatewayPasswordToggle" aria-controls="admin-login-password" aria-pressed={passwordVisible} onClick={()=>setPasswordVisible(value=>!value)}>{passwordVisible?uiText("إخفاء"):uiText("إظهار")}</button></span></label>
+     <button type="button" onClick={requestRecovery} disabled={busy||recoveryBusy}>{uiText("نسيت كلمة المرور")}</button><a href="/?workspace=recover">{uiText("استرداد بالبريد الاحتياطي")}</a><a href="/?workspace=staff">{uiText("دخول الموظفين والدعم")}</a>
+     {recoveryMessage&&<p role="status">{recoveryMessage}</p>}
+     {err&&<div className="error" role="alert">{err}</div>}
+     <button className="publicPrimary" type="submit" disabled={busy}><span>{busy?uiText("جارٍ الدخول…"):uiText("الدخول إلى لوحة الإدارة")}</span><ChevronLeft size={18} aria-hidden="true"/></button>
+    </div>
+   </form>
+   <div key={animationRun} className="gatewayAnimation" aria-hidden="true">
+   <div className="publicLoginParticles">
+    {Array.from({length:24},(_,i)=>{
+     const side=Math.floor(i/6), step=(i%6)/5;
+     const x=side===0?step*100:side===1?100:side===2?(1-step)*100:0;
+     const y=side===0?0:side===1?step*100:side===2?100:(1-step)*100;
+     return <i key={i} style={{'--particle-x':`${x}%`,'--particle-y':`${y}%`,'--particle-delay':`${550+(i%6)*48}ms`}}/>;
+    })}
+   </div>
+   <div className="publicLoginCapsule" aria-hidden="true">
+    <span className="publicCapsuleHalf publicCapsuleRight"><span>{CFG.name}</span></span>
+    <span className="publicCapsuleHalf publicCapsuleLeft"><img src="/logo.png" alt=""/></span>
+   </div>
+   </div>
+   </div>
+   </div>
+   <button type="button" className="gatewayReplay" onClick={()=>setAnimationRun(value=>value+1)}><RefreshCw size={15} aria-hidden="true"/>{uiText(" إعادة حركة الدخول")}</button>
+  </div>
+ </main>;
+}
+function AdminWelcome({owner,onContinue,startup=false}){
+ const duration=4200;
+ useEffect(()=>{
+  if(!onContinue)return;
+  const timer=window.setTimeout(onContinue,window.matchMedia('(prefers-reduced-motion: reduce)').matches?1000:duration);
+  return()=>window.clearTimeout(timer);
+ },[onContinue]);
+ const moveLight=event=>{
+  if(event.pointerType!=='mouse'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const screen=event.currentTarget;
+  const bounds=screen.getBoundingClientRect();
+  screen.style.setProperty('--welcome-light-x',`${event.clientX-bounds.left}px`);
+  screen.style.setProperty('--welcome-light-y',`${event.clientY-bounds.top}px`);
+ };
+ return <main className={startup?"publicLogin pharmacyWelcome startupWelcome":"publicLogin pharmacyWelcome"} dir="rtl" onPointerMove={moveLight} style={{'--welcome-duration':`${duration}ms`}}>
+  <div className="pharmacyWelcomeScenery" aria-hidden="true"><i/><i/><i/></div>
+  <div className="pharmacyWelcomeContent">
+   <div className="pharmacyWelcomeEmblem" aria-hidden="true">
+    <span className="pharmacyWelcomeHalo"/>
+    <span className="pharmacyWelcomeSeal"/>
+    <div className="welcomeOpeningCapsule"><i/><i/></div>
+    <div className="welcomePellets">
+     {Array.from({length:12},(_,i)=><i key={i} style={{'--angle':`${i*30}deg`,'--delay':`${640+i*32}ms`}}/>)}
+    </div>
+    <img src="/logo.png" alt="" width="108" height="108"/>
+   </div>
+   <div className="pharmacyWelcomeMessage" role="status">
+    <h1>{startup?uiText("أهلاً بك في صيدلية عبدالهادي"):owner?<><span>{uiText("أهلاً بك، مديرنا")}</span><strong>{uiText("دكتور نصر")}</strong></>:uiText("أهلاً بك في إدارة الصيدلية")}</h1>
+    {startup&&<p className="startupStatus">{uiText("جاري تشغيل النظام…")}</p>}
+   </div>
+  </div>
+ </main>;
+}
+
+const ownerEmail='drnaser@pharmahadi.com';
+const isAdminSession=session=>session?.user?.email===ownerEmail||session?.user?.app_metadata?.role==='admin'||['system_owner','system_admin'].includes(session?.user?.app_metadata?.system_role);
+
+function Root(){
+ useSystemLanguage();
+ const recovery=React.useSyncExternalStore(managerRecovery.subscribe,managerRecovery.getState,managerRecovery.getState);
+ useEffect(()=>{
+   if(recovery!=='pending')return;
+   const timer=setTimeout(()=>managerRecovery.timeout(),12000);
+   return ()=>clearTimeout(timer);
+ },[recovery]);
+ const finishRecovery=()=>{
+   managerRecovery.reset();window.history.replaceState(null,'',window.location.pathname+'#admin');
+ };
+ const [session,setSession]=useState(null);
+ const [checked,setChecked]=useState(false);
+ const [opening,setOpening]=useState(true);
+ useEffect(()=>{const timer=setTimeout(()=>setOpening(false),850);return()=>clearTimeout(timer);},[]);
+ const [welcome,setWelcome]=useState(false);
+ const signingIn=useRef(false);
+ const continueToAdmin=React.useCallback(()=>setWelcome(false),[]);
+
+ useEffect(()=>{
+  let alive=true;
+  if(!supabase){setChecked(true);return;}
+  (async()=>{
+   const {data}=await supabase.auth.getSession();
+   let current=data?.session||null;
+   if(current?.user?.email===ownerEmail&&current.user.app_metadata?.role!=='admin'){
+    try{const result=await supabase.auth.refreshSession();current=result.data?.session||current}catch{}
+   }
+   if(alive){setSession(current);setChecked(true);}
+  })();
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,current)=>{
+   if(!signingIn.current)setSession(current);
+   if(!current)setWelcome(false);
+  });
+  return()=>{alive=false;subscription.unsubscribe()};
+ },[]);
+
+ const signIn=async credentials=>{
+  signingIn.current=true;
+  try{
+   const result=await supabase.auth.signInWithPassword(credentials);
+   if(!result.error){
+    setWelcome(isAdminSession(result.data?.session));
+    setSession(result.data?.session||null);
+   }
+   return result;
+  }finally{signingIn.current=false;}
+ };
+ if(recovery==='ready')return <RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
+ if(recovery==='pending')return <Splash/>;
+ if(recovery==='failed'||recovery==='invalid')return <main className="login"><p role="alert">{uiText("تعذّر التحقق من رابط الاسترداد.")}</p><button onClick={finishRecovery}>{uiText("العودة إلى الدخول")}</button></main>;
+ if(!checked||(opening&&isAdminSession(session)))return <AdminWelcome startup/>;
+ if(isAdminSession(session)){
+  if(welcome)return <AdminWelcome owner={session.user.email===ownerEmail} onContinue={continueToAdmin}/>;
+  return <Admin onLogout={()=>supabase.auth.signOut()}/>;
+ }
+ return <CustomerOrLogin onSignIn={signIn}/>;
+}
+function CustomerOrLogin({onSignIn}){
+ const [login,setLogin]=useState(()=>location.hash==='#admin');
+ useEffect(()=>{
+  const sync=()=>{setLogin(location.hash==='#admin');if(location.hash==='#admin'||location.hash==='#home')window.scrollTo(0,0)};
+  window.addEventListener('hashchange',sync);
+  return()=>window.removeEventListener('hashchange',sync);
+ },[]);
+ return login?<Login onSignIn={onSignIn}/>:<Customer/>;
+}
+createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
+
+
+:uiText("ل.س")}</span></div><div><b>{uiText("خصم الفاتورة")}</b><span>{money(detail.discount_amount||0)} {detail.currency==='USD'?'$':uiText("ل.س")}{detail.discount_type==='percent'&&Number(detail.discount_value)>0?` (${money(detail.discount_value)}٪)`:''}</span></div><div><b>{uiText("بعد الخصم")}</b><span><strong>{money(detail.total)} {detail.currency==='USD'?'$':uiText("ل.س")}</strong></span></div><div><b>{uiText("المدفوع")}</b><span>{money(detail.paid_amount||0)} {detail.currency==='USD'?'$':uiText("ل.س")}</span></div><div><b>{uiText("المتبقي")}</b><span className={Number(detail.due_amount)>0?'dangerText':''}>{money(detail.due_amount||0)} {detail.currency==='USD'?'$':uiText("ل.س")}</span></div><div><b>{uiText("حالة الدفع")}</b><span>{detail.payment_status==='paid'?uiText("مدفوعة بالكامل"):Number(detail.paid_amount||0)>0?uiText("مدفوعة جزئياً"):uiText("غير مدفوعة")}</span></div></div><h3>{uiText("الأصناف")}</h3><p className="muted">{uiText("تعديل عملة المبيع فقط، دون تغيير السعر الرقمي أو الكمية أو المدفوعات. تعتمد نقطة البيع سعر الصرف الحالي.")}</p><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الباركود")}</th><th>{uiText("المادة الفعالة")}</th><th>{uiText("الكمية")}</th><th>{uiText("البونص")}</th><th>{uiText("إجمالي الداخل")}</th><th>{uiText("سعر الشراء (")}{detail.currency==='USD'?'$':uiText("ل.س")})</th><th>{uiText("سعر المبيع")}</th><th>{uiText("عملة المبيع")}</th><th>{uiText("الصلاحية")}</th></tr></thead><tbody>{(detail.items||[]).map(x=><tr key={x.id}><td>{latinDigits(x.product_name)}</td><td>{latinDigits(x.barcode||'—')}</td><td>{x.active_ingredient||'—'}</td><td>{x.quantity}</td><td>{x.bonus_quantity||0}</td><td>{money(Number(x.quantity||0)+Number(x.bonus_quantity||0))}</td><td>{money(x.purchase_price)} {detail.currency==='USD'?' {x.sale_currency==='USD'?'$':uiText("ل.س")}</td><td><div className="purchaseDetailCurrencyEdit"><select aria-label={`عملة بيع ${x.product_name}`} disabled={detailCurrencySaving!==null} value={detailCurrencyDrafts[x.id]||x.sale_currency||'SYP'} onChange={e=>setDetailCurrencyDrafts(v=>({...v,[x.id]:e.target.value}))}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار USD")}</option></select><button type="button" className="secondaryAction" disabled={detailCurrencySaving!==null||(detailCurrencyDrafts[x.id]||x.sale_currency||'SYP')===(x.sale_currency||'SYP')} onClick={()=>saveDetailSaleCurrency(x)}>{detailCurrencySaving===x.id?uiText("جارٍ الحفظ…"):uiText("حفظ العملة")}</button></div></td><td>{x.expiry_date||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("وصول استلام الدفعات")}</h3><div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ")}</th><th>{uiText("رقم وصل الاستلام")}</th></tr></thead><tbody>{(detail.payments||[]).map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{getReceipt(p.notes)||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("دفعات الفاتورة")}</h3>{(detail.payments||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ والساعة")}</th><th>{uiText("المحسوم من الفاتورة")}</th><th>{uiText("إجمالي الدفعة الأصلية")}</th><th>{uiText("سعر الصرف")}</th><th>{uiText("طريقة الدفع")}</th><th>{uiText("ملاحظات")}</th></tr></thead><tbody>{detail.payments.map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{p.from_advance&&<small className="supplierCreditBadge">{uiText("مستخدم من دفعة مقدمة")}</small>}{Number(p.advance_created)>0&&<small className="supplierCreditBadge">{uiText("رصيد زائد ")}{supplierMoney(p.advance_created)}</small>}{supplierMoney(p.amount)} {detail.currency==='USD'?'$':uiText("ل.س")}</td><td>{supplierMoney(p.tender_amount??p.amount)} {(p.tender_currency||p.currency||detail.currency)==='USD'?'$':uiText("ل.س")}<small>{uiText("قد تكون موزعة على عدة فواتير")}</small></td><td>{supplierMoney(p.tender_fx_rate??p.fx_rate)}</td><td>{p.payment_method==='cash'?uiText("نقداً — خرج من الصندوق"):uiText("طريقة أخرى")}</td><td>{p.notes||'—'}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لم تسجل دفعة لهذه الفاتورة.")}</div>}<div className="purchaseAuditNote">{uiText("الدفع النقدي المسجل هنا مرتبط بحركة خروج من الصندوق وسجل التدقيق عبر نظام المحاسبة.")}</div></Modal>}
+ </>}
+
+function Customers(){
+ const [rows,setRows]=useState([]),[selected,setSelected]=useState(null),[busy,setBusy]=useState(false),[q,setQ]=useState('');
+ const load=async()=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_profiles');if(error)throw error;setRows(data||[])}catch(e){notify(e.message||'تعذر تحميل العملاء')}finally{setBusy(false)}};
+ useEffect(()=>{load()},[]);
+ const open=async r=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_history',{p_customer_id:r.id});if(error)throw error;setSelected(data)}catch(e){notify(e.message||'تعذر تحميل سجل العميل')}finally{setBusy(false)}};
+ const filtered=rows.filter(r=>(`${r.name||''} ${r.phone||''} ${r.address||''}`).toLowerCase().includes(q.toLowerCase()));
+ return <><PageHead title={uiText("العملاء")} sub={uiText("ملفات العملاء، الطلبات السابقة وإجمالي الإنفاق")} refresh={load}/><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث بالاسم أو الهاتف…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الاسم")}</th><th>{uiText("الهاتف")}</th><th>{uiText("الطلبات")}</th><th>{uiText("إجمالي المشتريات")}</th><th>{uiText("آخر طلب")}</th><th>{uiText("الملف")}</th></tr></thead><tbody>{filtered.map(r=><tr key={r.id}><td><b>{r.name||'—'}</b><small>{r.address||''}</small></td><td>{r.phone||'—'}</td><td>{r.orders_count||0}</td><td>{money(r.total_spent)}{uiText(" ل.س")}</td><td>{r.last_order_at?localDateTime(r.last_order_at):'—'}</td><td><button className="iconBtn" onClick={()=>open(r)}><FileText/></button></td></tr>)}</tbody></table>{!filtered.length&&<div className="emptyCart">{uiText("لا يوجد عملاء مطابقون.")}</div>}</div>{selected&&<Modal onClose={()=>setSelected(null)} title={`ملف العميل: ${selected.customer?.name||'—'}`}><div className="detailGrid"><div><b>{uiText("الهاتف")}</b><span>{selected.customer?.phone||'—'}</span></div><div><b>{uiText("العنوان")}</b><span>{selected.customer?.address||'—'}</span></div></div><h3>{uiText("الطلبات السابقة")}</h3>{(selected.orders||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("الطلب")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الحالة")}</th><th>{uiText("الإجمالي")}</th></tr></thead><tbody>{selected.orders.map(o=><tr key={o.id}><td>{o.public_code||String(o.id).slice(0,8)}</td><td>{localDateTime(o.created_at)}</td><td>{o.status}</td><td>{money(o.total)}{uiText(" ل.س")}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لا توجد طلبات سابقة.")}</div>}</Modal>}</>}
+
+async function readPages(query){
+ const pageSize=500;
+ const rows=[];
+ for(let offset=0;;offset+=pageSize){
+  const {data,error}=await query(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=Array.isArray(data)?data:[];
+  rows.push(...page);
+  if(page.length<pageSize)return rows;
+ }
+}
+
+function SmartInventory(){
+ const [reorder,setReorder]=useState([]),[batches,setBatches]=useState([]),[loading,setLoading]=useState(false),[disposal,setDisposal]=useState(null),[countOpen,setCountOpen]=useState(false),[countId,setCountId]=useState(null),[items,setItems]=useState([]),[qtyDrafts,setQtyDrafts]=useState({}),[productQ,setProductQ]=useState(''),[productResults,setProductResults]=useState([]),[scanOpen,setScanOpen]=useState(false),[selectedProduct,setSelectedProduct]=useState(null),[lastCountResult,setLastCountResult]=useState(null);
+ const [loadErrors,setLoadErrors]=useState([]),[searchState,setSearchState]=useState('idle');
+ const searchInput=useRef(null);
+ const [countProduct,setCountProduct]=useState(null);
+ const countSession=useRef(null);
+ const load=async()=>{
+  setLoading(true);
+  setLoadErrors([]);
+  const today=new Date();
+  const expiryLimit=new Date(today);
+  expiryLimit.setDate(today.getDate()+30);
+  const sections=[
+   ['اقتراحات إعادة الطلب',()=>readPages((from,to)=>supabase.rpc('admin_reorder_recommendations')
+    .gt('reorder_level',0).order('current_stock').order('product_name').order('product_id').range(from,to)),setReorder],
+   ['الدفعات المنتهية والقريبة من الانتهاء',()=>readPages((from,to)=>supabase.rpc('admin_get_inventory')
+    .gt('quantity',0).lte('expiry_date',localDateKey(expiryLimit)).order('expiry_date').order('batch_id').range(from,to)),setBatches],
+   ['نتيجة آخر جرد',async()=>{
+    const {data,error}=await supabase.rpc('admin_latest_inventory_count_result');
+    if(error)throw error;
+    return data;
+   },setLastCountResult]
+  ];
+  const results=await Promise.allSettled(sections.map(async([,fetchSection,update])=>update(await fetchSection())));
+  setLoadErrors(results.flatMap((result,i)=>result.status==='rejected'
+   ? [sections[i][0]+' — '+(result.reason?.message||'تعذر التحميل')] : []));
+  setLoading(false);
+ };
+ useEffect(()=>{load()},[]);
+
+ const selectProduct=product=>{
+  setSelectedProduct(product);
+  setProductQ(product.barcode||product.name||'');
+  setProductResults([]);
+  setSearchState('idle');
+ };
+ const changeProductQuery=value=>{
+  setSelectedProduct(null);
+  setProductQ(value);
+  setProductResults([]);
+  setSearchState(value.trim()?'loading':'idle');
+ };
+ useEffect(()=>{
+  const q=productQ.trim();
+  if(!q||selectedProduct)return;
+  let current=true;
+  const timer=setTimeout(async()=>{
+   try{
+    const {data,error}=await supabase.rpc('admin_search_inventory_products',{p_query:q});
+    if(error)throw error;
+    if(!current)return;
+    const rows=Array.isArray(data)?data:[];
+    setProductResults(rows);
+    setSearchState(rows.length?'ready':'empty');
+    const barcodeCandidate=q.length>=4&&/^[0-9A-Za-z_-]+$/.test(q);
+    if(barcodeCandidate&&rows.length){
+     const exact=rows.find(row=>row.barcode===q);
+     if(exact){selectProduct(exact);return;}
+     const {data:id}=await supabase.rpc('admin_resolve_product_barcode',{p_barcode:q});
+     if(current&&id){
+      const match=rows.find(row=>row.id===id);
+      if(match)selectProduct(match);
+     }
+    }
+   }catch(error){
+    if(current)setSearchState('error');
+   }
+  },150);
+  return()=>{current=false;clearTimeout(timer)};
+ },[productQ,selectedProduct]);
+ const handleProductSearchKeyDown=e=>{
+  if(e.key==='Enter'){
+   e.preventDefault();
+   if(productResults.length)selectProduct(productResults[0]);
+  }
+ };
+ const startScan=async()=>{if(!('BarcodeDetector' in window))return notify('المتصفح لا يدعم تصوير الباركود. أدخل الباركود في البحث أو استخدم قارئ باركود USB.');setScanOpen(true);try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const video=document.getElementById('smartBarcodeVideo');video.srcObject=stream;await video.play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','upc_a','upc_e']});const id=setInterval(async()=>{if(!document.getElementById('smartBarcodeVideo')){stream.getTracks().forEach(t=>t.stop());clearInterval(id);return}try{const codes=await detector.detect(video);if(codes[0]?.rawValue){clearInterval(id);stream.getTracks().forEach(t=>t.stop());setScanOpen(false);changeProductQuery(codes[0].rawValue)}}catch{}},450)}catch{setScanOpen(false);notify('تعذر تشغيل الكاميرا. تحقق من صلاحيتها.')}};
+ const startingCountLock=useRef(false);
+ const startCount=async product=>{
+  if(startingCountLock.current)return;
+  startingCountLock.current=true;
+  try{
+   await openCount(product);
+  }finally{
+   startingCountLock.current=false;
+  }
+ };
+ const openCount=async product=>{
+  const productId=product?.id??null;
+  if(!countSession.current||countSession.current.productId!==productId){
+   const rpc=product?'admin_start_product_inventory_count':'admin_start_inventory_count';
+   const args=product
+    ? {p_product_id:product.id,p_notes:`جرد منفرد: ${product.name}`}
+    : {p_notes:'جرد شامل'};
+   const {data,error}=await supabase.rpc(rpc,args);
+   if(error)throw error;
+   if(!data)throw new Error('تعذر إنشاء جلسة الجرد');
+   countSession.current={id:data,productId};
+  }
+  const id=countSession.current.id;
+  const rows=await readPages((from,to)=>supabase.rpc('admin_inventory_count_items',{p_count_id:id})
+   .order('product_name').order('id').range(from,to));
+  if(!rows.length)throw new Error('لا توجد مواد ضمن جلسة الجرد');
+  setCountId(id);
+  setCountProduct(product);
+  setItems(rows);
+  setQtyDrafts(Object.fromEntries(rows.map(row=>[row.id,row.actual_quantity==null?'':String(row.actual_quantity)])));
+  setCountOpen(true);
+ };
+ const [startProductCount,startingProductCount]=useSingleSubmission(async()=>{
+  if(selectedProduct)await startCount(selectedProduct);
+ });
+ const [startFullCount,startingFullCount]=useSingleSubmission(async()=>{
+  await startCount(null);
+ });
+ const startingCount=startingProductCount||startingFullCount;
+ const setActualDraft=(it,v)=>{if(!/^\d*(?:\.\d*)?$/.test(v))return;setQtyDrafts(d=>({...d,[it.id]:v}));setItems(x=>x.map(i=>i.id===it.id?{...i,actual_quantity:v===''?null:Number(v),difference:v===''?null:Number(v)-Number(i.expected_quantity||0)}:i))};
+ const saveActual=async(it)=>{const raw=qtyDrafts[it.id]??'';if(raw==='')return false;const n=Number(raw);if(!Number.isFinite(n)||n<0)return false;const {error}=await supabase.rpc('admin_set_inventory_count_actual',{p_item_id:it.id,p_actual:n});if(error){notify(error.message);return false}return true};
+ const [complete,completingCount]=useSingleSubmission(async()=>{if(items.some(x=>{const value=qtyDrafts[x.id]??'';return value===''||!Number.isFinite(Number(value))||Number(value)<0}))return notify('أدخل الكمية الفعلية لكل منتج. الصفر مسموح.');try{for(let i=0;i<items.length;i+=8){const saved=await Promise.all(items.slice(i,i+8).map(saveActual));if(saved.includes(false))throw new Error('تعذر حفظ إحدى كميات الجرد');}const {data,error}=await supabase.rpc('admin_complete_inventory_count',{p_count_id:countId});if(error)throw error;countSession.current=null;setCountOpen(false);const readResult=async(name)=>{try{return await supabase.rpc(name,{p_count_id:countId})}catch(error){return {error}}};const [result,salesSnap]=await Promise.all([readResult('admin_inventory_count_result'),readResult('admin_inventory_count_sales_summary')]);const salesRows=Array.isArray(salesSnap.data)?salesSnap.data:[];const salesMap=new Map(salesRows.map(x=>[x.product_id,x]));if(result.error){console.warn('تعذر جلب نتيجة الجرد المحفوظة:',result.error.message);const fallbackRows=items.reduce((acc,it)=>{const key=it.product_id||it.batch_id||it.id;const before=Number(it.expected_quantity||0);const after=Number(it.actual_quantity||0);const existing=acc.find(x=>x.product_id===key);if(existing){existing.before_quantity+=before;existing.after_quantity+=after;existing.expected_after_sales=Math.max(0,existing.before_quantity-Number(existing.sold_quantity||0));existing.difference=existing.after_quantity-existing.expected_after_sales;existing.result=existing.difference===0?'matched':existing.difference<0?'shortage':'surplus';existing.batch_count+=1}else{const snap=salesMap.get(key)||{};const sold=Number(snap.sold_quantity||0);const expected=Math.max(0,before-sold);const difference=after-expected;acc.push({product_id:key,product_name:it.product_name,barcode:it.barcode||'',before_quantity:before,sold_quantity:sold,sales_value:Number(snap.sales_value||0),invoice_count:Number(snap.invoice_count||0),expected_after_sales:expected,after_quantity:after,difference,result:difference===0?'matched':difference<0?'shortage':'surplus',batch_count:1})}return acc},[]);setLastCountResult({count_id:countId,mode:countProduct?'single_product':'full',completed_at:new Date().toISOString(),summary:{total:fallbackRows.length,matched:fallbackRows.filter(x=>x.result==='matched').length,shortage:fallbackRows.filter(x=>x.result==='shortage').length,surplus:fallbackRows.filter(x=>x.result==='surplus').length,net_difference:fallbackRows.reduce((a,x)=>a+x.difference,0),sales_value:fallbackRows.reduce((a,x)=>a+Number(x.sales_value||0),0)},rows:fallbackRows})}else{const payload=result.data||null;if(payload?.rows){payload.rows=payload.rows.map(x=>({...x,sales_value:Number(salesMap.get(x.product_id)?.sales_value||0),invoice_count:Number(salesMap.get(x.product_id)?.invoice_count||0)}));payload.summary={...(payload.summary||{}),sales_value:payload.rows.reduce((a,x)=>a+Number(x.sales_value||0),0)}}setLastCountResult(payload)}setCountOpen(false);setSelectedProduct(null);setProductQ('');setItems([]);setQtyDrafts({});await load();notify('تم اعتماد الجرد');window.scrollTo({top:0,behavior:'smooth'});}catch(e){notify(e.message||'تعذر اعتماد الجرد')}});
+ const [disposeStock,disposingStock]=useSingleSubmission(async()=>{if(!disposal)return;const {error}=await supabase.rpc('admin_dispose_stock',{p_batch_id:disposal.id,p_quantity:Number(disposal.quantity),p_reason:disposal.reason||'تالف/منتهي الصلاحية'});if(error)return notify(error.message);setDisposal(null);await load()});
+ const today=localDateKey(new Date());
+ const exp=batches.filter(x=>x.expiry_date>=today);
+ const expired=batches.filter(x=>x.expiry_date<today);
+ const resultRows=lastCountResult?.rows||[], resultSummary=lastCountResult?.summary||{};
+ const resultLabel=(r)=>r==='matched'?'مطابق':r==='shortage'?'نقص':'زيادة';
+ const resultClass=(r)=>r==='matched'?'good':r==='shortage'?'bad':'warn';
+ return <><PageHead title={uiText("المخزون الذكي")} sub={uiText("إعادة الطلب + جرد كامل أو جرد منتج واحد بالاسم أو الباركود")} refresh={load} actions={<><button className="secondaryAction" onClick={()=>searchInput.current?.focus()}>{uiText("جرد منتج محدد")}</button><button className="primary" onClick={startFullCount} disabled={startingCount||completingCount}><Sparkles/> {startingFullCount?uiText("جارٍ بدء الجرد…"):uiText("جرد شامل")}</button></>}/><div className="card singleCountBox"><div className="cardHead"><div><h2>{uiText("🔎 جرد منتج محدد")}</h2><p>{uiText("ابحث باسم الدواء أو المادة الفعالة أو امسح الباركود ثم اعمل جرد لهذا المنتج فقط.")}</p></div><ScanLine/></div><div className="search"><Search/><input ref={searchInput} value={productQ} onChange={e=>changeProductQuery(e.target.value)} disabled={startingCount||completingCount} onKeyDown={handleProductSearchKeyDown} placeholder={uiText("اسم الدواء أو المادة الفعالة أو الباركود…")} autoComplete="off"/><button className="scanBtn" onClick={startScan}><ScanLine/>{uiText(" باركود")}</button></div>{searchState==='loading'&&<p role="status">{uiText("جارٍ البحث…")}</p>}{searchState==='empty'&&<p>{uiText("ما في منتج مطابق للبحث.")}</p>}{searchState==='error'&&<p role="alert">{uiText("تعذر البحث. أعد إدخال الاسم أو الباركود.")}</p>}{productResults.length&&!selectedProduct?<div className="smartSearchResults">{productResults.map(p=><button key={p.id} disabled={startingCount||completingCount} onClick={()=>selectProduct(p)}><b>{p.name}</b><span>{p.active_ingredient||'—'} • {p.barcode||'بدون باركود'}{uiText(" • الرصيد ")}{money(p.stock)}</span></button>)}</div>:null}{selectedProduct&&<div className="selectedProduct"><div><b>{selectedProduct.name}</b><span>{selectedProduct.barcode||'—'}{uiText(" • الرصيد الحالي ")}{money(selectedProduct.stock)}{uiText(" • إجمالي الداخل ")}{money(selectedProduct.total_received||0)}{uiText(" • إجمالي المبيع ")}{money(selectedProduct.total_sold||0)}</span></div><button className="primary" onClick={startProductCount} disabled={startingCount||completingCount}>{startingProductCount?uiText("جارٍ بدء الجرد…"):uiText("بدء جرد هذا المنتج")}</button><button className="secondaryAction" disabled={startingCount||completingCount} onClick={()=>changeProductQuery('')}>{uiText("إلغاء")}</button></div>}</div>{loadErrors.length>0&&<div className="error" role="alert">{loadErrors.join(" | ")}</div>}{lastCountResult&&<div className="card smartCountResultCard"><div className="cardHead"><div><h2>{uiText("📋 نتيجة آخر جرد")}</h2><p>{lastCountResult.mode==='single_product'?uiText("جرد منتج محدد"):uiText("جرد شامل")}{uiText(" • المباع = إجمالي ما بيع من جميع دفعات المنتج خلال فترة الجرد • بدأ ")}{localDateTime(lastCountResult.started_at)}{uiText(" • اعتمد ")}{localDateTime(lastCountResult.completed_at)}</p></div><span className="activePill">{uiText("تم الاعتماد")}</span></div><div className="smartCountSummary"><div><span>{uiText("المواد المجردة")}</span><b>{resultSummary.total||0}</b></div><div><span>{uiText("مطابق")}</span><b className="good">{resultSummary.matched||0}</b></div><div><span>{uiText("نقص")}</span><b className="bad">{resultSummary.shortage||0}</b></div><div><span>{uiText("زيادة")}</span><b className="warn">{resultSummary.surplus||0}</b></div><div><span>{uiText("صافي الفرق")}</span><b className={Number(resultSummary.net_difference||0)===0?'good':Number(resultSummary.net_difference||0)<0?'bad':'warn'}>{money(resultSummary.net_difference||0)}</b></div><div><span>{uiText("إجمالي قيمة المبيعات")}</span><b>{money(resultSummary.sales_value||0)}{uiText(" ل.س")}</b></div></div><div className="tableWrap smartCountResultTable"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("قبل الجرد")}</th><th>{uiText("إجمالي المباع أثناء الجرد")}</th><th>{uiText("قيمة المبيعات")}</th><th>{uiText("المتوقع بعد البيع")}</th><th>{uiText("الفعلي بعد الجرد")}</th><th>{uiText("الفرق")}</th><th>{uiText("النتيجة")}</th></tr></thead><tbody>{resultRows.map(r=><tr key={r.product_id}><td><b>{r.product_name}</b><small>{r.barcode||'بدون باركود'}{Number(r.batch_count)>1?` • ${r.batch_count} دفعات`:''}</small></td><td>{money(r.before_quantity)}</td><td><b className="soldCount">{money(r.sold_quantity||0)}</b></td><td><b>{money(r.sales_value||0)}{uiText(" ل.س")}</b><small>{Number(r.invoice_count||0)}{uiText(" فاتورة")}</small></td><td>{money(r.expected_after_sales||0)}</td><td>{money(r.after_quantity)}</td><td className={Number(r.difference)===0?'':Number(r.difference)<0?'bad':'warn'}>{Number(r.difference)>0?'+':''}{money(r.difference)}</td><td><span className={`resultPill ${resultClass(r.result)}`}>{resultLabel(r.result)}</span></td></tr>)}</tbody></table>{!resultRows.length&&<div className="emptyCart">{uiText("لا توجد مواد ضمن نتيجة هذا الجرد.")}</div>}</div></div>}<div className="kpis"><Card title={uiText("بحاجة لإعادة طلب")} value={reorder.length} icon={AlertTriangle} alert/><Card title={uiText("تنتهي خلال 30 يوم")} value={exp.length} icon={CalendarClock} alert/><Card title={uiText("دفعات منتهية")} value={expired.length} icon={AlertCircle} alert/><Card title={uiText("اقتراحات شراء")} value={`${money(reorder.reduce((a,x)=>a+Number(x.estimated_cost||0),0))} ل.س`} icon={Truck}/></div><div className="dashboardGrid"><div className="card"><div className="cardHead"><h2>{uiText("🛒 اقتراحات إعادة الطلب")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("المتوفر")}</th><th>{uiText("الحد")}</th><th>{uiText("اقترح")}</th><th>{uiText("التكلفة")}</th><th>{uiText("المورد")}</th></tr></thead><tbody>{reorder.map(x=><tr key={x.product_id}><td><b>{x.product_name}</b><small>{x.barcode||''}</small></td><td>{money(x.current_stock)}</td><td>{money(x.reorder_level)}</td><td>{money(x.suggested_quantity)}</td><td>{money(x.estimated_cost)}{uiText(" ل.س")}</td><td>{x.suggested_supplier||'—'}</td></tr>)}</tbody></table></div></div><div className="card"><div className="cardHead"><h2>{uiText("♻️ منتهٍ / تالف")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الكمية")}</th><th></th></tr></thead><tbody>{expired.slice(0,30).map(x=><tr key={x.batch_id}><td>{x.name||'—'}</td><td>{x.expiry_date}</td><td>{money(x.quantity)}</td><td><button className="dangerBtn" onClick={()=>setDisposal({id:x.batch_id,quantity:1,reason:'منتهي الصلاحية'})}>{uiText("إتلاف")}</button></td></tr>)}</tbody></table></div></div></div>{scanOpen&&<div className="modal"><div className="modalBox"><button className="x" onClick={()=>setScanOpen(false)}>×</button><h2>{uiText("تصوير باركود الجرد")}</h2><video id="smartBarcodeVideo" className="barcodeVideo" playsInline/><p className="muted">{uiText("وجّه الكاميرا نحو باركود المنتج.")}</p></div></div>}{countOpen&&<Modal onClose={()=>{if(!completingCount)setCountOpen(false)}} title={countProduct?`جرد: ${countProduct.name}`:uiText("جرد المخزون")}><p className="muted">{uiText("أدخل الكمية الفعلية لكل منتج. النظام يجمع رصيد دفعات المنتج تلقائياً.")}</p><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الرصيد بالنظام")}</th><th>{uiText("الموجود الفعلي على الرف")}</th><th>{uiText("الفرق")}</th><th>{uiText("إجمالي المبيع")}</th><th>{uiText("قيمة المبيعات")}</th></tr></thead><tbody>{items.map(it=><tr key={it.id}><td><b>{it.product_name}</b><small>{it.barcode||''}</small></td><td>{money(it.expected_quantity)}</td><td><input className="qtyInput smartCountQty" inputMode="decimal" type="text" min="0" value={qtyDrafts[it.id]??''} onChange={e=>setActualDraft(it,e.target.value)} disabled={completingCount} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}}} placeholder="0" aria-label={`الكمية الفعلية لـ ${it.product_name}`}/></td><td>{it.actual_quantity==null?'—':money(it.difference)}</td><td>{countProduct?money(countProduct.total_sold||0):'—'}</td><td>{countProduct?money(countProduct.total_sold_value||0)+' ل.س':'—'}</td></tr>)}</tbody></table></div><button className="primary full" onClick={complete} disabled={completingCount}>{completingCount?uiText("جارٍ اعتماد الجرد…"):uiText("اعتماد الجرد")}</button></Modal>}{disposal&&<Modal onClose={()=>setDisposal(null)} title={uiText("تسجيل إتلاف")}><label>{uiText("الكمية")}<input type="number" min="0.01" value={disposal.quantity} onChange={e=>setDisposal({...disposal,quantity:e.target.value})}/></label><label>{uiText("السبب")}<textarea value={disposal.reason} onChange={e=>setDisposal({...disposal,reason:e.target.value})}/></label><button className="primary full" onClick={disposeStock} disabled={disposingStock||loading}>{uiText("حفظ الإتلاف")}</button></Modal>}</>}
+
+function Returns(){
+ const [rows,setRows]=useState([]),[saleItemId,setSaleItemId]=useState(''),[qty,setQty]=useState(1),[reason,setReason]=useState('مرتجع من الزبون'),[showCustomer,setShowCustomer]=useState(false),[showSupplier,setShowSupplier]=useState(false),[saleItems,setSaleItems]=useState([]),[returnOptions,setReturnOptions]=useState([]),[supplierPurchase,setSupplierPurchase]=useState(''),[supplierMode,setSupplierMode]=useState('count_1'),[supplierSelected,setSupplierSelected]=useState([]),[supplierReason,setSupplierReason]=useState('مرتجع إلى المورد');
+ const load=async()=>{const [r,s,o]=await Promise.all([supabase.rpc('admin_return_list'),supabase.rpc('admin_list_sale_items'),supabase.rpc('admin_supplier_return_options')]);if(r.error)throw r.error;if(s.error)throw s.error;if(o.error)throw o.error;setRows(r.data||[]);setSaleItems(s.data||[]);setReturnOptions(o.data||[])};useEffect(()=>{load().catch(e=>notify(e.message))},[]);
+ const [customerReturn,savingCustomerReturn]=useSingleSubmission(async()=>{const n=Number(qty);if(!saleItemId)return notify('اختر صنف البيع');if(!Number.isFinite(n)||n<=0)return notify('أدخل كمية موجبة');try{const {error}=await supabase.rpc('admin_customer_return',{p_sale_item_id:saleItemId,p_quantity:n,p_reason:reason});if(error)throw error;setShowCustomer(false);setSaleItemId('');setQty(1);await load();notify('تم تسجيل مرتجع الزبون وإعادة الكمية للدفعة')}catch(e){notify(e.message||'تعذر تسجيل المرتجع')}});
+ const purchases=[...new Map(returnOptions.map(x=>[x.purchase_id,x])).values()];
+ const purchaseItems=returnOptions.filter(x=>x.purchase_id===supplierPurchase);
+ const toggleItem=(item)=>{setSupplierSelected(cur=>{const exists=cur.find(x=>x.batch_id===item.batch_id);if(exists)return cur.filter(x=>x.batch_id!==item.batch_id);return [...cur,{batch_id:item.batch_id,quantity:1}]})};
+ const selectedCount=supplierSelected.length;
+ const [supplierReturn,savingSupplierReturn]=useSingleSubmission(async()=>{if(!supplierPurchase)return notify('اختر فاتورة الشراء');if(supplierMode!=='full'&&selectedCount===0)return notify('حدد منتجاً واحداً على الأقل');if(['count_1','count_2','count_3'].includes(supplierMode)&&selectedCount!==Number(supplierMode.split('_')[1]))return notify(`يجب تحديد ${Number(supplierMode.split('_')[1])} منتج`);const items=supplierSelected.map(x=>({...x,quantity:Number(x.quantity)}));if(items.some(x=>!Number.isFinite(x.quantity)||x.quantity<=0))return notify('كل كمية مرتجع يجب أن تكون موجبة');try{const {error}=await supabase.rpc('admin_supplier_return_bundle',{p_purchase_id:supplierPurchase,p_mode:supplierMode,p_items:items,p_reason:supplierReason});if(error)throw error;setShowSupplier(false);setSupplierPurchase('');setSupplierSelected([]);setSupplierMode('count_1');await load();notify('تم تسجيل مرتجع المورد وتحديث المخزون')}catch(e){notify(e.message||'تعذر تسجيل مرتجع المورد')}});
+ return <><PageHead title={uiText("المرتجعات")} sub={uiText("مرتجع من الزبون أو مرتجع إلى المورد مع تحديث المخزون والتدقيق")} refresh={load} actions={<><button className="primary" onClick={()=>setShowCustomer(true)}>{uiText("مرتجع زبون")}</button><button className="secondaryAction" onClick={()=>setShowSupplier(true)}>{uiText("مرتجع للمورد")}</button></>}/><div className="tableWrap"><table><thead><tr><th>{uiText("النوع")}</th><th>{uiText("الدواء")}</th><th>{uiText("الكمية")}</th><th>{uiText("القيمة")}</th><th>{uiText("السبب")}</th><th>{uiText("التاريخ")}</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{r.return_type==='customer'?uiText("من الزبون"):uiText("إلى المورد")}</td><td>{r.product_name}</td><td>{money(r.quantity)}</td><td>{money(r.amount)}{uiText(" ل.س")}</td><td>{r.reason||'—'}</td><td>{localDateTime(r.created_at)}</td></tr>)}</tbody></table>{!rows.length&&<div className="emptyCart">{uiText("لا توجد مرتجعات.")}</div>}</div>{showCustomer&&<Modal onClose={()=>setShowCustomer(false)} title={uiText("مرتجع من الزبون")}><label>{uiText("صنف البيع")}<select value={saleItemId} onChange={e=>setSaleItemId(e.target.value)}><option value="">{uiText("اختر صنف البيع")}</option>{saleItems.map(x=><option key={x.id} value={x.id}>{x.product_name}{uiText(" — كمية ")}{x.quantity} — {localDateTime(x.created_at)}</option>)}</select></label><label>{uiText("الكمية")}<input type="number" min="0.01" value={qty} onChange={e=>setQty(e.target.value)}/></label><label>{uiText("السبب")}<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label><button className="primary full" onClick={customerReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></Modal>}{showSupplier&&<Modal onClose={()=>setShowSupplier(false)} title={uiText("مرتجع إلى المورد")}><label>{uiText("فاتورة الشراء")}<select value={supplierPurchase} onChange={e=>{setSupplierPurchase(e.target.value);setSupplierSelected([])}}><option value="">{uiText("اختر فاتورة الشراء")}</option>{purchases.map(p=><option key={p.purchase_id} value={p.purchase_id}>{p.invoice_number||'بدون رقم'} — {p.supplier_name||'بدون مورد'} — {p.purchase_date||'—'}</option>)}</select></label>{supplierPurchase&&<><label>{uiText("نوع المرتجع")}<select value={supplierMode} onChange={e=>{setSupplierMode(e.target.value);setSupplierSelected([])}}><option value="full">{uiText("الدفعة/الفاتورة كاملة (المتوفر القابل للإرجاع)")}</option><option value="count_1">{uiText("منتج واحد")}</option><option value="count_2">{uiText("منتجان")}</option><option value="count_3">{uiText("ثلاثة منتجات")}</option><option value="selected">{uiText("منتجات محددة")}</option></select></label>{supplierMode!=='full'&&<div className="returnProductPicker">{purchaseItems.map(item=>{const chosen=supplierSelected.find(x=>x.batch_id===item.batch_id);return <div className={`returnProductOption ${chosen?'selected':''}`} key={item.batch_id}><button type="button" onClick={()=>toggleItem(item)}><b>{item.product_name}</b><small>{uiText("المتوفر: ")}{money(item.available_quantity)}{uiText(" • سعر النت: ")}{money(item.purchase_price)}{uiText(" ل.س • الصلاحية: ")}{item.expiry_date||'—'}</small></button>{chosen&&<input type="number" min="0.01" max={item.available_quantity} value={chosen.quantity} onChange={e=>setSupplierSelected(cur=>cur.map(x=>x.batch_id===item.batch_id?{...x,quantity:e.target.value}:x))}/>}</div>})}</div>}<label>{uiText("السبب")}<textarea value={supplierReason} onChange={e=>setSupplierReason(e.target.value)}/></label><button className="primary full" onClick={supplierReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></>}</Modal>}</>}
+function AuditDetailsModal({log,close,actionLabel}){
+ if(!log)return null;
+ const [tab,setTab]=useState('summary');
+ const d=log.details&&typeof log.details==='object'?log.details:{};
+ const items=Array.isArray(d.items)?d.items:[];
+ const labels={
+  supplier_name:'اسم المورد',supplier_id:'معرّف المورد',invoice_number:'رقم الفاتورة',invoice_date:'تاريخ الفاتورة',total:'الإجمالي',items_count:'عدد الأصناف',notes:'ملاحظات',reason:'السبب',quantity:'الكمية',purchase_price:'سعر الشراء',sale_price:'سعر البيع',old_quantity:'الكمية السابقة',new_quantity:'الكمية الجديدة',net_difference:'صافي الفرق',amount:'القيمة',product_name:'اسم الدواء',batch_number:'رقم الدفعة',type:'نوع الحركة',signed_amount:'المبلغ بعد الإشارة',payment_method:'طريقة الدفع',previous_balance:'الرصيد السابق',new_balance:'الرصيد الجديد',mode:'نوع العملية',count_id:'معرّف الجرد',purchase_id:'معرّف الشراء',sale_id:'معرّف البيع',sale_item_id:'معرّف صنف البيع',debtor_name:'اسم المتدين',customer_name:'اسم العميل',cashbox_entry_id:'معرّف حركة الصندوق',supplier_payment_id:'معرّف دفعة المورد'
+ };
+ const action=actionLabel[log.action]||log.action||'تفاصيل العملية';
+ const format=(k,v)=>{
+  if(v==null||v==='')return '—';
+  if(typeof v==='boolean')return v?'نعم':'لا';
+  if(typeof v==='object')return JSON.stringify(v,null,2);
+  if(['amount','total','purchase_price','sale_price','old_quantity','new_quantity','net_difference','quantity','signed_amount','previous_balance','new_balance'].includes(k)&&Number.isFinite(Number(v)))return `${money(v)} ل.س`;
+  return String(v);
+ };
+ return <div className="modal" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modalBox auditModal auditDetailsModal" dir="rtl">
+  <button className="x" onClick={close}>×</button>
+  <div className="auditModalHead"><div><span className="auditEyebrow">{uiText("سجل الأمان والتدقيق")}</span><h2>{action}</h2><p>{localDateTime(log.created_at)} • {log.entity_type||'—'}</p></div><FileText/></div>
+  <div className="auditTabs" role="tablist"><button className={tab==='summary'?'active':''} onClick={()=>setTab('summary')}>{uiText("ملخص العملية")}</button><button className={tab==='items'?'active':''} onClick={()=>setTab('items')}>{uiText("الأصناف والدفعات ")}<b>{items.length}</b></button><button className={tab==='data'?'active':''} onClick={()=>setTab('data')}>{uiText("البيانات والتدقيق")}</button></div>
+  {tab==='summary'&&<div className="auditSummaryPanel"><div className="auditHeroStat"><span>{uiText("نوع العملية")}</span><strong>{action}</strong></div><div className="auditHeroStat"><span>{uiText("التاريخ والوقت")}</span><strong>{localDateTime(log.created_at)}</strong></div><div className="auditHeroStat"><span>{uiText("نوع السجل")}</span><strong>{log.entity_type||'—'}</strong></div><div className="auditHeroStat"><span>{uiText("عدد الأصناف")}</span><strong>{items.length}</strong></div><div className="auditFieldGrid">{Object.entries(d).filter(([k])=>k!=='items').slice(0,8).map(([k,v])=><div className="auditField" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}</div></div>}
+  {tab==='items'&&<div className="auditItemsPanel">{items.length?<div className="auditDetailCards">{items.map((it,i)=><div className="auditItemCard" key={i}><div className="auditItemTitle"><b>{it.product_name||'منتج غير معروف'}</b><span>#{i+1}</span></div><div className="auditItemGrid"><span><b>{uiText("رقم الدفعة")}</b>{it.batch_number||'—'}</span><span><b>{uiText("الكمية")}</b>{it.quantity??'—'}</span><span><b>{uiText("سعر الشراء")}</b>{it.purchase_price!=null?money(it.purchase_price)+' ل.س':'—'}</span><span><b>{uiText("سعر المبيع")}</b>{it.sale_price!=null?money(it.sale_price)+' ل.س':'—'}</span><span><b>{uiText("الصلاحية")}</b>{it.expiry_date||'—'}</span><span><b>{uiText("الباركود")}</b>{it.barcode||'—'}</span></div></div>)}</div>:<div className="auditEmptyState">{uiText("لا توجد أصناف أو دفعات مرتبطة بهذه العملية.")}</div>}</div>}
+  {tab==='data'&&<div className="auditDataPanel"><div className="auditSectionTitle"><b>{uiText("البيانات المسجلة")}</b><span>{uiText("كل القيم كما سُجلت في سجل التدقيق")}</span></div>{Object.entries(d).filter(([k])=>k!=='items').map(([k,v])=><div className="auditField auditFieldWide" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}{!Object.keys(d).length&&<div className="auditEmptyState">{uiText("لا توجد تفاصيل إضافية لهذه العملية.")}</div>}</div>}
+ </div></div>
+}
+function Security(){const [logs,setLogs]=useState([]),[err,setErr]=useState(''),[selected,setSelected]=useState(null),[health,setHealth]=useState(null),[integrity,setIntegrity]=useState(null),[healthBusy,setHealthBusy]=useState(false);const load=async()=>{setErr('');const {data,error}=await supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(150);if(error){setErr(error.message);throw error}
+ const base=data||[];
+ const ids=[...new Set(base.filter(r=>r.entity_type==='sale'&&r.entity_id).map(r=>r.entity_id))];
+ let numbers={};
+ if(ids.length){const result=await supabase.rpc('admin_sale_invoice_numbers_v1',{p_sale_ids:ids});if(!result.error)numbers=result.data||{};}
+ setLogs(base.map(r=>({...r,sale_invoice_number:r.entity_type==='sale'?numbers[r.entity_id]||null:null})))};const checkHealth=async()=>{setHealthBusy(true);try{const [h,i]=await Promise.all([supabase.rpc('admin_system_healthcheck'),supabase.rpc('admin_financial_integrity_check')]);if(h.error)throw h.error;if(i.error)throw i.error;setHealth(h.data);setIntegrity(i.data)}catch(e){notify(e?.message||'تعذر إتمام فحص ترابط النظام')}finally{setHealthBusy(false)}};useEffect(()=>{load().catch(console.warn)},[]);const actionLabel={complete_sale:'إتمام بيع',admin_create_batch:'إضافة دفعة',admin_create_purchase:'إضافة فاتورة شراء',admin_delete_purchase:'حذف فاتورة شراء',create_public_order:'إنشاء طلب',admin_update_order_status:'تغيير حالة طلب',admin_delete_order:'حذف طلب',admin_delete_batch:'حذف دفعة',adjust_stock:'تعديل مخزون',admin_create_supplier:'إضافة مورد',admin_update_supplier:'تعديل مورد',admin_delete_supplier:'حذف مورد',inventory_count_complete:'اعتماد جرد',admin_dispose_stock:'إتلاف مخزون',customer_return:'مرتجع من الزبون',supplier_return:'مرتجع إلى المورد',admin_update_product_price:'تعديل أسعار منتج',supplier_payment:'دفعة لمورد',supplier_payment_currency_v2:'دفعة مورد بعملة مختارة',supplier_payment_advance_v3:'دفعة مورد ورصيد مقدم',supplier_advance_applied:'استخدام رصيد مقدم',purchase_with_supplier_advance:'شراء مع رصيد المورد',debtor_payment:'تحصيل دين',cashbox_entry:'حركة صندوق',cashbox_count:'جرد درج الكاشير',admin_create_debtor:'إضافة متدين'};return <><PageHead title={uiText("الأمان والتدقيق")} sub={uiText("صلاحيات الإدارة وسجل العمليات وفحص ترابط الحسابات")} refresh={load} actions={<button className="secondaryAction" onClick={checkHealth} disabled={healthBusy}><Activity/> {healthBusy?uiText("جارٍ الفحص…"):uiText("فحص ترابط النظام")}</button>}/>{health&&<div className="card securityHealthCard"><div className="cardHead"><div><h2>{uiText("حالة النظام")}</h2><p>{health.admin?uiText("جلسة الإدارة والصلاحيات سليمة"):uiText("تحقق من صلاحية الإدارة")}</p></div><span className={health.admin?'activePill':'mutedPill'}>{health.admin?uiText("سليم"):uiText("يحتاج تحقق")}</span></div><div className="detailGrid"><div><b>{uiText("الجداول الأساسية")}</b><span>{Object.values(health.tables||{}).filter(Boolean).length} / {Object.keys(health.tables||{}).length}</span></div><div><b>{uiText("الأعمدة الأساسية")}</b><span>{Object.values(health.columns||{}).filter(Boolean).length} / {Object.keys(health.columns||{}).length}</span></div><div><b>{uiText("الدوال الأساسية")}</b><span>{Object.values(health.functions||{}).filter(Boolean).length} / {Object.keys(health.functions||{}).length}</span></div></div>{integrity&&<div className="integrityChecksGrid">{[['مبيعات نقدية مرتبطة بالصندوق','missing_cash_sales'],['تحصيل ديون نقدي مرتبط بالصندوق','missing_cash_debtor_payments'],['دفعات موردين نقدية مرتبطة بالصندوق','missing_cash_supplier_payments'],['مرتجعات زبائن نقدية مرتبطة بالاسترداد','missing_customer_refunds'],['فواتير بيع بدون أصناف','sales_without_items'],['فواتير شراء بدون أصناف','purchases_without_items'],['دفعات موردين بدون توزيع على فاتورة','supplier_payments_without_allocations'],['مرتجعات بدون حركة مخزون','returns_without_stock_movement'],['تعارض أرصدة فواتير الموردين','purchase_balance_mismatches'],['تطابق دفعات الموردين مع الصندوق','supplier_payment_cash_mismatches'],['توزيع دفعات الموردين بالكامل','supplier_payment_allocation_mismatches'],['سلامة الدفعات المقدمة واستخدامها','supplier_advance_invalid_balances']].map(([label,key])=><div key={key}><span>{label}</span><b className={Number(integrity[key]||0)===0?'good':'bad'}>{Number(integrity[key]||0)===0?uiText("سليم"):integrity[key]}</b></div>)}</div>}</div>}
+ <div className="card securityIntro"><h2>{uiText("حماية النظام")}</h2><p>{uiText("الوصول الإداري يعتمد على Supabase Auth ودور الإدارة. كل عملية مالية مهمة يجب أن ترتبط بالمخزون أو الصندوق أو الذمم وسجل التدقيق حسب نوعها.")}</p></div>{err&&<div className="error" style={{marginTop:12}}>{err}</div>}<div className="tableWrap"><table><thead><tr><th>{uiText("العملية")}</th><th>{uiText("نوع السجل")}</th><th>{uiText("التاريخ والوقت")}</th><th>{uiText("التفاصيل")}</th></tr></thead><tbody>{logs.map(r=><tr key={r.id}><td>{actionLabel[r.action]||r.action||'—'}{r.sale_invoice_number&&<div style={{fontWeight:700}}>{uiText("فاتورة بيع رقم ")}{r.sale_invoice_number}</div>}</td><td>{r.entity_type||'—'}</td><td>{localDateTime(r.created_at)}</td><td className="auditDetails"><button type="button" className="auditDocBtn" title={uiText("فتح تفاصيل العملية")} aria-label={uiText("فتح تفاصيل العملية")} onClick={(e)=>{e.stopPropagation();setSelected({...r,details:{...(r.details||{}),...(r.sale_invoice_number?{invoice_number:r.sale_invoice_number}:{})}})}}><FileText size={18}/><span>{uiText("التفاصيل")}</span></button></td></tr>)}</tbody></table>{!logs.length&&!err&&<div className="emptyCart">{uiText("لا توجد عمليات مسجلة بعد.")}</div>}</div>{selected&&<AuditDetailsModal log={selected} close={()=>setSelected(null)} actionLabel={actionLabel}/>}</>}
+
+function Login({onSignIn}){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[err,setErr]=useState('');
+ const [recoveryMessage,setRecoveryMessage]=useState('');
+ const [requestRecovery,recoveryBusy]=useSingleSubmission(async()=>{
+   setRecoveryMessage('');
+   if(!email.trim()){setRecoveryMessage(uiText('أدخل بريد الحساب أولاً.'));return;}
+   try{
+     const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+'/'});
+     setRecoveryMessage(uiText(error?'تعذّر إرسال طلب الاسترداد. حاول مجدداً.':'إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.'));
+   }catch{setRecoveryMessage(uiText('تعذّر الاتصال بخدمة الاسترداد.'));}
+ });
+ const [passwordVisible,setPasswordVisible]=useState(false);
+ const [animationRun,setAnimationRun]=useState(0);
+ const [submitLogin,busy]=useSingleSubmission(async()=>{
+  setErr('');
+  const {error}=await onSignIn({email,password});
+  if(error)setErr(error.message);
+ });
+ return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
+  <a href="#home" className="publicBack">{uiText("العودة للموقع ")}<ChevronLeft size={17} aria-hidden="true"/></a>
+  <div className="publicLoginStage">
+   <div className="gatewayLayout">
+    <div className="publicLoginIdentity">
+     <img src="/logo.png" alt={CFG.name} width="80" height="80"/>
+     <strong>{CFG.name}</strong>
+    </div>
+   <div className="gatewayFormStage">
+   <div className="gatewayFrame" aria-hidden="true"/>
+   <form className="publicLoginCard" onSubmit={e=>{e.preventDefault();submitLogin()}} aria-labelledby="admin-login-title">
+    <div className="publicLoginFields">
+     <h1 id="admin-login-title">{uiText("دخول الإدارة")}</h1>
+     <label htmlFor="admin-login-email">{uiText("البريد الإلكتروني")}<span className="publicLoginField"><Mail size={18} aria-hidden="true"/><input id="admin-login-email" type="email" dir="ltr" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></span></label>
+     <label htmlFor="admin-login-password">{uiText("كلمة المرور")}<span className="publicLoginField"><ShieldCheck size={18} aria-hidden="true"/><input id="admin-login-password" type={passwordVisible?'text':'password'} dir="ltr" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="gatewayPasswordToggle" aria-controls="admin-login-password" aria-pressed={passwordVisible} onClick={()=>setPasswordVisible(value=>!value)}>{passwordVisible?uiText("إخفاء"):uiText("إظهار")}</button></span></label>
+     <button type="button" onClick={requestRecovery} disabled={busy||recoveryBusy}>{uiText("نسيت كلمة المرور")}</button><a href="/?workspace=recover">{uiText("استرداد بالبريد الاحتياطي")}</a><a href="/?workspace=staff">{uiText("دخول الموظفين والدعم")}</a>
+     {recoveryMessage&&<p role="status">{recoveryMessage}</p>}
+     {err&&<div className="error" role="alert">{err}</div>}
+     <button className="publicPrimary" type="submit" disabled={busy}><span>{busy?uiText("جارٍ الدخول…"):uiText("الدخول إلى لوحة الإدارة")}</span><ChevronLeft size={18} aria-hidden="true"/></button>
+    </div>
+   </form>
+   <div key={animationRun} className="gatewayAnimation" aria-hidden="true">
+   <div className="publicLoginParticles">
+    {Array.from({length:24},(_,i)=>{
+     const side=Math.floor(i/6), step=(i%6)/5;
+     const x=side===0?step*100:side===1?100:side===2?(1-step)*100:0;
+     const y=side===0?0:side===1?step*100:side===2?100:(1-step)*100;
+     return <i key={i} style={{'--particle-x':`${x}%`,'--particle-y':`${y}%`,'--particle-delay':`${550+(i%6)*48}ms`}}/>;
+    })}
+   </div>
+   <div className="publicLoginCapsule" aria-hidden="true">
+    <span className="publicCapsuleHalf publicCapsuleRight"><span>{CFG.name}</span></span>
+    <span className="publicCapsuleHalf publicCapsuleLeft"><img src="/logo.png" alt=""/></span>
+   </div>
+   </div>
+   </div>
+   </div>
+   <button type="button" className="gatewayReplay" onClick={()=>setAnimationRun(value=>value+1)}><RefreshCw size={15} aria-hidden="true"/>{uiText(" إعادة حركة الدخول")}</button>
+  </div>
+ </main>;
+}
+function AdminWelcome({owner,onContinue,startup=false}){
+ const duration=4200;
+ useEffect(()=>{
+  if(!onContinue)return;
+  const timer=window.setTimeout(onContinue,window.matchMedia('(prefers-reduced-motion: reduce)').matches?1000:duration);
+  return()=>window.clearTimeout(timer);
+ },[onContinue]);
+ const moveLight=event=>{
+  if(event.pointerType!=='mouse'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const screen=event.currentTarget;
+  const bounds=screen.getBoundingClientRect();
+  screen.style.setProperty('--welcome-light-x',`${event.clientX-bounds.left}px`);
+  screen.style.setProperty('--welcome-light-y',`${event.clientY-bounds.top}px`);
+ };
+ return <main className={startup?"publicLogin pharmacyWelcome startupWelcome":"publicLogin pharmacyWelcome"} dir="rtl" onPointerMove={moveLight} style={{'--welcome-duration':`${duration}ms`}}>
+  <div className="pharmacyWelcomeScenery" aria-hidden="true"><i/><i/><i/></div>
+  <div className="pharmacyWelcomeContent">
+   <div className="pharmacyWelcomeEmblem" aria-hidden="true">
+    <span className="pharmacyWelcomeHalo"/>
+    <span className="pharmacyWelcomeSeal"/>
+    <div className="welcomeOpeningCapsule"><i/><i/></div>
+    <div className="welcomePellets">
+     {Array.from({length:12},(_,i)=><i key={i} style={{'--angle':`${i*30}deg`,'--delay':`${640+i*32}ms`}}/>)}
+    </div>
+    <img src="/logo.png" alt="" width="108" height="108"/>
+   </div>
+   <div className="pharmacyWelcomeMessage" role="status">
+    <h1>{startup?uiText("أهلاً بك في صيدلية عبدالهادي"):owner?<><span>{uiText("أهلاً بك، مديرنا")}</span><strong>{uiText("دكتور نصر")}</strong></>:uiText("أهلاً بك في إدارة الصيدلية")}</h1>
+    {startup&&<p className="startupStatus">{uiText("جاري تشغيل النظام…")}</p>}
+   </div>
+  </div>
+ </main>;
+}
+
+const ownerEmail='drnaser@pharmahadi.com';
+const isAdminSession=session=>session?.user?.email===ownerEmail||session?.user?.app_metadata?.role==='admin'||['system_owner','system_admin'].includes(session?.user?.app_metadata?.system_role);
+
+function Root(){
+ useSystemLanguage();
+ const recovery=React.useSyncExternalStore(managerRecovery.subscribe,managerRecovery.getState,managerRecovery.getState);
+ useEffect(()=>{
+   if(recovery!=='pending')return;
+   const timer=setTimeout(()=>managerRecovery.timeout(),12000);
+   return ()=>clearTimeout(timer);
+ },[recovery]);
+ const finishRecovery=()=>{
+   managerRecovery.reset();window.history.replaceState(null,'',window.location.pathname+'#admin');
+ };
+ const [session,setSession]=useState(null);
+ const [checked,setChecked]=useState(false);
+ const [opening,setOpening]=useState(true);
+ useEffect(()=>{const timer=setTimeout(()=>setOpening(false),850);return()=>clearTimeout(timer);},[]);
+ const [welcome,setWelcome]=useState(false);
+ const signingIn=useRef(false);
+ const continueToAdmin=React.useCallback(()=>setWelcome(false),[]);
+
+ useEffect(()=>{
+  let alive=true;
+  if(!supabase){setChecked(true);return;}
+  (async()=>{
+   const {data}=await supabase.auth.getSession();
+   let current=data?.session||null;
+   if(current?.user?.email===ownerEmail&&current.user.app_metadata?.role!=='admin'){
+    try{const result=await supabase.auth.refreshSession();current=result.data?.session||current}catch{}
+   }
+   if(alive){setSession(current);setChecked(true);}
+  })();
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,current)=>{
+   if(!signingIn.current)setSession(current);
+   if(!current)setWelcome(false);
+  });
+  return()=>{alive=false;subscription.unsubscribe()};
+ },[]);
+
+ const signIn=async credentials=>{
+  signingIn.current=true;
+  try{
+   const result=await supabase.auth.signInWithPassword(credentials);
+   if(!result.error){
+    setWelcome(isAdminSession(result.data?.session));
+    setSession(result.data?.session||null);
+   }
+   return result;
+  }finally{signingIn.current=false;}
+ };
+ if(recovery==='ready')return <RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
+ if(recovery==='pending')return <Splash/>;
+ if(recovery==='failed'||recovery==='invalid')return <main className="login"><p role="alert">{uiText("تعذّر التحقق من رابط الاسترداد.")}</p><button onClick={finishRecovery}>{uiText("العودة إلى الدخول")}</button></main>;
+ if(!checked||(opening&&isAdminSession(session)))return <AdminWelcome startup/>;
+ if(isAdminSession(session)){
+  if(welcome)return <AdminWelcome owner={session.user.email===ownerEmail} onContinue={continueToAdmin}/>;
+  return <Admin onLogout={()=>supabase.auth.signOut()}/>;
+ }
+ return <CustomerOrLogin onSignIn={signIn}/>;
+}
+function CustomerOrLogin({onSignIn}){
+ const [login,setLogin]=useState(()=>location.hash==='#admin');
+ useEffect(()=>{
+  const sync=()=>{setLogin(location.hash==='#admin');if(location.hash==='#admin'||location.hash==='#home')window.scrollTo(0,0)};
+  window.addEventListener('hashchange',sync);
+  return()=>window.removeEventListener('hashchange',sync);
+ },[]);
+ return login?<Login onSignIn={onSignIn}/>:<Customer/>;
+}
+createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
+
+
+:uiText("ل.س")}{Number(x.line_discount_percent)>0&&<small className="muted">{`حسم ${money(x.line_discount_percent)}٪ — الصافي ${money(Number(x.purchase_price)*(1-Number(x.line_discount_percent)/100))}`}</small>}</td><td>{money(x.sale_price)} {x.sale_currency==='USD'?'$':uiText("ل.س")}</td><td><div className="purchaseDetailCurrencyEdit"><select aria-label={`عملة بيع ${x.product_name}`} disabled={detailCurrencySaving!==null} value={detailCurrencyDrafts[x.id]||x.sale_currency||'SYP'} onChange={e=>setDetailCurrencyDrafts(v=>({...v,[x.id]:e.target.value}))}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار USD")}</option></select><button type="button" className="secondaryAction" disabled={detailCurrencySaving!==null||(detailCurrencyDrafts[x.id]||x.sale_currency||'SYP')===(x.sale_currency||'SYP')} onClick={()=>saveDetailSaleCurrency(x)}>{detailCurrencySaving===x.id?uiText("جارٍ الحفظ…"):uiText("حفظ العملة")}</button></div></td><td>{x.expiry_date||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("وصول استلام الدفعات")}</h3><div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ")}</th><th>{uiText("رقم وصل الاستلام")}</th></tr></thead><tbody>{(detail.payments||[]).map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{getReceipt(p.notes)||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("دفعات الفاتورة")}</h3>{(detail.payments||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ والساعة")}</th><th>{uiText("المحسوم من الفاتورة")}</th><th>{uiText("إجمالي الدفعة الأصلية")}</th><th>{uiText("سعر الصرف")}</th><th>{uiText("طريقة الدفع")}</th><th>{uiText("ملاحظات")}</th></tr></thead><tbody>{detail.payments.map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{p.from_advance&&<small className="supplierCreditBadge">{uiText("مستخدم من دفعة مقدمة")}</small>}{Number(p.advance_created)>0&&<small className="supplierCreditBadge">{uiText("رصيد زائد ")}{supplierMoney(p.advance_created)}</small>}{supplierMoney(p.amount)} {detail.currency==='USD'?'$':uiText("ل.س")}</td><td>{supplierMoney(p.tender_amount??p.amount)} {(p.tender_currency||p.currency||detail.currency)==='USD'?'$':uiText("ل.س")}<small>{uiText("قد تكون موزعة على عدة فواتير")}</small></td><td>{supplierMoney(p.tender_fx_rate??p.fx_rate)}</td><td>{p.payment_method==='cash'?uiText("نقداً — خرج من الصندوق"):uiText("طريقة أخرى")}</td><td>{p.notes||'—'}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لم تسجل دفعة لهذه الفاتورة.")}</div>}<div className="purchaseAuditNote">{uiText("الدفع النقدي المسجل هنا مرتبط بحركة خروج من الصندوق وسجل التدقيق عبر نظام المحاسبة.")}</div></Modal>}
+ </>}
+
+function Customers(){
+ const [rows,setRows]=useState([]),[selected,setSelected]=useState(null),[busy,setBusy]=useState(false),[q,setQ]=useState('');
+ const load=async()=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_profiles');if(error)throw error;setRows(data||[])}catch(e){notify(e.message||'تعذر تحميل العملاء')}finally{setBusy(false)}};
+ useEffect(()=>{load()},[]);
+ const open=async r=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_history',{p_customer_id:r.id});if(error)throw error;setSelected(data)}catch(e){notify(e.message||'تعذر تحميل سجل العميل')}finally{setBusy(false)}};
+ const filtered=rows.filter(r=>(`${r.name||''} ${r.phone||''} ${r.address||''}`).toLowerCase().includes(q.toLowerCase()));
+ return <><PageHead title={uiText("العملاء")} sub={uiText("ملفات العملاء، الطلبات السابقة وإجمالي الإنفاق")} refresh={load}/><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث بالاسم أو الهاتف…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الاسم")}</th><th>{uiText("الهاتف")}</th><th>{uiText("الطلبات")}</th><th>{uiText("إجمالي المشتريات")}</th><th>{uiText("آخر طلب")}</th><th>{uiText("الملف")}</th></tr></thead><tbody>{filtered.map(r=><tr key={r.id}><td><b>{r.name||'—'}</b><small>{r.address||''}</small></td><td>{r.phone||'—'}</td><td>{r.orders_count||0}</td><td>{money(r.total_spent)}{uiText(" ل.س")}</td><td>{r.last_order_at?localDateTime(r.last_order_at):'—'}</td><td><button className="iconBtn" onClick={()=>open(r)}><FileText/></button></td></tr>)}</tbody></table>{!filtered.length&&<div className="emptyCart">{uiText("لا يوجد عملاء مطابقون.")}</div>}</div>{selected&&<Modal onClose={()=>setSelected(null)} title={`ملف العميل: ${selected.customer?.name||'—'}`}><div className="detailGrid"><div><b>{uiText("الهاتف")}</b><span>{selected.customer?.phone||'—'}</span></div><div><b>{uiText("العنوان")}</b><span>{selected.customer?.address||'—'}</span></div></div><h3>{uiText("الطلبات السابقة")}</h3>{(selected.orders||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("الطلب")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الحالة")}</th><th>{uiText("الإجمالي")}</th></tr></thead><tbody>{selected.orders.map(o=><tr key={o.id}><td>{o.public_code||String(o.id).slice(0,8)}</td><td>{localDateTime(o.created_at)}</td><td>{o.status}</td><td>{money(o.total)}{uiText(" ل.س")}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لا توجد طلبات سابقة.")}</div>}</Modal>}</>}
+
+async function readPages(query){
+ const pageSize=500;
+ const rows=[];
+ for(let offset=0;;offset+=pageSize){
+  const {data,error}=await query(offset,offset+pageSize-1);
+  if(error)throw error;
+  const page=Array.isArray(data)?data:[];
+  rows.push(...page);
+  if(page.length<pageSize)return rows;
+ }
+}
+
+function SmartInventory(){
+ const [reorder,setReorder]=useState([]),[batches,setBatches]=useState([]),[loading,setLoading]=useState(false),[disposal,setDisposal]=useState(null),[countOpen,setCountOpen]=useState(false),[countId,setCountId]=useState(null),[items,setItems]=useState([]),[qtyDrafts,setQtyDrafts]=useState({}),[productQ,setProductQ]=useState(''),[productResults,setProductResults]=useState([]),[scanOpen,setScanOpen]=useState(false),[selectedProduct,setSelectedProduct]=useState(null),[lastCountResult,setLastCountResult]=useState(null);
+ const [loadErrors,setLoadErrors]=useState([]),[searchState,setSearchState]=useState('idle');
+ const searchInput=useRef(null);
+ const [countProduct,setCountProduct]=useState(null);
+ const countSession=useRef(null);
+ const load=async()=>{
+  setLoading(true);
+  setLoadErrors([]);
+  const today=new Date();
+  const expiryLimit=new Date(today);
+  expiryLimit.setDate(today.getDate()+30);
+  const sections=[
+   ['اقتراحات إعادة الطلب',()=>readPages((from,to)=>supabase.rpc('admin_reorder_recommendations')
+    .gt('reorder_level',0).order('current_stock').order('product_name').order('product_id').range(from,to)),setReorder],
+   ['الدفعات المنتهية والقريبة من الانتهاء',()=>readPages((from,to)=>supabase.rpc('admin_get_inventory')
+    .gt('quantity',0).lte('expiry_date',localDateKey(expiryLimit)).order('expiry_date').order('batch_id').range(from,to)),setBatches],
+   ['نتيجة آخر جرد',async()=>{
+    const {data,error}=await supabase.rpc('admin_latest_inventory_count_result');
+    if(error)throw error;
+    return data;
+   },setLastCountResult]
+  ];
+  const results=await Promise.allSettled(sections.map(async([,fetchSection,update])=>update(await fetchSection())));
+  setLoadErrors(results.flatMap((result,i)=>result.status==='rejected'
+   ? [sections[i][0]+' — '+(result.reason?.message||'تعذر التحميل')] : []));
+  setLoading(false);
+ };
+ useEffect(()=>{load()},[]);
+
+ const selectProduct=product=>{
+  setSelectedProduct(product);
+  setProductQ(product.barcode||product.name||'');
+  setProductResults([]);
+  setSearchState('idle');
+ };
+ const changeProductQuery=value=>{
+  setSelectedProduct(null);
+  setProductQ(value);
+  setProductResults([]);
+  setSearchState(value.trim()?'loading':'idle');
+ };
+ useEffect(()=>{
+  const q=productQ.trim();
+  if(!q||selectedProduct)return;
+  let current=true;
+  const timer=setTimeout(async()=>{
+   try{
+    const {data,error}=await supabase.rpc('admin_search_inventory_products',{p_query:q});
+    if(error)throw error;
+    if(!current)return;
+    const rows=Array.isArray(data)?data:[];
+    setProductResults(rows);
+    setSearchState(rows.length?'ready':'empty');
+    const barcodeCandidate=q.length>=4&&/^[0-9A-Za-z_-]+$/.test(q);
+    if(barcodeCandidate&&rows.length){
+     const exact=rows.find(row=>row.barcode===q);
+     if(exact){selectProduct(exact);return;}
+     const {data:id}=await supabase.rpc('admin_resolve_product_barcode',{p_barcode:q});
+     if(current&&id){
+      const match=rows.find(row=>row.id===id);
+      if(match)selectProduct(match);
+     }
+    }
+   }catch(error){
+    if(current)setSearchState('error');
+   }
+  },150);
+  return()=>{current=false;clearTimeout(timer)};
+ },[productQ,selectedProduct]);
+ const handleProductSearchKeyDown=e=>{
+  if(e.key==='Enter'){
+   e.preventDefault();
+   if(productResults.length)selectProduct(productResults[0]);
+  }
+ };
+ const startScan=async()=>{if(!('BarcodeDetector' in window))return notify('المتصفح لا يدعم تصوير الباركود. أدخل الباركود في البحث أو استخدم قارئ باركود USB.');setScanOpen(true);try{const stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});const video=document.getElementById('smartBarcodeVideo');video.srcObject=stream;await video.play();const detector=new BarcodeDetector({formats:['ean_13','ean_8','code_128','upc_a','upc_e']});const id=setInterval(async()=>{if(!document.getElementById('smartBarcodeVideo')){stream.getTracks().forEach(t=>t.stop());clearInterval(id);return}try{const codes=await detector.detect(video);if(codes[0]?.rawValue){clearInterval(id);stream.getTracks().forEach(t=>t.stop());setScanOpen(false);changeProductQuery(codes[0].rawValue)}}catch{}},450)}catch{setScanOpen(false);notify('تعذر تشغيل الكاميرا. تحقق من صلاحيتها.')}};
+ const startingCountLock=useRef(false);
+ const startCount=async product=>{
+  if(startingCountLock.current)return;
+  startingCountLock.current=true;
+  try{
+   await openCount(product);
+  }finally{
+   startingCountLock.current=false;
+  }
+ };
+ const openCount=async product=>{
+  const productId=product?.id??null;
+  if(!countSession.current||countSession.current.productId!==productId){
+   const rpc=product?'admin_start_product_inventory_count':'admin_start_inventory_count';
+   const args=product
+    ? {p_product_id:product.id,p_notes:`جرد منفرد: ${product.name}`}
+    : {p_notes:'جرد شامل'};
+   const {data,error}=await supabase.rpc(rpc,args);
+   if(error)throw error;
+   if(!data)throw new Error('تعذر إنشاء جلسة الجرد');
+   countSession.current={id:data,productId};
+  }
+  const id=countSession.current.id;
+  const rows=await readPages((from,to)=>supabase.rpc('admin_inventory_count_items',{p_count_id:id})
+   .order('product_name').order('id').range(from,to));
+  if(!rows.length)throw new Error('لا توجد مواد ضمن جلسة الجرد');
+  setCountId(id);
+  setCountProduct(product);
+  setItems(rows);
+  setQtyDrafts(Object.fromEntries(rows.map(row=>[row.id,row.actual_quantity==null?'':String(row.actual_quantity)])));
+  setCountOpen(true);
+ };
+ const [startProductCount,startingProductCount]=useSingleSubmission(async()=>{
+  if(selectedProduct)await startCount(selectedProduct);
+ });
+ const [startFullCount,startingFullCount]=useSingleSubmission(async()=>{
+  await startCount(null);
+ });
+ const startingCount=startingProductCount||startingFullCount;
+ const setActualDraft=(it,v)=>{if(!/^\d*(?:\.\d*)?$/.test(v))return;setQtyDrafts(d=>({...d,[it.id]:v}));setItems(x=>x.map(i=>i.id===it.id?{...i,actual_quantity:v===''?null:Number(v),difference:v===''?null:Number(v)-Number(i.expected_quantity||0)}:i))};
+ const saveActual=async(it)=>{const raw=qtyDrafts[it.id]??'';if(raw==='')return false;const n=Number(raw);if(!Number.isFinite(n)||n<0)return false;const {error}=await supabase.rpc('admin_set_inventory_count_actual',{p_item_id:it.id,p_actual:n});if(error){notify(error.message);return false}return true};
+ const [complete,completingCount]=useSingleSubmission(async()=>{if(items.some(x=>{const value=qtyDrafts[x.id]??'';return value===''||!Number.isFinite(Number(value))||Number(value)<0}))return notify('أدخل الكمية الفعلية لكل منتج. الصفر مسموح.');try{for(let i=0;i<items.length;i+=8){const saved=await Promise.all(items.slice(i,i+8).map(saveActual));if(saved.includes(false))throw new Error('تعذر حفظ إحدى كميات الجرد');}const {data,error}=await supabase.rpc('admin_complete_inventory_count',{p_count_id:countId});if(error)throw error;countSession.current=null;setCountOpen(false);const readResult=async(name)=>{try{return await supabase.rpc(name,{p_count_id:countId})}catch(error){return {error}}};const [result,salesSnap]=await Promise.all([readResult('admin_inventory_count_result'),readResult('admin_inventory_count_sales_summary')]);const salesRows=Array.isArray(salesSnap.data)?salesSnap.data:[];const salesMap=new Map(salesRows.map(x=>[x.product_id,x]));if(result.error){console.warn('تعذر جلب نتيجة الجرد المحفوظة:',result.error.message);const fallbackRows=items.reduce((acc,it)=>{const key=it.product_id||it.batch_id||it.id;const before=Number(it.expected_quantity||0);const after=Number(it.actual_quantity||0);const existing=acc.find(x=>x.product_id===key);if(existing){existing.before_quantity+=before;existing.after_quantity+=after;existing.expected_after_sales=Math.max(0,existing.before_quantity-Number(existing.sold_quantity||0));existing.difference=existing.after_quantity-existing.expected_after_sales;existing.result=existing.difference===0?'matched':existing.difference<0?'shortage':'surplus';existing.batch_count+=1}else{const snap=salesMap.get(key)||{};const sold=Number(snap.sold_quantity||0);const expected=Math.max(0,before-sold);const difference=after-expected;acc.push({product_id:key,product_name:it.product_name,barcode:it.barcode||'',before_quantity:before,sold_quantity:sold,sales_value:Number(snap.sales_value||0),invoice_count:Number(snap.invoice_count||0),expected_after_sales:expected,after_quantity:after,difference,result:difference===0?'matched':difference<0?'shortage':'surplus',batch_count:1})}return acc},[]);setLastCountResult({count_id:countId,mode:countProduct?'single_product':'full',completed_at:new Date().toISOString(),summary:{total:fallbackRows.length,matched:fallbackRows.filter(x=>x.result==='matched').length,shortage:fallbackRows.filter(x=>x.result==='shortage').length,surplus:fallbackRows.filter(x=>x.result==='surplus').length,net_difference:fallbackRows.reduce((a,x)=>a+x.difference,0),sales_value:fallbackRows.reduce((a,x)=>a+Number(x.sales_value||0),0)},rows:fallbackRows})}else{const payload=result.data||null;if(payload?.rows){payload.rows=payload.rows.map(x=>({...x,sales_value:Number(salesMap.get(x.product_id)?.sales_value||0),invoice_count:Number(salesMap.get(x.product_id)?.invoice_count||0)}));payload.summary={...(payload.summary||{}),sales_value:payload.rows.reduce((a,x)=>a+Number(x.sales_value||0),0)}}setLastCountResult(payload)}setCountOpen(false);setSelectedProduct(null);setProductQ('');setItems([]);setQtyDrafts({});await load();notify('تم اعتماد الجرد');window.scrollTo({top:0,behavior:'smooth'});}catch(e){notify(e.message||'تعذر اعتماد الجرد')}});
+ const [disposeStock,disposingStock]=useSingleSubmission(async()=>{if(!disposal)return;const {error}=await supabase.rpc('admin_dispose_stock',{p_batch_id:disposal.id,p_quantity:Number(disposal.quantity),p_reason:disposal.reason||'تالف/منتهي الصلاحية'});if(error)return notify(error.message);setDisposal(null);await load()});
+ const today=localDateKey(new Date());
+ const exp=batches.filter(x=>x.expiry_date>=today);
+ const expired=batches.filter(x=>x.expiry_date<today);
+ const resultRows=lastCountResult?.rows||[], resultSummary=lastCountResult?.summary||{};
+ const resultLabel=(r)=>r==='matched'?'مطابق':r==='shortage'?'نقص':'زيادة';
+ const resultClass=(r)=>r==='matched'?'good':r==='shortage'?'bad':'warn';
+ return <><PageHead title={uiText("المخزون الذكي")} sub={uiText("إعادة الطلب + جرد كامل أو جرد منتج واحد بالاسم أو الباركود")} refresh={load} actions={<><button className="secondaryAction" onClick={()=>searchInput.current?.focus()}>{uiText("جرد منتج محدد")}</button><button className="primary" onClick={startFullCount} disabled={startingCount||completingCount}><Sparkles/> {startingFullCount?uiText("جارٍ بدء الجرد…"):uiText("جرد شامل")}</button></>}/><div className="card singleCountBox"><div className="cardHead"><div><h2>{uiText("🔎 جرد منتج محدد")}</h2><p>{uiText("ابحث باسم الدواء أو المادة الفعالة أو امسح الباركود ثم اعمل جرد لهذا المنتج فقط.")}</p></div><ScanLine/></div><div className="search"><Search/><input ref={searchInput} value={productQ} onChange={e=>changeProductQuery(e.target.value)} disabled={startingCount||completingCount} onKeyDown={handleProductSearchKeyDown} placeholder={uiText("اسم الدواء أو المادة الفعالة أو الباركود…")} autoComplete="off"/><button className="scanBtn" onClick={startScan}><ScanLine/>{uiText(" باركود")}</button></div>{searchState==='loading'&&<p role="status">{uiText("جارٍ البحث…")}</p>}{searchState==='empty'&&<p>{uiText("ما في منتج مطابق للبحث.")}</p>}{searchState==='error'&&<p role="alert">{uiText("تعذر البحث. أعد إدخال الاسم أو الباركود.")}</p>}{productResults.length&&!selectedProduct?<div className="smartSearchResults">{productResults.map(p=><button key={p.id} disabled={startingCount||completingCount} onClick={()=>selectProduct(p)}><b>{p.name}</b><span>{p.active_ingredient||'—'} • {p.barcode||'بدون باركود'}{uiText(" • الرصيد ")}{money(p.stock)}</span></button>)}</div>:null}{selectedProduct&&<div className="selectedProduct"><div><b>{selectedProduct.name}</b><span>{selectedProduct.barcode||'—'}{uiText(" • الرصيد الحالي ")}{money(selectedProduct.stock)}{uiText(" • إجمالي الداخل ")}{money(selectedProduct.total_received||0)}{uiText(" • إجمالي المبيع ")}{money(selectedProduct.total_sold||0)}</span></div><button className="primary" onClick={startProductCount} disabled={startingCount||completingCount}>{startingProductCount?uiText("جارٍ بدء الجرد…"):uiText("بدء جرد هذا المنتج")}</button><button className="secondaryAction" disabled={startingCount||completingCount} onClick={()=>changeProductQuery('')}>{uiText("إلغاء")}</button></div>}</div>{loadErrors.length>0&&<div className="error" role="alert">{loadErrors.join(" | ")}</div>}{lastCountResult&&<div className="card smartCountResultCard"><div className="cardHead"><div><h2>{uiText("📋 نتيجة آخر جرد")}</h2><p>{lastCountResult.mode==='single_product'?uiText("جرد منتج محدد"):uiText("جرد شامل")}{uiText(" • المباع = إجمالي ما بيع من جميع دفعات المنتج خلال فترة الجرد • بدأ ")}{localDateTime(lastCountResult.started_at)}{uiText(" • اعتمد ")}{localDateTime(lastCountResult.completed_at)}</p></div><span className="activePill">{uiText("تم الاعتماد")}</span></div><div className="smartCountSummary"><div><span>{uiText("المواد المجردة")}</span><b>{resultSummary.total||0}</b></div><div><span>{uiText("مطابق")}</span><b className="good">{resultSummary.matched||0}</b></div><div><span>{uiText("نقص")}</span><b className="bad">{resultSummary.shortage||0}</b></div><div><span>{uiText("زيادة")}</span><b className="warn">{resultSummary.surplus||0}</b></div><div><span>{uiText("صافي الفرق")}</span><b className={Number(resultSummary.net_difference||0)===0?'good':Number(resultSummary.net_difference||0)<0?'bad':'warn'}>{money(resultSummary.net_difference||0)}</b></div><div><span>{uiText("إجمالي قيمة المبيعات")}</span><b>{money(resultSummary.sales_value||0)}{uiText(" ل.س")}</b></div></div><div className="tableWrap smartCountResultTable"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("قبل الجرد")}</th><th>{uiText("إجمالي المباع أثناء الجرد")}</th><th>{uiText("قيمة المبيعات")}</th><th>{uiText("المتوقع بعد البيع")}</th><th>{uiText("الفعلي بعد الجرد")}</th><th>{uiText("الفرق")}</th><th>{uiText("النتيجة")}</th></tr></thead><tbody>{resultRows.map(r=><tr key={r.product_id}><td><b>{r.product_name}</b><small>{r.barcode||'بدون باركود'}{Number(r.batch_count)>1?` • ${r.batch_count} دفعات`:''}</small></td><td>{money(r.before_quantity)}</td><td><b className="soldCount">{money(r.sold_quantity||0)}</b></td><td><b>{money(r.sales_value||0)}{uiText(" ل.س")}</b><small>{Number(r.invoice_count||0)}{uiText(" فاتورة")}</small></td><td>{money(r.expected_after_sales||0)}</td><td>{money(r.after_quantity)}</td><td className={Number(r.difference)===0?'':Number(r.difference)<0?'bad':'warn'}>{Number(r.difference)>0?'+':''}{money(r.difference)}</td><td><span className={`resultPill ${resultClass(r.result)}`}>{resultLabel(r.result)}</span></td></tr>)}</tbody></table>{!resultRows.length&&<div className="emptyCart">{uiText("لا توجد مواد ضمن نتيجة هذا الجرد.")}</div>}</div></div>}<div className="kpis"><Card title={uiText("بحاجة لإعادة طلب")} value={reorder.length} icon={AlertTriangle} alert/><Card title={uiText("تنتهي خلال 30 يوم")} value={exp.length} icon={CalendarClock} alert/><Card title={uiText("دفعات منتهية")} value={expired.length} icon={AlertCircle} alert/><Card title={uiText("اقتراحات شراء")} value={`${money(reorder.reduce((a,x)=>a+Number(x.estimated_cost||0),0))} ل.س`} icon={Truck}/></div><div className="dashboardGrid"><div className="card"><div className="cardHead"><h2>{uiText("🛒 اقتراحات إعادة الطلب")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("المتوفر")}</th><th>{uiText("الحد")}</th><th>{uiText("اقترح")}</th><th>{uiText("التكلفة")}</th><th>{uiText("المورد")}</th></tr></thead><tbody>{reorder.map(x=><tr key={x.product_id}><td><b>{x.product_name}</b><small>{x.barcode||''}</small></td><td>{money(x.current_stock)}</td><td>{money(x.reorder_level)}</td><td>{money(x.suggested_quantity)}</td><td>{money(x.estimated_cost)}{uiText(" ل.س")}</td><td>{x.suggested_supplier||'—'}</td></tr>)}</tbody></table></div></div><div className="card"><div className="cardHead"><h2>{uiText("♻️ منتهٍ / تالف")}</h2></div><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الكمية")}</th><th></th></tr></thead><tbody>{expired.slice(0,30).map(x=><tr key={x.batch_id}><td>{x.name||'—'}</td><td>{x.expiry_date}</td><td>{money(x.quantity)}</td><td><button className="dangerBtn" onClick={()=>setDisposal({id:x.batch_id,quantity:1,reason:'منتهي الصلاحية'})}>{uiText("إتلاف")}</button></td></tr>)}</tbody></table></div></div></div>{scanOpen&&<div className="modal"><div className="modalBox"><button className="x" onClick={()=>setScanOpen(false)}>×</button><h2>{uiText("تصوير باركود الجرد")}</h2><video id="smartBarcodeVideo" className="barcodeVideo" playsInline/><p className="muted">{uiText("وجّه الكاميرا نحو باركود المنتج.")}</p></div></div>}{countOpen&&<Modal onClose={()=>{if(!completingCount)setCountOpen(false)}} title={countProduct?`جرد: ${countProduct.name}`:uiText("جرد المخزون")}><p className="muted">{uiText("أدخل الكمية الفعلية لكل منتج. النظام يجمع رصيد دفعات المنتج تلقائياً.")}</p><div className="tableWrap"><table><thead><tr><th>{uiText("الدواء")}</th><th>{uiText("الرصيد بالنظام")}</th><th>{uiText("الموجود الفعلي على الرف")}</th><th>{uiText("الفرق")}</th><th>{uiText("إجمالي المبيع")}</th><th>{uiText("قيمة المبيعات")}</th></tr></thead><tbody>{items.map(it=><tr key={it.id}><td><b>{it.product_name}</b><small>{it.barcode||''}</small></td><td>{money(it.expected_quantity)}</td><td><input className="qtyInput smartCountQty" inputMode="decimal" type="text" min="0" value={qtyDrafts[it.id]??''} onChange={e=>setActualDraft(it,e.target.value)} disabled={completingCount} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}}} placeholder="0" aria-label={`الكمية الفعلية لـ ${it.product_name}`}/></td><td>{it.actual_quantity==null?'—':money(it.difference)}</td><td>{countProduct?money(countProduct.total_sold||0):'—'}</td><td>{countProduct?money(countProduct.total_sold_value||0)+' ل.س':'—'}</td></tr>)}</tbody></table></div><button className="primary full" onClick={complete} disabled={completingCount}>{completingCount?uiText("جارٍ اعتماد الجرد…"):uiText("اعتماد الجرد")}</button></Modal>}{disposal&&<Modal onClose={()=>setDisposal(null)} title={uiText("تسجيل إتلاف")}><label>{uiText("الكمية")}<input type="number" min="0.01" value={disposal.quantity} onChange={e=>setDisposal({...disposal,quantity:e.target.value})}/></label><label>{uiText("السبب")}<textarea value={disposal.reason} onChange={e=>setDisposal({...disposal,reason:e.target.value})}/></label><button className="primary full" onClick={disposeStock} disabled={disposingStock||loading}>{uiText("حفظ الإتلاف")}</button></Modal>}</>}
+
+function Returns(){
+ const [rows,setRows]=useState([]),[saleItemId,setSaleItemId]=useState(''),[qty,setQty]=useState(1),[reason,setReason]=useState('مرتجع من الزبون'),[showCustomer,setShowCustomer]=useState(false),[showSupplier,setShowSupplier]=useState(false),[saleItems,setSaleItems]=useState([]),[returnOptions,setReturnOptions]=useState([]),[supplierPurchase,setSupplierPurchase]=useState(''),[supplierMode,setSupplierMode]=useState('count_1'),[supplierSelected,setSupplierSelected]=useState([]),[supplierReason,setSupplierReason]=useState('مرتجع إلى المورد');
+ const load=async()=>{const [r,s,o]=await Promise.all([supabase.rpc('admin_return_list'),supabase.rpc('admin_list_sale_items'),supabase.rpc('admin_supplier_return_options')]);if(r.error)throw r.error;if(s.error)throw s.error;if(o.error)throw o.error;setRows(r.data||[]);setSaleItems(s.data||[]);setReturnOptions(o.data||[])};useEffect(()=>{load().catch(e=>notify(e.message))},[]);
+ const [customerReturn,savingCustomerReturn]=useSingleSubmission(async()=>{const n=Number(qty);if(!saleItemId)return notify('اختر صنف البيع');if(!Number.isFinite(n)||n<=0)return notify('أدخل كمية موجبة');try{const {error}=await supabase.rpc('admin_customer_return',{p_sale_item_id:saleItemId,p_quantity:n,p_reason:reason});if(error)throw error;setShowCustomer(false);setSaleItemId('');setQty(1);await load();notify('تم تسجيل مرتجع الزبون وإعادة الكمية للدفعة')}catch(e){notify(e.message||'تعذر تسجيل المرتجع')}});
+ const purchases=[...new Map(returnOptions.map(x=>[x.purchase_id,x])).values()];
+ const purchaseItems=returnOptions.filter(x=>x.purchase_id===supplierPurchase);
+ const toggleItem=(item)=>{setSupplierSelected(cur=>{const exists=cur.find(x=>x.batch_id===item.batch_id);if(exists)return cur.filter(x=>x.batch_id!==item.batch_id);return [...cur,{batch_id:item.batch_id,quantity:1}]})};
+ const selectedCount=supplierSelected.length;
+ const [supplierReturn,savingSupplierReturn]=useSingleSubmission(async()=>{if(!supplierPurchase)return notify('اختر فاتورة الشراء');if(supplierMode!=='full'&&selectedCount===0)return notify('حدد منتجاً واحداً على الأقل');if(['count_1','count_2','count_3'].includes(supplierMode)&&selectedCount!==Number(supplierMode.split('_')[1]))return notify(`يجب تحديد ${Number(supplierMode.split('_')[1])} منتج`);const items=supplierSelected.map(x=>({...x,quantity:Number(x.quantity)}));if(items.some(x=>!Number.isFinite(x.quantity)||x.quantity<=0))return notify('كل كمية مرتجع يجب أن تكون موجبة');try{const {error}=await supabase.rpc('admin_supplier_return_bundle',{p_purchase_id:supplierPurchase,p_mode:supplierMode,p_items:items,p_reason:supplierReason});if(error)throw error;setShowSupplier(false);setSupplierPurchase('');setSupplierSelected([]);setSupplierMode('count_1');await load();notify('تم تسجيل مرتجع المورد وتحديث المخزون')}catch(e){notify(e.message||'تعذر تسجيل مرتجع المورد')}});
+ return <><PageHead title={uiText("المرتجعات")} sub={uiText("مرتجع من الزبون أو مرتجع إلى المورد مع تحديث المخزون والتدقيق")} refresh={load} actions={<><button className="primary" onClick={()=>setShowCustomer(true)}>{uiText("مرتجع زبون")}</button><button className="secondaryAction" onClick={()=>setShowSupplier(true)}>{uiText("مرتجع للمورد")}</button></>}/><div className="tableWrap"><table><thead><tr><th>{uiText("النوع")}</th><th>{uiText("الدواء")}</th><th>{uiText("الكمية")}</th><th>{uiText("القيمة")}</th><th>{uiText("السبب")}</th><th>{uiText("التاريخ")}</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{r.return_type==='customer'?uiText("من الزبون"):uiText("إلى المورد")}</td><td>{r.product_name}</td><td>{money(r.quantity)}</td><td>{money(r.amount)}{uiText(" ل.س")}</td><td>{r.reason||'—'}</td><td>{localDateTime(r.created_at)}</td></tr>)}</tbody></table>{!rows.length&&<div className="emptyCart">{uiText("لا توجد مرتجعات.")}</div>}</div>{showCustomer&&<Modal onClose={()=>setShowCustomer(false)} title={uiText("مرتجع من الزبون")}><label>{uiText("صنف البيع")}<select value={saleItemId} onChange={e=>setSaleItemId(e.target.value)}><option value="">{uiText("اختر صنف البيع")}</option>{saleItems.map(x=><option key={x.id} value={x.id}>{x.product_name}{uiText(" — كمية ")}{x.quantity} — {localDateTime(x.created_at)}</option>)}</select></label><label>{uiText("الكمية")}<input type="number" min="0.01" value={qty} onChange={e=>setQty(e.target.value)}/></label><label>{uiText("السبب")}<textarea value={reason} onChange={e=>setReason(e.target.value)}/></label><button className="primary full" onClick={customerReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></Modal>}{showSupplier&&<Modal onClose={()=>setShowSupplier(false)} title={uiText("مرتجع إلى المورد")}><label>{uiText("فاتورة الشراء")}<select value={supplierPurchase} onChange={e=>{setSupplierPurchase(e.target.value);setSupplierSelected([])}}><option value="">{uiText("اختر فاتورة الشراء")}</option>{purchases.map(p=><option key={p.purchase_id} value={p.purchase_id}>{p.invoice_number||'بدون رقم'} — {p.supplier_name||'بدون مورد'} — {p.purchase_date||'—'}</option>)}</select></label>{supplierPurchase&&<><label>{uiText("نوع المرتجع")}<select value={supplierMode} onChange={e=>{setSupplierMode(e.target.value);setSupplierSelected([])}}><option value="full">{uiText("الدفعة/الفاتورة كاملة (المتوفر القابل للإرجاع)")}</option><option value="count_1">{uiText("منتج واحد")}</option><option value="count_2">{uiText("منتجان")}</option><option value="count_3">{uiText("ثلاثة منتجات")}</option><option value="selected">{uiText("منتجات محددة")}</option></select></label>{supplierMode!=='full'&&<div className="returnProductPicker">{purchaseItems.map(item=>{const chosen=supplierSelected.find(x=>x.batch_id===item.batch_id);return <div className={`returnProductOption ${chosen?'selected':''}`} key={item.batch_id}><button type="button" onClick={()=>toggleItem(item)}><b>{item.product_name}</b><small>{uiText("المتوفر: ")}{money(item.available_quantity)}{uiText(" • سعر النت: ")}{money(item.purchase_price)}{uiText(" ل.س • الصلاحية: ")}{item.expiry_date||'—'}</small></button>{chosen&&<input type="number" min="0.01" max={item.available_quantity} value={chosen.quantity} onChange={e=>setSupplierSelected(cur=>cur.map(x=>x.batch_id===item.batch_id?{...x,quantity:e.target.value}:x))}/>}</div>})}</div>}<label>{uiText("السبب")}<textarea value={supplierReason} onChange={e=>setSupplierReason(e.target.value)}/></label><button className="primary full" onClick={supplierReturn} disabled={savingCustomerReturn||savingSupplierReturn}>{uiText("تسجيل المرتجع")}</button></>}</Modal>}</>}
+function AuditDetailsModal({log,close,actionLabel}){
+ if(!log)return null;
+ const [tab,setTab]=useState('summary');
+ const d=log.details&&typeof log.details==='object'?log.details:{};
+ const items=Array.isArray(d.items)?d.items:[];
+ const labels={
+  supplier_name:'اسم المورد',supplier_id:'معرّف المورد',invoice_number:'رقم الفاتورة',invoice_date:'تاريخ الفاتورة',total:'الإجمالي',items_count:'عدد الأصناف',notes:'ملاحظات',reason:'السبب',quantity:'الكمية',purchase_price:'سعر الشراء',sale_price:'سعر البيع',old_quantity:'الكمية السابقة',new_quantity:'الكمية الجديدة',net_difference:'صافي الفرق',amount:'القيمة',product_name:'اسم الدواء',batch_number:'رقم الدفعة',type:'نوع الحركة',signed_amount:'المبلغ بعد الإشارة',payment_method:'طريقة الدفع',previous_balance:'الرصيد السابق',new_balance:'الرصيد الجديد',mode:'نوع العملية',count_id:'معرّف الجرد',purchase_id:'معرّف الشراء',sale_id:'معرّف البيع',sale_item_id:'معرّف صنف البيع',debtor_name:'اسم المتدين',customer_name:'اسم العميل',cashbox_entry_id:'معرّف حركة الصندوق',supplier_payment_id:'معرّف دفعة المورد'
+ };
+ const action=actionLabel[log.action]||log.action||'تفاصيل العملية';
+ const format=(k,v)=>{
+  if(v==null||v==='')return '—';
+  if(typeof v==='boolean')return v?'نعم':'لا';
+  if(typeof v==='object')return JSON.stringify(v,null,2);
+  if(['amount','total','purchase_price','sale_price','old_quantity','new_quantity','net_difference','quantity','signed_amount','previous_balance','new_balance'].includes(k)&&Number.isFinite(Number(v)))return `${money(v)} ل.س`;
+  return String(v);
+ };
+ return <div className="modal" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modalBox auditModal auditDetailsModal" dir="rtl">
+  <button className="x" onClick={close}>×</button>
+  <div className="auditModalHead"><div><span className="auditEyebrow">{uiText("سجل الأمان والتدقيق")}</span><h2>{action}</h2><p>{localDateTime(log.created_at)} • {log.entity_type||'—'}</p></div><FileText/></div>
+  <div className="auditTabs" role="tablist"><button className={tab==='summary'?'active':''} onClick={()=>setTab('summary')}>{uiText("ملخص العملية")}</button><button className={tab==='items'?'active':''} onClick={()=>setTab('items')}>{uiText("الأصناف والدفعات ")}<b>{items.length}</b></button><button className={tab==='data'?'active':''} onClick={()=>setTab('data')}>{uiText("البيانات والتدقيق")}</button></div>
+  {tab==='summary'&&<div className="auditSummaryPanel"><div className="auditHeroStat"><span>{uiText("نوع العملية")}</span><strong>{action}</strong></div><div className="auditHeroStat"><span>{uiText("التاريخ والوقت")}</span><strong>{localDateTime(log.created_at)}</strong></div><div className="auditHeroStat"><span>{uiText("نوع السجل")}</span><strong>{log.entity_type||'—'}</strong></div><div className="auditHeroStat"><span>{uiText("عدد الأصناف")}</span><strong>{items.length}</strong></div><div className="auditFieldGrid">{Object.entries(d).filter(([k])=>k!=='items').slice(0,8).map(([k,v])=><div className="auditField" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}</div></div>}
+  {tab==='items'&&<div className="auditItemsPanel">{items.length?<div className="auditDetailCards">{items.map((it,i)=><div className="auditItemCard" key={i}><div className="auditItemTitle"><b>{it.product_name||'منتج غير معروف'}</b><span>#{i+1}</span></div><div className="auditItemGrid"><span><b>{uiText("رقم الدفعة")}</b>{it.batch_number||'—'}</span><span><b>{uiText("الكمية")}</b>{it.quantity??'—'}</span><span><b>{uiText("سعر الشراء")}</b>{it.purchase_price!=null?money(it.purchase_price)+' ل.س':'—'}</span><span><b>{uiText("سعر المبيع")}</b>{it.sale_price!=null?money(it.sale_price)+' ل.س':'—'}</span><span><b>{uiText("الصلاحية")}</b>{it.expiry_date||'—'}</span><span><b>{uiText("الباركود")}</b>{it.barcode||'—'}</span></div></div>)}</div>:<div className="auditEmptyState">{uiText("لا توجد أصناف أو دفعات مرتبطة بهذه العملية.")}</div>}</div>}
+  {tab==='data'&&<div className="auditDataPanel"><div className="auditSectionTitle"><b>{uiText("البيانات المسجلة")}</b><span>{uiText("كل القيم كما سُجلت في سجل التدقيق")}</span></div>{Object.entries(d).filter(([k])=>k!=='items').map(([k,v])=><div className="auditField auditFieldWide" key={k}><b>{labels[k]||k}</b><span>{format(k,v)}</span></div>)}{!Object.keys(d).length&&<div className="auditEmptyState">{uiText("لا توجد تفاصيل إضافية لهذه العملية.")}</div>}</div>}
+ </div></div>
+}
+function Security(){const [logs,setLogs]=useState([]),[err,setErr]=useState(''),[selected,setSelected]=useState(null),[health,setHealth]=useState(null),[integrity,setIntegrity]=useState(null),[healthBusy,setHealthBusy]=useState(false);const load=async()=>{setErr('');const {data,error}=await supabase.from('audit_logs').select('*').order('created_at',{ascending:false}).limit(150);if(error){setErr(error.message);throw error}
+ const base=data||[];
+ const ids=[...new Set(base.filter(r=>r.entity_type==='sale'&&r.entity_id).map(r=>r.entity_id))];
+ let numbers={};
+ if(ids.length){const result=await supabase.rpc('admin_sale_invoice_numbers_v1',{p_sale_ids:ids});if(!result.error)numbers=result.data||{};}
+ setLogs(base.map(r=>({...r,sale_invoice_number:r.entity_type==='sale'?numbers[r.entity_id]||null:null})))};const checkHealth=async()=>{setHealthBusy(true);try{const [h,i]=await Promise.all([supabase.rpc('admin_system_healthcheck'),supabase.rpc('admin_financial_integrity_check')]);if(h.error)throw h.error;if(i.error)throw i.error;setHealth(h.data);setIntegrity(i.data)}catch(e){notify(e?.message||'تعذر إتمام فحص ترابط النظام')}finally{setHealthBusy(false)}};useEffect(()=>{load().catch(console.warn)},[]);const actionLabel={complete_sale:'إتمام بيع',admin_create_batch:'إضافة دفعة',admin_create_purchase:'إضافة فاتورة شراء',admin_delete_purchase:'حذف فاتورة شراء',create_public_order:'إنشاء طلب',admin_update_order_status:'تغيير حالة طلب',admin_delete_order:'حذف طلب',admin_delete_batch:'حذف دفعة',adjust_stock:'تعديل مخزون',admin_create_supplier:'إضافة مورد',admin_update_supplier:'تعديل مورد',admin_delete_supplier:'حذف مورد',inventory_count_complete:'اعتماد جرد',admin_dispose_stock:'إتلاف مخزون',customer_return:'مرتجع من الزبون',supplier_return:'مرتجع إلى المورد',admin_update_product_price:'تعديل أسعار منتج',supplier_payment:'دفعة لمورد',supplier_payment_currency_v2:'دفعة مورد بعملة مختارة',supplier_payment_advance_v3:'دفعة مورد ورصيد مقدم',supplier_advance_applied:'استخدام رصيد مقدم',purchase_with_supplier_advance:'شراء مع رصيد المورد',debtor_payment:'تحصيل دين',cashbox_entry:'حركة صندوق',cashbox_count:'جرد درج الكاشير',admin_create_debtor:'إضافة متدين'};return <><PageHead title={uiText("الأمان والتدقيق")} sub={uiText("صلاحيات الإدارة وسجل العمليات وفحص ترابط الحسابات")} refresh={load} actions={<button className="secondaryAction" onClick={checkHealth} disabled={healthBusy}><Activity/> {healthBusy?uiText("جارٍ الفحص…"):uiText("فحص ترابط النظام")}</button>}/>{health&&<div className="card securityHealthCard"><div className="cardHead"><div><h2>{uiText("حالة النظام")}</h2><p>{health.admin?uiText("جلسة الإدارة والصلاحيات سليمة"):uiText("تحقق من صلاحية الإدارة")}</p></div><span className={health.admin?'activePill':'mutedPill'}>{health.admin?uiText("سليم"):uiText("يحتاج تحقق")}</span></div><div className="detailGrid"><div><b>{uiText("الجداول الأساسية")}</b><span>{Object.values(health.tables||{}).filter(Boolean).length} / {Object.keys(health.tables||{}).length}</span></div><div><b>{uiText("الأعمدة الأساسية")}</b><span>{Object.values(health.columns||{}).filter(Boolean).length} / {Object.keys(health.columns||{}).length}</span></div><div><b>{uiText("الدوال الأساسية")}</b><span>{Object.values(health.functions||{}).filter(Boolean).length} / {Object.keys(health.functions||{}).length}</span></div></div>{integrity&&<div className="integrityChecksGrid">{[['مبيعات نقدية مرتبطة بالصندوق','missing_cash_sales'],['تحصيل ديون نقدي مرتبط بالصندوق','missing_cash_debtor_payments'],['دفعات موردين نقدية مرتبطة بالصندوق','missing_cash_supplier_payments'],['مرتجعات زبائن نقدية مرتبطة بالاسترداد','missing_customer_refunds'],['فواتير بيع بدون أصناف','sales_without_items'],['فواتير شراء بدون أصناف','purchases_without_items'],['دفعات موردين بدون توزيع على فاتورة','supplier_payments_without_allocations'],['مرتجعات بدون حركة مخزون','returns_without_stock_movement'],['تعارض أرصدة فواتير الموردين','purchase_balance_mismatches'],['تطابق دفعات الموردين مع الصندوق','supplier_payment_cash_mismatches'],['توزيع دفعات الموردين بالكامل','supplier_payment_allocation_mismatches'],['سلامة الدفعات المقدمة واستخدامها','supplier_advance_invalid_balances']].map(([label,key])=><div key={key}><span>{label}</span><b className={Number(integrity[key]||0)===0?'good':'bad'}>{Number(integrity[key]||0)===0?uiText("سليم"):integrity[key]}</b></div>)}</div>}</div>}
+ <div className="card securityIntro"><h2>{uiText("حماية النظام")}</h2><p>{uiText("الوصول الإداري يعتمد على Supabase Auth ودور الإدارة. كل عملية مالية مهمة يجب أن ترتبط بالمخزون أو الصندوق أو الذمم وسجل التدقيق حسب نوعها.")}</p></div>{err&&<div className="error" style={{marginTop:12}}>{err}</div>}<div className="tableWrap"><table><thead><tr><th>{uiText("العملية")}</th><th>{uiText("نوع السجل")}</th><th>{uiText("التاريخ والوقت")}</th><th>{uiText("التفاصيل")}</th></tr></thead><tbody>{logs.map(r=><tr key={r.id}><td>{actionLabel[r.action]||r.action||'—'}{r.sale_invoice_number&&<div style={{fontWeight:700}}>{uiText("فاتورة بيع رقم ")}{r.sale_invoice_number}</div>}</td><td>{r.entity_type||'—'}</td><td>{localDateTime(r.created_at)}</td><td className="auditDetails"><button type="button" className="auditDocBtn" title={uiText("فتح تفاصيل العملية")} aria-label={uiText("فتح تفاصيل العملية")} onClick={(e)=>{e.stopPropagation();setSelected({...r,details:{...(r.details||{}),...(r.sale_invoice_number?{invoice_number:r.sale_invoice_number}:{})}})}}><FileText size={18}/><span>{uiText("التفاصيل")}</span></button></td></tr>)}</tbody></table>{!logs.length&&!err&&<div className="emptyCart">{uiText("لا توجد عمليات مسجلة بعد.")}</div>}</div>{selected&&<AuditDetailsModal log={selected} close={()=>setSelected(null)} actionLabel={actionLabel}/>}</>}
+
+function Login({onSignIn}){
+ const [email,setEmail]=useState(''),[password,setPassword]=useState(''),[err,setErr]=useState('');
+ const [recoveryMessage,setRecoveryMessage]=useState('');
+ const [requestRecovery,recoveryBusy]=useSingleSubmission(async()=>{
+   setRecoveryMessage('');
+   if(!email.trim()){setRecoveryMessage(uiText('أدخل بريد الحساب أولاً.'));return;}
+   try{
+     const {error}=await supabase.auth.resetPasswordForEmail(email.trim(),{redirectTo:window.location.origin+'/'});
+     setRecoveryMessage(uiText(error?'تعذّر إرسال طلب الاسترداد. حاول مجدداً.':'إذا كان البريد مرتبطاً بحساب فستصلك رسالة الاسترداد.'));
+   }catch{setRecoveryMessage(uiText('تعذّر الاتصال بخدمة الاسترداد.'));}
+ });
+ const [passwordVisible,setPasswordVisible]=useState(false);
+ const [animationRun,setAnimationRun]=useState(0);
+ const [submitLogin,busy]=useSingleSubmission(async()=>{
+  setErr('');
+  const {error}=await onSignIn({email,password});
+  if(error)setErr(error.message);
+ });
+ return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
+  <a href="#home" className="publicBack">{uiText("العودة للموقع ")}<ChevronLeft size={17} aria-hidden="true"/></a>
+  <div className="publicLoginStage">
+   <div className="gatewayLayout">
+    <div className="publicLoginIdentity">
+     <img src="/logo.png" alt={CFG.name} width="80" height="80"/>
+     <strong>{CFG.name}</strong>
+    </div>
+   <div className="gatewayFormStage">
+   <div className="gatewayFrame" aria-hidden="true"/>
+   <form className="publicLoginCard" onSubmit={e=>{e.preventDefault();submitLogin()}} aria-labelledby="admin-login-title">
+    <div className="publicLoginFields">
+     <h1 id="admin-login-title">{uiText("دخول الإدارة")}</h1>
+     <label htmlFor="admin-login-email">{uiText("البريد الإلكتروني")}<span className="publicLoginField"><Mail size={18} aria-hidden="true"/><input id="admin-login-email" type="email" dir="ltr" autoComplete="username" value={email} onChange={e=>setEmail(e.target.value)} required/></span></label>
+     <label htmlFor="admin-login-password">{uiText("كلمة المرور")}<span className="publicLoginField"><ShieldCheck size={18} aria-hidden="true"/><input id="admin-login-password" type={passwordVisible?'text':'password'} dir="ltr" autoComplete="current-password" value={password} onChange={e=>setPassword(e.target.value)} required/><button type="button" className="gatewayPasswordToggle" aria-controls="admin-login-password" aria-pressed={passwordVisible} onClick={()=>setPasswordVisible(value=>!value)}>{passwordVisible?uiText("إخفاء"):uiText("إظهار")}</button></span></label>
+     <button type="button" onClick={requestRecovery} disabled={busy||recoveryBusy}>{uiText("نسيت كلمة المرور")}</button><a href="/?workspace=recover">{uiText("استرداد بالبريد الاحتياطي")}</a><a href="/?workspace=staff">{uiText("دخول الموظفين والدعم")}</a>
+     {recoveryMessage&&<p role="status">{recoveryMessage}</p>}
+     {err&&<div className="error" role="alert">{err}</div>}
+     <button className="publicPrimary" type="submit" disabled={busy}><span>{busy?uiText("جارٍ الدخول…"):uiText("الدخول إلى لوحة الإدارة")}</span><ChevronLeft size={18} aria-hidden="true"/></button>
+    </div>
+   </form>
+   <div key={animationRun} className="gatewayAnimation" aria-hidden="true">
+   <div className="publicLoginParticles">
+    {Array.from({length:24},(_,i)=>{
+     const side=Math.floor(i/6), step=(i%6)/5;
+     const x=side===0?step*100:side===1?100:side===2?(1-step)*100:0;
+     const y=side===0?0:side===1?step*100:side===2?100:(1-step)*100;
+     return <i key={i} style={{'--particle-x':`${x}%`,'--particle-y':`${y}%`,'--particle-delay':`${550+(i%6)*48}ms`}}/>;
+    })}
+   </div>
+   <div className="publicLoginCapsule" aria-hidden="true">
+    <span className="publicCapsuleHalf publicCapsuleRight"><span>{CFG.name}</span></span>
+    <span className="publicCapsuleHalf publicCapsuleLeft"><img src="/logo.png" alt=""/></span>
+   </div>
+   </div>
+   </div>
+   </div>
+   <button type="button" className="gatewayReplay" onClick={()=>setAnimationRun(value=>value+1)}><RefreshCw size={15} aria-hidden="true"/>{uiText(" إعادة حركة الدخول")}</button>
+  </div>
+ </main>;
+}
+function AdminWelcome({owner,onContinue,startup=false}){
+ const duration=4200;
+ useEffect(()=>{
+  if(!onContinue)return;
+  const timer=window.setTimeout(onContinue,window.matchMedia('(prefers-reduced-motion: reduce)').matches?1000:duration);
+  return()=>window.clearTimeout(timer);
+ },[onContinue]);
+ const moveLight=event=>{
+  if(event.pointerType!=='mouse'||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const screen=event.currentTarget;
+  const bounds=screen.getBoundingClientRect();
+  screen.style.setProperty('--welcome-light-x',`${event.clientX-bounds.left}px`);
+  screen.style.setProperty('--welcome-light-y',`${event.clientY-bounds.top}px`);
+ };
+ return <main className={startup?"publicLogin pharmacyWelcome startupWelcome":"publicLogin pharmacyWelcome"} dir="rtl" onPointerMove={moveLight} style={{'--welcome-duration':`${duration}ms`}}>
+  <div className="pharmacyWelcomeScenery" aria-hidden="true"><i/><i/><i/></div>
+  <div className="pharmacyWelcomeContent">
+   <div className="pharmacyWelcomeEmblem" aria-hidden="true">
+    <span className="pharmacyWelcomeHalo"/>
+    <span className="pharmacyWelcomeSeal"/>
+    <div className="welcomeOpeningCapsule"><i/><i/></div>
+    <div className="welcomePellets">
+     {Array.from({length:12},(_,i)=><i key={i} style={{'--angle':`${i*30}deg`,'--delay':`${640+i*32}ms`}}/>)}
+    </div>
+    <img src="/logo.png" alt="" width="108" height="108"/>
+   </div>
+   <div className="pharmacyWelcomeMessage" role="status">
+    <h1>{startup?uiText("أهلاً بك في صيدلية عبدالهادي"):owner?<><span>{uiText("أهلاً بك، مديرنا")}</span><strong>{uiText("دكتور نصر")}</strong></>:uiText("أهلاً بك في إدارة الصيدلية")}</h1>
+    {startup&&<p className="startupStatus">{uiText("جاري تشغيل النظام…")}</p>}
+   </div>
+  </div>
+ </main>;
+}
+
+const ownerEmail='drnaser@pharmahadi.com';
+const isAdminSession=session=>session?.user?.email===ownerEmail||session?.user?.app_metadata?.role==='admin'||['system_owner','system_admin'].includes(session?.user?.app_metadata?.system_role);
+
+function Root(){
+ useSystemLanguage();
+ const recovery=React.useSyncExternalStore(managerRecovery.subscribe,managerRecovery.getState,managerRecovery.getState);
+ useEffect(()=>{
+   if(recovery!=='pending')return;
+   const timer=setTimeout(()=>managerRecovery.timeout(),12000);
+   return ()=>clearTimeout(timer);
+ },[recovery]);
+ const finishRecovery=()=>{
+   managerRecovery.reset();window.history.replaceState(null,'',window.location.pathname+'#admin');
+ };
+ const [session,setSession]=useState(null);
+ const [checked,setChecked]=useState(false);
+ const [opening,setOpening]=useState(true);
+ useEffect(()=>{const timer=setTimeout(()=>setOpening(false),850);return()=>clearTimeout(timer);},[]);
+ const [welcome,setWelcome]=useState(false);
+ const signingIn=useRef(false);
+ const continueToAdmin=React.useCallback(()=>setWelcome(false),[]);
+
+ useEffect(()=>{
+  let alive=true;
+  if(!supabase){setChecked(true);return;}
+  (async()=>{
+   const {data}=await supabase.auth.getSession();
+   let current=data?.session||null;
+   if(current?.user?.email===ownerEmail&&current.user.app_metadata?.role!=='admin'){
+    try{const result=await supabase.auth.refreshSession();current=result.data?.session||current}catch{}
+   }
+   if(alive){setSession(current);setChecked(true);}
+  })();
+  const {data:{subscription}}=supabase.auth.onAuthStateChange((_event,current)=>{
+   if(!signingIn.current)setSession(current);
+   if(!current)setWelcome(false);
+  });
+  return()=>{alive=false;subscription.unsubscribe()};
+ },[]);
+
+ const signIn=async credentials=>{
+  signingIn.current=true;
+  try{
+   const result=await supabase.auth.signInWithPassword(credentials);
+   if(!result.error){
+    setWelcome(isAdminSession(result.data?.session));
+    setSession(result.data?.session||null);
+   }
+   return result;
+  }finally{signingIn.current=false;}
+ };
+ if(recovery==='ready')return <RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
+ if(recovery==='pending')return <Splash/>;
+ if(recovery==='failed'||recovery==='invalid')return <main className="login"><p role="alert">{uiText("تعذّر التحقق من رابط الاسترداد.")}</p><button onClick={finishRecovery}>{uiText("العودة إلى الدخول")}</button></main>;
+ if(!checked||(opening&&isAdminSession(session)))return <AdminWelcome startup/>;
+ if(isAdminSession(session)){
+  if(welcome)return <AdminWelcome owner={session.user.email===ownerEmail} onContinue={continueToAdmin}/>;
+  return <Admin onLogout={()=>supabase.auth.signOut()}/>;
+ }
+ return <CustomerOrLogin onSignIn={signIn}/>;
+}
+function CustomerOrLogin({onSignIn}){
+ const [login,setLogin]=useState(()=>location.hash==='#admin');
+ useEffect(()=>{
+  const sync=()=>{setLogin(location.hash==='#admin');if(location.hash==='#admin'||location.hash==='#home')window.scrollTo(0,0)};
+  window.addEventListener('hashchange',sync);
+  return()=>window.removeEventListener('hashchange',sync);
+ },[]);
+ return login?<Login onSignIn={onSignIn}/>:<Customer/>;
+}
+createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
+
+
+:uiText("ل.س")} — ${money(x.line_discount_percent)}٪ — الصافي ${money(Number(x.purchase_price)*(1-Number(x.line_discount_percent)/100))}`}</small>}</td><td>{money(x.sale_price)} {x.sale_currency==='USD'?'$':uiText("ل.س")}</td><td><div className="purchaseDetailCurrencyEdit"><select aria-label={`عملة بيع ${x.product_name}`} disabled={detailCurrencySaving!==null} value={detailCurrencyDrafts[x.id]||x.sale_currency||'SYP'} onChange={e=>setDetailCurrencyDrafts(v=>({...v,[x.id]:e.target.value}))}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار USD")}</option></select><button type="button" className="secondaryAction" disabled={detailCurrencySaving!==null||(detailCurrencyDrafts[x.id]||x.sale_currency||'SYP')===(x.sale_currency||'SYP')} onClick={()=>saveDetailSaleCurrency(x)}>{detailCurrencySaving===x.id?uiText("جارٍ الحفظ…"):uiText("حفظ العملة")}</button></div></td><td>{x.expiry_date||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("وصول استلام الدفعات")}</h3><div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ")}</th><th>{uiText("رقم وصل الاستلام")}</th></tr></thead><tbody>{(detail.payments||[]).map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{getReceipt(p.notes)||'—'}</td></tr>)}</tbody></table></div><h3>{uiText("دفعات الفاتورة")}</h3>{(detail.payments||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("التاريخ والساعة")}</th><th>{uiText("المحسوم من الفاتورة")}</th><th>{uiText("إجمالي الدفعة الأصلية")}</th><th>{uiText("سعر الصرف")}</th><th>{uiText("طريقة الدفع")}</th><th>{uiText("ملاحظات")}</th></tr></thead><tbody>{detail.payments.map(p=><tr key={p.id}><td>{localDateTime(p.created_at)}</td><td>{p.from_advance&&<small className="supplierCreditBadge">{uiText("مستخدم من دفعة مقدمة")}</small>}{Number(p.advance_created)>0&&<small className="supplierCreditBadge">{uiText("رصيد زائد ")}{supplierMoney(p.advance_created)}</small>}{supplierMoney(p.amount)} {detail.currency==='USD'?'$':uiText("ل.س")}</td><td>{supplierMoney(p.tender_amount??p.amount)} {(p.tender_currency||p.currency||detail.currency)==='USD'?'$':uiText("ل.س")}<small>{uiText("قد تكون موزعة على عدة فواتير")}</small></td><td>{supplierMoney(p.tender_fx_rate??p.fx_rate)}</td><td>{p.payment_method==='cash'?uiText("نقداً — خرج من الصندوق"):uiText("طريقة أخرى")}</td><td>{p.notes||'—'}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لم تسجل دفعة لهذه الفاتورة.")}</div>}<div className="purchaseAuditNote">{uiText("الدفع النقدي المسجل هنا مرتبط بحركة خروج من الصندوق وسجل التدقيق عبر نظام المحاسبة.")}</div></Modal>}
  </>}
 
 function Customers(){
