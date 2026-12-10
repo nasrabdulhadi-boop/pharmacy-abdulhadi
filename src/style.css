@@ -1677,7 +1677,8 @@ dialog.nativeTopDialog.purchaseInvoiceModal .purchaseSummaryTotal{background:lin
 dialog.nativeTopDialog.purchaseInvoiceModal .purchaseStickyActions button{border-radius:9px!important;font-weight:750!important}
 @media(max-width:800px){dialog.nativeTopDialog.purchaseInvoiceModal .purchaseProfessionalTable{overflow-x:auto!important}}
 
-/* Per-line purchase discount control: amount or percentage. */
-dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl{display:flex;align-items:center;gap:4px;min-width:132px}
-dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl select{width:58px;min-width:58px;padding:6px 4px}
-dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl input{width:78px;min-width:70px}
+/* Percentage-only per-line purchase discount, kept in its own table column. */
+dialog.nativeTopDialog.purchaseInvoiceModal .purchaseProfessionalTable th:nth-child(9),dialog.nativeTopDialog.purchaseInvoiceModal .purchaseProfessionalTable td:nth-child(9){min-width:92px;width:92px}
+dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl{display:flex;align-items:center;justify-content:center;gap:5px;min-width:76px;white-space:nowrap}
+dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountControl input{width:58px;min-width:58px;max-width:58px;text-align:center;padding:5px 3px}
+dialog.nativeTopDialog.purchaseInvoiceModal .purchaseLineDiscountSuffix{font-weight:800;color:#26714e;font-size:11px}
