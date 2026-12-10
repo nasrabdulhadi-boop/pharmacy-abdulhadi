@@ -1920,10 +1920,6 @@ function CustomerOrLogin({onSignIn}){
 }
 createRoot(document.getElementById('root')).render(<><AppErrorBoundary>{workspace==='staff'?<Staff Shell={Admin}/>:['recover','mail'].includes(workspace)?<Recovery/>:<Root/>}</AppErrorBoundary><SmartToastHost/></>);
 
-
- : '⚠️ يحتاج تصحيح سعر الشراء بالدولار';
-}
-
 function ProductManager({mode='pharmacy',catalogId}){
  const empty={name:'',barcode:'',active_ingredient:'',strength:'',dosage_form:'',manufacturer:'',category:'',unit:'piece',reorder_level:1,purchase_price:0,sale_price:0,sale_currency:'SYP',parts_per_unit:1,customer_visible:true};
  const [rows,setRows]=useState([]),[allRows,setAllRows]=useState([]),[q,setQ]=useState(''),[aliasCodesForSave,setAliasCodesForSave]=useState([]),[show,setShow]=useState(false),[editId,setEditId]=useState(null),[form,setForm]=useState(empty),[busy,setBusy]=useState(false),[card,setCard]=useState(null),[cardBatches,setCardBatches]=useState([]),[scanOpen,setScanOpen]=useState(false),[loadErr,setLoadErr]=useState('');
