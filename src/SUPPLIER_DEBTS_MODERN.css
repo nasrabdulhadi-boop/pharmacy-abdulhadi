@@ -1,0 +1,92 @@
+/* Modern supplier debt center */
+.supplierDebtHeadButton,.supplierDebtOpenButton,.supplierDebtPayButton,.supplierDebtInvoiceButton{display:inline-flex!important;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:9px 14px!important;border-radius:12px!important;font-weight:850!important;cursor:pointer;transition:transform .18s ease,box-shadow .18s ease,filter .18s ease}
+.supplierDebtHeadButton:hover,.supplierDebtOpenButton:hover,.supplierDebtPayButton:hover,.supplierDebtInvoiceButton:hover{transform:translateY(-2px);box-shadow:0 8px 18px #17365b18}
+.supplierDebtSearchPanel,.supplierDebtCurrencySection{margin:16px 0 20px;border:1px solid var(--border,rgba(120,130,145,.18));border-radius:20px;background:var(--card-bg,#fff);box-shadow:0 8px 26px #1428460b;overflow:hidden}
+.supplierDebtSearchPanel{padding:18px 20px}.supplierDebtSearchHead,.supplierDebtCurrencyHead,.supplierDebtTableHead,.supplierDebtSectionTitle{display:flex;align-items:center;gap:12px}
+.supplierDebtSearchHead{margin-bottom:16px}.supplierDebtSearchIcon,.supplierDebtCurrencyMark{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#e8f1ff;color:#2868c8}
+.supplierDebtSearchHead h3,.supplierDebtCurrencyHead h3,.supplierDebtTableHead h4{margin:0;color:var(--text,#20334b);font-size:17px;font-weight:950}
+.supplierDebtSearchHead p,.supplierDebtCurrencyHead p,.supplierDebtTableHead p,.supplierDebtSectionTitle p{margin:3px 0 0;color:var(--muted,#718096);font-size:11px}
+.supplierDebtResultCount,.supplierDebtCurrencyCount,.supplierDebtTableHead>span,.supplierDebtSectionTitle>span{margin-inline-start:auto;padding:7px 12px;border-radius:999px;background:#eaf2ff;color:#2867bd;font-size:11px;font-weight:900;white-space:nowrap}
+.supplierDebtSearchControls{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(125px,1fr)) auto;gap:10px;align-items:end}
+.supplierDebtSearchControls>label{display:flex;flex-direction:column;gap:6px;margin:0;color:var(--muted,#718096);font-size:11px;font-weight:800}
+.supplierDebtSearchControls select{height:44px;width:100%;padding:8px 11px;border:1px solid var(--border,#d9e2ec);border-radius:11px;background:var(--input-bg,#fff);color:var(--text,#26384d);font:inherit;font-size:12px}
+.supplierDebtSearchInput{display:flex!important;flex-direction:row!important;align-items:center;gap:9px;min-width:0;height:44px;padding:0 12px;border:1px solid #b8cdec;border-radius:12px;background:var(--input-bg,#fff);color:#2868c8}
+.supplierDebtSearchInput:focus-within{border-color:#397bd2;box-shadow:0 0 0 3px #397bd21b}
+.supplierDebtSearchInput input{width:100%;min-width:0;height:40px;padding:0!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:var(--text,#243449);font:inherit;font-size:12px}
+.supplierDebtSearchInput button{border:0;background:transparent;color:var(--muted,#718096);font-size:23px;cursor:pointer}
+.supplierDebtReset{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 13px;border:1px solid #d6e2f1;border-radius:11px;background:#f2f6fc;color:#49627f;font:inherit;font-size:11px;font-weight:850;cursor:pointer}
+.supplierDebtCurrencyHead{padding:18px 20px 14px}.supplierDebtCurrencyMark{font-size:17px;font-weight:950}.supplierDebtSyp .supplierDebtCurrencyMark{background:#fff0df;color:#b56b1d;font-size:13px}
+.supplierDebtCurrencyHead h3{font-size:18px}.supplierDebtStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:11px;padding:0 18px 17px}
+.supplierDebtStat{display:flex;flex-direction:column;gap:5px;min-width:0;padding:13px 14px;border:1px solid;border-radius:15px}
+.supplierDebtStat>span{display:grid;place-items:center;width:34px;height:34px;border-radius:11px;margin-bottom:3px}.supplierDebtStat small{font-size:11px;font-weight:800;opacity:.8}
+.supplierDebtStat b{font-size:clamp(14px,1.7vw,21px);line-height:1.35;font-weight:950;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}.supplierDebtStat em{font-size:10px;font-style:normal;opacity:.7}
+.statInvoices{background:#f0f5ff;border-color:#dbe7fb;color:#285d9f}.statInvoices>span{background:#dce9ff}
+.statPaid{background:#effaf4;border-color:#d6f0e1;color:#16754e}.statPaid>span{background:#d8f3e4}
+.statDue{background:#fff1f1;border-color:#f6d8d8;color:#b72f40}.statDue>span{background:#ffe0e2}
+.statCredit{background:#effaf7;border-color:#d1ede2;color:#08765d}.statCredit>span{background:#d7f2e9}
+.supplierDebtTableCard{margin:0 14px 15px;border:1px solid var(--border,rgba(120,130,145,.17));border-radius:16px;background:var(--card-bg,#fff);overflow:hidden}
+.supplierDebtTableHead{padding:14px 16px}.supplierDebtTableHead h4{font-size:15px}.supplierDebtTableHead p{font-size:10px}
+.supplierDebtTableWrap{overflow:auto;border:0!important;border-radius:0!important}.supplierDebtTable{width:100%;min-width:970px;border-collapse:separate;border-spacing:0}
+.supplierDebtTable thead th{position:sticky;top:0;z-index:1;padding:13px 11px;background:#edf3fb;color:#4d6481;font-size:11px;font-weight:950;white-space:nowrap;border-bottom:1px solid #dce6f2}
+.supplierDebtTable tbody td{padding:12px 11px;border-bottom:1px solid var(--border,rgba(120,130,145,.13));color:var(--text,#2b3c52);font-size:12px;vertical-align:middle}
+.supplierDebtTable tbody tr{transition:background .16s ease}.supplierDebtTable tbody tr:hover{background:#f4f8ff}
+.supplierDebtNumeric{font-variant-numeric:tabular-nums;white-space:nowrap}.supplierDebtPaid{color:#16845b!important;font-weight:850}.supplierDebtDueText{color:#c02e42!important;font-weight:950}.supplierDebtCreditText{color:#07805f!important;font-weight:950}
+.supplierDebtNameCell{display:flex;align-items:center;gap:9px;min-width:165px}.supplierDebtAvatar,.supplierDebtAccountAvatar{display:grid;place-items:center;width:38px;height:38px;flex:0 0 38px;border-radius:12px;background:linear-gradient(145deg,#e1f4ec,#e8f0ff);color:#176d52;font-size:16px;font-weight:950}
+.supplierDebtNameCell>span:last-child{display:flex;flex-direction:column;gap:3px;min-width:0}.supplierDebtNameCell b{color:var(--text,#20334b);font-size:13px;font-weight:950}.supplierDebtNameCell small{color:var(--muted,#8290a1);font-size:10px}
+.supplierDebtStatus{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid transparent;border-radius:999px;font-size:10px;font-weight:950;white-space:nowrap}
+.status-due{background:#ffebed;border-color:#f6d0d5;color:#b92e40}.status-partial{background:#fff4df;border-color:#f3e0b7;color:#9b6917}.status-credit{background:#e5f8f0;border-color:#c8eedc;color:#08734f}.status-settled{background:#edf2f7;border-color:#dce4ec;color:#536579}
+.supplierDebtOpenButton{background:#eaf2ff;border:1px solid #d3e2fa;color:#245fae;font-size:11px}.supplierDebtEmpty{display:flex;flex-direction:column;align-items:center;gap:7px;padding:28px 15px;color:var(--muted,#78879a);text-align:center}.supplierDebtEmpty svg{color:#5d83b6}.supplierDebtEmpty b{color:var(--text,#2b3e55);font-size:14px}.supplierDebtEmpty span{font-size:11px}
+.supplierDebtSpin{animation:supplierDebtSpin .9s linear infinite}@keyframes supplierDebtSpin{to{transform:rotate(360deg)}}
+/* Account window */
+.supplierDebtAccount{color:var(--text,#20334b);font-size:13px;line-height:1.55}.supplierDebtAccountHero{display:flex;align-items:center;gap:13px;padding:15px;border:1px solid #dce8f6;border-radius:17px;background:linear-gradient(115deg,#fff,#edf5ff);margin-bottom:13px}
+.supplierDebtAccountAvatar{width:49px;height:49px;flex-basis:49px;border-radius:15px;font-size:19px}.supplierDebtAccountIdentity{min-width:0;flex:1}.supplierDebtAccountIdentity small{color:#3970b8;font-size:10px;font-weight:900}.supplierDebtAccountIdentity h2{margin:1px 0;color:#1c3556;font-size:20px;font-weight:950}.supplierDebtAccountIdentity span{color:#708198;font-size:11px}
+.supplierDebtAccountMetrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:0 0 11px}.supplierDebtAccountMetrics>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px;border:1px solid;border-radius:13px}
+.supplierDebtAccountMetrics small{font-size:10px;font-weight:800;opacity:.8}.supplierDebtAccountMetrics b{font-size:clamp(13px,1.6vw,18px);font-weight:950;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.metricInvoice{background:#f0f5ff;border-color:#dbe7fb!important;color:#285d9f}.metricPaid{background:#effaf4;border-color:#d6f0e1!important;color:#16754e}.metricDue{background:#fff1f1;border-color:#f6d8d8!important;color:#b72f40}.metricCredit{background:#effaf7;border-color:#d1ede2!important;color:#08765d}
+.supplierDebtNetBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border:1px solid #dbe5ef;border-radius:13px;background:#f7f9fc;margin-bottom:12px}.supplierDebtNetBanner>div{display:flex;flex-direction:column;gap:3px}.supplierDebtNetBanner small{color:#6c7d91;font-size:11px}.supplierDebtNetBanner b{font-size:19px;font-weight:950;font-variant-numeric:tabular-nums}
+.supplierDebtAccountActions{display:flex;gap:9px;margin:0 0 14px}.supplierDebtPayButton{background:#167a58;border:1px solid #126d4e;color:white;font-size:13px}.supplierDebtInvoiceButton{background:#eaf2ff;border:1px solid #d3e2fa;color:#245fae;font-size:13px}
+.supplierDebtTabs{display:flex;gap:7px;overflow-x:auto;padding:5px 2px 11px;border-bottom:1px solid #e3eaf2}
+.supplierDebtTab{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:8px 12px;border:1px solid #e0e7f0;border-radius:11px;background:#f7f9fc;color:#60728a;font:inherit;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;transition:background .17s,color .17s,transform .17s}
+.supplierDebtTab:hover{transform:translateY(-1px)}.supplierDebtTab.isActive{border-color:#bdd4f5;background:#eaf2ff;color:#215fae;box-shadow:0 4px 12px #2c69b315}.supplierDebtTab small{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:7px;background:#fff;color:inherit;font-size:10px}
+.supplierDebtTabContent{padding:15px 1px 3px}.supplierDebtOverviewGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.supplierDebtOverviewGrid button{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;padding:13px;border:1px solid #dfe8f3;border-radius:13px;background:#f8fbff;color:#2c609e;text-align:right;cursor:pointer;transition:transform .17s,box-shadow .17s}
+.supplierDebtOverviewGrid button:hover{transform:translateY(-2px);box-shadow:0 8px 17px #17365b14}.supplierDebtOverviewGrid b{color:#28415f;font-size:12px}.supplierDebtOverviewGrid strong{font-size:20px;font-weight:950}.supplierDebtOverviewGrid small{color:#74849a;font-size:10px}
+.supplierDebtInfoNote{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:12px;border:1px solid #d8e9e3;border-radius:12px;background:#eff8f4;color:#21684f;font-size:11px}
+.supplierDebtSectionTitle{margin-bottom:12px}.supplierDebtSectionTitle h3{margin:0;color:var(--text,#243951);font-size:16px;font-weight:950}.supplierDebtIconButton{display:grid;place-items:center;width:36px;height:36px;border:1px solid #d4e3f7;border-radius:10px;background:#edf4ff;color:#2868c8;cursor:pointer}
+.supplierDebtInlineCredit,.supplierDebtCreditPill{display:inline-block;margin-top:4px;padding:4px 7px;border-radius:8px;background:#e3f7ef;color:#087451;font-size:10px;font-weight:900}.supplierDebtCreditPill{margin:0;white-space:nowrap}
+.supplierDebtReturnSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:12px 0 16px}.supplierDebtReturnSummary>div{display:flex;flex-direction:column;gap:5px;padding:12px;border:1px solid #e0e8f1;border-radius:12px;background:#f7f9fc}.supplierDebtReturnSummary small{color:#718096;font-size:10px;font-weight:800}.supplierDebtReturnSummary b{color:#263d5a;font-size:16px;font-weight:950}
+.supplierDebtSubheading{margin:16px 0 9px;color:var(--text,#263c58);font-size:13px;font-weight:950}.supplierDebtInvoiceHero{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:13px 15px;border:1px solid #dce8f6;border-radius:14px;background:linear-gradient(110deg,#fff,#eef5ff);margin-bottom:13px}
+.supplierDebtInvoiceHero small{color:#3970b8;font-size:10px;font-weight:900}.supplierDebtInvoiceHero h3{margin:2px 0;color:#1e395d;font-size:19px;font-weight:950}
+.supplierDebtFormIntro{display:flex;align-items:center;gap:10px;margin-bottom:15px;padding:12px;border:1px solid #dce8f6;border-radius:13px;background:#f0f6ff;color:#2868c8}.supplierDebtFormIntro span{display:flex;flex-direction:column;gap:2px}.supplierDebtFormIntro b{color:#243d5c;font-size:13px}.supplierDebtFormIntro small{color:#708198;font-size:10px}
+.supplierDebtCreditPreview{margin:12px 0;padding:13px;border:1px solid #bde8d7;border-radius:13px;background:#ecfaf4;color:#11694d}.supplierDebtCreditPreview small,.supplierDebtCreditPreview b{display:block}.supplierDebtCreditPreview small{font-size:11px;font-weight:800}.supplierDebtCreditPreview b{margin-top:4px;font-size:19px;font-weight:950}.supplierDebtCreditPreview p{margin:5px 0 0;font-size:10px;opacity:.8}
+.supplierDebtHint{margin:11px 0;padding:11px 12px;border:1px solid #dbe6f2;border-radius:11px;background:#f4f8fd;color:#526b88;font-size:11px;line-height:1.7}.supplierDebtSaveButton{min-height:46px!important;font-size:14px!important;font-weight:950!important}
+@media(max-width:1050px){.supplierDebtSearchControls{grid-template-columns:1fr 1fr}.supplierDebtSearchInput,.supplierDebtReset{grid-column:1/-1}}
+@media(max-width:760px){.supplierDebtStats{grid-template-columns:repeat(2,minmax(0,1fr));padding:0 10px 12px;gap:8px}.supplierDebtStat{padding:11px}.supplierDebtCurrencyHead{padding:14px 12px 12px}.supplierDebtTableCard{margin:0 8px 10px}.supplierDebtSearchPanel{padding:13px}.supplierDebtAccountMetrics{grid-template-columns:repeat(2,minmax(0,1fr))}.supplierDebtOverviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.supplierDebtTabs{gap:5px}.supplierDebtTab{padding:8px 10px}.supplierDebtAccountHero{padding:11px}.supplierDebtAccountIdentity h2{font-size:17px}}
+@media(max-width:480px){.supplierDebtSearchControls{grid-template-columns:1fr}.supplierDebtSearchInput,.supplierDebtReset{grid-column:auto}.supplierDebtSearchHead{align-items:flex-start}.supplierDebtResultCount{font-size:10px;padding:6px 8px}.supplierDebtStats{gap:7px}.supplierDebtStat b{font-size:15px}.supplierDebtAccountActions{flex-direction:column}.supplierDebtAccountActions button{width:100%}.supplierDebtReturnSummary{grid-template-columns:1fr}.supplierDebtNetBanner{align-items:flex-start;flex-direction:column}}
+/* Dark theme */
+[data-theme="dark"] .supplierDebtSearchPanel,[data-theme="dark"] .supplierDebtCurrencySection,[data-theme="dark"] .supplierDebtTableCard,.dark .supplierDebtSearchPanel,.dark .supplierDebtCurrencySection,.dark .supplierDebtTableCard{background:#172536;border-color:#304257}
+[data-theme="dark"] .supplierDebtSearchHead h3,[data-theme="dark"] .supplierDebtCurrencyHead h3,[data-theme="dark"] .supplierDebtTableHead h4,.dark .supplierDebtSearchHead h3,.dark .supplierDebtCurrencyHead h3,.dark .supplierDebtTableHead h4{color:#e6eef8}
+[data-theme="dark"] .supplierDebtSearchInput,[data-theme="dark"] .supplierDebtSearchControls select,.dark .supplierDebtSearchInput,.dark .supplierDebtSearchControls select{background:#102033!important;color:#e5edf7;border-color:#3a526e}
+[data-theme="dark"] .supplierDebtTable thead th,.dark .supplierDebtTable thead th{background:#1d3048;color:#d4e4f7;border-color:#304660}
+[data-theme="dark"] .supplierDebtTable tbody td,.dark .supplierDebtTable tbody td{color:#dbe5f1;border-color:#2b4057}
+[data-theme="dark"] .supplierDebtNameCell b,.dark .supplierDebtNameCell b{color:#e6eef8}
+[data-theme="dark"] .supplierDebtAccountHero,[data-theme="dark"] .supplierDebtInvoiceHero,.dark .supplierDebtAccountHero,.dark .supplierDebtInvoiceHero{background:linear-gradient(115deg,#1c3048,#19283a);border-color:#344a63}
+[data-theme="dark"] .supplierDebtAccountIdentity h2,[data-theme="dark"] .supplierDebtInvoiceHero h3,.dark .supplierDebtAccountIdentity h2,.dark .supplierDebtInvoiceHero h3{color:#e8f1fb}
+[data-theme="dark"] .supplierDebtNetBanner,.dark .supplierDebtNetBanner{background:#1a2a3d;border-color:#34485f}
+[data-theme="dark"] .supplierDebtNetBanner small,.dark .supplierDebtNetBanner small{color:#aabbd0}
+[data-theme="dark"] .supplierDebtTab,.dark .supplierDebtTab{background:#1a2b3e;border-color:#344a63;color:#bdcadd}
+[data-theme="dark"] .supplierDebtTab.isActive,.dark .supplierDebtTab.isActive{background:#203d60;border-color:#4779b5;color:#e2efff}
+[data-theme="dark"] .supplierDebtOverviewGrid button,.dark .supplierDebtOverviewGrid button{background:#1b3047;border-color:#344c68;color:#9dc5ff}
+[data-theme="dark"] .supplierDebtOverviewGrid b,.dark .supplierDebtOverviewGrid b{color:#e0eaf7}
+[data-theme="dark"] .supplierDebtOverviewGrid small,.dark .supplierDebtOverviewGrid small{color:#a7b7cb}
+[data-theme="dark"] .supplierDebtInfoNote,.dark .supplierDebtInfoNote{background:#12372e;border-color:#23664f;color:#b8f0d7}
+[data-theme="dark"] .supplierDebtFormIntro,.dark .supplierDebtFormIntro{background:#1d3551;border-color:#36577c}
+[data-theme="dark"] .supplierDebtFormIntro b,.dark .supplierDebtFormIntro b{color:#e3edf9}
+[data-theme="dark"] .supplierDebtFormIntro small,.dark .supplierDebtFormIntro small{color:#b4c5d9}
+[data-theme="dark"] .supplierDebtHint,.dark .supplierDebtHint{background:#1a2c40;border-color:#344c68;color:#c3d1e1}
+[data-theme="dark"] .supplierDebtReturnSummary>div,.dark .supplierDebtReturnSummary>div{background:#1b2b3e;border-color:#344a63}
+[data-theme="dark"] .supplierDebtReturnSummary b,.dark .supplierDebtReturnSummary b{color:#e4edf8}
+[data-theme="dark"] .supplierDebtCreditPreview,.dark .supplierDebtCreditPreview{background:#12382e;border-color:#23684f;color:#c3f4df}
+.adminDark .supplierDebtSearchPanel,.adminDark .supplierDebtCurrencySection,.adminDark .supplierDebtTableCard,.abdulhadiNight .supplierDebtSearchPanel,.abdulhadiNight .supplierDebtCurrencySection,.abdulhadiNight .supplierDebtTableCard{background:#172536;border-color:#304257}
+.adminDark .supplierDebtTable thead th,.abdulhadiNight .supplierDebtTable thead th{background:#1d3048;color:#d4e4f7}
+.adminDark .supplierDebtTable tbody td,.abdulhadiNight .supplierDebtTable tbody td{color:#dbe5f1;border-color:#2b4057}
