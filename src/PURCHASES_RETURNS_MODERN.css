@@ -1,0 +1,81 @@
+/* Pharmacy Abdulhadi — modern purchases & returns workspace */
+.purchaseControlDeck,.returnsWorkspace{min-width:0}
+.purchaseControlDeck{margin:14px 0 16px;padding:15px;border:1px solid #dcebe2;border-radius:20px;background:linear-gradient(135deg,#f7fcf8 0%,#fff 58%,#fffaf0 100%);box-shadow:0 10px 28px rgba(27,88,57,.055)}
+.purchaseSummaryCards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}
+.purchaseSummaryCards>div{display:flex;flex-direction:column;gap:6px;min-width:0;padding:14px 16px;border:1px solid #e1eee5;border-radius:15px;background:rgba(255,255,255,.92);box-shadow:0 5px 16px rgba(20,73,48,.045);transition:transform .22s ease,box-shadow .22s ease}
+.purchaseSummaryCards>div:hover{transform:translateY(-2px);box-shadow:0 10px 22px rgba(20,73,48,.09)}
+.purchaseSummaryCards small{font-size:11px;color:#6b8274;font-weight:650}
+.purchaseSummaryCards b{font-size:clamp(18px,2vw,25px);font-weight:850;color:#165c3b;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.purchaseFilterBar{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,1fr);gap:13px;align-items:center;margin-top:14px;padding-top:13px;border-top:1px solid #e5eee8}
+.purchaseStatusTabs,.returnCenterTabs{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.purchaseStatusTabs button,.returnCenterTabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:38px;padding:8px 12px;border:1px solid #dce8df;border-radius:12px;background:#fff;color:#526b5c;font-size:12px;font-weight:750;cursor:pointer;transition:background .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.purchaseStatusTabs button:hover,.returnCenterTabs button:hover{transform:translateY(-1px);box-shadow:0 5px 14px rgba(24,78,49,.09)}
+.purchaseStatusTabs button b,.returnCenterTabs button b{display:inline-grid;place-items:center;min-width:21px;height:21px;padding:0 5px;border-radius:7px;background:#edf3ef;color:inherit;font-size:10px;font-variant-numeric:tabular-nums}
+.purchaseStatusTabs button.active{background:linear-gradient(135deg,#176b45,#25895a);border-color:#176b45;color:#fff;box-shadow:0 5px 14px rgba(23,107,69,.2)}
+.purchaseStatusTabs button.active b{background:#ffffff2b;color:#fff}
+.purchaseDateFilters{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end}
+.purchaseDateFilters label{display:flex;flex-direction:column;gap:5px;min-width:0;color:#6b8274;font-size:11px;font-weight:700}
+.purchaseDateFilters input{width:100%;min-width:0;height:38px;padding:7px 9px;border:1px solid #dce8df;border-radius:10px;background:#fff;color:#294a37;font:inherit}
+.purchaseDateFilters .secondaryAction{min-height:38px;white-space:nowrap}
+.purchaseWorkflow{gap:11px!important}
+.purchaseWorkflow>div{position:relative;overflow:hidden;border-radius:16px!important;transition:transform .22s ease,box-shadow .22s ease}
+.purchaseWorkflow>div:nth-child(1) b{background:linear-gradient(135deg,#16724b,#3aa875)}
+.purchaseWorkflow>div:nth-child(2) b{background:linear-gradient(135deg,#2467a4,#4d9bd2)}
+.purchaseWorkflow>div:nth-child(3) b{background:linear-gradient(135deg,#8b5aaf,#b17bd0)}
+.purchaseWorkflow>div:nth-child(4) b{background:linear-gradient(135deg,#b27b27,#d9aa54)}
+.purchaseWorkflow>div:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(20,73,48,.09)}
+.purchaseWorkflow span{font-size:13px}
+.adminMain .toolbar{border-radius:15px}
+.adminMain .tableWrap{border:1px solid var(--line,#e3ebe5);border-radius:17px;overflow:auto;box-shadow:0 7px 22px rgba(20,73,48,.045)}
+.adminMain .tableWrap table thead th{position:sticky;top:0;z-index:1;background:#edf6f0;color:#285d40;font-weight:800;white-space:nowrap}
+.adminMain .tableWrap tbody tr{transition:background .18s ease}
+.adminMain .tableWrap tbody tr:hover{background:#f5fbf7}
+.returnCenterStats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.returnCenterStats>div{position:relative;overflow:hidden;min-height:116px;padding:16px 18px!important;border-radius:18px!important;box-shadow:0 8px 22px rgba(22,75,49,.055);transition:transform .22s ease,box-shadow .22s ease}
+.returnCenterStats>div:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#2c9b68,#8bc8a2)}
+.returnCenterStats>div:nth-child(2):before{background:linear-gradient(180deg,#2679b8,#8ac3e9)}
+.returnCenterStats>div:nth-child(3):before{background:linear-gradient(180deg,#b27a2d,#e7c47b)}
+.returnCenterStats>div:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(22,75,49,.09)}
+.returnCenterStats b{font-size:27px!important;font-variant-numeric:tabular-nums}
+.returnCenterStats strong{font-size:15px;color:#28704a;font-weight:850;font-variant-numeric:tabular-nums}
+.returnCenterTabs{padding:9px;margin:12px 0 14px;border:1px solid #e0ebe3;border-radius:15px;background:#f7fbf8}
+.returnCenterTabs button.active{background:linear-gradient(135deg,#176b45,#25895a);border-color:#176b45;color:#fff;box-shadow:0 5px 14px rgba(23,107,69,.2)}
+.returnCenterTabs button:nth-child(2):not(.active){border-color:#cfe2ef;color:#276b9a;background:#f7fbff}
+.returnCenterTabs button:nth-child(3):not(.active){border-color:#eadfc9;color:#8a6428;background:#fffcf5}
+.returnCenterSearch{border-radius:17px!important;box-shadow:0 7px 22px rgba(22,75,49,.045)}
+.returnCenterFilterGrid{grid-template-columns:1fr 1fr!important}
+.returnDayGroup{padding:12px;border:1px solid #e3ece6;border-radius:17px;background:var(--card,#fff);box-shadow:0 5px 18px rgba(22,75,49,.035);animation:returnRise .28s ease both}
+.returnDayGroup>header{padding:5px 4px 12px}
+.returnDayGroup>header>div{display:flex;flex-direction:column;gap:4px}
+.returnDayGroup>header strong{padding:8px 12px;border-radius:11px;background:#edf7f0;color:#216b45;font-variant-numeric:tabular-nums}
+.returnTypeCustomer{background:#e5f3ff!important;color:#1f6599!important;border:1px solid #c9e2f4}
+.returnTypeSupplier{background:#fff3dc!important;color:#94651e!important;border:1px solid #f0dfb8}
+.returnAutoSelection{display:flex;flex-direction:column;gap:6px;padding:13px 15px;margin:8px 0 12px;border:1px solid #cfe5d6;border-radius:14px;background:linear-gradient(135deg,#eff9f2,#fff 78%);animation:returnRise .24s ease both}
+.returnAutoSelection>span{font-size:11px;font-weight:800;color:#268052}
+.returnAutoSelection>b{font-size:16px;color:#194e34}
+.returnAutoSelection>small{font-size:11px;color:#61796a}
+.returnBarcodeLookup{border-radius:16px!important;box-shadow:0 7px 20px rgba(29,103,63,.07)}
+.returnBarcodeLookup .secondaryAction{background:linear-gradient(135deg,#e2f4e8,#d6ebde)!important;color:#205d36!important}
+.returnProductOption{border-radius:13px!important;transition:background .18s ease,border-color .18s ease,transform .18s ease}
+.returnProductOption.selected{border-color:#6ab68a!important;background:#f0faf3!important}
+.returnCenterTimeline .tableWrap{border-radius:13px}
+@keyframes returnRise{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+body.abdulhadiNight .purchaseControlDeck{background:linear-gradient(135deg,#14251d,#17241d 60%,#292317);border-color:#314a3a}
+body.abdulhadiNight .purchaseSummaryCards>div{background:#1b2b22;border-color:#344b3b}
+body.abdulhadiNight .purchaseSummaryCards small,body.abdulhadiNight .purchaseDateFilters label{color:#a8c1b0}
+body.abdulhadiNight .purchaseSummaryCards b{color:#9cdbb4}
+body.abdulhadiNight .purchaseStatusTabs button,body.abdulhadiNight .returnCenterTabs button{background:#1c2b23;border-color:#3a5142;color:#c5d8ca}
+body.abdulhadiNight .purchaseDateFilters input{background:#18271f;border-color:#405746;color:#e3efe7}
+body.abdulhadiNight .purchaseStatusTabs button.active,body.abdulhadiNight .returnCenterTabs button.active{background:linear-gradient(135deg,#176b45,#25895a);color:#fff}
+body.abdulhadiNight .returnCenterTabs,body.abdulhadiNight .returnAutoSelection{background:#1b2b22;border-color:#3b5c46}
+body.abdulhadiNight .returnAutoSelection>b{color:#d5eadb}
+body.abdulhadiNight .returnAutoSelection>small{color:#a8c1b0}
+body.abdulhadiNight .returnDayGroup{border-color:#354b3d}
+body.abdulhadiNight .returnDayGroup>header strong{background:#213b2b;color:#b8e4c6}
+body.abdulhadiNight .returnCenterStats>div{border-color:#354b3d}
+body.abdulhadiNight .returnCenterStats strong{color:#a8ddb9}
+body.abdulhadiNight .returnTypeCustomer{background:#19364a!important;color:#9bd4f6!important;border-color:#315a74}
+body.abdulhadiNight .returnTypeSupplier{background:#44351d!important;color:#f2d394!important;border-color:#6c542b}
+@media(max-width:850px){.purchaseFilterBar{grid-template-columns:1fr}.purchaseDateFilters{max-width:none}.returnCenterStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.purchaseSummaryCards{grid-template-columns:1fr 1fr}.purchaseSummaryCards>div:last-child{grid-column:1/-1}.purchaseDateFilters{grid-template-columns:1fr 1fr}.purchaseDateFilters .secondaryAction{grid-column:1/-1}.purchaseStatusTabs button,.returnCenterTabs button{flex:1 1 auto}.returnCenterStats{grid-template-columns:1fr 1fr!important}.returnCenterStats>div:first-child{grid-column:1/-1}.returnCenterFilterGrid{grid-template-columns:1fr!important}.returnDayGroup{padding:8px}.returnDayGroup>header{align-items:flex-start;gap:8px}.returnDayGroup>header strong{white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){.purchaseSummaryCards>div,.purchaseWorkflow>div,.returnCenterStats>div,.purchaseStatusTabs button,.returnCenterTabs button,.returnDayGroup{transition:none!important;animation:none!important}}
