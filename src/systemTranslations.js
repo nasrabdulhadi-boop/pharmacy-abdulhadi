@@ -2014,8 +2014,7 @@ export const SYSTEM_EN=Object.freeze({
   "يُحفظ سعر الصرف مع الدفعة.": "The exchange rate is saved with the payment.",
   "الزيادة التي ستُضاف كرصيد لصالح الصيدلية": "Excess amount to be added as pharmacy credit",
   "حفظ الدفعة وتحديث الحساب": "Save payment and update account",
-  "تحديث الحسابات والالتزامات المالية — كل عملة بحساب مستقل": "Manage supplier accounts and financial obligations — each currency is separate."
-
+  "تحديث الحسابات والالتزامات المالية — كل عملة بحساب مستقل": "Manage supplier accounts and financial obligations — each currency is separate.",
   "إدارة ملفات العملاء والذمم المدينة والتحصيلات والتسويات": "Manage customer profiles, receivables, collections and adjustments.",
   "إجمالي الدين المستحق": "Total outstanding receivables",
   "عدد المدينين": "Number of debtors",
