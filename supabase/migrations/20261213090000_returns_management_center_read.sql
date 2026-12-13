@@ -28,7 +28,8 @@ returns table(
   customer_id uuid,
   customer_name text,
   debtor_id uuid,
-  debtor_name text
+  debtor_name text,
+  payment_method text
 )
 language sql
 stable
@@ -65,7 +66,8 @@ as $function$
     s.customer_id,
     cust.name,
     s.debtor_id,
-    d.name
+    d.name,
+    s.payment_method
   from public.returns r
   left join public.products pr on pr.id=r.product_id
   left join public.batches b on b.id=r.batch_id
