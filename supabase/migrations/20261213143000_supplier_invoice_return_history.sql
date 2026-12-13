@@ -76,5 +76,5 @@ BEGIN
 END;
 $$;
 
-REVOKE ALL ON FUNCTION public.admin_supplier_invoice_return_history_v1(uuid) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.admin_supplier_invoice_return_history_v1(uuid) TO authenticated;
+REVOKE ALL ON FUNCTION public.admin_supplier_invoice_return_history_v1(uuid) FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.admin_supplier_invoice_return_history_v1(uuid) TO authenticated, service_role;
