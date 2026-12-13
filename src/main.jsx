@@ -24,7 +24,6 @@ import './V6_4_1_LAYOUT_POLISH.css';
 import './SMART_TOAST.css';
 import './SUPPLIER_LEDGER_PREVIEW.css';
 import './SUPPLIER_RETURN_HISTORY.css';
-import './SUPPLIERS_MODERN.css';
 // Load scoped POS/debtor styling after legacy redesign styles so it wins the cascade.
 import './POS_INVOICE_DISCOUNT.css';
 import './POS_COMPACT.css';
@@ -32,6 +31,7 @@ import DailyActivityCenter from './DailyActivityCenter.jsx';
 import PharmacyValuation from './PharmacyValuation.jsx';
 import './ADMIN_NIGHT.css';
 import './PUBLIC_STOREFRONT.css';
+import './SUPPLIERS_MODERN.css';
 
 const url=import.meta.env.VITE_SUPABASE_URL; const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const recoveryIntent=recoveryCallbackState(window.location,true);
