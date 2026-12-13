@@ -93,3 +93,12 @@ body.abdulhadiNight .returnTypeSupplier{background:#44351d!important;color:#f2d3
 body.abdulhadiNight .returnProcessModal .modalBox>label{color:#d1e5d7}
 body.abdulhadiNight .returnProcessModal .modalBox>label input,body.abdulhadiNight .returnProcessModal .modalBox>label select,body.abdulhadiNight .returnProcessModal .modalBox>label textarea{background:#17251d;border-color:#405746;color:#e3efe7}
 @media(max-width:600px){.returnProcessModal .modalBox{width:96vw!important;max-height:94vh!important;padding:14px!important;border-radius:16px!important}}
+
+.returnSupplierSuggestions{display:flex;flex-direction:column;gap:6px;max-height:230px;overflow:auto;padding:8px;margin:-4px 0 12px;border:1px solid #dcebe2;border-radius:13px;background:#fbfefc}
+.returnSupplierSuggestions button{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:11px 13px;border:1px solid #e4eee7;border-radius:10px;background:#fff;color:#24573a;text-align:right;cursor:pointer;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.returnSupplierSuggestions button:hover{background:#edf8f0;border-color:#8fc5a1;transform:translateX(-2px)}
+.returnSupplierSuggestions button b{font-size:13px}
+.returnSupplierSuggestions button span,.returnSupplierSuggestions>small{font-size:10px;color:#718879}
+body.abdulhadiNight .returnSupplierSuggestions{background:#17251d;border-color:#3a5142}
+body.abdulhadiNight .returnSupplierSuggestions button{background:#1d2e24;border-color:#3a5142;color:#d4eadb}
+body.abdulhadiNight .returnSupplierSuggestions button:hover{background:#24402f;border-color:#5c9d73}
