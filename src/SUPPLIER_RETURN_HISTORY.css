@@ -1,0 +1,44 @@
+.supplierReturnHistory{
+ margin:18px 0;
+ padding:16px;
+ border:1px solid rgba(27,128,91,.2);
+ border-radius:16px;
+ background:linear-gradient(145deg,rgba(20,132,91,.055),rgba(22,163,116,.025));
+}
+.supplierReturnHistoryHead{
+ display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;
+}
+.supplierReturnHistoryHead>div{display:flex;align-items:center;gap:10px;min-width:0}
+.supplierReturnHistoryHead b{display:block;font-size:15px}
+.supplierReturnHistoryHead small{display:block;margin-top:3px;color:var(--muted,#718096);font-size:12px}
+.supplierReturnHistoryHead>strong{
+ flex:0 0 auto;padding:6px 10px;border-radius:999px;background:rgba(16,132,91,.11);color:#08764f;font-size:12px
+}
+.supplierReturnHistoryIcon{
+ width:36px;height:36px;display:grid;place-items:center;border-radius:11px;
+ background:rgba(16,132,91,.13);color:#08764f;flex:0 0 auto
+}
+.supplierReturnHistoryTotals{
+ display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px
+}
+.supplierReturnHistoryTotals>div{
+ min-width:0;padding:11px 12px;border:1px solid var(--border,rgba(120,130,140,.18));
+ border-radius:12px;background:var(--card-bg,rgba(255,255,255,.72))
+}
+.supplierReturnHistoryTotals small{display:block;color:var(--muted,#718096);font-size:11px;line-height:1.5}
+.supplierReturnHistoryTotals b{display:block;margin-top:6px;font-size:15px;overflow-wrap:anywhere}
+.supplierReturnHistoryNegative{color:#b45309!important}
+.supplierReturnHistoryTable{max-width:100%;overflow:auto}
+.supplierReturnHistoryTable table{min-width:680px}
+.supplierReturnHistoryTable td small{display:block;margin-top:3px;color:var(--muted,#718096);font-size:11px}
+.supplierReturnHistoryState,.supplierReturnHistoryError{
+ margin:8px 0 0;padding:12px;border-radius:10px;background:rgba(120,130,140,.07);color:var(--muted,#718096)
+}
+.supplierReturnHistoryError{color:#b91c1c;background:rgba(185,28,28,.07)}
+@media(max-width:680px){
+ .supplierReturnHistory{padding:12px;margin:14px 0}
+ .supplierReturnHistoryTotals{grid-template-columns:1fr}
+ .supplierReturnHistoryTotals>div{display:flex;align-items:center;justify-content:space-between;gap:12px}
+ .supplierReturnHistoryTotals b{margin:0;text-align:left}
+ .supplierReturnHistoryHead b{font-size:14px}
+}
