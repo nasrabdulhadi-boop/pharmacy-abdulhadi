@@ -7,6 +7,7 @@ import {createRecoveryFlow, recoveryCallbackState} from './passwordRecoveryFlow.
 import RecoveryPasswordForm from './RecoveryPasswordForm.jsx';
 import ManagerAdministration from './ManagerAdministration.jsx';
 import PosCatalogMatches from './PosCatalogMatches.jsx';
+import {getPosPurchaseCostDisplay} from './posPurchasePrice.js';
 import {purchaseAdvancePreview} from './supplierAdvanceMath.js';
 import './SUPPLIER_ADVANCES.css';
 import {supplierSettlement,supplierMoney} from './supplierPaymentMath.js';
@@ -562,14 +563,10 @@ function formatCatalogPurchasePrice(product){
 }
 
 function formatPosOriginalPurchasePrice(product){
- const isUsd=product?.purchase_currency==='USD';
- const original=Number(product?.purchase_original_price);
- if(isUsd){
-  const usd=Number(product?.purchase_cost_usd);
-  const value=Number.isFinite(original)&&original>0?original:usd;
-  return Number.isFinite(value)&&value>0?catalogUsdPrice.format(value)+' '+String.fromCharCode(36):<span className="warnPill">{uiText("يحتاج تصحيح سعر الشراء بالدولار")}</span>;
- }
- return Number.isFinite(original)&&original>=0?money(original)+' '+uiText("ل.س"):'—';
+ const cost=getPosPurchaseCostDisplay(product);
+ if(cost.needsCorrection)return <span className="warnPill">{uiText("يحتاج تصحيح سعر الشراء بالدولار")}</span>;
+ if(!cost.available)return '—';
+ return cost.currency==='USD'?catalogUsdPrice.format(cost.amount)+' '+String.fromCharCode(36):money(cost.amount)+' '+uiText("ل.س");
 }
 function ProductManager({mode='pharmacy',catalogId}){
  const empty={name:'',barcode:'',active_ingredient:'',strength:'',dosage_form:'',manufacturer:'',category:'',unit:'piece',reorder_level:1,purchase_price:0,sale_price:0,sale_currency:'SYP',parts_per_unit:1,customer_visible:true};
