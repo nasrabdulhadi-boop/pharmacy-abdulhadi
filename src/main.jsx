@@ -567,7 +567,10 @@ function formatPosOriginalPurchasePrice(product){
  if(isUsd){
   const usd=Number(product?.purchase_cost_usd);
   const value=Number.isFinite(original)&&original>0?original:usd;
-  return Number.isFinite(value)&&value>0?catalogUsdPrice.format(value)+' 
+  return Number.isFinite(value)&&value>0?catalogUsdPrice.format(value)+' '+String.fromCharCode(36):<span className="warnPill">{uiText("يحتاج تصحيح سعر الشراء بالدولار")}</span>;
+ }
+ return Number.isFinite(original)&&original>=0?money(original)+' '+uiText("ل.س"):'—';
+}
  const empty={name:'',barcode:'',active_ingredient:'',strength:'',dosage_form:'',manufacturer:'',category:'',unit:'piece',reorder_level:1,purchase_price:0,sale_price:0,sale_currency:'SYP',parts_per_unit:1,customer_visible:true};
  const [rows,setRows]=useState([]),[allRows,setAllRows]=useState([]),[q,setQ]=useState(''),[aliasCodesForSave,setAliasCodesForSave]=useState([]),[show,setShow]=useState(false),[editId,setEditId]=useState(null),[form,setForm]=useState(empty),[busy,setBusy]=useState(false),[card,setCard]=useState(null),[cardBatches,setCardBatches]=useState([]),[scanOpen,setScanOpen]=useState(false),[loadErr,setLoadErr]=useState('');
  const [manufacturerFilter,setManufacturerFilter]=useState(''),[dosageFormFilter,setDosageFormFilter]=useState(''),[categoryFilter,setCategoryFilter]=useState(''),[sortBy,setSortBy]=useState('name'),[sortDir,setSortDir]=useState('asc');
