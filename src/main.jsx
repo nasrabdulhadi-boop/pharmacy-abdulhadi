@@ -32,6 +32,7 @@ import PharmacyValuation from './PharmacyValuation.jsx';
 import './ADMIN_NIGHT.css';
 import './PUBLIC_STOREFRONT.css';
 import './SUPPLIERS_MODERN.css';
+import './SUPPLIER_DEBTS_MODERN.css';
 
 const url=import.meta.env.VITE_SUPABASE_URL; const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const recoveryIntent=recoveryCallbackState(window.location,true);
@@ -1346,7 +1347,7 @@ function SupplierDebts({go}){
  const accountBalance=Number(summary.balance||0),accountCredit=Number(summary.advance_credit||0);
  const accountNet=Number(summary.net_balance??(accountBalance-accountCredit));
  const accountStatus=accountNet>0?{label:'مستحق للمورد',tone:'due'}:accountNet<0?{label:'رصيد زائد للصيدلية',tone:'credit'}:{label:'الحساب متوازن',tone:'settled'};
- const tabButton=(key,label,count,Icon)=><button type="button" className={'supplierDebtTab '+(accountTab===key?'isActive':'')} onClick={()=>setAccountTab(key)}><Icon size={17}/><span>{uiText(label)}</span>{count!==undefined&&<small>{count}</small>}</button>;
+ const tabButton=(key,label,count,Icon)=><button type="button" className={'supplierDebtTab '+(accountTab===key?'isActive':'')} onClick={()=>setAccountTab(key)}>{(Icon||FileText)({size:17})}<span>{uiText(label)}</span>{count!==undefined&&<small>{count}</small>}</button>;
  const emptyState=label=><div className="supplierDebtEmpty"><Receipt size={28}/><b>{uiText(label)}</b><span>{uiText('ستظهر السجلات هنا عند توفرها.')}</span></div>;
  return <><PageHead title={uiText("ديون الموردين")} sub={uiText("إدارة الحسابات والالتزامات المالية — كل عملة بحساب مستقل")} refresh={load} actions={<>{go&&<button className="primary supplierDebtHeadButton" onClick={()=>go('purchases',{openNew:true})}><Plus size={17}/>{uiText("تسجيل فاتورة آجلة")}</button>}<button className="secondaryAction supplierDebtHeadButton" onClick={()=>setNewAdvance(true)}><WalletCards size={17}/>{uiText("دفعة مقدمة لمورد")}</button></>}/>
  <section className="supplierDebtSearchPanel">
