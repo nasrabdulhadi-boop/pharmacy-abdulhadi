@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {calculatePharmacyValuation} from '../src/pharmacyValuationMath.js';
+import {getPosPurchaseCostDisplay} from '../src/posPurchasePrice.js';
 
 test('allocates paid purchase cost across paid and bonus units',()=>{
   const result=calculatePharmacyValuation({
@@ -216,4 +217,18 @@ test('fixed SYP item discount keeps gross purchase price and calculates net prof
   assert.equal(result.totals.stockCostSyp,900);
   assert.equal(result.totals.saleValueSyp,1200);
   assert.equal(result.totals.grossExpectedProfitSyp,300);
+});
+
+
+test('POS falls back to the batch SYP purchase price when original_purchase_price is absent',()=>{
+  assert.deepEqual(getPosPurchaseCostDisplay({purchase_currency:'SYP',purchase_original_price:null,purchase_price:176}),{amount:176,currency:'SYP',available:true,needsCorrection:false});
+});
+
+test('POS prefers original USD purchase price and never converts it',()=>{
+  assert.deepEqual(getPosPurchaseCostDisplay({purchase_currency:'USD',purchase_original_price:2.35,purchase_cost_usd:2.1,purchase_cost_needs_correction:false}),{amount:2.35,currency:'USD',available:true,needsCorrection:false});
+});
+
+test('POS correction warning is limited to USD items with no saved USD price',()=>{
+  assert.deepEqual(getPosPurchaseCostDisplay({purchase_currency:'USD',purchase_original_price:null,purchase_cost_usd:null,purchase_cost_needs_correction:true}),{amount:0,currency:'USD',available:false,needsCorrection:true});
+  assert.deepEqual(getPosPurchaseCostDisplay({purchase_currency:'SYP',purchase_original_price:null,purchase_price:0,purchase_cost_needs_correction:false}),{amount:0,currency:'SYP',available:true,needsCorrection:false});
 });
