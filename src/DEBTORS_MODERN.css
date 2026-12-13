@@ -1,0 +1,158 @@
+/* Debtor center — aligned with supplier debt visual identity */
+.debtorModernHeadButton{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;min-height:44px;padding:10px 17px!important;border-radius:13px!important;font-weight:900!important;box-shadow:0 5px 14px #176d5218;transition:transform .18s,box-shadow .18s,filter .18s}
+.debtorModernHeadButton:hover,.debtorModernOpen:hover,.debtorModernPay:hover,.debtorModernEdit:hover,.debtorModernPrint:hover,.debtorModernWriteoff:hover{transform:translateY(-2px);box-shadow:0 8px 18px #17365b1b}
+.debtorModernStats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:17px 0}
+.debtorModernStat{position:relative;display:flex;flex-direction:column;gap:5px;min-width:0;padding:15px 16px;border:1px solid;border-radius:17px;overflow:hidden}
+.debtorModernStat>span{display:grid;place-items:center;width:37px;height:37px;border-radius:12px;margin-bottom:3px}
+.debtorModernStat small{font-size:11px;font-weight:850;opacity:.82}
+.debtorModernStat b{font-size:clamp(16px,1.8vw,22px);font-weight:950;line-height:1.35;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.debtorModernStat b i{font-size:11px;font-style:normal}
+.debtorModernStat em{font-size:10px;font-style:normal;opacity:.72}
+.statReceivable{background:#fff0f1;border-color:#f5d6da;color:#b72f40}.statReceivable>span{background:#ffdde1}
+.statPeople{background:#eff5ff;border-color:#dbe7fb;color:#285d9f}.statPeople>span{background:#dce9ff}
+.statCollected{background:#effaf4;border-color:#d6f0e1;color:#16754e}.statCollected>span{background:#d8f3e4}
+.statCredit{background:#effaf7;border-color:#d1ede2;color:#08765d}.statCredit>span{background:#d7f2e9}
+.debtorModernSearch,.debtorModernTableCard{margin:16px 0 19px;border:1px solid var(--border,rgba(120,130,145,.18));border-radius:20px;background:var(--card-bg,#fff);box-shadow:0 8px 26px rgba(20,40,70,.045);overflow:hidden}
+.debtorModernSearch{padding:18px 20px}
+.debtorModernSearchHead{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.debtorModernSearchHead>span{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#e8f1ff;color:#2868c8}
+.debtorModernSearchHead>div{min-width:0;flex:1}
+.debtorModernSearchHead h3,.debtorModernTableHead h3{margin:0;color:var(--text,#20334b);font-size:17px;font-weight:950}
+.debtorModernSearchHead p,.debtorModernTableHead p{margin:3px 0 0;color:var(--muted,#718096);font-size:11px}
+.debtorModernSearchHead>b,.debtorModernTableHead>span{padding:7px 12px;border-radius:999px;background:#eaf2ff;color:#2867bd;font-size:11px;font-weight:900;white-space:nowrap}
+.debtorModernSearchGrid{display:grid;grid-template-columns:minmax(220px,2fr) repeat(3,minmax(125px,1fr)) auto;gap:10px;align-items:end}
+.debtorModernSearchGrid>label{display:flex;flex-direction:column;gap:6px;margin:0;color:var(--muted,#718096);font-size:11px;font-weight:850}
+.debtorModernSearchGrid select{height:44px;width:100%;padding:8px 11px;border:1px solid var(--border,#d9e2ec);border-radius:11px;background:var(--input-bg,#fff);color:var(--text,#26384d);font:inherit;font-size:12px}
+.debtorModernSearchInput{display:flex!important;flex-direction:row!important;align-items:center;gap:9px;min-width:0;height:44px;padding:0 12px;border:1px solid #b8cdec;border-radius:12px;background:var(--input-bg,#fff);color:#2868c8}
+.debtorModernSearchInput:focus-within{border-color:#397bd2;box-shadow:0 0 0 3px #397bd21b}
+.debtorModernSearchInput input{width:100%;min-width:0;height:40px;padding:0!important;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:var(--text,#243449);font:inherit;font-size:12px}
+.debtorModernSearchInput button{border:0;background:transparent;color:var(--muted,#718096);font-size:23px;cursor:pointer}
+.debtorModernReset{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:44px;padding:0 13px;border:1px solid #d6e2f1;border-radius:11px;background:#f2f6fc;color:#49627f;font:inherit;font-size:11px;font-weight:900;cursor:pointer;transition:.18s}
+.debtorModernReset:hover{transform:translateY(-2px);box-shadow:0 8px 18px #17365b14}
+.debtorModernTableHead{display:flex;align-items:center;gap:12px;padding:16px 18px}
+.debtorModernTableHead>div{flex:1;min-width:0}
+.debtorModernTableHead h3{font-size:16px}
+.debtorModernTableWrap,.debtorModernLedgerWrap{overflow:auto}
+.debtorModernTable,.debtorModernLedger{width:100%;min-width:1040px;border-collapse:separate;border-spacing:0}
+.debtorModernTable thead th,.debtorModernLedger thead th{position:sticky;top:0;z-index:1;padding:13px 11px;background:#edf3fb;color:#4d6481;font-size:11px;font-weight:950;white-space:nowrap;border-bottom:1px solid #dce6f2;text-align:start}
+.debtorModernTable tbody td,.debtorModernLedger tbody td{padding:12px 11px;border-bottom:1px solid var(--border,rgba(120,130,145,.13));color:var(--text,#2b3c52);font-size:12px;vertical-align:middle}
+.debtorModernTable tbody tr,.debtorModernLedger tbody tr{transition:background .16s ease}
+.debtorModernTable tbody tr:hover,.debtorModernLedger tbody tr:hover{background:#f4f8ff}
+.debtorModernName{display:flex;align-items:center;gap:9px;min-width:165px}
+.debtorModernName>span,.debtorModernHeroAvatar{display:grid;place-items:center;width:39px;height:39px;flex:0 0 39px;border-radius:13px;background:linear-gradient(145deg,#e1f4ec,#e8f0ff);color:#176d52;font-size:16px;font-weight:950}
+.debtorModernName>div{display:flex;flex-direction:column;gap:3px;min-width:0}
+.debtorModernName b{color:var(--text,#20334b);font-size:13px;font-weight:950}
+.debtorModernName small{color:var(--muted,#8290a1);font-size:10px}
+.debtorModernPhone{display:inline-flex;align-items:center;gap:5px;color:#2868b8;text-decoration:none;white-space:nowrap}
+.debtorModernNum{font-variant-numeric:tabular-nums;white-space:nowrap}
+.debtorModernPaid{color:#16845b!important;font-weight:850}
+.debtorModernDue{color:#c02e42!important;font-weight:950}
+.debtorModernCredit{color:#07805f!important;font-weight:950}
+.debtorModernNum small{display:block;font-size:10px;font-weight:800}
+.debtorModernStatus{display:inline-flex;align-items:center;justify-content:center;padding:6px 10px;border:1px solid transparent;border-radius:999px;font-size:10px;font-weight:950;white-space:nowrap}
+.status-due{background:#ffebed;border-color:#f6d0d5;color:#b92e40}
+.status-credit{background:#e5f8f0;border-color:#c8eedc;color:#08734f}
+.status-settled{background:#edf2f7;border-color:#dce4ec;color:#536579}
+.debtorModernActions{display:flex;align-items:center;gap:6px}
+.debtorModernOpen,.debtorModernPay,.debtorModernEdit,.debtorModernPrint,.debtorModernWriteoff{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:39px;padding:8px 12px;border:1px solid transparent;border-radius:11px;font:inherit;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;transition:transform .18s,box-shadow .18s,filter .18s}
+.debtorModernOpen{background:#eaf2ff;border-color:#d3e2fa;color:#245fae}
+.debtorModernIcon{display:grid;place-items:center;width:36px;height:36px;border:1px solid;border-radius:10px;cursor:pointer;transition:.17s}
+.debtorModernIcon:hover{transform:translateY(-2px);box-shadow:0 5px 12px #17365b15}
+.debtorModernIcon.edit{background:#eff6ff;border-color:#d5e5fb;color:#2868b8}
+.debtorModernIcon.delete{background:#fff0f1;border-color:#f4d5d9;color:#b72f40}
+.debtorModernIcon:disabled{opacity:.35;cursor:not-allowed;transform:none;box-shadow:none}
+.debtorModernEmpty{display:flex;flex-direction:column;align-items:center;gap:7px;padding:30px 15px;color:var(--muted,#78879a);text-align:center}
+.debtorModernEmpty svg{color:#5d83b6}.debtorModernEmpty b{color:var(--text,#2b3e55);font-size:14px}.debtorModernEmpty span{font-size:11px}
+.debtorModernLoading{display:flex;align-items:center;justify-content:center;gap:8px;padding:12px;color:#4771a0;font-size:11px}
+.debtorModernSpin{animation:debtorModernSpin .9s linear infinite}@keyframes debtorModernSpin{to{transform:rotate(360deg)}}
+/* Account profile and statement */
+.debtorModernAccount{color:var(--text,#20334b);font-size:13px;line-height:1.55}
+.debtorModernHero{display:flex;align-items:center;gap:12px;padding:14px;border:1px solid #dce8f6;border-radius:17px;background:linear-gradient(115deg,#fff,#edf5ff);margin-bottom:13px}
+.debtorModernHeroAvatar{width:49px;height:49px;flex-basis:49px;border-radius:15px;font-size:19px}
+.debtorModernHero>div{min-width:0;flex:1}
+.debtorModernHero small{color:#3970b8;font-size:10px;font-weight:900}
+.debtorModernHero h2{margin:1px 0;color:#1c3556;font-size:19px;font-weight:950}
+.debtorModernHero p{margin:0;color:#708198;font-size:11px}
+.debtorModernAccountStats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:0 0 12px}
+.debtorModernAccountStats>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:12px;border:1px solid #dce7f3;border-radius:13px;background:#f7faff}
+.debtorModernAccountStats small{color:#718096;font-size:10px;font-weight:850}
+.debtorModernAccountStats b{color:#2c4f7a;font-size:16px;font-weight:950;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.debtorModernAccountStats>div.due{background:#fff1f1;border-color:#f6d8d8}.debtorModernAccountStats>div.due b{color:#b72f40}
+.debtorModernAccountStats>div.credit{background:#effaf7;border-color:#d1ede2}.debtorModernAccountStats>div.credit b{color:#08765d}
+.debtorModernAccountActions{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.debtorModernPay{background:#167a58;border-color:#126d4e;color:white}
+.debtorModernEdit{background:#eaf2ff;border-color:#d3e2fa;color:#245fae}
+.debtorModernPrint{background:#f2f5fa;border-color:#dce4ee;color:#52677f}
+.debtorModernWriteoff{background:#fff4e5;border-color:#f4dfbb;color:#98651a}
+.debtorModernTabs{display:flex;gap:7px;overflow-x:auto;padding:5px 2px 11px;border-bottom:1px solid #e3eaf2}
+.debtorModernTabs button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:41px;padding:8px 12px;border:1px solid #e0e7f0;border-radius:11px;background:#f7f9fc;color:#60728a;font:inherit;font-size:11px;font-weight:900;white-space:nowrap;cursor:pointer;transition:background .17s,color .17s,transform .17s}
+.debtorModernTabs button:hover{transform:translateY(-1px)}
+.debtorModernTabs button.active{border-color:#bdd4f5;background:#eaf2ff;color:#215fae;box-shadow:0 4px 12px #2c69b315}
+.debtorModernTabs button small{display:grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:7px;background:#fff;color:inherit;font-size:10px}
+.debtorModernTabContent{padding:15px 1px 3px}
+.debtorModernOverviewGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+.debtorModernOverviewGrid>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px;border:1px solid #dfe8f3;border-radius:12px;background:#f8fbff}
+.debtorModernOverviewGrid small{color:#718096;font-size:10px;font-weight:850}.debtorModernOverviewGrid b{color:#294665;font-size:12px;font-weight:900;overflow-wrap:anywhere}
+.debtorModernBalanceBanner{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:11px;padding:12px 14px;border:1px solid #dbe5ef;border-radius:13px;background:#f7f9fc}
+.debtorModernBalanceBanner>div{display:flex;flex-direction:column;gap:3px}.debtorModernBalanceBanner small{color:#6c7d91;font-size:11px}.debtorModernBalanceBanner b{font-size:19px;font-weight:950;font-variant-numeric:tabular-nums}
+.debtorModernNote,.debtorModernFormIntro{display:flex;align-items:flex-start;gap:9px;margin-top:12px;padding:12px;border:1px solid #d8e9e3;border-radius:12px;background:#eff8f4;color:#21684f;font-size:11px}
+.debtorModernNote svg,.debtorModernFormIntro svg{flex:0 0 auto}
+.debtorModernCustomerNotes{margin-top:11px;padding:12px;border:1px solid #dfe8f3;border-radius:12px;background:#f8fbff}
+.debtorModernCustomerNotes b{font-size:11px;color:#45617e}.debtorModernCustomerNotes p{margin:5px 0 0;color:#596d83;font-size:12px;white-space:pre-wrap}
+.debtorModernSectionHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.debtorModernSectionHead h3{margin:0;color:var(--text,#243951);font-size:15px;font-weight:950}.debtorModernSectionHead p{margin:3px 0 0;color:var(--muted,#78879a);font-size:11px}
+.debtorModernSectionHead>span{padding:6px 10px;border-radius:999px;background:#eaf2ff;color:#2867bd;font-size:10px;font-weight:900}
+.debtorModernLedger{min-width:870px}.debtorModernLedger thead th{font-size:10px}.debtorModernLedger tbody td{font-size:11px}
+.debtorModernMovement{display:inline-flex;padding:5px 8px;border-radius:8px;font-size:10px;font-weight:900;white-space:nowrap}
+.debtorModernMovement.sale{background:#fff0f1;color:#b72f40}.debtorModernMovement.payment{background:#e8f7ef;color:#13734d}.debtorModernMovement.adjustment{background:#fff4e5;color:#98651a}
+.debtorModernInvoiceLink{display:inline-flex;align-items:center;gap:6px;margin-top:6px;padding:6px 9px;border:1px solid #d5e5fb;border-radius:9px;background:#edf4ff;color:#2868b8;font:inherit;font-size:10px;font-weight:850;cursor:pointer}
+.debtorModernInvoiceList{display:flex;flex-direction:column;gap:8px}
+.debtorModernInvoiceList article{display:flex;align-items:center;gap:11px;padding:12px;border:1px solid #dfe8f3;border-radius:13px;background:#fbfdff}
+.debtorModernInvoiceIcon{display:grid;place-items:center;width:40px;height:40px;flex:0 0 40px;border-radius:12px;background:#fff0f1;color:#b72f40}
+.debtorModernInvoiceInfo{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.debtorModernInvoiceInfo b{color:#2a405a;font-size:12px;font-weight:950}.debtorModernInvoiceInfo small,.debtorModernInvoiceInfo span{color:#77879a;font-size:10px;overflow-wrap:anywhere}
+.debtorModernInvoiceValue{display:flex;flex-direction:column;gap:3px;text-align:end;white-space:nowrap}.debtorModernInvoiceValue b{color:#b72f40;font-size:13px;font-weight:950}.debtorModernInvoiceValue small{color:#8290a1;font-size:9px}
+.debtorModernInvoiceList article>button,.debtorModernSectionHead>button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;padding:7px 10px;border:1px solid #d3e2fa;border-radius:10px;background:#eaf2ff;color:#245fae;font:inherit;font-size:10px;font-weight:900;cursor:pointer}
+.debtorModernInvoiceDetail{margin-top:14px;padding:13px;border:1px solid #d8e5f4;border-radius:15px;background:#f8fbff}
+.debtorModernInvoiceTotals{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:11px}
+.debtorModernInvoiceTotals span{display:flex;justify-content:space-between;gap:7px;padding:9px;border:1px solid #e1e9f2;border-radius:10px;background:white;color:#61748b;font-size:10px}
+.debtorModernInvoiceTotals b{color:#2c4766;font-size:12px;font-weight:950;white-space:nowrap}
+.debtorModernFormIntro{margin:0 0 14px;background:#f0f6ff;border-color:#dce8f6;color:#2868c8}
+.debtorModernFormIntro span{display:flex;flex-direction:column;gap:3px}.debtorModernFormIntro b{color:#243d5c;font-size:12px}.debtorModernFormIntro small{color:#708198;font-size:10px}
+.debtorModernSave{min-height:46px!important;font-size:13px!important;font-weight:950!important}
+.debtorModernWriteoffWarning{display:flex;align-items:flex-start;gap:11px;margin-bottom:14px;padding:14px;border:1px solid #f1d6b1;border-radius:13px;background:#fff6e9;color:#9a6517}
+.debtorModernWriteoffWarning>svg{flex:0 0 auto}.debtorModernWriteoffWarning b{font-size:12px}.debtorModernWriteoffWarning p{margin:5px 0;color:#846a42;font-size:11px;line-height:1.7}.debtorModernWriteoffWarning strong{font-size:19px;font-weight:950}
+/* Responsive */
+@media(max-width:1100px){.debtorModernSearchGrid{grid-template-columns:1fr 1fr}.debtorModernSearchInput,.debtorModernReset{grid-column:1/-1}}
+@media(max-width:760px){.debtorModernStats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.debtorModernStat{padding:12px}.debtorModernSearch{padding:13px}.debtorModernTableHead{padding:13px}.debtorModernAccountStats{grid-template-columns:repeat(3,minmax(0,1fr))}.debtorModernOverviewGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.debtorModernHero{align-items:flex-start;flex-wrap:wrap}.debtorModernHero>div{min-width:calc(100% - 65px)}.debtorModernHero>.debtorModernStatus{margin-inline-start:60px}.debtorModernAccountActions{gap:7px}.debtorModernAccountActions button{flex:1 1 calc(50% - 7px)}}
+@media(max-width:480px){.debtorModernSearchGrid{grid-template-columns:1fr}.debtorModernSearchInput,.debtorModernReset{grid-column:auto}.debtorModernSearchHead{align-items:flex-start}.debtorModernSearchHead>b{font-size:9px;padding:6px 8px}.debtorModernStat b{font-size:15px}.debtorModernAccountStats{grid-template-columns:1fr}.debtorModernInvoiceList article{flex-wrap:wrap}.debtorModernInvoiceInfo{min-width:calc(100% - 60px)}.debtorModernInvoiceValue{margin-inline-start:50px;text-align:start}.debtorModernInvoiceTotals{grid-template-columns:1fr}.debtorModernAccountActions{flex-direction:column}.debtorModernAccountActions button{width:100%}}
+/* Dark theme */
+[data-theme="dark"] .debtorModernSearch,[data-theme="dark"] .debtorModernTableCard,.dark .debtorModernSearch,.dark .debtorModernTableCard{background:#172536;border-color:#304257}
+[data-theme="dark"] .debtorModernSearchHead h3,[data-theme="dark"] .debtorModernTableHead h3,.dark .debtorModernSearchHead h3,.dark .debtorModernTableHead h3{color:#e6eef8}
+[data-theme="dark"] .debtorModernSearchInput,[data-theme="dark"] .debtorModernSearchGrid select,.dark .debtorModernSearchInput,.dark .debtorModernSearchGrid select{background:#102033!important;color:#e5edf7;border-color:#3a526e}
+[data-theme="dark"] .debtorModernTable thead th,[data-theme="dark"] .debtorModernLedger thead th,.dark .debtorModernTable thead th,.dark .debtorModernLedger thead th{background:#1d3048;color:#d4e4f7;border-color:#304660}
+[data-theme="dark"] .debtorModernTable tbody td,[data-theme="dark"] .debtorModernLedger tbody td,.dark .debtorModernTable tbody td,.dark .debtorModernLedger tbody td{color:#dbe5f1;border-color:#2b4057}
+[data-theme="dark"] .debtorModernName b,.dark .debtorModernName b{color:#e6eef8}
+[data-theme="dark"] .debtorModernHero,.dark .debtorModernHero{background:linear-gradient(115deg,#1c3048,#19283a);border-color:#344a63}
+[data-theme="dark"] .debtorModernHero h2,.dark .debtorModernHero h2{color:#e8f1fb}
+[data-theme="dark"] .debtorModernAccountStats>div,[data-theme="dark"] .debtorModernOverviewGrid>div,[data-theme="dark"] .debtorModernCustomerNotes,.dark .debtorModernAccountStats>div,.dark .debtorModernOverviewGrid>div,.dark .debtorModernCustomerNotes{background:#1b2b3e;border-color:#344a63}
+[data-theme="dark"] .debtorModernAccountStats small,[data-theme="dark"] .debtorModernOverviewGrid small,.dark .debtorModernAccountStats small,.dark .debtorModernOverviewGrid small{color:#aabbd0}
+[data-theme="dark"] .debtorModernOverviewGrid b,[data-theme="dark"] .debtorModernCustomerNotes b,.dark .debtorModernOverviewGrid b,.dark .debtorModernCustomerNotes b{color:#e4edf8}
+[data-theme="dark"] .debtorModernBalanceBanner,.dark .debtorModernBalanceBanner{background:#1a2a3d;border-color:#34485f}
+[data-theme="dark"] .debtorModernBalanceBanner small,.dark .debtorModernBalanceBanner small{color:#aabbd0}
+[data-theme="dark"] .debtorModernTabs button,.dark .debtorModernTabs button{background:#1a2b3e;border-color:#344a63;color:#bdcadd}
+[data-theme="dark"] .debtorModernTabs button.active,.dark .debtorModernTabs button.active{background:#203d60;border-color:#4779b5;color:#e2efff}
+[data-theme="dark"] .debtorModernNote,.dark .debtorModernNote{background:#12372e;border-color:#23664f;color:#b8f0d7}
+[data-theme="dark"] .debtorModernInvoiceList article,.dark .debtorModernInvoiceList article{background:#1b2b3e;border-color:#344a63}
+[data-theme="dark"] .debtorModernInvoiceInfo b,.dark .debtorModernInvoiceInfo b{color:#e4edf8}
+[data-theme="dark"] .debtorModernInvoiceDetail,.dark .debtorModernInvoiceDetail{background:#1b2b3e;border-color:#344a63}
+[data-theme="dark"] .debtorModernInvoiceTotals span,.dark .debtorModernInvoiceTotals span{background:#172536;border-color:#344a63;color:#b9c9dc}
+[data-theme="dark"] .debtorModernInvoiceTotals b,.dark .debtorModernInvoiceTotals b{color:#e3edf8}
+[data-theme="dark"] .debtorModernFormIntro,.dark .debtorModernFormIntro{background:#1d3551;border-color:#36577c}
+[data-theme="dark"] .debtorModernFormIntro b,.dark .debtorModernFormIntro b{color:#e3edf9}
+[data-theme="dark"] .debtorModernFormIntro small,.dark .debtorModernFormIntro small{color:#b4c5d9}
+[data-theme="dark"] .debtorModernWriteoffWarning,.dark .debtorModernWriteoffWarning{background:#3a2b18;border-color:#775a2e;color:#f5d59b}
+[data-theme="dark"] .debtorModernWriteoffWarning p,.dark .debtorModernWriteoffWarning p{color:#e1c99f}
+.adminDark .debtorModernSearch,.adminDark .debtorModernTableCard,.abdulhadiNight .debtorModernSearch,.abdulhadiNight .debtorModernTableCard{background:#172536;border-color:#304257}
+.adminDark .debtorModernTable thead th,.adminDark .debtorModernLedger thead th,.abdulhadiNight .debtorModernTable thead th,.abdulhadiNight .debtorModernLedger thead th{background:#1d3048;color:#d4e4f7}
+.adminDark .debtorModernTable tbody td,.adminDark .debtorModernLedger tbody td,.abdulhadiNight .debtorModernTable tbody td,.abdulhadiNight .debtorModernLedger tbody td{color:#dbe5f1;border-color:#2b4057}
