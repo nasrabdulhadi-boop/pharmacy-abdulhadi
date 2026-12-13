@@ -1,0 +1,72 @@
+/* Unified visual system for cashbox, reports, smart profit center and daily activity. */
+.cashboxModern,.reportWorkspace,.profitPrintRoot,.dailyActivity{--fin-border:var(--border,#dce8e1);--fin-surface:var(--card-bg,#fff);--fin-ink:var(--text,#20352c);--fin-muted:var(--muted,#718096);color:var(--fin-ink);min-width:0}
+.cashboxModern{display:grid;gap:15px}
+.cashboxQuickTabs{display:flex;gap:9px;flex-wrap:wrap;padding:9px;border:1px solid var(--fin-border);border-radius:16px;background:var(--fin-surface);box-shadow:0 6px 20px #1428460b}
+.cashboxQuickTabs a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:9px 16px;border-radius:12px;background:#edf7f2;color:#176c50;text-decoration:none;font-size:13px;font-weight:850;transition:transform .18s,background .18s;touch-action:manipulation}
+.cashboxQuickTabs a:hover{background:#dff1e8;transform:translateY(-1px)}
+.cashboxModern .reportFilter,.cashboxModern .cashDrawerCount,.cashboxModern .cashboxMovements,.reportWorkspace .reportFilterModern,.reportWorkspace .reportSectionCard,.reportWorkspace .reportTableCard,.reportWorkspace .reportIntegrityModern,.profitPrintRoot>.card,.dailyActivityHead,.dailyActivityCards .card,.dailyActivityControls,.dailyActivityTable{border:1px solid var(--fin-border);border-radius:18px;background:var(--fin-surface);box-shadow:0 7px 24px #1428460b;overflow:hidden}
+.cashboxModern .reportFilter,.cashboxModern .cashDrawerCount,.reportWorkspace .reportFilterModern{padding:17px}
+.cashboxModern .formGrid,.reportWorkspace .reportFilterGrid{gap:13px}
+.cashboxModern label,.dailyActivityDate label{font-weight:800;color:var(--fin-ink)}
+.cashboxModern input,.cashboxModern select,.cashboxModern textarea,.reportWorkspace input,.profitPrintRoot input,.profitPrintRoot select,.dailyActivity input,.dailyActivity select{min-height:44px;border:1px solid var(--fin-border);border-radius:12px;padding:10px 12px;font:inherit;background:var(--fin-surface);color:var(--fin-ink);transition:border-color .18s,box-shadow .18s}
+.cashboxModern input:focus,.cashboxModern select:focus,.cashboxModern textarea:focus,.reportWorkspace input:focus,.dailyActivity input:focus,.dailyActivity select:focus{outline:none;border-color:#29966c;box-shadow:0 0 0 3px #29966c20}
+.cashboxKpis,.profitPrintRoot .kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.cashboxKpis>.kpi,.profitPrintRoot .kpi,.reportWorkspace .reportKpisPolished>.kpi{min-width:0;padding:15px;border:1px solid var(--fin-border);border-radius:16px;background:var(--fin-surface);box-shadow:0 5px 17px #1428460a;transition:transform .18s,box-shadow .18s}
+.cashboxKpis>.kpi:hover,.profitPrintRoot .kpi:hover{transform:translateY(-2px);box-shadow:0 9px 22px #14284616}
+.cashboxKpis>.kpi:nth-child(1){border-top:3px solid #229b6c}.cashboxKpis>.kpi:nth-child(2){border-top:3px solid #d45d65}.cashboxKpis>.kpi:nth-child(3){border-top:3px solid #3978c9}.cashboxKpis>.kpi:nth-child(4){border-top:3px solid #a477d2}
+.cashboxKpis .kpi strong{font-size:clamp(17px,2vw,24px);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.cashboxModern .cashDrawerCount{padding:18px}
+.cashboxModern .cashDrawerCountRow{display:grid;grid-template-columns:minmax(200px,1.3fr) minmax(170px,1fr) auto;gap:13px;align-items:end}
+.cashboxModern .cashDrawerDifference{padding:13px 15px;border-radius:13px;background:#eef5ff;border:1px solid #d9e6fa;display:grid;gap:5px}
+.cashboxModern .cashDrawerDifference b{font-size:20px;font-variant-numeric:tabular-nums}
+.cashboxModern .cashCountHistory{margin-top:15px;padding:13px;border-radius:14px;background:#23805b0d;border:1px solid var(--fin-border)}
+.cashboxModern .cashCountHistory>div{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:9px 0;border-bottom:1px solid var(--fin-border)}
+.cashboxModern .cashCountHistory>div:last-child{border-bottom:0}
+.cashboxModern .cardHead{gap:12px;align-items:center;flex-wrap:wrap}
+.cashboxModern .tableWrap,.reportWorkspace .tableWrap,.dailyActivityTable{border-radius:14px;overflow:auto;overscroll-behavior-x:contain;-webkit-overflow-scrolling:touch}
+.cashboxModern table,.reportWorkspace table,.dailyActivityTable table{width:100%;border-collapse:separate;border-spacing:0}
+.cashboxModern th,.reportWorkspace th,.dailyActivityTable th{position:sticky;top:0;z-index:1;background:#edf5f1;color:#245b46;font-size:12px;font-weight:900;white-space:nowrap}
+.cashboxModern th,.cashboxModern td,.reportWorkspace th,.reportWorkspace td,.dailyActivityTable th,.dailyActivityTable td{padding:12px 13px;border-bottom:1px solid var(--fin-border);text-align:right;vertical-align:middle}
+.cashboxModern tbody tr:nth-child(even),.reportWorkspace tbody tr:nth-child(even),.dailyActivityTable tbody tr:nth-child(even){background:#23805b08}
+.cashboxModern tbody tr:hover,.reportWorkspace tbody tr:hover,.dailyActivityTable tbody tr:hover{background:#23805b12}
+.cashboxModern td:last-child{font-weight:850;font-variant-numeric:tabular-nums;white-space:nowrap}.cashboxModern td small{display:block;color:var(--fin-muted);font-size:11px;margin-top:3px}
+.cashboxModern button,.reportWorkspace button,.dailyActivity button{min-height:42px;touch-action:manipulation;transition:transform .16s,box-shadow .16s,filter .16s}
+.cashboxModern button:hover,.reportWorkspace button:hover,.dailyActivity button:hover{filter:brightness(.98);transform:translateY(-1px)}
+.cashboxModern button:focus-visible,.reportWorkspace button:focus-visible,.dailyActivity button:focus-visible,.cashboxQuickTabs a:focus-visible{outline:3px solid #2b9a70;outline-offset:2px}
+.reportWorkspace,.profitPrintRoot{display:grid;gap:16px}
+.reportWorkspace .reportFilterHead{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:13px}
+.reportWorkspace .reportTabs{display:flex;gap:8px;flex-wrap:wrap;padding:8px;border:1px solid var(--fin-border);border-radius:16px;background:var(--fin-surface)}
+.reportWorkspace .reportTabs button{border:1px solid transparent;border-radius:12px;padding:10px 16px;font-weight:850;background:transparent;color:var(--fin-muted)}
+.reportWorkspace .reportTabs button.active{background:#e2f4eb;color:#126a4b;border-color:#bfe4d1;box-shadow:0 4px 12px #176c5014}
+.reportWorkspace .reportSectionHead{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 18px 0}
+.reportWorkspace .reportSectionHead h2{font-size:17px;font-weight:900}
+.reportWorkspace .reportKpisPolished{gap:12px;padding:15px}
+.reportWorkspace .reportHeaderActions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.reportWorkspace .reportHeaderActions button{min-height:43px;border-radius:12px;padding:9px 14px;font-weight:850}
+.profitPrintRoot>.card{padding:17px}
+.profitPrintRoot .tableWrap{border-radius:14px;overflow:auto}
+.profitPrintRoot button{border-radius:12px;font-weight:850}
+.profitPrintControls{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.dailyActivity{display:grid;gap:16px;padding:4px}
+.dailyActivityHead{padding:17px}
+.dailyActivityHead h1{font-size:clamp(20px,2vw,25px);font-weight:950}
+.dailyActivityCards .card{min-width:0;padding:16px}
+.dailyActivityCards .card:nth-child(4n+1){border-top:3px solid #2a9b70}.dailyActivityCards .card:nth-child(4n+2){border-top:3px solid #3978c9}.dailyActivityCards .card:nth-child(4n+3){border-top:3px solid #c28a39}.dailyActivityCards .card:nth-child(4n){border-top:3px solid #9870c7}
+.dailyActivityControls{gap:10px;padding:13px}
+.dailyActivityControls select,.dailyActivityControls input{min-height:45px}
+.dailyActivityControls span{font-weight:850;color:var(--fin-muted)}
+.dailyActivityTable{padding:12px}
+.dailyActivityTable button{border-radius:10px;font-weight:850}
+.dailyActivityModal{backdrop-filter:blur(5px)}
+.dailyActivityDialog{border:1px solid var(--fin-border);background:var(--fin-surface);color:var(--fin-ink)}
+.dailyActivityDialogHead{box-shadow:0 4px 14px #14284609}
+.dailyActivitySummary>div,.dailyActivityCompactFacts>div{border:1px solid var(--fin-border);border-radius:13px;background:var(--fin-surface);padding:12px}
+.dailyActivity button[style*="background"]{border-radius:12px!important;font-weight:850!important;min-height:44px;box-shadow:0 5px 14px #176c501f!important}
+body.abdulhadiNight .cashboxQuickTabs,body.abdulhadiNight .cashboxModern .reportFilter,body.abdulhadiNight .cashboxModern .cashDrawerCount,body.abdulhadiNight .cashboxModern .cashboxMovements,body.abdulhadiNight .reportWorkspace .reportFilterModern,body.abdulhadiNight .reportWorkspace .reportSectionCard,body.abdulhadiNight .reportWorkspace .reportTableCard,body.abdulhadiNight .reportWorkspace .reportIntegrityModern,body.abdulhadiNight .profitPrintRoot>.card,body.abdulhadiNight .dailyActivityHead,body.abdulhadiNight .dailyActivityCards .card,body.abdulhadiNight .dailyActivityControls,body.abdulhadiNight .dailyActivityTable{background:var(--night-panel,#17251f);border-color:var(--night-border,#30443b);color:var(--night-text,#e6f0eb)}
+body.abdulhadiNight .cashboxQuickTabs a,body.abdulhadiNight .reportWorkspace .reportTabs button.active{background:#183f32;color:#9be0bf;border-color:#28664f}
+body.abdulhadiNight .cashboxModern th,body.abdulhadiNight .reportWorkspace th,body.abdulhadiNight .dailyActivityTable th{background:#203a30;color:#b8e8d0}
+body.abdulhadiNight .cashboxModern input,body.abdulhadiNight .cashboxModern select,body.abdulhadiNight .cashboxModern textarea,body.abdulhadiNight .reportWorkspace input,body.abdulhadiNight .profitPrintRoot input,body.abdulhadiNight .profitPrintRoot select,body.abdulhadiNight .dailyActivity input,body.abdulhadiNight .dailyActivity select{background:#14231d;color:var(--night-text,#e6f0eb);border-color:var(--night-border,#30443b)}
+body.abdulhadiNight .cashboxModern .cashDrawerDifference{background:#1b3045;border-color:#294968;color:#dcecff}
+@media(max-width:900px){.cashboxKpis,.profitPrintRoot .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.cashboxModern .cashDrawerCountRow{grid-template-columns:1fr 1fr}.cashboxModern .cashDrawerCountRow>button{grid-column:1/-1}}
+@media(max-width:620px){.cashboxQuickTabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.cashboxQuickTabs a{min-height:46px;padding:9px 10px}.cashboxKpis,.profitPrintRoot .kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.cashboxKpis>.kpi{padding:12px}.cashboxModern .cashDrawerCount{padding:13px}.cashboxModern .cashDrawerCountRow{grid-template-columns:1fr}.cashboxModern .cashDrawerCountRow>button{grid-column:auto}.cashboxModern th,.cashboxModern td,.reportWorkspace th,.reportWorkspace td,.dailyActivityTable th,.dailyActivityTable td{padding:10px 9px;font-size:12px}.reportWorkspace .reportHeaderActions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}.reportWorkspace .reportHeaderActions button{justify-content:center}.dailyActivityHead{padding:13px}.dailyActivityControls{align-items:stretch}.dailyActivityControls input{min-width:100%}}
+@media(prefers-reduced-motion:reduce){.cashboxModern *,.reportWorkspace *,.profitPrintRoot *,.dailyActivity *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
