@@ -1330,10 +1330,10 @@ function SupplierDebts({go}){
   const q=normalize(debtSearch);
   const fields={name:r=>r.name,phone:r=>r.phone,address:r=>r.address,all:r=>[r.name,r.phone,r.address].filter(Boolean).join(' ')};
   if(q&&!normalize(fields[debtSearchField]?.(r)??fields.all(r)).includes(q))return false;
-  const due=Number(r.balance||0),credit=Number(r.advance_credit||0),refund=Number(r.refund_due||0);
-  if(debtStatus==='due'&&due<=0)return false;
-  if(debtStatus==='credit'&&credit<=0)return false;
-  if(debtStatus==='settled'&&(due>0||credit>0))return false;
+  const due=Number(r.balance||0),credit=Number(r.advance_credit||0),refund=Number(r.refund_due||0),net=Number(r.net_balance??(due-credit));
+  if(debtStatus==='due'&&net<=0)return false;
+  if(debtStatus==='credit'&&net>=0)return false;
+  if(debtStatus==='settled'&&Math.abs(net)>0.000001)return false;
   if(debtStatus==='refund'&&refund<=0)return false;
   return true;
  }).sort((a,b)=>{
