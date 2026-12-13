@@ -510,7 +510,7 @@ function useDashboardData(){
   setD({
    sales:finite(summary.sales),netSales:finite(summary.net_sales),profit:finite(summary.profit),dead:finite(smartData.dead_stock),
    orders:orders.filter(x=>x.status==='new').length,rx:rx.filter(x=>!['completed','rejected'].includes(x.status||'new')).length,
-   products:exactProductCount!=null?finite(exactProductCount):products.length,low:finite(smartData.low_stock||low.length),expired:finite(smartData.expired||expired.length),expiring:finite(smartData.expiring_30||expiring.length),chart,notifications:notes,error:errors.length?errors.join(' | '):''
+   products:exactProductCount!=null?finite(exactProductCount):products.length,low:finite(smartData.low_stock||low.length),expired:expired.length,expiring:expiring.length,chart,notifications:notes,error:errors.length?errors.join(' | '):''
   });
  };
  useEffect(()=>{load().catch(e=>setD(x=>({...x,error:e?.message||'تعذر تحميل لوحة التحكم'})))},[]);
