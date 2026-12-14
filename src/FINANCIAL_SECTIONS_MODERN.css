@@ -77,3 +77,12 @@ body.abdulhadiNight .cashboxModern .cashDrawerDifference{background:#1b3045;bord
 @media(max-width:620px){.dailyActivityTypeTabs{flex-wrap:nowrap;overflow-x:auto;padding:3px 1px 8px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.dailyActivityTypeTabs button{scroll-snap-align:start;min-height:44px}}
 body.abdulhadiNight .dailyActivityTypeTabs button{background:#1b3027;border-color:var(--night-border,#30443b);color:var(--night-text,#e6f0eb)}
 body.abdulhadiNight .dailyActivityTypeTabs button.active{background:#176c50;border-color:#176c50;color:#fff}
+
+.cashboxMovementTools{display:grid;grid-template-columns:minmax(150px,.8fr) minmax(220px,1.5fr) auto auto;gap:10px;align-items:end;padding:14px 0}
+.cashboxMovementTools label{display:grid;gap:6px;min-width:0;font-size:12px;font-weight:850;color:var(--fin-ink)}
+.cashboxMovementTools select,.cashboxMovementTools input{width:100%;min-width:0;min-height:44px;border:1px solid var(--fin-border);border-radius:12px;padding:9px 12px;background:var(--fin-surface);color:var(--fin-ink);font:inherit}
+.cashboxMovementTools button{min-height:44px;border-radius:12px;padding:9px 13px;font-weight:850;white-space:nowrap}
+.cashboxEmptyState{padding:18px;text-align:center;color:var(--fin-muted);font-weight:750}
+body.abdulhadiNight .cashboxMovementTools select,body.abdulhadiNight .cashboxMovementTools input{background:#14231d;color:var(--night-text,#e6f0eb);border-color:var(--night-border,#30443b)}
+@media(max-width:760px){.cashboxMovementTools{grid-template-columns:1fr 1fr}.cashboxMovementTools .cashboxMovementSearch{grid-column:1/-1}.cashboxMovementTools button{white-space:normal}}
+@media(max-width:420px){.cashboxMovementTools{grid-template-columns:1fr}.cashboxMovementTools .cashboxMovementSearch{grid-column:auto}.cashboxMovementTools button{width:100%}}
