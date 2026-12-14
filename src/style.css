@@ -1791,3 +1791,90 @@ body.abdulhadiNight .inventoryWorkspace .inventoryTable tbody td{color:#d2e4d8;b
 body.abdulhadiNight .inventoryWorkspace .inventoryTable tbody tr:nth-child(even),body.abdulhadiNight .inventoryWorkspace .inventoryTable tbody tr:hover{background:#153328}
 body.abdulhadiNight .inventoryDetailsButton,body.abdulhadiNight .inventoryProductResults button,body.abdulhadiNight .inventorySelectedProduct,body.abdulhadiNight .inventoryFxNote,body.abdulhadiNight .inventorySalePriceNote{background:#18392d;border-color:#315b46;color:#d8e9df}
 body.abdulhadiNight .inventoryProductResults button b,body.abdulhadiNight .inventorySelectedProduct b{color:#e5f2e9}
+
+
+/* Inventory visual refresh v2 — selectors aligned with rendered components */
+.inventoryWorkspace{gap:16px}
+.inventoryWorkspace .inventoryToolbar{grid-template-columns:minmax(240px,1fr) auto minmax(210px,260px);padding:14px;border:1px solid #d5e8dc;border-radius:17px;background:linear-gradient(135deg,#fff 0%,#f1f8f3 100%);box-shadow:0 10px 28px rgba(21,77,52,.07)}
+.inventoryWorkspace .inventoryToolbar .search{min-height:46px;border:1px solid #d4e5da;border-radius:12px;background:#fff;padding-inline:12px}
+.inventoryWorkspace .inventoryToolbar .search input{font-size:14px;font-weight:650}
+.inventoryWorkspace .inventoryTabs{padding:7px;gap:8px;border-radius:14px;background:linear-gradient(135deg,#edf7f0,#f8fbf8);border-color:#d6e8dd}
+.inventoryWorkspace .inventoryTabs button{padding:11px 16px;font-size:12px;border-radius:10px}
+.inventoryWorkspace .inventoryTabs button.active{background:linear-gradient(135deg,#087443,#0b8b52);box-shadow:0 5px 15px rgba(8,116,67,.2)}
+.inventoryWorkspace .tableWrap{overflow:auto;border:1px solid #d8e8de;border-radius:17px;background:#fff;box-shadow:0 10px 28px rgba(21,77,52,.065)}
+.inventoryWorkspace .inventoryTable{min-width:1240px;font-size:13px;border-collapse:separate;border-spacing:0}
+.inventoryWorkspace .inventoryTable thead th{position:sticky;top:0;z-index:3;padding:15px 13px;background:linear-gradient(180deg,#eaf5ee,#dfeee5);color:#20583d;border-bottom:1px solid #cfe2d6;font-size:12px;font-weight:950;white-space:nowrap}
+.inventoryWorkspace .inventoryTable tbody td{padding:14px 13px;border-bottom:1px solid #eaf1ec;color:#355b49;font-size:12px;line-height:1.55;vertical-align:middle}
+.inventoryWorkspace .inventoryTable tbody tr:nth-child(even){background:#f8fbf9}
+.inventoryWorkspace .inventoryTable tbody tr:hover{background:#eaf7ef;box-shadow:inset 3px 0 #15945a}
+.inventoryWorkspace .inventoryTable tbody tr.dangerRow{background:#fff5f3}
+.inventoryWorkspace .inventoryTable td:nth-child(2) .linkButton{color:#145c3d;font-size:13px;font-weight:950;text-align:right}
+.inventoryWorkspace .inventoryTable td:nth-child(2) small{display:block;margin-top:3px;color:#82958a;font-size:10px}
+.inventoryWorkspace .inventoryTable td:nth-child(4),.inventoryWorkspace .inventoryTable td:nth-child(5),.inventoryWorkspace .inventoryTable td:nth-child(6),.inventoryWorkspace .inventoryTable td:nth-child(7){font-variant-numeric:tabular-nums;white-space:nowrap}
+.inventoryWorkspace .inventoryQtyReadOnly{display:inline-flex;min-width:64px;justify-content:center;padding:6px 10px;border:1px solid #cde7d5;border-radius:9px;background:#eaf7ee;color:#087443;font-size:12px;font-weight:950}
+.inventoryDetailsButton{min-height:36px;padding:8px 12px;border:1px solid #b9dcc7;border-radius:10px;background:linear-gradient(135deg,#f1faf4,#e3f3e9);color:#087443;font-size:11px;font-weight:950;box-shadow:0 2px 6px rgba(8,116,67,.05)}
+.inventoryDetailsButton:hover{background:#dff3e6;border-color:#82c39a;box-shadow:0 5px 13px rgba(8,116,67,.12)}
+.inventoryWorkspace .inventoryTable .iconBtn.danger{width:36px;height:36px;border:1px solid #f1d0ca;border-radius:10px;background:#fff5f3;color:#b42318}
+.inventoryBatchModal,.inventoryDetailsModal{z-index:2200;backdrop-filter:blur(7px);background:rgba(9,28,21,.58)}
+.inventoryBatchModal .inventoryBatchBox,.inventoryDetailsModal .inventoryDetailsBox{width:min(900px,calc(100vw - 32px));max-width:900px!important;max-height:92vh;overflow:auto;padding:24px!important;border:1px solid #d6e8dc!important;border-radius:22px!important;background:linear-gradient(180deg,#fff 0%,#f8fcf9 100%)!important;box-shadow:0 28px 90px rgba(7,39,25,.3)!important;color:#254d39}
+.inventoryBatchBox .x,.inventoryDetailsBox .x{position:sticky;top:0;float:left;z-index:5;width:34px;height:34px;border:1px solid #dcebe1;border-radius:10px;background:#fff;color:#5a7767;font-size:22px}
+.inventoryBatchHead,.productCardHead{display:flex;align-items:center;gap:14px;padding:2px 0 17px;margin-bottom:16px;border-bottom:1px solid #e1eee5}
+.inventoryBatchIcon{width:52px;height:52px;flex:0 0 52px;border-radius:16px;background:linear-gradient(135deg,#e0f3e7,#f8f0d9);color:#087443}
+.inventoryBatchHead h2,.inventoryDetailsBox .productCardHead h2{margin:0;color:#174d36;font-size:21px;font-weight:950;letter-spacing:-.3px}
+.inventoryBatchHead p,.inventoryDetailsBox .productCardHead p{margin:5px 0 0;color:#789083;font-size:11px;line-height:1.6}
+.inventoryBatchSection{padding:16px;margin:13px 0;border:1px solid #deebe2;border-radius:16px;background:linear-gradient(145deg,#fff,#fbfefc);box-shadow:0 4px 14px rgba(25,75,49,.035)}
+.inventoryBatchSectionTitle{display:flex;align-items:center;gap:11px;margin-bottom:14px}
+.inventoryBatchSectionTitle>span{width:33px;height:33px;border-radius:11px;background:linear-gradient(135deg,#e2f4e8,#edf7ef);color:#087443;font-size:11px}
+.inventoryBatchSectionTitle b{color:#21583e;font-size:13px;font-weight:950}
+.inventoryBatchSectionTitle small{color:#83968b;font-size:10px}
+.inventoryBatchBox label{display:flex;flex-direction:column;gap:7px;color:#466654;font-size:11px;font-weight:900}
+.inventoryBatchBox input,.inventoryBatchBox select{width:100%;min-height:43px;padding:10px 12px;border:1px solid #d5e6db;border-radius:11px;background:#fff;color:#214d38;font-size:13px;font-weight:650;outline:none}
+.inventoryBatchBox input:focus,.inventoryBatchBox select:focus{border-color:#69b58a;box-shadow:0 0 0 3px rgba(8,116,67,.09)}
+.inventoryBatchBox .formGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+.inventoryBatchBox .inventoryProductSearch{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 12px;border:1px solid #d0e3d7;border-radius:12px;background:#fff;color:#087443}
+.inventoryBatchBox .inventoryProductSearch input{min-width:0;flex:1;border:0!important;box-shadow:none!important;background:transparent!important;padding:10px 0!important}
+.inventoryBatchBox .inventoryProductResults{display:grid;gap:6px;max-height:230px;overflow:auto;margin:8px 0 13px;padding:7px;border:1px solid #dcebe1;border-radius:13px;background:#f6fbf7}
+.inventoryBatchBox .inventoryProductResults button{min-height:48px;padding:10px 12px;border:1px solid #e4eee7;border-radius:10px;background:#fff;text-align:right}
+.inventoryBatchBox .inventoryProductResults button:hover{border-color:#8ec5a2;background:#eaf7ef}
+.inventoryBatchBox .inventoryProductResults button b{color:#22563d;font-size:12px}
+.inventoryBatchBox .inventoryProductResults button small{color:#82958a;font-size:10px}
+.inventoryBatchBox .inventorySelectedProduct{display:flex;align-items:center;gap:10px;margin:9px 0 13px;padding:12px;border:1px solid #bfe0cb;border-radius:12px;background:#eff9f2;color:#087443}
+.inventoryBatchBox .inventorySelectedProduct>span{display:flex;flex:1;flex-direction:column;gap:3px}
+.inventoryBatchBox .inventorySelectedProduct b{font-size:12px}
+.inventoryBatchBox .inventorySelectedProduct small{color:#718c7b;font-size:10px}
+.inventoryBatchBox .inventoryCurrencySwitch{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 14px;padding:5px;border:1px solid #dbeae0;border-radius:13px;background:#f1f8f3}
+.inventoryBatchBox .inventoryCurrencySwitch button{display:flex;align-items:center;justify-content:center;gap:9px;min-height:48px;border:1px solid transparent;border-radius:10px;background:transparent;color:#607b6b;font-size:12px;font-weight:950}
+.inventoryBatchBox .inventoryCurrencySwitch button b{font-size:14px}
+.inventoryBatchBox .inventoryCurrencySwitch button.active{border-color:#9bceb0;background:#fff;color:#087443;box-shadow:0 3px 12px rgba(8,116,67,.09)}
+.inventoryBatchBox .inventoryFxNote{display:flex;align-items:center;gap:8px 13px;margin-top:10px;padding:12px;border:1px solid #d8e9de;border-radius:12px;background:#f3faf5;color:#4e705c;font-size:11px}
+.inventoryBatchBox .inventoryFxNote b{color:#087443;font-size:13px}
+.inventoryBatchBox .inventoryFxNote small{flex-basis:100%;color:#7b9283;font-size:10px;line-height:1.5}
+.inventoryBatchBox .posBottomActions{position:sticky;bottom:-24px;display:flex;justify-content:flex-start;gap:10px;padding:15px 0 4px;margin-top:15px;border-top:1px solid #e2eee6;background:linear-gradient(180deg,rgba(248,252,249,.88),#f8fcf9)}
+.inventoryDetailsBox .productCardHead{padding-bottom:18px}
+.inventoryDetailsBox .productCardIcon{width:54px;height:54px;display:grid;place-items:center;border-radius:17px;background:linear-gradient(135deg,#e2f4e8,#f7efd9);font-size:25px}
+.inventoryDetailsBox .inventoryDetailGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;margin:14px 0 20px}
+.inventoryDetailsBox .inventoryDetailGrid>div{display:flex;flex-direction:column;gap:7px;min-height:75px;padding:13px;border:1px solid #dcebe2;border-radius:13px;background:linear-gradient(145deg,#fff,#f3faf5)}
+.inventoryDetailsBox .inventoryDetailGrid b{color:#789083;font-size:10px;font-weight:900}
+.inventoryDetailsBox .inventoryDetailGrid span{color:#174f37;font-size:13px;font-weight:950;overflow-wrap:anywhere}
+.inventoryDetailSectionHead{display:flex;align-items:center;gap:11px;margin:18px 0 12px;padding:12px 14px;border:1px solid #dcebe2;border-radius:13px;background:linear-gradient(135deg,#f3faf5,#fff)}
+.inventoryDetailSectionHead>span{width:36px;height:36px;display:grid;place-items:center;border-radius:11px;background:#e1f3e7;color:#087443}
+.inventoryDetailSectionHead h3{margin:0;color:#21583e;font-size:14px;font-weight:950}
+.inventoryDetailSectionHead small{display:block;margin-top:4px;color:#81958a;font-size:10px}
+.inventoryDetailsBox .tableWrap{overflow:auto;border:1px solid #dcebe2;border-radius:14px;background:#fff}
+.inventoryDetailsBox table{min-width:800px;width:100%;border-collapse:separate;border-spacing:0;font-size:11px}
+.inventoryDetailsBox thead th{padding:12px 10px;background:#eaf5ee;color:#285d42;font-size:11px;font-weight:950;white-space:nowrap}
+.inventoryDetailsBox tbody td{padding:11px 10px;border-top:1px solid #edf3ef;color:#355d49;font-size:11px;vertical-align:middle}
+.inventoryDetailsBox tbody tr:nth-child(even){background:#f8fbf9}
+.inventoryDetailsBox tbody tr:hover{background:#eef8f1}
+body.abdulhadiNight .inventoryWorkspace .inventoryToolbar,body.abdulhadiNight .inventoryWorkspace .tableWrap,body.abdulhadiNight .inventoryBatchModal .inventoryBatchBox,body.abdulhadiNight .inventoryDetailsModal .inventoryDetailsBox,body.abdulhadiNight .inventoryBatchSection{background:#102a23!important;border-color:#294b3d!important;color:#d9e9df}
+body.abdulhadiNight .inventoryWorkspace .inventoryTabs{background:#122d25;border-color:#315244}
+body.abdulhadiNight .inventoryWorkspace .inventoryTabs button{color:#c0d5c8}
+body.abdulhadiNight .inventoryWorkspace .inventoryTabs button.active{background:linear-gradient(135deg,#087443,#176e4b);color:#fff}
+body.abdulhadiNight .inventoryWorkspace .inventoryToolbar .search,body.abdulhadiNight .inventoryBatchBox input,body.abdulhadiNight .inventoryBatchBox select,body.abdulhadiNight .inventoryBatchBox .inventoryProductSearch{background:#0b211b!important;border-color:#315244!important;color:#e3f0e8}
+body.abdulhadiNight .inventoryWorkspace .inventoryTable thead th,body.abdulhadiNight .inventoryDetailsBox thead th{background:#173b2e;color:#e0eee4;border-color:#315244}
+body.abdulhadiNight .inventoryWorkspace .inventoryTable tbody td,body.abdulhadiNight .inventoryDetailsBox tbody td{color:#d2e4d8;border-color:#28493b}
+body.abdulhadiNight .inventoryWorkspace .inventoryTable tbody tr:nth-child(even),body.abdulhadiNight .inventoryDetailsBox tbody tr:nth-child(even){background:#153328}
+body.abdulhadiNight .inventoryDetailGrid>div,body.abdulhadiNight .inventoryDetailSectionHead,body.abdulhadiNight .inventoryProductResults,body.abdulhadiNight .inventoryProductResults button{background:#18392d;border-color:#315b46;color:#d8e9df}
+body.abdulhadiNight .inventoryDetailGrid span,body.abdulhadiNight .inventoryDetailSectionHead h3,body.abdulhadiNight .inventoryBatchHead h2,body.abdulhadiNight .inventoryBatchSectionTitle b{color:#e1f0e6}
+@media(max-width:850px){.inventoryWorkspace .inventoryToolbar{grid-template-columns:minmax(0,1fr) auto}.inventoryWorkspace .inventorySortControl{grid-column:1/-1}.inventoryBatchBox .formGrid{grid-template-columns:1fr 1fr}.inventoryDetailsBox .inventoryDetailGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.inventoryWorkspace .inventoryToolbar{grid-template-columns:1fr}.inventoryWorkspace .inventorySortControl{grid-column:auto}.inventoryWorkspace .inventoryTabs{width:100%;overflow:auto;flex-wrap:nowrap}.inventoryWorkspace .inventoryTabs button{flex:0 0 auto}.inventoryBatchModal .inventoryBatchBox,.inventoryDetailsModal .inventoryDetailsBox{width:calc(100vw - 16px);max-height:94vh;padding:14px!important;border-radius:17px!important}.inventoryBatchBox .formGrid{grid-template-columns:1fr}.inventoryBatchHead h2{font-size:18px}.inventoryBatchSection{padding:12px}.inventoryDetailsBox .inventoryDetailGrid{grid-template-columns:1fr 1fr;gap:8px}.inventoryDetailsBox .inventoryDetailGrid>div{min-height:68px;padding:10px}.inventoryBatchBox .posBottomActions{bottom:-14px;flex-direction:column}.inventoryBatchBox .posBottomActions>*{width:100%}}
