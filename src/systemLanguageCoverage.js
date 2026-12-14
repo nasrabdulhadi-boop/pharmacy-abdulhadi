@@ -395,3 +395,60 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{"ملاحظات مالية مهم
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{"ملاحظات مالية مهمة":"Note financiare importante","رأس المال يعتمد على تكلفة الشراء الصافية والكمية المتبقية، وليس على سعر البيع.":"Capitalul stocului se bazează pe costul net de achiziție și cantitatea rămasă, nu pe prețul de vânzare.","المنتهي يظهر ضمن قيمة المخزون، لكنه لا يدخل في تقدير المتحصلات من البيع.":"Stocul expirat este inclus în costul stocului, dar exclus din încasările estimate din vânzare."});
 
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{"ملاحظات مالية مهمة":"Важные финансовые примечания","رأس المال يعتمد على تكلفة الشراء الصافية والكمية المتبقية، وليس على سعر البيع.":"Капитал запасов рассчитывается по чистой закупочной стоимости и остатку, а не по цене продажи.","المنتهي يظهر ضمن قيمة المخزون، لكنه لا يدخل في تقدير المتحصلات من البيع.":"Просроченные товары включены в себестоимость запасов, но исключены из ожидаемой выручки от продажи."});
+
+
+// Purchases workspace: complete translations for the new sorting controls and invoice identity.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "المتبقي الأعلى":"Highest outstanding balance",
+ "المتبقي الأقل":"Lowest outstanding balance",
+ "المدفوع الأعلى":"Highest paid amount",
+ "اسم المورد":"Supplier name",
+ "ملف فاتورة مشتريات":"Purchase invoice file",
+ "عرض تفاصيل الفاتورة":"View invoice details",
+ "حذف الفاتورة":"Delete invoice"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "المتبقي الأعلى":"Solde restant le plus élevé",
+ "المتبقي الأقل":"Solde restant le plus faible",
+ "المدفوع الأعلى":"Montant payé le plus élevé",
+ "اسم المورد":"Nom du fournisseur",
+ "ملف فاتورة مشتريات":"Dossier de facture d’achat",
+ "عرض تفاصيل الفاتورة":"Voir les détails de la facture",
+ "حذف الفاتورة":"Supprimer la facture"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "المتبقي الأعلى":"Höchster offener Betrag",
+ "المتبقي الأقل":"Niedrigster offener Betrag",
+ "المدفوع الأعلى":"Höchster bezahlter Betrag",
+ "اسم المورد":"Lieferantenname",
+ "ملف فاتورة مشتريات":"Einkaufsrechnungsakte",
+ "عرض تفاصيل الفاتورة":"Rechnungsdetails anzeigen",
+ "حذف الفاتورة":"Rechnung löschen"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "المتبقي الأعلى":"En yüksek kalan bakiye",
+ "المتبقي الأقل":"En düşük kalan bakiye",
+ "المدفوع الأعلى":"En yüksek ödenen tutar",
+ "اسم المورد":"Tedarikçi adı",
+ "ملف فاتورة مشتريات":"Satın alma faturası dosyası",
+ "عرض تفاصيل الفاتورة":"Fatura ayrıntılarını görüntüle",
+ "حذف الفاتورة":"Faturayı sil"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "المتبقي الأعلى":"Cel mai mare sold restant",
+ "المتبقي الأقل":"Cel mai mic sold restant",
+ "المدفوع الأعلى":"Cea mai mare sumă plătită",
+ "اسم المورد":"Numele furnizorului",
+ "ملف فاتورة مشتريات":"Dosar factură de achiziție",
+ "عرض تفاصيل الفاتورة":"Vezi detaliile facturii",
+ "حذف الفاتورة":"Șterge factura"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "المتبقي الأعلى":"Наибольший остаток к оплате",
+ "المتبقي الأقل":"Наименьший остаток к оплате",
+ "المدفوع الأعلى":"Наибольшая оплаченная сумма",
+ "اسم المورد":"Название поставщика",
+ "ملف فاتورة مشتريات":"Карточка закупочного счёта",
+ "عرض تفاصيل الفاتورة":"Посмотреть детали счёта",
+ "حذف الفاتورة":"Удалить счёт"
+});
