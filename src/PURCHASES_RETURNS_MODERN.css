@@ -102,3 +102,85 @@ body.abdulhadiNight .returnProcessModal .modalBox>label input,body.abdulhadiNigh
 body.abdulhadiNight .returnSupplierSuggestions{background:#17251d;border-color:#3a5142}
 body.abdulhadiNight .returnSupplierSuggestions button{background:#1d2e24;border-color:#3a5142;color:#d4eadb}
 body.abdulhadiNight .returnSupplierSuggestions button:hover{background:#24402f;border-color:#5c9d73}
+
+
+/* Purchases — unified modern directory, advanced search and invoice detail */
+.purchaseAdvancedPanel,.purchaseTableCard{margin:15px 0 17px;border:1px solid #dce9e1;border-radius:20px;background:var(--card-bg,#fff);box-shadow:0 8px 26px rgba(20,73,48,.055);overflow:hidden}
+.purchaseAdvancedPanel{padding:18px 20px;background:linear-gradient(135deg,#f7fcf8 0%,#fff 58%,#fffaf1 100%)}
+.purchaseAdvancedHead,.purchaseTableHeading{display:flex;align-items:center;gap:12px;margin-bottom:15px}
+.purchaseAdvancedIcon{display:grid;place-items:center;width:44px;height:44px;flex:0 0 44px;border-radius:14px;background:#e5f4e9;color:#19734b;box-shadow:inset 0 0 0 1px #d1e9d8}
+.purchaseAdvancedHead>div:nth-child(2),.purchaseTableHeading>div{min-width:0;flex:1}
+.purchaseAdvancedHead h3,.purchaseTableHeading h3{margin:0;color:var(--text,#203b2c);font-size:17px;font-weight:900}
+.purchaseAdvancedHead p,.purchaseTableHeading p{margin:3px 0 0;color:var(--muted,#718477);font-size:12px;line-height:1.55}
+.purchaseResultCount,.purchaseTableHeading>span{padding:7px 12px;border:1px solid #d6e9dc;border-radius:999px;background:#eaf6ee;color:#216b45;font-size:11px;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.purchaseAdvancedGrid{display:grid;grid-template-columns:minmax(240px,2fr) repeat(3,minmax(135px,1fr));gap:11px;align-items:end}
+.purchaseAdvancedGrid>label{display:flex;flex-direction:column;gap:6px;min-width:0;margin:0;color:#617969;font-size:11px;font-weight:850}
+.purchaseAdvancedGrid>label>span{padding-inline:2px}
+.purchaseAdvancedGrid>label>select,.purchaseAdvancedGrid>label>input,.purchaseAdvancedSearch>div{width:100%;height:44px;min-width:0;padding:0 11px;border:1px solid #d8e6dc;border-radius:11px;background:#fff;color:#294a37;font:inherit;font-size:12px;outline:none}
+.purchaseAdvancedGrid>label>select:focus,.purchaseAdvancedGrid>label>input:focus,.purchaseAdvancedSearch>div:focus-within{border-color:#4b9b6b;box-shadow:0 0 0 3px rgba(57,139,87,.12)}
+.purchaseAdvancedSearch>div{display:flex;align-items:center;gap:8px;color:#2b8055}
+.purchaseAdvancedSearch>div input{width:100%;min-width:0;height:40px;padding:0;border:0!important;outline:0!important;background:transparent!important;box-shadow:none!important;color:var(--text,#243b2e);font:inherit;font-size:12px}
+.purchaseAdvancedSearch>div button{width:26px;height:26px;border:0;border-radius:8px;background:#edf5ef;color:#587564;font-size:19px;cursor:pointer}
+.purchaseAdvancedReset{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:8px 13px;border:1px solid #cfe3d5;border-radius:11px;background:#edf7f0;color:#226b46;font:inherit;font-size:11px;font-weight:900;cursor:pointer;transition:transform .18s,box-shadow .18s}
+.purchaseAdvancedReset:hover{transform:translateY(-2px);box-shadow:0 7px 16px rgba(28,94,58,.1)}
+.purchaseTableCard{overflow:hidden}
+.purchaseTableHeading{padding:17px 19px 13px;margin:0}
+.purchaseModernTableWrap{border:0!important;border-top:1px solid #e3eee6!important;border-radius:0!important;box-shadow:none!important}
+.purchaseModernTable{width:100%;min-width:1050px;border-collapse:separate!important;border-spacing:0!important}
+.purchaseModernTable thead th{position:sticky;top:0;z-index:2;padding:15px 13px!important;background:linear-gradient(180deg,#edf7f0,#e6f2e9)!important;color:#285d40!important;border-bottom:1px solid #d5e7da!important;font-size:12px!important;font-weight:900!important;white-space:nowrap}
+.purchaseModernTable tbody td{padding:14px 13px!important;border-bottom:1px solid #e8efe9!important;color:var(--text,#2b4435);font-size:13px!important;vertical-align:middle}
+.purchaseModernTable tbody tr{transition:background .16s ease,box-shadow .16s ease}
+.purchaseModernTable tbody tr:hover{background:#f3faf5!important}
+.purchaseModernTable tbody tr td:first-child b{display:inline-flex;align-items:center;min-height:30px;padding:5px 9px;border:1px solid #dcebe1;border-radius:9px;background:#f6fbf7;color:#236b46;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+.purchaseModernTable tbody tr.is-paid td:first-child{box-shadow:inset -3px 0 #28a36a}
+.purchaseModernTable tbody tr.is-partial td:first-child{box-shadow:inset -3px 0 #d59a32}
+.purchaseModernTable tbody tr.is-unpaid td:first-child{box-shadow:inset -3px 0 #d65b63}
+.purchaseModernTable .activePill,.purchaseModernTable .warnPill,.purchaseModernTable .mutedPill{display:inline-flex;align-items:center;justify-content:center;min-height:29px;padding:5px 10px;border:1px solid transparent;border-radius:999px;font-size:11px;font-weight:900;white-space:nowrap}
+.purchaseModernTable .activePill{background:#e6f7ee!important;border-color:#c9ebd8!important;color:#14764d!important}
+.purchaseModernTable .warnPill{background:#fff5e3!important;border-color:#f1dfb8!important;color:#9a671b!important}
+.purchaseModernTable .mutedPill{background:#fff0f1!important;border-color:#f3d4d7!important;color:#b43b49!important}
+.purchaseModernTable .dangerText{color:#bd3e4c!important;font-weight:900}
+.purchaseModernTable .iconBtn{width:37px;height:37px;border:1px solid #d6e6db;border-radius:11px;background:#edf7f0;color:#26734a;transition:transform .16s,box-shadow .16s}
+.purchaseModernTable .iconBtn.danger{border-color:#f1d4d6;background:#fff0f1;color:#bd3b49}
+.purchaseModernTable .iconBtn:hover{transform:translateY(-2px);box-shadow:0 5px 12px rgba(20,73,48,.1)}
+.purchaseInvoiceDetailWorkspace{display:flex;flex-direction:column;gap:15px;color:var(--text,#263f30)}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:15px;border:1px solid #dcebe1;border-radius:17px;background:linear-gradient(135deg,#f4fbf6,#fff 70%,#fffaf1)}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:11px 12px;border:1px solid #e1eee5;border-radius:12px;background:rgba(255,255,255,.92)}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>b{color:#718477;font-size:11px;font-weight:850}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>span{color:#225b3c;font-size:14px;font-weight:900;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.purchaseInvoiceDetailWorkspace h3{display:flex;align-items:center;gap:9px;margin:4px 0 0;padding-bottom:9px;border-bottom:1px solid #e4eee7;color:#225c3c;font-size:16px;font-weight:950}
+.purchaseInvoiceDetailWorkspace h3:before{content:"";width:4px;height:19px;border-radius:4px;background:linear-gradient(180deg,#2c9b68,#d5ae63)}
+.purchaseInvoiceDetailWorkspace .tableWrap{border:1px solid #e0ebe3;border-radius:15px;overflow:auto;box-shadow:0 5px 16px rgba(20,73,48,.035)}
+.purchaseInvoiceDetailWorkspace .tableWrap table thead th{padding:12px 11px;background:#edf6f0;color:#315f43;font-size:11px;font-weight:900;white-space:nowrap}
+.purchaseInvoiceDetailWorkspace .tableWrap table tbody td{padding:11px;color:var(--text,#2c4435);font-size:12px;vertical-align:middle}
+.purchaseInvoiceDetailWorkspace .purchaseDetailCurrencyEdit{display:flex;flex-direction:column;gap:6px;min-width:120px}
+.purchaseInvoiceDetailWorkspace .purchaseDetailCurrencyEdit select{min-height:35px;border:1px solid #dce8df;border-radius:9px;background:#fff;color:#294a37;padding:6px 8px}
+.purchaseInvoiceDetailWorkspace .purchaseDetailCurrencyEdit .secondaryAction{min-height:32px;padding:6px 9px;border-radius:9px;font-size:10px}
+.purchaseInvoiceDetailWorkspace .purchaseAuditNote{padding:12px 14px;border:1px solid #d7e9dd;border-radius:12px;background:#f1f8f3;color:#4d7059;font-size:11px;line-height:1.7}
+body.abdulhadiNight .purchaseAdvancedPanel,body.abdulhadiNight .purchaseTableCard{background:#172536;border-color:#304257}
+body.abdulhadiNight .purchaseAdvancedIcon{background:#1d3b2b;color:#9bdbb3;box-shadow:inset 0 0 0 1px #355d43}
+body.abdulhadiNight .purchaseAdvancedHead h3,body.abdulhadiNight .purchaseTableHeading h3{color:#e2eee6}
+body.abdulhadiNight .purchaseAdvancedHead p,body.abdulhadiNight .purchaseTableHeading p{color:#a7bdad}
+body.abdulhadiNight .purchaseAdvancedGrid>label{color:#b4c9ba}
+body.abdulhadiNight .purchaseAdvancedGrid>label>select,body.abdulhadiNight .purchaseAdvancedGrid>label>input,body.abdulhadiNight .purchaseAdvancedSearch>div{background:#102033;border-color:#3a526e;color:#e5edf7}
+body.abdulhadiNight .purchaseAdvancedSearch>div input{color:#e5edf7}
+body.abdulhadiNight .purchaseAdvancedReset{background:#1b3b2a;border-color:#365b42;color:#bfe7cb}
+body.abdulhadiNight .purchaseResultCount,body.abdulhadiNight .purchaseTableHeading>span{background:#1d3b2b;border-color:#355d43;color:#bce4c8}
+body.abdulhadiNight .purchaseModernTableWrap{border-color:#304257!important}
+body.abdulhadiNight .purchaseModernTable thead th{background:#1d3048!important;color:#d4e4f7!important;border-color:#304660!important}
+body.abdulhadiNight .purchaseModernTable tbody td{color:#dbe5f1;border-color:#2b4057!important}
+body.abdulhadiNight .purchaseModernTable tbody tr:hover{background:#1b3042!important}
+body.abdulhadiNight .purchaseModernTable tbody tr td:first-child b{background:#1b3528;border-color:#355b43;color:#a8e0b8}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseDetailSummary{background:linear-gradient(135deg,#1b3024,#172536 75%,#30291c);border-color:#354d3d}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div{background:#1b2b22;border-color:#344b3b}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>b{color:#a8c1b0}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>span{color:#c6e7d0}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace h3{color:#b9e2c6;border-color:#344b3b}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .tableWrap{border-color:#354b3d}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .tableWrap table thead th{background:#1d3048;color:#d4e4f7}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .tableWrap table tbody td{color:#dbe5f1}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseDetailCurrencyEdit select{background:#172536;border-color:#405746;color:#e3efe7}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseAuditNote{background:#12372e;border-color:#23664f;color:#b8f0d7}
+@media(max-width:1000px){.purchaseAdvancedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchaseAdvancedSearch{grid-column:1/-1}.purchaseAdvancedReset{grid-column:1/-1}}
+@media(max-width:680px){.purchaseAdvancedPanel{padding:14px}.purchaseAdvancedHead{align-items:flex-start;flex-wrap:wrap}.purchaseAdvancedHead>div:nth-child(2){min-width:calc(100% - 65px)}.purchaseResultCount{margin-inline-start:56px}.purchaseAdvancedGrid{grid-template-columns:1fr}.purchaseAdvancedSearch,.purchaseAdvancedReset{grid-column:auto}.purchaseTableHeading{padding:14px;align-items:flex-start}.purchaseTableHeading>span{font-size:9px;padding:6px 8px}.purchaseInvoiceDetailWorkspace .purchaseDetailSummary{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div{padding:9px}.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>span{font-size:12px}}
+@media(prefers-reduced-motion:reduce){.purchaseModernTable tbody tr,.purchaseModernTable .iconBtn,.purchaseAdvancedReset{transition:none!important}}
