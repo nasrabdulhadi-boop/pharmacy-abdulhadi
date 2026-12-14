@@ -232,3 +232,22 @@ test('POS correction warning is limited to USD items with no saved USD price',()
   assert.deepEqual(getPosPurchaseCostDisplay({purchase_currency:'USD',purchase_original_price:null,purchase_cost_usd:null,purchase_cost_needs_correction:true}),{amount:0,currency:'USD',available:false,needsCorrection:true});
   assert.deepEqual(getPosPurchaseCostDisplay({purchase_currency:'SYP',purchase_original_price:null,purchase_price:0,purchase_cost_needs_correction:false}),{amount:0,currency:'SYP',available:true,needsCorrection:false});
 });
+
+
+test('values manually added USD and SYP inventory batches in capital without changing product sale price',()=>{
+  const result=calculatePharmacyValuation({
+    fxRate:140,
+    batches:[
+      {id:'usd-batch',product_id:'p1',quantity:3,purchase_price:280,purchase_currency:'USD',purchase_fx_rate:140,original_purchase_price:2,expiry_date:'2027-12-31'},
+      {id:'syp-batch',product_id:'p1',quantity:2,purchase_price:300,purchase_currency:'SYP',purchase_fx_rate:1,original_purchase_price:300,expiry_date:'2027-12-31'}
+    ],
+    products:[{id:'p1',name:'Medicine',sale_price:1000,sale_currency:'SYP'}],
+    today:'2026-12-14'
+  });
+  assert.equal(result.totals.stockOriginalUsd,6);
+  assert.equal(result.totals.stockOriginalSyp,600);
+  assert.equal(result.totals.totalStockCostSyp,1440);
+  assert.equal(result.totals.saleValueSyp,5000);
+  assert.equal(result.totals.grossExpectedProfitSyp,3560);
+  assert.equal(result.diagnostics.missingPurchaseLinkCount,2);
+});
