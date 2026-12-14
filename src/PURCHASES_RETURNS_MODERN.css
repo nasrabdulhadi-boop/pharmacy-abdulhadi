@@ -184,3 +184,104 @@ body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseAuditNote{backgroun
 @media(max-width:1000px){.purchaseAdvancedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.purchaseAdvancedSearch{grid-column:1/-1}.purchaseAdvancedReset{grid-column:1/-1}}
 @media(max-width:680px){.purchaseAdvancedPanel{padding:14px}.purchaseAdvancedHead{align-items:flex-start;flex-wrap:wrap}.purchaseAdvancedHead>div:nth-child(2){min-width:calc(100% - 65px)}.purchaseResultCount{margin-inline-start:56px}.purchaseAdvancedGrid{grid-template-columns:1fr}.purchaseAdvancedSearch,.purchaseAdvancedReset{grid-column:auto}.purchaseTableHeading{padding:14px;align-items:flex-start}.purchaseTableHeading>span{font-size:9px;padding:6px 8px}.purchaseInvoiceDetailWorkspace .purchaseDetailSummary{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px}.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div{padding:9px}.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>span{font-size:12px}}
 @media(prefers-reduced-motion:reduce){.purchaseModernTable tbody tr,.purchaseModernTable .iconBtn,.purchaseAdvancedReset{transition:none!important}}
+
+
+/* Purchases — premium visual alignment with supplier and account workspaces. */
+.purchaseControlDeck{border-radius:22px;box-shadow:0 12px 30px rgba(20,73,48,.07)}
+.purchaseSummaryCards>div{position:relative;overflow:hidden;min-height:112px;padding:17px 18px;border-radius:17px}
+.purchaseSummaryCards>div:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#20885a,#d6ad61)}
+.purchaseSummaryCards>div:nth-child(2):before{background:linear-gradient(180deg,#2778ae,#7bb8df)}
+.purchaseSummaryCards>div:nth-child(3):before{background:linear-gradient(180deg,#a77b32,#e0c27d)}
+.purchaseSummaryCards small{font-size:12px}
+.purchaseSummaryCards b{font-size:clamp(20px,2.1vw,27px);letter-spacing:-.02em}
+.purchaseStatusTabs button{min-height:42px;padding-inline:14px;font-size:12px}
+.purchaseAdvancedPanel{border-radius:21px;padding:20px;background:linear-gradient(128deg,#f3faf5 0%,#fff 58%,#fff9ed 100%);box-shadow:0 10px 28px rgba(20,73,48,.065)}
+.purchaseAdvancedIcon{width:48px;height:48px;flex-basis:48px;border-radius:15px;background:linear-gradient(145deg,#e1f4e8,#f7f0dd);color:#18734b}
+.purchaseAdvancedHead h3{font-size:18px}
+.purchaseAdvancedHead p{font-size:12px}
+.purchaseAdvancedGrid{grid-template-columns:minmax(260px,2fr) repeat(3,minmax(145px,1fr))}
+.purchaseAdvancedGrid>label{font-size:12px}
+.purchaseAdvancedGrid>label>select,.purchaseAdvancedGrid>label>input,.purchaseAdvancedSearch>div{height:46px;border-radius:12px;font-size:13px}
+.purchaseAdvancedSearch>div input{font-size:13px}
+.purchaseAdvancedReset{min-height:46px;border-radius:12px;font-size:12px}
+.purchaseTableCard{border-radius:21px;box-shadow:0 10px 28px rgba(20,73,48,.065)}
+.purchaseTableHeading{padding:19px 21px 16px}
+.purchaseTableHeading h3{font-size:18px}
+.purchaseTableHeading p{font-size:12px}
+.purchaseModernTable{min-width:1160px}
+.purchaseModernTable thead th{padding:16px 14px!important;font-size:13px!important;letter-spacing:.01em}
+.purchaseModernTable tbody td{padding:15px 14px!important;font-size:14px!important;line-height:1.55}
+.purchaseModernTable tbody tr:nth-child(even){background:rgba(242,248,244,.48)}
+.purchaseModernTable tbody tr:hover{background:#edf8f1!important}
+.purchaseInvoiceIdentity,.purchaseSupplierIdentity,.purchaseDateIdentity{display:inline-flex;align-items:center;gap:9px;min-width:0;white-space:nowrap}
+.purchaseInvoiceIdentityIcon,.purchaseSupplierIdentityIcon{display:grid;place-items:center;width:34px;height:34px;flex:0 0 34px;border-radius:11px;background:linear-gradient(145deg,#e6f5eb,#f8f1df);color:#19734c;border:1px solid #d6eadd}
+.purchaseInvoiceIdentity b{padding:0!important;border:0!important;background:transparent!important;color:#205d3e!important;font-size:14px!important}
+.purchaseSupplierIdentityIcon{background:#edf4fc;border-color:#dbe8f6;color:#3875b2}
+.purchaseSupplierIdentity b{color:var(--text,#2b4435);font-size:13px;font-weight:900}
+.purchaseDateIdentity{color:var(--muted,#718477);font-size:12px;font-variant-numeric:tabular-nums}
+.purchaseDateIdentity svg{color:#b18437;flex:0 0 auto}
+.purchaseRowActions{display:flex;align-items:center;justify-content:flex-end;gap:7px}
+.purchaseModernTable .iconBtn{width:39px;height:39px;border-radius:12px}
+.purchaseModernTable .activePill,.purchaseModernTable .warnPill,.purchaseModernTable .mutedPill{min-height:31px;padding:6px 12px;font-size:12px}
+.purchaseInvoiceDetailWorkspace{gap:17px}
+.purchaseDetailHero{display:flex;align-items:center;gap:14px;padding:17px 18px;border:1px solid #d9e9df;border-radius:19px;background:linear-gradient(112deg,#f1faf4 0%,#fff 65%,#fff8e9 100%);box-shadow:0 8px 22px rgba(20,73,48,.055)}
+.purchaseDetailHeroIcon{display:grid;place-items:center;width:54px;height:54px;flex:0 0 54px;border-radius:17px;background:linear-gradient(145deg,#176e48,#2d9a69);color:#fff;box-shadow:0 7px 17px rgba(23,107,69,.22)}
+.purchaseDetailHeroIdentity{display:flex;flex-direction:column;gap:3px;min-width:0;flex:1}
+.purchaseDetailHeroIdentity>small{color:#6e8b78;font-size:11px;font-weight:900}
+.purchaseDetailHeroIdentity>strong{color:#174f35;font-size:21px;font-weight:950;line-height:1.25;overflow-wrap:anywhere}
+.purchaseDetailHeroIdentity>span{display:flex;align-items:center;gap:6px;flex-wrap:wrap;color:#668071;font-size:12px}
+.purchaseDetailHeroIdentity>span svg{color:#39845a}
+.purchaseDetailHeroIdentity>span i{font-style:normal;color:#c5a15b}
+.purchaseDetailStatus{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:7px 12px;border:1px solid;border-radius:999px;font-size:11px;font-weight:950;white-space:nowrap}
+.purchaseDetailStatus.is-paid{background:#e8f7ef;border-color:#ccebd8;color:#17744b}
+.purchaseDetailStatus.is-partial{background:#fff5e4;border-color:#f0dfbb;color:#9b691c}
+.purchaseDetailStatus.is-unpaid{background:#fff0f1;border-color:#f1d5d8;color:#b43d4a}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary{grid-template-columns:repeat(3,minmax(0,1fr));gap:11px;padding:16px;border-radius:18px}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div{min-height:76px;padding:12px 13px;border-radius:13px;transition:transform .18s ease,box-shadow .18s ease}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div:hover{transform:translateY(-1px);box-shadow:0 6px 15px rgba(20,73,48,.06)}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>b{font-size:12px}
+.purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>span{font-size:15px}
+.purchaseInvoiceDetailWorkspace h3{font-size:17px}
+.purchaseInvoiceDetailWorkspace .tableWrap{border-radius:16px}
+.purchaseInvoiceDetailWorkspace .tableWrap table thead th{padding:14px 12px;font-size:12px}
+.purchaseInvoiceDetailWorkspace .tableWrap table tbody td{padding:13px 12px;font-size:13px;line-height:1.5}
+.purchaseInvoiceDetailWorkspace .tableWrap table tbody tr:nth-child(even){background:rgba(241,248,243,.55)}
+.purchaseInvoiceDetailWorkspace .purchaseDetailCurrencyEdit select{min-height:38px;border-radius:10px;font-size:12px}
+.purchaseInvoiceDetailWorkspace .purchaseDetailCurrencyEdit .secondaryAction{min-height:35px;font-size:11px}
+.purchaseInvoiceDetailWorkspace .purchaseAuditNote{font-size:12px;border-radius:14px}
+body.abdulhadiNight .purchaseSummaryCards>div{background:#172536;border-color:#34485c}
+body.abdulhadiNight .purchaseSummaryCards b{color:#b9e8c8}
+body.abdulhadiNight .purchaseSummaryCards small{color:#a7bdad}
+body.abdulhadiNight .purchaseAdvancedPanel{background:linear-gradient(128deg,#162b21,#172536 62%,#30291d);border-color:#344b3d}
+body.abdulhadiNight .purchaseStatusTabs button{background:#172536;border-color:#3a526e;color:#b9c9d8}
+body.abdulhadiNight .purchaseStatusTabs button.active{background:linear-gradient(135deg,#176b45,#25895a);border-color:#25895a;color:#fff}
+body.abdulhadiNight .purchaseDateFilters label{color:#b4c9ba}
+body.abdulhadiNight .purchaseDateFilters input{background:#102033;border-color:#3a526e;color:#e5edf7}
+body.abdulhadiNight .purchaseModernTable tbody tr:nth-child(even){background:rgba(26,45,62,.45)}
+body.abdulhadiNight .purchaseModernTable tbody tr:hover{background:#1b3a2b!important}
+body.abdulhadiNight .purchaseInvoiceIdentityIcon{background:#1b3528;border-color:#355b43;color:#a8e0b8}
+body.abdulhadiNight .purchaseInvoiceIdentity b{color:#b9e8c8!important}
+body.abdulhadiNight .purchaseSupplierIdentityIcon{background:#1b3048;border-color:#35506d;color:#a9c8ec}
+body.abdulhadiNight .purchaseSupplierIdentity b{color:#dbe5f1}
+body.abdulhadiNight .purchaseDateIdentity{color:#b4c5d6}
+body.abdulhadiNight .purchaseDetailHero{background:linear-gradient(112deg,#1b3024 0%,#172536 65%,#30291d 100%);border-color:#354d3d}
+body.abdulhadiNight .purchaseDetailHeroIdentity>small{color:#a8c1b0}
+body.abdulhadiNight .purchaseDetailHeroIdentity>strong{color:#c6e7d0}
+body.abdulhadiNight .purchaseDetailHeroIdentity>span{color:#b4c5b8}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div{background:#1b2b22}
+body.abdulhadiNight .purchaseInvoiceDetailWorkspace .tableWrap table tbody tr:nth-child(even){background:rgba(26,45,62,.42)}
+@media(max-width:1000px){.purchaseAdvancedGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){
+ .purchaseSummaryCards>div{min-height:96px;padding:13px}
+ .purchaseAdvancedPanel{padding:14px}
+ .purchaseAdvancedHead h3{font-size:16px}
+ .purchaseAdvancedGrid{grid-template-columns:1fr}
+ .purchaseDetailHero{align-items:flex-start;flex-wrap:wrap;padding:13px}
+ .purchaseDetailHeroIdentity{flex-basis:calc(100% - 72px)}
+ .purchaseDetailHeroIdentity>strong{font-size:18px}
+ .purchaseDetailStatus{margin-inline-start:68px}
+ .purchaseInvoiceDetailWorkspace .purchaseDetailSummary{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px}
+ .purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div{min-height:68px;padding:9px}
+ .purchaseInvoiceDetailWorkspace .purchaseDetailSummary>div>span{font-size:12px}
+ .purchaseModernTable{min-width:1080px}
+}
