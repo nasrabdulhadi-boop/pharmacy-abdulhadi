@@ -2474,3 +2474,42 @@ body.abdulhadiNight .globalSearchResults button{background:#fff!important;color:
  .dashboardDayPremium .dashboardInvoiceItemNumbersCompact>div b{font-size:10px!important;line-height:1.25!important}
  .dashboardDayPremium .dashboardInvoiceItemNumbersCompact .dashboardInvoiceItemNet b{font-size:11px!important}
 }
+
+
+/* POS debtor picker: clear, polished debtor identity and balance rows */
+.posDebtorPicker .debtorResults{
+ display:grid!important;grid-template-columns:1fr!important;gap:9px!important;
+ max-height:min(52vh,440px)!important;padding:3px!important;
+}
+.posDebtorPicker .debtorResults>button{
+ position:relative!important;display:flex!important;align-items:center!important;
+ justify-content:space-between!important;gap:12px!important;
+ min-height:58px!important;padding:11px 14px!important;
+ border:1px solid #dce8df!important;border-radius:14px!important;
+ background:linear-gradient(110deg,#fff 0%,#f3faf5 100%)!important;
+ box-shadow:0 2px 8px rgba(20,65,43,.055)!important;
+ text-align:right!important;transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease!important;
+}
+.posDebtorPicker .debtorResults>button:nth-child(3n+2){
+ background:linear-gradient(110deg,#fff 0%,#f4f7ff 100%)!important;border-color:#dfe5f3!important;
+}
+.posDebtorPicker .debtorResults>button:nth-child(3n){
+ background:linear-gradient(110deg,#fff 0%,#fff9ec 100%)!important;border-color:#eee3c9!important;
+}
+.posDebtorPicker .debtorResults>button:active{transform:scale(.99)!important}
+.posDebtorPicker .debtorResults>button>b{
+ min-width:0!important;flex:1 1 auto!important;color:#173c2b!important;
+ font-size:14px!important;font-weight:850!important;line-height:1.4!important;
+ overflow-wrap:anywhere!important;
+}
+.posDebtorPicker .debtorResults>button>span{
+ flex:0 0 auto!important;display:inline-flex!important;align-items:center!important;
+ justify-content:center!important;min-width:82px!important;padding:7px 10px!important;
+ border-radius:999px!important;background:#e4f3e9!important;color:#17633b!important;
+ border:1px solid #cce6d5!important;font-size:12px!important;font-weight:850!important;
+ direction:rtl!important;white-space:nowrap!important;
+}
+.posDebtorPicker .debtorResults>button:nth-child(3n+2)>span{background:#e9eefb!important;color:#344e86!important;border-color:#d5def3!important}
+.posDebtorPicker .debtorResults>button:nth-child(3n)>span{background:#fbf0d9!important;color:#805b16!important;border-color:#f0dfb8!important}
+.posDebtorPicker .debtorResults>button:focus-visible{outline:3px solid rgba(32,128,79,.24)!important;outline-offset:2px!important}
+.posNetPriceEdit .posPriceInput{font-variant-numeric:tabular-nums!important;direction:ltr!important;text-align:center!important}
