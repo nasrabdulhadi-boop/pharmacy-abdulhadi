@@ -1918,3 +1918,123 @@ body.abdulhadiNight .inventorySalePriceEditorHead>span,body.abdulhadiNight .inve
 body.abdulhadiNight .inventorySalePriceEditorHead>small{color:#aac4b4}
 body.abdulhadiNight .inventoryUnifiedCurrencyNote{background:#17392d;border-color:#548b6a;color:#c0d8c8}
 body.abdulhadiNight .inventorySalePriceEditor>label input{background:#10291f;border-color:#315b46;color:#effaf2}
+
+
+/* Dashboard daily review — Pharmacy Abdulhadi unified emerald / ivory / soft gold identity */
+.dashboardDayPremium .dashboardDayPanel{
+ width:min(1120px,calc(100vw - 42px))!important;max-width:1120px!important;
+ max-height:94dvh!important;border:1px solid #d5e8dc!important;border-radius:22px!important;
+ background:#f7faf8!important;color:#244b37!important;box-shadow:0 30px 100px rgba(7,39,25,.34)!important;
+}
+.dashboardDayPremium .dashboardDayPremiumHead{
+ display:flex!important;align-items:center!important;justify-content:space-between!important;gap:16px!important;
+ padding:22px 26px!important;border-bottom:1px solid rgba(255,255,255,.13)!important;
+ background:linear-gradient(118deg,#103f2d 0%,#087443 58%,#176b48 100%)!important;color:#fff!important;
+ position:relative!important;overflow:hidden!important;
+}
+.dashboardDayPremiumHead:after{content:"";position:absolute;inset:auto 0 0;height:3px;background:linear-gradient(90deg,transparent,#d8bb78 25%,#f0dfb0 55%,transparent)}
+.dashboardDayHeadIdentity{position:relative;z-index:1;min-width:0}
+.dashboardDayEyebrow{display:block;color:#d9c58f;font-size:9px;font-weight:950;letter-spacing:1.5px;margin-bottom:7px}
+.dashboardDayPremiumHead h2{margin:0;color:#fff;font-size:22px;font-weight:950;letter-spacing:-.3px}
+.dashboardDayPremiumHead small{display:block;margin-top:6px;color:#d6e8dc;font-size:11px}
+.dashboardDayHeadActions{display:flex;align-items:center;gap:12px;position:relative;z-index:1}
+.dashboardDayLive{display:inline-flex;align-items:center;gap:7px;padding:7px 10px;border:1px solid rgba(255,255,255,.2);border-radius:20px;background:rgba(255,255,255,.09);color:#e4f1e8;font-size:10px;font-weight:850;white-space:nowrap}
+.dashboardDayLive i{width:7px;height:7px;border-radius:50%;background:#a9e3b9;box-shadow:0 0 0 4px rgba(169,227,185,.13)}
+.dashboardDayPremium .dashboardDayClose{position:static!important;flex:0 0 36px;width:36px;height:36px;border:1px solid rgba(255,255,255,.25);border-radius:11px;background:rgba(255,255,255,.1);color:#fff;font-size:22px;line-height:1;cursor:pointer}
+.dashboardDayPremiumSummary{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:10px!important;padding:17px 20px!important;background:#f7faf8!important;border-bottom:1px solid #e4eee7!important}
+.dashboardDayPremiumSummary .dayMetric{display:flex;flex-direction:column;justify-content:center;gap:6px;min-width:0;min-height:77px;padding:12px 14px;border:1px solid #dcebe1;border-radius:13px;background:linear-gradient(145deg,#fff,#f3faf5);box-shadow:0 3px 12px rgba(20,70,44,.035)}
+.dashboardDayPremiumSummary .dayMetric span{color:#718b7b;font-size:10px;font-weight:850}
+.dashboardDayPremiumSummary .dayMetric b{color:#174f35;font-size:17px;font-weight:950;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dashboardDayPremiumSummary .dayMetric small{color:#91a398;font-size:9px}
+.dashboardDayPremiumSummary .dayMetricPrimary{background:linear-gradient(145deg,#eaf7ee,#fff);border-color:#bcdcc8}
+.dashboardDayPremiumSummary .dayMetricDiscount{background:linear-gradient(145deg,#fbf7eb,#fff);border-color:#eadcb8}
+.dashboardDayPremiumSummary .dayMetricDiscount b{color:#96732e}
+.dashboardDayPremiumTabs{display:flex!important;gap:7px!important;flex-wrap:nowrap!important;overflow-x:auto!important;padding:12px 18px!important;border-bottom:1px solid #e2ece5!important;background:#fff!important;scrollbar-width:thin}
+.dashboardDayPremiumTabs button{flex:0 0 auto!important;display:inline-flex!important;align-items:center;gap:8px;min-height:38px;padding:8px 13px!important;border:1px solid #e0ebe4!important;border-radius:10px!important;background:#f8fbf9!important;color:#54715f!important;font-size:11px!important;font-weight:850!important;white-space:nowrap}
+.dashboardDayPremiumTabs button.active{border-color:#91c5a4!important;background:linear-gradient(135deg,#eaf7ee,#dff1e5)!important;color:#087443!important;box-shadow:0 3px 10px rgba(8,116,67,.08)}
+.dashboardDayPremiumTabs button em{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;border-radius:7px;background:#e6eee8;color:#54715f;font-size:9px;font-style:normal;font-weight:950}
+.dashboardDayPremiumTabs button.active em{background:#087443;color:#fff}
+.dashboardDayPremiumContent{padding:18px 20px 24px!important;background:#f7faf8!important}
+.dashboardInvoiceList{display:flex;flex-direction:column;gap:14px}
+.dashboardInvoiceCard{padding:0!important;overflow:hidden;border:1px solid #d9e8df!important;border-radius:17px!important;background:#fff!important;box-shadow:0 6px 20px rgba(17,67,42,.045)!important}
+.dashboardInvoiceTop{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:15px 17px;border-bottom:1px solid #e8f0eb;background:linear-gradient(110deg,#fff,#f6fbf7)}
+.dashboardInvoiceIdentity{display:flex;align-items:center;gap:11px;min-width:0}
+.dashboardInvoiceIndex{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #d7e9dd;border-radius:12px;background:#eaf6ee;color:#087443;font-size:12px;font-weight:950}
+.dashboardInvoiceIdentity>div{min-width:0}
+.dashboardInvoiceIdentity b{display:block;color:#1d5038;font-size:13px;font-weight:950}
+.dashboardInvoiceIdentity small{display:block;margin-top:4px;color:#82958a;font-size:10px;line-height:1.5}
+.dashboardInvoiceTotal{color:#087443;font-size:20px;font-weight:950;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dashboardInvoiceTotal small{font-size:10px;color:#82958a}
+.dashboardInvoiceStats{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;padding:12px 15px;border-bottom:1px solid #edf2ee}
+.dashboardInvoiceStats>div{display:flex;flex-direction:column;gap:5px;min-width:0;padding:9px 10px;border:1px solid #e5eee8;border-radius:10px;background:#fbfdfb}
+.dashboardInvoiceStats span{color:#82958a;font-size:9px;font-weight:850}
+.dashboardInvoiceStats b{color:#315d45;font-size:12px;font-weight:950;overflow-wrap:anywhere}
+.dashboardInvoiceStats .discountStat{border-color:#eadfbe;background:#fdfaf1}
+.dashboardInvoiceStats .discountStat b{color:#9a762f}
+.dashboardInvoiceStats .discountStat small{color:#b18a3d;font-size:9px;font-weight:900}
+.dashboardInvoiceItemsHead{display:flex;align-items:center;justify-content:space-between;padding:13px 16px 8px}
+.dashboardInvoiceItemsHead b{color:#22583e;font-size:12px;font-weight:950}
+.dashboardInvoiceItemsHead span{padding:4px 8px;border-radius:7px;background:#edf6f0;color:#668574;font-size:9px;font-weight:850}
+.dashboardInvoiceItems{display:flex;flex-direction:column;padding:0 15px}
+.dashboardInvoiceItem{display:flex;flex-direction:column;gap:10px;padding:12px 2px;border-top:1px solid #edf2ee}
+.dashboardInvoiceItemMain{display:flex;align-items:center;gap:9px;min-width:0}
+.dashboardInvoiceItemNo{display:grid;place-items:center;flex:0 0 26px;width:26px;height:26px;border-radius:8px;background:#f0f6f2;color:#638271;font-size:10px;font-weight:950}
+.dashboardInvoiceItemMain>div{min-width:0}
+.dashboardInvoiceItemMain b{display:block;color:#254f38;font-size:12px;font-weight:950}
+.dashboardInvoiceItemMain small{display:block;margin-top:3px;color:#91a197;font-size:9px;overflow-wrap:anywhere}
+.dashboardInvoiceItemNumbers{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;padding-right:35px}
+.dashboardInvoiceItemNumbers>div{display:flex;flex-direction:column;gap:4px;min-width:0}
+.dashboardInvoiceItemNumbers span{color:#91a197;font-size:9px;font-weight:800}
+.dashboardInvoiceItemNumbers b{color:#466b55;font-size:11px;font-weight:900;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.dashboardInvoiceItemNumbers small{color:#a18a55;font-size:9px}
+.dashboardInvoiceItemNumbers .dashboardInvoiceItemDiscount b{color:#a27c35}
+.dashboardInvoiceItemNumbers .dashboardInvoiceItemNet b{color:#087443;font-size:12px}
+.dashboardInvoiceFooter{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px;border-top:1px solid #e8f0eb;background:#f7fbf8;color:#7b9184;font-size:10px}
+.dashboardInvoiceFooter b{color:#466b55;font-weight:950}
+.dashboardInvoiceFooter strong{color:#087443;font-size:13px;font-weight:950}
+.dashboardInvoiceNotes{margin:0;padding:10px 16px;border-top:1px dashed #e2ece5;color:#748b7d;font-size:10px}
+.dashboardDayEmpty{display:flex;flex-direction:column;align-items:center;gap:8px;padding:42px 18px;border:1px dashed #cfe2d5;border-radius:15px;background:#fff;color:#6c8878;text-align:center}
+.dashboardDayEmpty>span{display:grid;place-items:center;width:42px;height:42px;border-radius:14px;background:#eaf7ee;color:#087443;font-size:20px}
+.dashboardDayEmpty b{color:#28583f;font-size:13px}
+.dashboardDayEmpty small{color:#91a197;font-size:10px}
+.dashboardDayPremium .dashboardDayError{margin:12px 20px}
+.intelBottomGrid .intelAlertCenter{position:relative;overflow:hidden;border:1px solid #d8e8de;background:linear-gradient(150deg,#fff 0%,#f5faf6 100%);box-shadow:0 8px 25px rgba(20,70,44,.055)}
+.intelBottomGrid .intelExpiryCenter{border-top:3px solid #c69b4d}
+.intelBottomGrid .intelSupplyCenter{border-top:3px solid #168454}
+.intelBottomGrid .intelAlertCenter .intelPanelTitle{padding-bottom:12px;border-bottom:1px solid #e8f0eb}
+.intelBottomGrid .intelAlertCenter .intelPanelTitle h2{display:flex;align-items:center;gap:8px;color:#174e36}
+.intelBottomGrid .intelAlertCenter .intelAlertGroup{margin-top:12px;padding:11px;border:1px solid #e4eee7;border-radius:12px;background:#fff}
+.intelBottomGrid .intelAlertCenter .intelAlertGroupTitle{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;color:#476a55;font-size:11px}
+.intelBottomGrid .intelAlertCenter .intelAlertGroupTitle strong{display:grid;place-items:center;min-width:25px;height:25px;padding:0 6px;border-radius:8px;background:#f4edda;color:#96732e;font-size:11px}
+.intelBottomGrid .intelSupplyCenter .intelRecent button{padding:11px 9px;border:1px solid #e6eee8;border-radius:10px;background:#fff;margin-top:6px}
+.intelBottomGrid .intelAlertCenter .intelRecent button:hover{border-color:#a9d1b6;background:#f4faf6}
+.intelBottomGrid .intelAlertCenter .intelRecent button b{color:#28563e;font-size:11px}
+.intelBottomGrid .intelAlertCenter .intelRecent button small{color:#82978b;font-size:9px}
+body.abdulhadiNight .dashboardDayPremium .dashboardDayPanel{background:#102a23!important;border-color:#315244!important;color:#dcebe2!important}
+body.abdulhadiNight .dashboardDayPremium .dashboardDayPremiumSummary,body.abdulhadiNight .dashboardDayPremiumContent{background:#102a23!important;border-color:#294b3d!important}
+body.abdulhadiNight .dashboardDayPremiumSummary .dayMetric,body.abdulhadiNight .dashboardInvoiceCard,body.abdulhadiNight .dashboardInvoiceStats>div,body.abdulhadiNight .dashboardInvoiceItemNo,body.abdulhadiNight .dashboardInvoiceFooter,body.abdulhadiNight .dashboardDayPremiumTabs button{background:#17392d!important;border-color:#315b46!important}
+body.abdulhadiNight .dashboardDayPremiumSummary .dayMetric b,body.abdulhadiNight .dashboardInvoiceIdentity b,body.abdulhadiNight .dashboardInvoiceItemMain b,body.abdulhadiNight .dashboardInvoiceItemsHead b,body.abdulhadiNight .dashboardInvoiceFooter strong{color:#dff0e5!important}
+body.abdulhadiNight .dashboardInvoiceStats b,body.abdulhadiNight .dashboardInvoiceItemNumbers b,body.abdulhadiNight .dashboardInvoiceFooter b{color:#c6ddce!important}
+body.abdulhadiNight .dashboardInvoiceStats .discountStat,body.abdulhadiNight .dashboardInvoiceItemNumbers .dashboardInvoiceItemDiscount{background:#3a3320!important;border-color:#625331!important}
+body.abdulhadiNight .dashboardInvoiceStats .discountStat b,body.abdulhadiNight .dashboardInvoiceItemNumbers .dashboardInvoiceItemDiscount b{color:#e6cd8f!important}
+body.abdulhadiNight .dashboardInvoiceTop{background:#153328;border-color:#315244}
+body.abdulhadiNight .dashboardInvoiceItemsHead span{background:#1d4434;color:#c5ddce}
+@media(max-width:850px){.dashboardDayPremiumSummary{grid-template-columns:repeat(2,minmax(0,1fr))!important}.dashboardInvoiceStats{grid-template-columns:repeat(3,minmax(0,1fr))}.dashboardInvoiceItemNumbers{grid-template-columns:repeat(3,minmax(0,1fr));padding-right:35px}}
+@media(max-width:600px){
+ .dashboardDayPremium .dashboardDayPanel{width:calc(100vw - 14px)!important;max-height:96dvh!important;border-radius:15px!important}
+ .dashboardDayPremium .dashboardDayPremiumHead{padding:15px 13px!important;align-items:flex-start!important}
+ .dashboardDayPremiumHead h2{font-size:16px}
+ .dashboardDayPremiumHead small{font-size:9px}
+ .dashboardDayLive{display:none}
+ .dashboardDayPremiumSummary{padding:10px!important;gap:7px!important}
+ .dashboardDayPremiumSummary .dayMetric{min-height:66px;padding:9px}
+ .dashboardDayPremiumSummary .dayMetric b{font-size:13px}
+ .dashboardDayPremiumTabs{padding:9px!important}
+ .dashboardDayPremiumTabs button{min-height:34px;padding:7px 9px!important;font-size:10px!important}
+ .dashboardDayPremiumContent{padding:10px!important}
+ .dashboardInvoiceTop{padding:11px 10px}
+ .dashboardInvoiceTotal{font-size:16px}
+ .dashboardInvoiceStats{grid-template-columns:repeat(2,minmax(0,1fr));padding:9px;gap:6px}
+ .dashboardInvoiceItemNumbers{grid-template-columns:repeat(2,minmax(0,1fr));padding-right:35px;gap:8px}
+ .dashboardInvoiceFooter{align-items:flex-start;flex-direction:column;padding:10px}
+}
