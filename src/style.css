@@ -1881,9 +1881,12 @@ body.abdulhadiNight .inventoryDetailGrid span,body.abdulhadiNight .inventoryDeta
 
 
 /* Inventory batch price prefill and purchase-style expiry picker */
-.inventoryBatchPriceGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
-.inventoryBatchPriceGrid>label{display:flex;flex-direction:column;gap:7px}
+.inventoryBatchPriceGrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+.inventoryBatchPriceGrid>label{display:flex;flex-direction:column;gap:7px;min-width:0}
 .inventoryBatchPriceGrid>label small{color:#7b9285;font-size:10px;font-weight:700}
+.inventoryUnifiedCurrencyNote{margin:9px 2px 12px;padding:7px 10px;border-right:3px solid #86b99a;border-radius:5px;background:#f5faf6;color:#71877a;font-size:10px;line-height:1.65}
+.inventoryBatchPriceGrid>label input{width:100%;min-width:0}
+@media(max-width:600px){.inventoryBatchPriceGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.inventoryBatchPriceGrid>label{font-size:10px}.inventoryBatchPriceGrid>label input{padding:9px 7px;font-size:13px}}
 .inventorySalePriceCard{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;padding:12px 14px;border:1px solid #d5e9dc;border-radius:12px;background:linear-gradient(145deg,#f1faf4,#fff);color:#315d47}
 .inventorySalePriceCard>span{font-size:11px;font-weight:850}
 .inventorySalePriceCard>strong{font-size:20px;font-weight:950;color:#087443;font-variant-numeric:tabular-nums}
@@ -1913,4 +1916,5 @@ body.abdulhadiNight .inventorySalePriceCard>small,body.abdulhadiNight .inventory
 body.abdulhadiNight .inventorySalePriceEditor{background:#17392d;border-color:#315b46}
 body.abdulhadiNight .inventorySalePriceEditorHead>span,body.abdulhadiNight .inventorySalePriceEditor>label{color:#d9ece0}
 body.abdulhadiNight .inventorySalePriceEditorHead>small{color:#aac4b4}
+body.abdulhadiNight .inventoryUnifiedCurrencyNote{background:#17392d;border-color:#548b6a;color:#c0d8c8}
 body.abdulhadiNight .inventorySalePriceEditor>label input{background:#10291f;border-color:#315b46;color:#effaf2}
