@@ -1878,3 +1878,24 @@ body.abdulhadiNight .inventoryDetailGrid>div,body.abdulhadiNight .inventoryDetai
 body.abdulhadiNight .inventoryDetailGrid span,body.abdulhadiNight .inventoryDetailSectionHead h3,body.abdulhadiNight .inventoryBatchHead h2,body.abdulhadiNight .inventoryBatchSectionTitle b{color:#e1f0e6}
 @media(max-width:850px){.inventoryWorkspace .inventoryToolbar{grid-template-columns:minmax(0,1fr) auto}.inventoryWorkspace .inventorySortControl{grid-column:1/-1}.inventoryBatchBox .formGrid{grid-template-columns:1fr 1fr}.inventoryDetailsBox .inventoryDetailGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.inventoryWorkspace .inventoryToolbar{grid-template-columns:1fr}.inventoryWorkspace .inventorySortControl{grid-column:auto}.inventoryWorkspace .inventoryTabs{width:100%;overflow:auto;flex-wrap:nowrap}.inventoryWorkspace .inventoryTabs button{flex:0 0 auto}.inventoryBatchModal .inventoryBatchBox,.inventoryDetailsModal .inventoryDetailsBox{width:calc(100vw - 16px);max-height:94vh;padding:14px!important;border-radius:17px!important}.inventoryBatchBox .formGrid{grid-template-columns:1fr}.inventoryBatchHead h2{font-size:18px}.inventoryBatchSection{padding:12px}.inventoryDetailsBox .inventoryDetailGrid{grid-template-columns:1fr 1fr;gap:8px}.inventoryDetailsBox .inventoryDetailGrid>div{min-height:68px;padding:10px}.inventoryBatchBox .posBottomActions{bottom:-14px;flex-direction:column}.inventoryBatchBox .posBottomActions>*{width:100%}}
+
+
+/* Inventory batch price prefill and purchase-style expiry picker */
+.inventoryBatchPriceGrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:stretch}
+.inventoryBatchPriceGrid>label{display:flex;flex-direction:column;gap:7px}
+.inventoryBatchPriceGrid>label small{color:#7b9285;font-size:10px;font-weight:700}
+.inventorySalePriceCard{display:flex;flex-direction:column;justify-content:center;gap:7px;min-width:0;padding:12px 14px;border:1px solid #d5e9dc;border-radius:12px;background:linear-gradient(145deg,#f1faf4,#fff);color:#315d47}
+.inventorySalePriceCard>span{font-size:11px;font-weight:850}
+.inventorySalePriceCard>strong{font-size:20px;font-weight:950;color:#087443;font-variant-numeric:tabular-nums}
+.inventorySalePriceCard>small{font-size:10px;color:#718d7e;line-height:1.6}
+.inventoryExpiryTrigger{display:flex!important;align-items:center;justify-content:space-between;gap:10px;width:100%;padding:10px 12px!important;border:1px solid #cfe3d8!important;border-radius:11px!important;background:#fbfefc!important;color:#245640!important;text-align:right;font:inherit;font-size:12px;font-weight:850;cursor:pointer}
+.inventoryExpiryTrigger:hover{border-color:#85bd9b!important;background:#f0faf4!important}
+.inventoryResultPrices{display:flex!important;flex-direction:column!important;align-items:flex-end;gap:4px;flex:0 0 auto}
+.inventoryResultPrices small{font-size:9px;color:#789184;white-space:nowrap}
+.inventoryResultPrices small b{color:#176b46;font-size:10px;font-weight:950}
+.inventoryResultPrices .inventoryResultBarcode{color:#9aa99f;font-size:8px}
+.inventorySelectedPrices{display:block;margin-top:3px;color:#087443!important;font-weight:850!important}
+@media(max-width:600px){.inventoryBatchPriceGrid{grid-template-columns:1fr}.inventorySalePriceCard{min-height:86px}.inventoryProductResults button{align-items:flex-start}.inventoryResultPrices{max-width:45%;white-space:normal}}
+body.abdulhadiNight .inventorySalePriceCard,body.abdulhadiNight .inventoryExpiryTrigger{background:#17392d!important;border-color:#315b46!important;color:#d9ece0!important}
+body.abdulhadiNight .inventorySalePriceCard>strong,body.abdulhadiNight .inventoryResultPrices small b,body.abdulhadiNight .inventorySelectedPrices{color:#a7e0bb!important}
+body.abdulhadiNight .inventorySalePriceCard>small,body.abdulhadiNight .inventoryBatchPriceGrid>label small{color:#aac4b4}
