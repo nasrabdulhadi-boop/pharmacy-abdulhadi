@@ -2038,3 +2038,122 @@ body.abdulhadiNight .dashboardInvoiceItemsHead span{background:#1d4434;color:#c5
  .dashboardInvoiceItemNumbers{grid-template-columns:repeat(2,minmax(0,1fr));padding-right:35px;gap:8px}
  .dashboardInvoiceFooter{align-items:flex-start;flex-direction:column;padding:10px}
 }
+
+
+/* Dashboard detail compact invoice system + unified supplier/purchases identity */
+.dashboardDayPremium .dashboardDayPremiumHead{
+ background:linear-gradient(112deg,#ffffff 0%,#f6faf7 70%,#f2f7f3 100%)!important;
+ color:#214b36!important;border-bottom:1px solid #dfeae2!important;
+ padding:17px 22px!important;
+}
+.dashboardDayPremiumHead:after{height:2px;background:linear-gradient(90deg,transparent,#c6a45e 24%,#dfc98e 58%,transparent)}
+.dashboardDayPremiumHead h2{color:#174c34!important;font-size:19px!important}
+.dashboardDayPremiumHead small{color:#71877a!important}
+.dashboardDayEyebrow{color:#a18342!important;font-size:8px!important;letter-spacing:1.2px}
+.dashboardDayLive{border-color:#dbe9df!important;background:#edf6f0!important;color:#39704f!important}
+.dashboardDayLive i{background:#29945b!important;box-shadow:0 0 0 4px rgba(41,148,91,.1)!important}
+.dashboardDayPremium .dashboardDayClose{border-color:#dbe8df!important;background:#fff!important;color:#476a55!important}
+.dashboardDayPremium .dashboardDayClose:hover{background:#edf6f0!important}
+.dashboardDayPremiumSummary{background:#fbfcfb!important}
+.dashboardDayPremiumSummary .dayMetric{min-height:67px!important;padding:10px 12px!important;background:#fff!important;border-color:#e2ebe5!important;box-shadow:0 2px 7px rgba(25,70,43,.025)!important}
+.dashboardDayPremiumSummary .dayMetric b{font-size:15px!important}
+.dashboardDayPremiumSummary .dayMetricPrimary{background:#f2f8f3!important;border-color:#d4e5d9!important}
+.dashboardDayPremiumSummary .dayMetricDiscount{background:#fbf8ef!important;border-color:#ece2c9!important}
+.dashboardDayPremiumTabs{background:#fff!important}
+.dashboardDayPremiumContent{background:#f8faf8!important}
+.dashboardInvoiceList{gap:12px!important}
+.dashboardInvoiceCard{border:1px solid #dce8df!important;border-radius:13px!important;box-shadow:0 2px 8px rgba(25,70,43,.035)!important}
+.dashboardInvoiceCard+.dashboardInvoiceCard{margin-top:0!important}
+.dashboardInvoiceTop{padding:10px 13px!important;background:#f6faf7!important;border-bottom:1px solid #e6eee8!important}
+.dashboardInvoiceIdentity{gap:8px!important}
+.dashboardInvoiceIndex{flex-basis:30px!important;width:30px!important;height:30px!important;border-radius:9px!important;background:#e8f2eb!important;border-color:#d4e4d9!important;font-size:10px!important;color:#1b6941!important}
+.dashboardInvoiceIdentity b{font-size:11px!important;line-height:1.35!important}
+.dashboardInvoiceIdentity small{font-size:9px!important;margin-top:3px!important}
+.dashboardInvoiceTotal{font-size:15px!important}
+.dashboardInvoiceTotal small{font-size:9px!important}
+.dashboardInvoiceStats{padding:8px 11px!important;gap:6px!important}
+.dashboardInvoiceStats>div{padding:6px 8px!important;border-radius:8px!important;gap:3px!important}
+.dashboardInvoiceStats span{font-size:8px!important}
+.dashboardInvoiceStats b{font-size:10px!important}
+.dashboardInvoiceStats .discountStat small{font-size:8px!important}
+.dashboardInvoiceItemsHead{padding:8px 12px 5px!important}
+.dashboardInvoiceItemsHead b{font-size:10px!important}
+.dashboardInvoiceItemsHead span{font-size:8px!important}
+.dashboardInvoiceItems{padding:0 12px!important}
+.dashboardInvoiceItem{gap:6px!important;padding:8px 2px!important}
+.dashboardInvoiceItemNo{flex-basis:22px!important;width:22px!important;height:22px!important;font-size:9px!important;border-radius:6px!important}
+.dashboardInvoiceItemMain{gap:7px!important}
+.dashboardInvoiceItemMain b{font-size:10px!important;line-height:1.35!important}
+.dashboardInvoiceItemMain small{font-size:8px!important;margin-top:2px!important}
+.dashboardInvoiceItemNumbers{gap:6px!important;padding-right:29px!important}
+.dashboardInvoiceItemNumbers span{font-size:8px!important}
+.dashboardInvoiceItemNumbers b{font-size:9px!important}
+.dashboardInvoiceItemNumbers .dashboardInvoiceItemNet b{font-size:10px!important}
+.dashboardInvoiceItemNumbers small{font-size:8px!important}
+.dashboardInvoiceFooter{padding:8px 12px!important;gap:7px 12px!important;font-size:9px!important}
+.dashboardInvoiceFooter strong{font-size:11px!important}
+.dashboardInvoiceNotes{padding:7px 12px!important;font-size:9px!important}
+.intelBottomGrid .intelAlertCenter{
+ background:#fff!important;border:1px solid #e0e9e3!important;border-top:1px solid #e0e9e3!important;
+ border-radius:16px!important;box-shadow:0 4px 14px rgba(28,66,44,.045)!important;
+}
+.intelBottomGrid .intelExpiryCenter,.intelBottomGrid .intelSupplyCenter{border-top:1px solid #e0e9e3!important}
+.intelBottomGrid .intelAlertCenter .intelPanelTitle{padding-bottom:11px!important;border-bottom:1px solid #edf1ed!important}
+.intelBottomGrid .intelAlertCenter .intelPanelTitle h2{color:#244d37!important;font-size:15px!important}
+.intelBottomGrid .intelAlertCenter .intelPanelTitle p{color:#839388!important;font-size:10px!important}
+.intelBottomGrid .intelAlertCenter .intelSectionEyebrow{color:#a18448!important}
+.intelBottomGrid .intelAlertCenter .intelAlertGroup{background:#fbfcfb!important;border-color:#e7eee9!important}
+.intelBottomGrid .intelAlertCenter .intelAlertGroupTitle{color:#466451!important}
+.intelBottomGrid .intelAlertCenter .intelAlertGroupTitle strong{background:#f4f0e5!important;color:#92733b!important}
+.intelBottomGrid .intelAlertCenter .intelRecent button{background:#fff!important;border-color:#e7eee9!important;border-radius:9px!important}
+.intelBottomGrid .intelAlertCenter .intelRecent button:hover{background:#f7faf8!important;border-color:#cddfd2!important}
+.intelBottomGrid .intelAlertCenter .intelRecent button b{color:#315a41!important}
+.intelBottomGrid .intelAlertCenter .intelRecent button small{color:#8a998f!important}
+.intelBottomGrid .intelAlertCenter .intelEmpty,.intelBottomGrid .intelAlertCenter .intelAlertEmpty{background:#f8faf8!important;color:#8a998f!important;border-color:#e8eee9!important}
+.globalSearch{position:relative!important;z-index:30}
+.globalSearchResults{
+ position:absolute;top:calc(100% + 9px);inset-inline:0;z-index:1000;
+ display:flex;flex-direction:column;gap:4px;padding:7px;
+ border:1px solid #dce8df;border-radius:13px;background:#fff;
+ box-shadow:0 16px 38px rgba(20,54,35,.16);max-height:340px;overflow:auto;
+}
+.globalSearchResults button{
+ display:flex;align-items:center;gap:10px;width:100%;min-height:40px;padding:8px 10px;
+ border:1px solid transparent;border-radius:9px;background:#fff;color:#315b43;
+ text-align:start;cursor:pointer;font-size:12px;font-weight:800;
+}
+.globalSearchResults button:hover,.globalSearchResults button:focus-visible{
+ background:#f0f7f2;border-color:#d7e8dc;outline:none;
+}
+.globalSearchResults button svg{flex:0 0 auto;color:#43805a}
+.globalSearchResults button span{flex:1}
+.globalSearchResults button small{color:#9a8658;font-size:9px;font-weight:800}
+.globalSearchNoResults{padding:15px 10px;text-align:center;color:#8a998f;font-size:11px}
+body.abdulhadiNight .dashboardDayPremium .dashboardDayPremiumHead{background:#f6faf7!important;color:#214b36!important}
+body.abdulhadiNight .dashboardDayPremiumHead h2{color:#174c34!important}
+body.abdulhadiNight .dashboardDayPremiumHead small{color:#71877a!important}
+body.abdulhadiNight .dashboardDayLive{background:#edf6f0!important;color:#39704f!important}
+body.abdulhadiNight .intelBottomGrid .intelAlertCenter{background:#fff!important;border-color:#e0e9e3!important;color:#315b43!important}
+body.abdulhadiNight .intelBottomGrid .intelAlertCenter .intelPanelTitle h2,body.abdulhadiNight .intelBottomGrid .intelAlertCenter .intelRecent button b{color:#244d37!important}
+body.abdulhadiNight .intelBottomGrid .intelAlertCenter .intelRecent button{background:#fff!important;border-color:#e7eee9!important}
+body.abdulhadiNight .globalSearchResults{background:#fff!important;border-color:#dce8df!important}
+body.abdulhadiNight .globalSearchResults button{background:#fff!important;color:#315b43!important}
+@media(max-width:850px){
+ .dashboardInvoiceStats{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+ .dashboardInvoiceItemNumbers{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+@media(max-width:600px){
+ .dashboardDayPremium .dashboardDayPremiumHead{padding:12px!important}
+ .dashboardDayPremiumHead h2{font-size:15px!important}
+ .dashboardDayPremiumSummary .dayMetric{min-height:58px!important;padding:8px!important}
+ .dashboardDayPremiumSummary .dayMetric span{font-size:8px!important}
+ .dashboardDayPremiumSummary .dayMetric b{font-size:12px!important}
+ .dashboardInvoiceTop{padding:8px 9px!important}
+ .dashboardInvoiceIdentity b{font-size:10px!important}
+ .dashboardInvoiceIdentity small{font-size:8px!important}
+ .dashboardInvoiceTotal{font-size:13px!important}
+ .dashboardInvoiceStats{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ .dashboardInvoiceItemNumbers{grid-template-columns:repeat(2,minmax(0,1fr))!important;padding-right:29px!important}
+ .dashboardInvoiceFooter{font-size:8px!important}
+ .globalSearchResults{max-height:55vh}
+}
