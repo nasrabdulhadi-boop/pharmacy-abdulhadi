@@ -1899,3 +1899,18 @@ body.abdulhadiNight .inventoryDetailGrid span,body.abdulhadiNight .inventoryDeta
 body.abdulhadiNight .inventorySalePriceCard,body.abdulhadiNight .inventoryExpiryTrigger{background:#17392d!important;border-color:#315b46!important;color:#d9ece0!important}
 body.abdulhadiNight .inventorySalePriceCard>strong,body.abdulhadiNight .inventoryResultPrices small b,body.abdulhadiNight .inventorySelectedPrices{color:#a7e0bb!important}
 body.abdulhadiNight .inventorySalePriceCard>small,body.abdulhadiNight .inventoryBatchPriceGrid>label small{color:#aac4b4}
+
+
+/* Editable product-level sale price in the inventory batch dialog */
+.inventorySalePriceEditor{display:flex;flex-direction:column;gap:10px;min-width:0;padding:13px;border:1px solid #d5e9dc;border-radius:13px;background:linear-gradient(145deg,#f3faf5,#fff)}
+.inventorySalePriceEditorHead{display:flex;flex-direction:column;gap:4px}
+.inventorySalePriceEditorHead>span{font-size:12px;font-weight:950;color:#245640}
+.inventorySalePriceEditorHead>small{font-size:10px;color:#789184;line-height:1.6}
+.inventorySalePriceEditor>label{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:850;color:#315d47}
+.inventorySalePriceEditor>label input{width:100%;min-height:42px;padding:9px 11px;border:1px solid #cfe3d8;border-radius:10px;background:#fff;color:#183d2b;font:inherit;font-size:15px;font-weight:900;font-variant-numeric:tabular-nums}
+.inventorySaleCurrencySwitch{margin:0!important;padding:3px!important;gap:5px!important}
+.inventorySaleCurrencySwitch button{min-height:34px!important}
+body.abdulhadiNight .inventorySalePriceEditor{background:#17392d;border-color:#315b46}
+body.abdulhadiNight .inventorySalePriceEditorHead>span,body.abdulhadiNight .inventorySalePriceEditor>label{color:#d9ece0}
+body.abdulhadiNight .inventorySalePriceEditorHead>small{color:#aac4b4}
+body.abdulhadiNight .inventorySalePriceEditor>label input{background:#10291f;border-color:#315b46;color:#effaf2}
