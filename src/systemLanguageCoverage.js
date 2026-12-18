@@ -83,7 +83,7 @@ export const EXTRA_INTERFACE_TRANSLATIONS=Object.freeze({
   "من":"of",
   "دفعة":"batch",
   "السابق":"Previous",
-  "التالي":"Next"
+  "التالي":"Next",
   "منتجات الصيدلية": "Pharmacy Products",
   "منتجات الموقع": "Storefront Products",
   "قاعدة منتجات الصيدلية": "Pharmacy Product Catalog",
