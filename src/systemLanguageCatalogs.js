@@ -30,6 +30,10 @@ export function sourceInterfaceTexts(value){const text=typeof value==='string'?v
 export const sourceInterfaceText=value=>sourceInterfaceTexts(value)[0];
 export function translateInterfaceText(value,code='ar'){
  if(code==='ar'||typeof value!=='string')return value;
+ // Normalize the Syrian pound display code everywhere in non-Arabic UI text.
+ // This is presentation-only; it never changes stored or calculated amounts.
+ const currencyNormalized=value.replace(/ل\.س/g,'SYP').replace(/(^|[\\s:])LC(?=$|[\\s.,])/g,'$1SYP');
+ if(currencyNormalized!==value)return currencyNormalized;
  if(/^[+-]?[\d,.\s]+\s+ل\.س$/.test(value))return value.replace(/ل\.س$/,'SYP');
  const key=value.trim(),source=sourceByEnglish.get(key)||key;
  const activityCount=key.match(/^([\d,.]+)(\s+)(?:حركة|حركات)$/);
