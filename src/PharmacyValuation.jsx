@@ -2,6 +2,7 @@ import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {AlertTriangle,Download,RefreshCw,Search,Wallet,Package,TrendingUp,Receipt,ArrowDownRight,ArrowUpRight,Users,Building2,Calculator,Printer} from 'lucide-react';
 import {calculatePharmacyValuation} from './pharmacyValuationMath.js';
 import {uiText,getSystemDirection} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
 import './PHARMACY_VALUATION.css';
 
 const PAGE_SIZE=500;
@@ -179,7 +180,7 @@ export default function PharmacyValuation({supabase}){
   };
 
 
-  return <section className="pharmacyValuation" dir={getSystemDirection()}>
+  return <LocalizedTree><section className="pharmacyValuation" dir={getSystemDirection()}>
     <header className="pv-head">
       <div><span className="pv-eyebrow">PHARMACY FINANCIAL INTELLIGENCE</span><h1>{uiText('المركز المالي وتقييم الصيدلية')}</h1><p>{uiText('رأس المال والمخزون والنقدية والديون — أرقام مرتبطة بحركات النظام الفعلية')}</p></div>
       <div className="pv-actions"><button type="button" className="pv-print-btn" onClick={printCurrentTab} disabled={!data}><Printer size={16}/> {uiText('طباعة التقرير الحالي')}</button><button type="button" className="secondaryAction" onClick={exportCsv} disabled={!data}><Download size={16}/> {uiText('تصدير التفاصيل')}</button><button type="button" className="primary" onClick={load} disabled={busy}><RefreshCw size={16} className={busy?'pv-spin':''}/> {uiText('تحديث التقييم')}</button></div>
@@ -262,5 +263,5 @@ export default function PharmacyValuation({supabase}){
 
       <footer className="pv-footnote">{uiText('مصادر البيانات: دفعات المخزون، بنود الشراء، أسعار المنتجات، الصندوق، حركات ديون العملاء، وحسابات الموردين. لا تُجرى أي كتابة على قاعدة البيانات عند فتح هذا المركز.')}</footer>
     </>}
-  </section>;
+  </section></LocalizedTree>;
 }
