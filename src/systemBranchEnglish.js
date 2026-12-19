@@ -165,7 +165,7 @@ export const BRANCH_EN = Object.freeze({
   'تفاصيل':'Details','لا توجد حركات ضمن البيانات المتاحة للتاريخ والتصفية المحددين.':'No activity is available for the selected date and filters.',
   'نوع الحركة':'Activity type','الإجراء':'Action','تفاصيل الحركة':'Activity details','إغلاق':'Close',
   'جارٍ تحميل تفاصيل الفاتورة…':'Loading invoice details…','الأصناف (':'Items (','الصنف':'Item','الكمية':'Quantity',
-  'سعر الوحدة':'Unit price','الخصم':'Discount','الإجمالي ':'Total ','الفاتورة':'invoice','الحركة':'activity',
+  'سعر الوحدة':'Unit price','الخصم':'Discount','الإجمالي ':'Total ','الفاتورة':'invoice',
   'الحساب والدفع':'Account and payment','تفاصيل التعديل':'Edit details','نوع العملية':'Operation type','القسم':'Section',
   'الحقل':'Field','قبل':'Before','بعد':'After','بيانات الحركة':'Activity data','إجمالي ':'Total ',
   'تفاصيل الأصناف غير متاحة من المصدر الحالي.':'Item details are unavailable from the current source.',
@@ -184,5 +184,4 @@ export const BRANCH_EN = Object.freeze({
   'تسجيل رصيد صنف':'Record item balance','المبيعات':'Sales','نتيجة التشغيل المسجّلة':'Recorded operating result',
   'إشعار دائن للمورد':'Supplier credit note','إيداع في الصندوق':'Cash deposit',
   'إغلاق الإشعار':'Close notification','النوع':'Type','العملة':'Currency',
-  'تأكيد تنفيذ الطلب على فاتورة الفرع؟':'Confirm processing this branch invoice request?',
 });
