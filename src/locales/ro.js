@@ -2054,8 +2054,6 @@ export default {
   "اتصال الحساب بالخادم نشط.": "Conexiunea contului la server este activă.",
   "سطر": "Rând",
   "تصدير جميع الأصناف CSV": "Exportă toate articolele CSV",
-,
-
   "أقسام الموقع":"Secțiunile site-ului",
   "ابحث عن دوائك، أرسل وصفتك، أو تواصل مباشرة مع الصيدلية.":"Găsește medicamentul, trimite rețeta sau contactează direct farmacia.",
   "منتج ضمن النتائج":"produse în rezultate",
