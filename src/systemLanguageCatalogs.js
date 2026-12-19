@@ -72,6 +72,6 @@ export function translateInterfaceText(value,code='ar'){
  const counted=key.match(/^([\d,.]+)(\s+)(صنف يحتاج مراجعة|صنف يحتاج مراجعة التوريد|دفعة أو صنف حسب مؤشر النظام)$/);
  if(counted){const suffix=translateInterfaceText(counted[3],code);if(suffix!==counted[3])return value.replace(key,counted[1]+counted[2]+suffix);}
  const translated=uniqueResolved.length===1?uniqueResolved[0]:(dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]);
- const translatedCore=typeof translated==='string'?translated.trimEnd():translated;
+ const translatedCore=typeof translated==='string'?translated.trim():translated;
  return normalizeCurrency(typeof translatedCore==='string'?value.replace(key,translatedCore):value);
 }
