@@ -46,7 +46,7 @@ export function translateInterfaceText(value,code='ar'){
  // Presentation-only: stored values, calculations and currency fields remain untouched.
  const normalizeCurrency=text=>text.replace(/ل\.س/g,'SYP').replace(/(^|[\s:])LC(?=$|[\s.,])/g,'$1SYP');
  if(code==='ar')return normalizeCurrency(value);
- const key=value.trim(),preferred=sourceByEnglish.get(key);
+ const key=value.trim(),preferred=sourceByEnglish.get(key),exactSource=Object.hasOwn(ENGLISH_INTERFACE,value)?value:null;
  const amountWithCurrency=key.match(/^(.+?)(\s+)([+-]?[\d,.]+)\s+ل\.س$/);
  if(amountWithCurrency){
   const prefix=translateInterfaceText(amountWithCurrency[1],code);
@@ -59,7 +59,7 @@ export function translateInterfaceText(value,code='ar'){
  if(!candidates.includes(key))candidates.push(key);
  const resolved=candidates.map(source=>dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]).filter(item=>typeof item==='string').map(item=>item.trim());
  const uniqueResolved=[...new Set(resolved)];
- const source=preferred||sourceByNormalized.get(key)||key;
+ const source=preferred||exactSource||sourceByNormalized.get(key)||key;
  const activityCount=key.match(/^([\d,.]+)(\s+)(?:حركة|حركات)$/);
  if(activityCount){
   const count=Number(activityCount[1].replace(/,/g,''));
