@@ -141,3 +141,14 @@ test('switching back from French re-translates already localized text to English
   assert.equal(uiText(frenchButton), 'Add to order');
 });
 
+
+
+test('Syrian pound display uses the international SYP code in every interface language', async () => {
+  const languages = ['ar', 'en', 'fr', 'de', 'tr', 'ro', 'ru'];
+  for (const language of languages) {
+    if (language !== 'ar' && language !== 'en') await loadInterfaceLanguage(language);
+    assert.equal(translateInterfaceText('ل.س', language), 'SYP', language + ' currency symbol');
+    assert.equal(translateInterfaceText('الإجمالي 125 ل.س', language).includes('125 SYP'), true, language + ' amount currency');
+    assert.equal(translateInterfaceText('12.5 USD', language), '12.5 USD', language + ' USD preservation');
+  }
+});
