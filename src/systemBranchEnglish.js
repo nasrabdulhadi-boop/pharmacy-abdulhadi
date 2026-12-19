@@ -184,4 +184,5 @@ export const BRANCH_EN = Object.freeze({
   'تسجيل رصيد صنف':'Record item balance','المبيعات':'Sales','نتيجة التشغيل المسجّلة':'Recorded operating result',
   'إشعار دائن للمورد':'Supplier credit note','إيداع في الصندوق':'Cash deposit',
   'إغلاق الإشعار':'Close notification','النوع':'Type','العملة':'Currency',
+  'تأكيد تنفيذ الطلب على فاتورة الفرع؟':'Confirm processing this branch invoice request?',
 });
