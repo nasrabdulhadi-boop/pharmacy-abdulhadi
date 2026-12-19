@@ -1100,7 +1100,7 @@ function ReportVisuals({data,sm}){
  const avg=Number(sm.sales_count||0)?Number(sm.sales||0)/Number(sm.sales_count):0;
  const margin=Number(sm.margin||0); const best=top[0]?.product_name||'لا يوجد صنف مسجل';
  const narrative=`خلال الفترة بلغت المبيعات ${money(sm.sales)} ل.س عبر ${money(sm.sales_count)} فاتورة، بمتوسط ${money(avg)} ل.س للفواتير. المبيعات النقدية تمثل ${money(split*100)}% من إجمالي المبيعات، بينما هامش الربح المسجل ${money(margin)}%. أكثر صنف حسب قيمة المبيعات هو ${best}.`;
- return <div className="reportVisuals">
+ return <LocalizedTree><div className="reportVisuals">
   <div className="reportNarrative"><div className="narrativeIcon"><Activity/></div><div><span>{uiText("قراءة التقرير")}</span><h3>{uiText("ماذا تقول الأرقام؟")}</h3><p>{narrative}</p></div><div className="narrativeFacts"><div><b>{money(avg)}</b><small>{uiText("متوسط الفاتورة")}</small></div><div><b>{money(split*100)}%</b><small>{uiText("نقدي")}</small></div><div><b>{money(margin)}%</b><small>{uiText("هامش الربح")}</small></div></div></div>
   <div className="reportVisualGrid">
    <div className="reportChartCard"><div className="reportChartHead"><div><span>{uiText("الاتجاه")}</span><h3>{uiText("تطور المبيعات")}</h3><small>{uiText("آخر ")}{days.length}{uiText(" يومًا من الفترة المحددة")}</small></div><TrendingUp/></div><div className="lineChartWrap"><svg viewBox={`0 0 ${width} ${height}`} role="img" aria-label={uiText("مخطط تطور المبيعات")}><defs><linearGradient id="salesAreaGradient" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="#0b8f55" stopOpacity=".22"/><stop offset="100%" stopColor="#0b8f55" stopOpacity="0"/></linearGradient></defs>{points.length>1&&<polygon points={`${points[0].x},${height-padY} ${points.map(p=>`${p.x},${p.y}`).join(' ')} ${points.at(-1).x},${height-padY}`} fill="url(#salesAreaGradient)"/>}<polyline points={points.map(p=>`${p.x},${p.y}`).join(' ')} fill="none" stroke="#087443" strokeWidth="4" strokeLinecap="round" strokeLinejoin="round"/>{points.map(p=><g key={p.k} onClick={()=>setSelectedDay(p.k)} className="chartPoint"><circle cx={p.x} cy={p.y} r={selectedDay===p.k?8:5} fill="#fff" stroke="#087443" strokeWidth="3"/><title>{p.k} — {money(p.v)}{uiText(" ل.س")}</title></g>)}</svg><div className="chartLabels">{points.map(p=><button key={p.k} onClick={()=>setSelectedDay(p.k)} className={selectedDay===p.k?'active':''}>{p.k.slice(5)}</button>)}</div></div>{selectedDay&&<div className="chartSelected"><b>{selectedDay}</b><span>{uiText("مبيعات: ")}{money(dayMap[selectedDay])}{uiText(" ل.س")}</span><button onClick={()=>setSelectedDay(null)}>{uiText("إلغاء")}</button></div>}</div>
@@ -1108,7 +1108,7 @@ function ReportVisuals({data,sm}){
   </div>
   <div className="reportChartCard topProductsChart"><div className="reportChartHead"><div><span>{uiText("الأداء حسب الصنف")}</span><h3>{uiText("الأكثر مبيعًا")}</h3><small>{uiText("حسب صافي قيمة المبيعات")}</small></div><Package/></div><div className="horizontalBars">{top.map((x,i)=><button key={i} onClick={()=>document.querySelector('.reportItemsPanel')?.scrollIntoView({behavior:'smooth',block:'center'})}><span><b>#{i+1}</b>{x.product_name}</span><div><i style={{width:`${Math.max(7,Number(x.net_sales||0)/topMax*100)}%`}}></i></div><strong>{money(x.net_sales)}{uiText(" ل.س")}</strong></button>)}{!top.length&&<div className="emptyCart">{uiText("لا توجد مبيعات ضمن الفترة.")}</div>}</div></div>
  </div>
-}
+</LocalizedTree>}
 
 function ProfitCenterPreview(){
  const now=new Date(),[start,setStart]=useState(localDateKey(new Date(now.getFullYear(),now.getMonth(),1))),[end,setEnd]=useState(localDateKey(now));
@@ -1844,7 +1844,7 @@ function Customers(){
  useEffect(()=>{load()},[]);
  const open=async r=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_customer_history',{p_customer_id:r.id});if(error)throw error;setSelected(data)}catch(e){notify(e.message||'تعذر تحميل سجل العميل')}finally{setBusy(false)}};
  const filtered=rows.filter(r=>(`${r.name||''} ${r.phone||''} ${r.address||''}`).toLowerCase().includes(q.toLowerCase()));
- return <><PageHead title={uiText("العملاء")} sub={uiText("ملفات العملاء، الطلبات السابقة وإجمالي الإنفاق")} refresh={load}/><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث بالاسم أو الهاتف…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الاسم")}</th><th>{uiText("الهاتف")}</th><th>{uiText("الطلبات")}</th><th>{uiText("إجمالي المشتريات")}</th><th>{uiText("آخر طلب")}</th><th>{uiText("الملف")}</th></tr></thead><tbody>{filtered.map(r=><tr key={r.id}><td><b>{r.name||'—'}</b><small>{r.address||''}</small></td><td>{r.phone||'—'}</td><td>{r.orders_count||0}</td><td>{money(r.total_spent)}{uiText(" ل.س")}</td><td>{r.last_order_at?localDateTime(r.last_order_at):'—'}</td><td><button className="iconBtn" onClick={()=>open(r)}><FileText/></button></td></tr>)}</tbody></table>{!filtered.length&&<div className="emptyCart">{uiText("لا يوجد عملاء مطابقون.")}</div>}</div>{selected&&<Modal onClose={()=>setSelected(null)} title={`ملف العميل: ${selected.customer?.name||'—'}`}><div className="detailGrid"><div><b>{uiText("الهاتف")}</b><span>{selected.customer?.phone||'—'}</span></div><div><b>{uiText("العنوان")}</b><span>{selected.customer?.address||'—'}</span></div></div><h3>{uiText("الطلبات السابقة")}</h3>{(selected.orders||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("الطلب")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الحالة")}</th><th>{uiText("الإجمالي")}</th></tr></thead><tbody>{selected.orders.map(o=><tr key={o.id}><td>{o.public_code||String(o.id).slice(0,8)}</td><td>{localDateTime(o.created_at)}</td><td>{o.status}</td><td>{money(o.total)}{uiText(" ل.س")}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لا توجد طلبات سابقة.")}</div>}</Modal>}</>}
+ return <LocalizedTree><><PageHead title={uiText("العملاء")} sub={uiText("ملفات العملاء، الطلبات السابقة وإجمالي الإنفاق")} refresh={load}/><div className="toolbar"><div className="search"><Search/><input value={q} onChange={e=>setQ(e.target.value)} placeholder={uiText("ابحث بالاسم أو الهاتف…")}/></div></div><div className="tableWrap"><table><thead><tr><th>{uiText("الاسم")}</th><th>{uiText("الهاتف")}</th><th>{uiText("الطلبات")}</th><th>{uiText("إجمالي المشتريات")}</th><th>{uiText("آخر طلب")}</th><th>{uiText("الملف")}</th></tr></thead><tbody>{filtered.map(r=><tr key={r.id}><td><b>{r.name||'—'}</b><small>{r.address||''}</small></td><td>{r.phone||'—'}</td><td>{r.orders_count||0}</td><td>{money(r.total_spent)}{uiText(" ل.س")}</td><td>{r.last_order_at?localDateTime(r.last_order_at):'—'}</td><td><button className="iconBtn" onClick={()=>open(r)}><FileText/></button></td></tr>)}</tbody></table>{!filtered.length&&<div className="emptyCart">{uiText("لا يوجد عملاء مطابقون.")}</div>}</div>{selected&&<Modal onClose={()=>setSelected(null)} title={`ملف العميل: ${selected.customer?.name||'—'}`}><div className="detailGrid"><div><b>{uiText("الهاتف")}</b><span>{selected.customer?.phone||'—'}</span></div><div><b>{uiText("العنوان")}</b><span>{selected.customer?.address||'—'}</span></div></div><h3>{uiText("الطلبات السابقة")}</h3>{(selected.orders||[]).length?<div className="tableWrap"><table><thead><tr><th>{uiText("الطلب")}</th><th>{uiText("التاريخ")}</th><th>{uiText("الحالة")}</th><th>{uiText("الإجمالي")}</th></tr></thead><tbody>{selected.orders.map(o=><tr key={o.id}><td>{o.public_code||String(o.id).slice(0,8)}</td><td>{localDateTime(o.created_at)}</td><td>{o.status}</td><td>{money(o.total)}{uiText(" ل.س")}</td></tr>)}</tbody></table></div>:<div className="emptyCart">{uiText("لا توجد طلبات سابقة.")}</div>}</Modal>}</>}
 
 async function readPages(query){
  const pageSize=500;
@@ -1856,7 +1856,7 @@ async function readPages(query){
   rows.push(...page);
   if(page.length<pageSize)return rows;
  }
-}
+</LocalizedTree>}
 
 function SmartInventory(){
  const [reorder,setReorder]=useState([]),[batches,setBatches]=useState([]),[loading,setLoading]=useState(false),[disposal,setDisposal]=useState(null),[countOpen,setCountOpen]=useState(false),[countId,setCountId]=useState(null),[items,setItems]=useState([]),[qtyDrafts,setQtyDrafts]=useState({}),[productQ,setProductQ]=useState(''),[productResults,setProductResults]=useState([]),[scanOpen,setScanOpen]=useState(false),[selectedProduct,setSelectedProduct]=useState(null),[lastCountResult,setLastCountResult]=useState(null);
@@ -2067,7 +2067,7 @@ function Login({onSignIn}){
   const {error}=await onSignIn({email,password});
   if(error)setErr(error.message);
  });
- return <main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
+ return <LocalizedTree><main className="publicLogin publicEmeraldLogin publicCapsuleGateway" dir={getSystemDirection()}>
   <a href="#home" className="publicBack">{uiText("العودة للموقع ")}<ChevronLeft size={17} aria-hidden="true"/></a>
   <div className="publicLoginStage">
    <div className="gatewayLayout">
@@ -2107,7 +2107,7 @@ function Login({onSignIn}){
    <button type="button" className="gatewayReplay" onClick={()=>setAnimationRun(value=>value+1)}><RefreshCw size={15} aria-hidden="true"/>{uiText(" إعادة حركة الدخول")}</button>
   </div>
  </main>;
-}
+</LocalizedTree>}
 function AdminWelcome({owner,onContinue,startup=false}){
  const duration=4200;
  useEffect(()=>{
@@ -2193,7 +2193,7 @@ function Root(){
    return result;
   }finally{signingIn.current=false;}
  };
- if(recovery==='ready')return <RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
+ if(recovery==='ready')return <LocalizedTree><RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
  if(recovery==='pending')return <Splash/>;
  if(recovery==='failed'||recovery==='invalid')return <main className="login"><p role="alert">{uiText("تعذّر التحقق من رابط الاسترداد.")}</p><button onClick={finishRecovery}>{uiText("العودة إلى الدخول")}</button></main>;
  if(!checked||(opening&&isAdminSession(session)))return <AdminWelcome startup/>;
@@ -2202,7 +2202,7 @@ function Root(){
   return <Admin onLogout={()=>supabase.auth.signOut()}/>;
  }
  return <CustomerOrLogin onSignIn={signIn}/>;
-}
+</LocalizedTree>}
 function CustomerOrLogin({onSignIn}){
  const [login,setLogin]=useState(()=>location.hash==='#admin');
  useEffect(()=>{
