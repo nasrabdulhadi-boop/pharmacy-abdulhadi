@@ -12,7 +12,7 @@ const locales = {
     'فتح القائمة': 'Ouvrir le menu',
     'إرسال وصفة': 'Envoyer une ordonnance',
     'الدواء': 'Médicament',
-    'إرسال الوصفة الآن': 'Envoyer l’ordonnance maintenant',
+    'إرسال الوصفة الآن': 'Soumettre la prescription maintenant',
     'منتج ضمن النتائج': 'produits trouvés',
     'عرض المزيد من المنتجات': 'Voir plus de produits',
     'قريباً': 'Bientôt disponible',
@@ -70,7 +70,7 @@ test('French reverse lookup translates English text produced by uiText before Lo
     ['Open menu', 'Ouvrir le menu'],
     ['Send prescription', 'Envoyer une ordonnance'],
     ['Medicine', 'Médicament'],
-    ['Submit prescription now', 'Envoyer l’ordonnance maintenant']
+    ['Submit prescription now', 'Soumettre la prescription maintenant']
   ];
   for (const [source, expected] of cases) {
     assert.equal(translateInterfaceText(source, 'fr'), expected, `reverse lookup for ${source}`);
@@ -91,7 +91,7 @@ test('public storefront uiText uses the loaded locale after setSystemLanguage re
     [' إرسال وصفة', ' Envoyer une ordonnance'],
     [' إضافة للطلب', ' Ajouter à la commande'],
     ['متابعة الطلب ', 'Suivre la commande '],
-    [' منتج ضمن النتائج', ' produits dans les résultats'],
+    [' منتج ضمن النتائج', ' produits trouvés'],
     ['عرض المزيد من المنتجات ', 'Afficher plus de produits '],
     ['فتح القائمة ', 'Ouvrir le menu '],
     ['إرسال الوصفة الآن ', 'Soumettre la prescription maintenant '],
