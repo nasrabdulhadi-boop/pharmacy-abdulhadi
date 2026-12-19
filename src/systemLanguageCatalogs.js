@@ -41,15 +41,15 @@ export function translateInterfaceText(value,code='ar'){
  // Normalize the Syrian pound display code in every interface language,
  // but translate surrounding text before applying the display code.
  // Presentation-only: stored values, calculations and currency fields remain untouched.
- const normalizeCurrency=text=>text.replace(/ل\\.س/g,'SYP').replace(/(^|[\\s:])LC(?=$|[\\s.,])/g,'$1SYP');
+ const normalizeCurrency=text=>text.replace(/ل\.س/g,'SYP').replace(/(^|[\s:])LC(?=$|[\s.,])/g,'$1SYP');
  if(code==='ar')return normalizeCurrency(value);
  const key=value.trim(),preferred=sourceByEnglish.get(key);
- const amountWithCurrency=key.match(/^(.+?)(\\s+)([+-]?[\\d,.]+)\\s+ل\\.س$/);
+ const amountWithCurrency=key.match(/^(.+?)(\s+)([+-]?[\d,.]+)\s+ل\.س$/);
  if(amountWithCurrency){
   const prefix=translateInterfaceText(amountWithCurrency[1],code);
   return normalizeCurrency(prefix+amountWithCurrency[2]+amountWithCurrency[3]+' ل.س');
  }
- if(/^[+-]?[\\d,.]+\\s+ل\\.س$/.test(key))return normalizeCurrency(key);
+ if(/^[+-]?[\d,.]+\s+ل\.س$/.test(key))return normalizeCurrency(key);
  const candidates=[];
  if(preferred)candidates.push(preferred);
  for(const candidate of reverse.get(key)||[])if(!candidates.includes(candidate))candidates.push(candidate);
