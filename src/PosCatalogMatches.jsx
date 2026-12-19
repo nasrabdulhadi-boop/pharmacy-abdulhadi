@@ -1,4 +1,5 @@
 import {uiText} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
 import React, {useEffect, useState} from 'react';
 import {findCatalogMatches, hasCatalogMatchFields} from './posCatalogMatches.js';
 
@@ -24,7 +25,7 @@ export default function PosCatalogMatches({product, supabase, money, autoLoad=fa
     }
   }
 
-  return <section aria-label={uiText("مطابقات دليل الأدوية")}>
+  return <LocalizedTree><section aria-label={uiText("مطابقات دليل الأدوية")}>
     <div className="detailGrid">
       <div><b>{uiText("المادة الفعالة")}</b><span>{product.active_ingredient || '—'}</span></div>
       <div><b>{uiText("التركيز")}</b><span>{product.strength || '—'}</span></div>
@@ -47,5 +48,5 @@ export default function PosCatalogMatches({product, supabase, money, autoLoad=fa
         </tr>)}</tbody>
       </table></div> : <p role="status">{uiText("ما ظهر صنف آخر بنفس الاسم العلمي والعيار والشكل الصيدلاني ضمن نتائج البحث.")}</p>}
     </>}
-  </section>;
+  </section></LocalizedTree>;
 }
