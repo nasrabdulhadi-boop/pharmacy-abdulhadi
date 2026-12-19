@@ -59,7 +59,7 @@ export function translateInterfaceText(value,code='ar'){
  if(!candidates.includes(key))candidates.push(key);
  const resolved=candidates.map(source=>dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]).filter(item=>typeof item==='string').map(item=>item.trim());
  const uniqueResolved=[...new Set(resolved)];
- const source=preferred||exactSource||sourceByNormalized.get(key)||key;
+ const source=exactSource||preferred||sourceByNormalized.get(key)||key;
  const activityCount=key.match(/^([\d,.]+)(\s+)(?:حركة|حركات)$/);
  if(activityCount){
   const count=Number(activityCount[1].replace(/,/g,''));
