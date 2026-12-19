@@ -8,3 +8,18 @@ test('all seven languages persist through the existing preference schema',()=>{a
 test('additional catalogs cover every interface key and preserve every dynamic placeholder',async()=>{for(const code of codes){const data=(await import('../src/locales/'+code+'.js')).default;for(const [key,english]of Object.entries(ENGLISH_INTERFACE)){if(!Object.hasOwn(data,key))continue;assert.deepEqual((key.match(/\{\d+\}/g)||[]).sort(),(english.match(/\{\d+\}/g)||[]).sort(),'source placeholders '+key);assert.equal(typeof data[key],'string',code+' '+key);assert.ok(data[key].trim(),code+' empty');assert.deepEqual((data[key].match(/\{\d+\}/g)||[]).sort(),(english.match(/\{\d+\}/g)||[]).sort(),code+' '+key);}}});
 test('all new languages translate operations and preserve data and permission masking',async()=>{const expected=['Касса','Satış noktası','Punct de vânzare','Point de vente','Kasse'];for(const [i,code]of codes.entries()){await setSystemLanguage(code);assert.equal(getSystemLanguage(),code);assert.equal(getSystemDirection(),'ltr');assert.match(getSystemDateLocale(),new RegExp('^'+code));assert.equal(uiText('نقطة البيع'),expected[i]);assert.ok(uiSourceTexts(uiText('حذف الصنف')).includes('حذف الصنف'));assert.ok(uiSourceTexts(uiText('تعديل')).some(source=>/تعديل/.test(source)));const customer={name:'موظف اصطناعي',amount:4000000.30};assert.equal(uiText(customer),customer);const rendered=uiTemplate(['حساب المورد: ',' — ',''],[customer.name,'4,000,000.30']);assert.ok(rendered.includes(customer.name));assert.ok(rendered.includes('4,000,000.30'));}await setSystemLanguage('ar');assert.equal(getSystemDirection(),'rtl');});
 test('rapid language choices resolve to the final selection',async()=>{await Promise.all([setSystemLanguage('ru'),setSystemLanguage('de')]);assert.equal(getSystemLanguage(),'de');await setSystemLanguage('ar');});
+
+test('branch administration and financial labels are translated in all additional languages',async()=>{
+ const checks={
+  fr:[['مركز إدارة الفروع','Centre d’administration des succursales'],['تحديث الطلبات','Actualiser les demandes'],['طلبات تعديل وحذف الفواتير','Demandes de modification et de suppression des factures'],['صافي الربح التقديري','Bénéfice net estimé']],
+  de:[['مركز إدارة الفروع','Filialverwaltungszentrum'],['تحديث الطلبات','Anfragen aktualisieren'],['طلبات تعديل وحذف الفواتير','Anträge zur Rechnungsänderung und -löschung'],['صافي الربح التقديري','Geschätzter Nettogewinn']],
+  tr:[['مركز إدارة الفروع','Şube yönetim merkezi'],['تحديث الطلبات','Talepleri yenile'],['طلبات تعديل وحذف الفواتير','Fatura düzenleme ve silme talepleri'],['صافي الربح التقديري','Tahmini net kâr']],
+  ro:[['مركز إدارة الفروع','Centrul de administrare a filialelor'],['تحديث الطلبات','Actualizează cererile'],['طلبات تعديل وحذف الفواتير','Cereri de modificare și ștergere a facturilor'],['صافي الربح التقديري','Profit net estimat']],
+  ru:[['مركز إدارة الفروع','Центр управления филиалами'],['تحديث الطلبات','Обновить запросы'],['طلبات تعديل وحذف الفواتير','Запросы на изменение и удаление счетов'],['صافي الربح التقديري','Расчётная чистая прибыль']]
+ };
+ for(const [code,cases] of Object.entries(checks)){
+  await setSystemLanguage(code);
+  for(const [source,expected] of cases)assert.equal(uiText(source),expected,code+' '+source);
+ }
+ await setSystemLanguage('ar');
+});
