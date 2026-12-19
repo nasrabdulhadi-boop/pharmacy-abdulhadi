@@ -932,3 +932,52 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "إضافة للطلب":"Добавить к заказу"," إضافة للطلب":" Добавить к заказу","المفضلة":"Избранное",
  "دواء":"Лекарство","منتج صيدلاني":"Аптечный товар","فتح القائمة":"Открыть меню","السعر عند الطلب":"Цена по запросу"
 });
+
+
+// Runtime storefront aliases: cover exact UI source keys and English data labels.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "متابعة الطلب":"Track order","منتج ضمن النتائج":"products in results","عرض المزيد من المنتجات":"Show more products",
+ "إرسال وصفة":"Send prescription","إرسال وصفة طبية":"Send prescription","إرسال الوصفة الآن":"Submit prescription now",
+ "الدواء":"Medicine","دواء":"Medicine","فتح القائمة":"Open menu","تصفح المنتجات":"Browse products","إضافة للطلب":"Add to order",
+ "8:00 صباحاً — 12:00 منتصف الليل":"8:00 AM — midnight","Medicine":"Medicine","Pharmacy product":"Pharmacy product"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "متابعة الطلب":"Suivre la commande","منتج ضمن النتائج":"produits trouvés","عرض المزيد من المنتجات":"Afficher plus de produits",
+ "إرسال وصفة":"Envoyer une ordonnance","إرسال وصفة طبية":"Envoyer une ordonnance","إرسال الوصفة الآن":"Soumettre la prescription maintenant",
+ "الدواء":"Médicament","دواء":"Médicament","فتح القائمة":"Ouvrir le menu","تصفح المنتجات":"Parcourir les produits","إضافة للطلب":"Ajouter à la commande",
+ "8:00 صباحاً — 12:00 منتصف الليل":"8 h 00 – minuit","Medicine":"Médicament","Pharmacy product":"Produit pharmaceutique",
+ "Browse products":"Parcourir les produits","Send prescription":"Envoyer une ordonnance","Add to order":"Ajouter à la commande",
+ "Open menu":"Ouvrir le menu","Submit prescription now":"Soumettre la prescription maintenant","Track order":"Suivre la commande","Show more products":"Afficher plus de produits"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "متابعة الطلب":"Bestellung verfolgen","منتج ضمن النتائج":"Produkte in den Ergebnissen","عرض المزيد من المنتجات":"Weitere Produkte anzeigen",
+ "إرسال وصفة":"Rezept senden","إرسال وصفة طبية":"Rezept senden","إرسال الوصفة الآن":"Rezept jetzt senden",
+ "الدواء":"Arzneimittel","دواء":"Arzneimittel","فتح القائمة":"Menü öffnen","تصفح المنتجات":"Produkte durchsuchen","إضافة للطلب":"Zum Auftrag hinzufügen",
+ "8:00 صباحاً — 12:00 منتصف الليل":"8:00 Uhr – Mitternacht","Medicine":"Arzneimittel","Pharmacy product":"Apothekenprodukt",
+ "Browse products":"Produkte durchsuchen","Send prescription":"Rezept senden","Add to order":"Zum Auftrag hinzufügen",
+ "Open menu":"Menü öffnen","Submit prescription now":"Rezept jetzt senden","Track order":"Bestellung verfolgen","Show more products":"Weitere Produkte anzeigen"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "متابعة الطلب":"Siparişi takip et","منتج ضمن النتائج":"sonuçtaki ürün","عرض المزيد من المنتجات":"Daha fazla ürün göster",
+ "إرسال وصفة":"Reçete gönder","إرسال وصفة طبية":"Reçete gönder","إرسال الوصفة الآن":"Reçeteyi şimdi gönder",
+ "الدواء":"İlaç","دواء":"İlaç","فتح القائمة":"Menüyü aç","تصفح المنتجات":"Ürünlere göz at","إضافة للطلب":"Siparişe ekle",
+ "8:00 صباحاً — 12:00 منتصف الليل":"08.00 – gece yarısı","Medicine":"İlaç","Pharmacy product":"Eczane ürünü",
+ "Browse products":"Ürünlere göz at","Send prescription":"Reçete gönder","Add to order":"Siparişe ekle",
+ "Open menu":"Menüyü aç","Submit prescription now":"Reçeteyi şimdi gönder","Track order":"Siparişi takip et","Show more products":"Daha fazla ürün göster"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "متابعة الطلب":"Urmărește comanda","منتج ضمن النتائج":"produse în rezultate","عرض المزيد من المنتجات":"Vezi mai multe produse",
+ "إرسال وصفة":"Trimite o rețetă","إرسال وصفة طبية":"Trimite o rețetă","إرسال الوصفة الآن":"Trimite rețeta acum",
+ "الدواء":"Medicament","دواء":"Medicament","فتح القائمة":"Deschide meniul","تصفح المنتجات":"Răsfoiește produsele","إضافة للطلب":"Adaugă la comandă",
+ "8:00 صباحاً — 12:00 منتصف الليل":"08:00 – miezul nopții","Medicine":"Medicament","Pharmacy product":"Produs farmaceutic",
+ "Browse products":"Răsfoiește produsele","Send prescription":"Trimite o rețetă","Add to order":"Adaugă la comandă",
+ "Open menu":"Deschide meniul","Submit prescription now":"Trimite rețeta acum","Track order":"Urmărește comanda","Show more products":"Vezi mai multe produse"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "متابعة الطلب":"Отследить заказ","منتج ضمن النتائج":"товаров в результатах","عرض المزيد من المنتجات":"Показать больше товаров",
+ "إرسال وصفة":"Отправить рецепт","إرسال وصفة طبية":"Отправить рецепт","إرسال الوصفة الآن":"Отправить рецепт сейчас",
+ "الدواء":"Лекарство","دواء":"Лекарство","فتح القائمة":"Открыть меню","تصفح المنتجات":"Просмотреть товары","إضافة للطلب":"Добавить к заказу",
+ "8:00 صباحاً — 12:00 منتصف الليل":"08:00 — полночь","Medicine":"Лекарство","Pharmacy product":"Аптечный товар",
+ "Browse products":"Просмотреть товары","Send prescription":"Отправить рецепт","Add to order":"Добавить к заказу",
+ "Open menu":"Открыть меню","Submit prescription now":"Отправить рецепт сейчас","Track order":"Отследить заказ","Show more products":"Показать больше товаров"
+});

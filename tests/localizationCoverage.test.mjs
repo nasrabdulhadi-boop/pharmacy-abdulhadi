@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { loadInterfaceLanguage, translateInterfaceText } from '../src/systemLanguageCatalogs.js';
+import { setSystemLanguage, uiText } from '../src/systemLocale.js';
 
 const locales = {
   fr: {
@@ -11,9 +12,9 @@ const locales = {
     'فتح القائمة': 'Ouvrir le menu',
     'إرسال وصفة': 'Envoyer une ordonnance',
     'الدواء': 'Médicament',
-    'إرسال الوصفة الآن': 'Envoyer l’ordonnance maintenant',
+    'إرسال الوصفة الآن': 'Soumettre la prescription maintenant',
     'منتج ضمن النتائج': 'produits trouvés',
-    'عرض المزيد من المنتجات': 'Voir plus de produits',
+    'عرض المزيد من المنتجات': 'Afficher plus de produits',
     'قريباً': 'Bientôt disponible',
     'واتساب أو اتصال مباشر': 'WhatsApp ou appel direct'
   },
@@ -69,7 +70,7 @@ test('French reverse lookup translates English text produced by uiText before Lo
     ['Open menu', 'Ouvrir le menu'],
     ['Send prescription', 'Envoyer une ordonnance'],
     ['Medicine', 'Médicament'],
-    ['Submit prescription now', 'Envoyer l’ordonnance maintenant']
+    ['Submit prescription now', 'Soumettre la prescription maintenant']
   ];
   for (const [source, expected] of cases) {
     assert.equal(translateInterfaceText(source, 'fr'), expected, `reverse lookup for ${source}`);
@@ -79,5 +80,25 @@ test('French reverse lookup translates English text produced by uiText before Lo
 test('French preserves spacing while translating dynamic result-count and show-more fragments', async () => {
   await loadInterfaceLanguage('fr');
   assert.equal(translateInterfaceText(' منتج ضمن النتائج', 'fr'), ' produits trouvés');
-  assert.equal(translateInterfaceText('عرض المزيد من المنتجات ', 'fr'), 'Voir plus de produits ');
+  assert.equal(translateInterfaceText('عرض المزيد من المنتجات ', 'fr'), 'Afficher plus de produits ');
+});
+
+
+test('public storefront uiText uses the loaded locale after setSystemLanguage resolves', async () => {
+  await setSystemLanguage('fr');
+  const cases = [
+    [' تصفح المنتجات', ' Parcourir les produits'],
+    [' إرسال وصفة', ' Envoyer une ordonnance'],
+    [' إضافة للطلب', ' Ajouter à la commande'],
+    ['متابعة الطلب ', 'Suivre la commande '],
+    [' منتج ضمن النتائج', ' produits trouvés'],
+    ['عرض المزيد من المنتجات ', 'Afficher plus de produits '],
+    ['فتح القائمة ', 'Ouvrir le menu '],
+    ['إرسال الوصفة الآن ', 'Soumettre la prescription maintenant '],
+    ['الدواء', 'Médicament'],
+    ['8:00 صباحاً — 12:00 منتصف الليل', '8 h 00 – minuit']
+  ];
+  for (const [source, expected] of cases) {
+    assert.equal(uiText(source), expected, `uiText translation for ${source}`);
+  }
 });
