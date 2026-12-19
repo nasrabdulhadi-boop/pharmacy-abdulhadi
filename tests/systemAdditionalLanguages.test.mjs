@@ -68,3 +68,18 @@ test('supplier account, advance balance and return labels are translated across 
  }
  await setSystemLanguage('ar');
 });
+
+test('debtor profile, account statement and debt settlement labels resolve across locales',async()=>{
+ const expected={
+  fr:[['ملف المتدين','Profil du débiteur'],['كشف حساب العميل','Relevé de compte client'],['تسجيل دفعة','Enregistrer un paiement'],['تصفير الدين بتسوية','Mettre la dette à zéro par ajustement']],
+  de:[['ملف المتدين','Schuldnerprofil'],['كشف حساب العميل','Kundenkontoauszug'],['تسجيل دفعة','Zahlung erfassen'],['تصفير الدين بتسوية','Schuld durch Ausgleich auf null setzen']],
+  tr:[['ملف المتدين','Borçlu profili'],['كشف حساب العميل','Müşteri hesap ekstresi'],['تسجيل دفعة','Ödeme kaydet'],['تصفير الدين بتسوية','Mahsup ile borcu sıfırla']],
+  ro:[['ملف المتدين','Profilul debitorului'],['كشف حساب العميل','Extrasul de cont al clientului'],['تسجيل دفعة','Înregistrează o plată'],['تصفير الدين بتسوية','Anulează datoria prin regularizare']],
+  ru:[['ملف المتدين','Профиль должника'],['كشف حساب العميل','Выписка по счёту клиента'],['تسجيل دفعة','Записать платёж'],['تصفير الدين بتسوية','Обнулить долг корректировкой']]
+ };
+ for(const [code,cases] of Object.entries(expected)){
+  await setSystemLanguage(code);
+  for(const [source,value] of cases)assert.equal(uiText(source),value,code+' '+source);
+ }
+ await setSystemLanguage('ar');
+});
