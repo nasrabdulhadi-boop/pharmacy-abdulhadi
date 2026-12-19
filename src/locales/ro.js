@@ -2069,5 +2069,6 @@ export default {
   "التواصل":"Contact",
   "اسم الدواء أو المادة الفعالة أو الباركود":"Numele medicamentului, substanța activă sau codul de bare",
   "واتساب":"WhatsApp",
+  "تأكيد تنفيذ الطلب على فاتورة الفرع؟":"Confirmați procesarea cererii de factură a acestei filiale?",
   "PCS":"buc."
 };
