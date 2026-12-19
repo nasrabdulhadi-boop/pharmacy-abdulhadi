@@ -220,7 +220,7 @@ function Customer(){
  useEffect(()=>{if(!lastOrder?.code||!lastOrder?.phone||!supabase)return;let alive=true;(async()=>{const {data}=await supabase.rpc('track_public_order',{p_code:lastOrder.code,p_phone:lastOrder.phone});const r=Array.isArray(data)?data[0]||null:data||null;if(alive&&r){setLastOrder(prev=>{const next={...(prev||{}),...r,code:r.public_code||prev?.code,items:Array.isArray(r.items)&&r.items.length?r.items:(prev?.items||[])};localStorage.setItem('pharma_last_order',JSON.stringify(next));return next})}})();return()=>{alive=false}},[]);
  const totalQty=cart.reduce((a,x)=>a+x.qty,0); const favProducts=products.filter(p=>favorites.includes(p.id));
  const statusText={new:'جديد',confirmed:'مقبول',preparing:'قيد التجهيز',ready:'جاهز',completed:'تم التسليم',cancelled:'ملغى'};
- return <LocalizedTree><div className="site publicStorefront" dir="rtl">
+ return <LocalizedTree key={activeLanguage}><div className="site publicStorefront" dir="rtl">
   <div className="publicContact"><div className="publicWidth">
    <a href={`https://wa.me/${CFG.whatsapp}`}><MessageCircle size={17}/>{uiText(" واتساب ")}<bdi>{CFG.phone}</bdi></a>
    <a href={`mailto:${CFG.email}`}><Mail size={17}/><bdi>{CFG.email}</bdi></a>
