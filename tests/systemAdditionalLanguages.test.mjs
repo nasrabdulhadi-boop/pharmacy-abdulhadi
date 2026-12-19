@@ -115,3 +115,19 @@ test('every supplemental interface translation resolves exactly after runtime lo
  }
  await setSystemLanguage('ar');
 });
+
+
+test('restored staff, date, invoice and payment labels resolve in every additional locale',async()=>{
+ const sources=['دخول الموظفين والدعم','إلى','من تاريخ','إلى تاريخ','إنشاء حساب دعم فني','قريباً','قطعة','لا توجد ملفات مطابقة.','مسددة','الدفعات','السبب','الفواتير','حفظ التعديلات','خصم الفاتورة','طريقة أخرى','فاتورة','فتح الحساب'];
+ for(const code of codes){
+  await setSystemLanguage(code);
+  for(const source of sources){
+   const translated=uiText(source);
+   assert.equal(typeof translated,'string',code+' '+source);
+   assert.ok(translated.trim(),code+' empty translation '+source);
+   assert.notEqual(translated,source,code+' untranslated label '+source);
+   assert.equal(EXTRA_INTERFACE_TRANSLATIONS[code][source],translated,code+' catalog mismatch '+source);
+  }
+ }
+ await setSystemLanguage('ar');
+});
