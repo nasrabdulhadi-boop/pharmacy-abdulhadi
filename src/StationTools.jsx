@@ -3,6 +3,7 @@ import {CatalogImport,CatalogCleanup} from './CatalogTools.jsx';
 import React,{useState} from 'react';
 import {makeSetupPackage, normalizeDeviceSetup, printAdminDocument, printKinds, readDeviceSetup, readSetupPackage, saveDeviceSetup} from './adminPrintSettings.js';
 import {uiText} from './systemLocale.js';
+import LocalizedTree from './LocalizedTree.jsx';
 import './ADMIN_TOOLS.css';
 const sections=[['training','تمارين الموظفين'],['operations','متابعة العمليات'],['import','الاستيراد الذكي'],['cleanup','تنظيف دليل الأدوية'],['print','قوالب الطباعة'],['devices','إدارة الأجهزة'],['package','حزم إعداد الصيدلية']];
 const label = value => uiText(value);
@@ -23,7 +24,7 @@ export default function StationTools({client,openSection,openProduct,appearance,
   try {saveDeviceSetup(next); setSetup(readDeviceSetup()); setMessage('حُفظت إعدادات هذا المتصفح.');}
   catch {setMessage('تعذر حفظ إعدادات هذا المتصفح.');}
  };
- return <section className="adminTools">
+ return <LocalizedTree><section className="adminTools">
   <nav aria-label={label('أدوات الإدارة')}>{sections.map(([id,title]) =>
    <button type="button" key={id} className={tab===id?'primary':'secondaryAction'}
     aria-current={tab===id?'page':undefined} onClick={()=>{setTab(id);setMessage('');}}>{label(title)}</button>)}</nav>
@@ -35,7 +36,7 @@ export default function StationTools({client,openSection,openProduct,appearance,
   {tab==='devices' && <DeviceSettings setup={setup} save={save}/>}
   {tab==='package' && <SetupPackage setup={setup} appearance={appearance} applyAppearance={applyAppearance} setSetup={setSetup}/>}
   {message && <p role="status">{label(message)}</p>}
- </section>;
+ </section></LocalizedTree>;
 }
 const sampleDocument = kind => ({
  title:label(printKinds[kind].label), columns:[label('البيان'),label('القيمة')],
