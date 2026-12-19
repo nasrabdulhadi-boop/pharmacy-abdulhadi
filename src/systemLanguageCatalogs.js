@@ -37,11 +37,12 @@ export async function loadInterfaceLanguage(code){
 export function sourceInterfaceTexts(value){const text=typeof value==='string'?value.trim():'';return reverse.has(text)?[...reverse.get(text)]:[text];}
 export const sourceInterfaceText=value=>sourceInterfaceTexts(value)[0];
 export function translateInterfaceText(value,code='ar'){
- if(code==='ar'||typeof value!=='string')return value;
- // Normalize the Syrian pound display code everywhere in non-Arabic UI text.
- // This is presentation-only; it never changes stored or calculated amounts.
+ if(typeof value!=='string')return value;
+ // Normalize the Syrian pound display code in every interface language.
+ // Presentation-only: stored values, calculations and currency fields remain untouched.
  const currencyNormalized=value.replace(/ل\.س/g,'SYP').replace(/(^|[\s:])LC(?=$|[\s.,])/g,'$1SYP');
  if(currencyNormalized!==value)return currencyNormalized;
+ if(code==='ar')return value;
  if(/^[+-]?[\d,.\s]+\s+ل\.س$/.test(value))return value.replace(/ل\.س$/,'SYP');
  const key=value.trim(),preferred=sourceByEnglish.get(key);
  const candidates=[];
