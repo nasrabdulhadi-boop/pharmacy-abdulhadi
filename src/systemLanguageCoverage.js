@@ -874,7 +874,7 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
 });
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
  "التواصل":"Contact","تتبع الطلب":"Suivre la commande","تصفح المنتجات":"Parcourir les produits"," تصفح المنتجات":" Parcourir les produits",
- "دليل المنتجات":"Catalogue des produits"," منتج ضمن النتائج":" produits dans les résultats",
+ "دليل المنتجات":"Catalogue des produits"," منتج ضمن النتائج":" produits trouvés",
  "ابحث بالاسم أو المادة الفعالة":"Rechercher par nom ou principe actif",
  "اسم الدواء أو المادة الفعالة أو الباركود":"Nom du médicament, principe actif ou code-barres",
  "راجع حالة طلبك برقم الطلب":"Consultez le statut avec votre numéro de commande",
