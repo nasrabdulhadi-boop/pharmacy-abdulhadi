@@ -14,7 +14,7 @@ const locales = {
     'الدواء': 'Médicament',
     'إرسال الوصفة الآن': 'Soumettre la prescription maintenant',
     'منتج ضمن النتائج': 'produits trouvés',
-    'عرض المزيد من المنتجات': 'Voir plus de produits',
+    'عرض المزيد من المنتجات': 'Afficher plus de produits',
     'قريباً': 'Bientôt disponible',
     'واتساب أو اتصال مباشر': 'WhatsApp ou appel direct'
   },
@@ -80,7 +80,7 @@ test('French reverse lookup translates English text produced by uiText before Lo
 test('French preserves spacing while translating dynamic result-count and show-more fragments', async () => {
   await loadInterfaceLanguage('fr');
   assert.equal(translateInterfaceText(' منتج ضمن النتائج', 'fr'), ' produits trouvés');
-  assert.equal(translateInterfaceText('عرض المزيد من المنتجات ', 'fr'), 'Voir plus de produits ');
+  assert.equal(translateInterfaceText('عرض المزيد من المنتجات ', 'fr'), 'Afficher plus de produits ');
 });
 
 
