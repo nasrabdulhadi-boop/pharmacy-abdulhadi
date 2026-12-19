@@ -2376,3 +2376,130 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "إنقاص":"Уменьшить",
  "العودة إلى دخول الإدارة":"Вернуться ко входу администратора"
 });
+
+
+// Restore interface labels removed from the base English catalog during catalog consolidation.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "دخول الموظفين والدعم":"Staff and support sign-in",
+ "إلى":"To",
+ "من تاريخ":"From date",
+ "إلى تاريخ":"To date",
+ "إنشاء حساب دعم فني":"Create technical support account",
+ "قريباً":"Coming soon",
+ "قطعة":"Item",
+ "لا توجد ملفات مطابقة.":"No matching files.",
+ "مسددة":"Paid",
+ "الدفعات":"Payments",
+ "السبب":"Reason",
+ "الفواتير":"Invoices",
+ "حفظ التعديلات":"Save changes",
+ "خصم الفاتورة":"Invoice discount",
+ "طريقة أخرى":"Other method",
+ "فاتورة":"Invoice",
+ "فتح الحساب":"Open account"
+});
+
+// Restore interface labels removed from the base English catalog during catalog consolidation.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "دخول الموظفين والدعم":"Connexion du personnel et du support",
+ "إلى":"À",
+ "من تاريخ":"Du",
+ "إلى تاريخ":"Au",
+ "إنشاء حساب دعم فني":"Créer un compte de support technique",
+ "قريباً":"Bientôt",
+ "قطعة":"Article",
+ "لا توجد ملفات مطابقة.":"Aucun fichier correspondant.",
+ "مسددة":"Payée",
+ "الدفعات":"Paiements",
+ "السبب":"Motif",
+ "الفواتير":"Factures",
+ "حفظ التعديلات":"Enregistrer les modifications",
+ "خصم الفاتورة":"Remise sur facture",
+ "طريقة أخرى":"Autre méthode",
+ "فاتورة":"Facture",
+ "فتح الحساب":"Ouvrir le compte"
+});
+
+// Restore interface labels removed from the base English catalog during catalog consolidation.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "دخول الموظفين والدعم":"Anmeldung für Personal und Support",
+ "إلى":"Bis",
+ "من تاريخ":"Ab Datum",
+ "إلى تاريخ":"Bis Datum",
+ "إنشاء حساب دعم فني":"Technisches Supportkonto erstellen",
+ "قريباً":"Demnächst",
+ "قطعة":"Stück",
+ "لا توجد ملفات مطابقة.":"Keine passenden Dateien gefunden.",
+ "مسددة":"Bezahlt",
+ "الدفعات":"Zahlungen",
+ "السبب":"Grund",
+ "الفواتير":"Rechnungen",
+ "حفظ التعديلات":"Änderungen speichern",
+ "خصم الفاتورة":"Rechnungsrabatt",
+ "طريقة أخرى":"Andere Methode",
+ "فاتورة":"Rechnung",
+ "فتح الحساب":"Konto öffnen"
+});
+
+// Restore interface labels removed from the base English catalog during catalog consolidation.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "دخول الموظفين والدعم":"Personel ve destek girişi",
+ "إلى":"Bitiş",
+ "من تاريخ":"Başlangıç tarihi",
+ "إلى تاريخ":"Bitiş tarihi",
+ "إنشاء حساب دعم فني":"Teknik destek hesabı oluştur",
+ "قريباً":"Yakında",
+ "قطعة":"Adet",
+ "لا توجد ملفات مطابقة.":"Eşleşen dosya bulunamadı.",
+ "مسددة":"Ödendi",
+ "الدفعات":"Ödemeler",
+ "السبب":"Neden",
+ "الفواتير":"Faturalar",
+ "حفظ التعديلات":"Değişiklikleri kaydet",
+ "خصم الفاتورة":"Fatura indirimi",
+ "طريقة أخرى":"Diğer yöntem",
+ "فاتورة":"Fatura",
+ "فتح الحساب":"Hesabı aç"
+});
+
+// Restore interface labels removed from the base English catalog during catalog consolidation.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "دخول الموظفين والدعم":"Autentificare personal și asistență",
+ "إلى":"Până la",
+ "من تاريخ":"De la data",
+ "إلى تاريخ":"Până la data",
+ "إنشاء حساب دعم فني":"Creează un cont de asistență tehnică",
+ "قريباً":"În curând",
+ "قطعة":"Bucată",
+ "لا توجد ملفات مطابقة.":"Nu există fișiere corespunzătoare.",
+ "مسددة":"Achitată",
+ "الدفعات":"Plăți",
+ "السبب":"Motiv",
+ "الفواتير":"Facturi",
+ "حفظ التعديلات":"Salvează modificările",
+ "خصم الفاتورة":"Reducere la factură",
+ "طريقة أخرى":"Altă metodă",
+ "فاتورة":"Factură",
+ "فتح الحساب":"Deschide contul"
+});
+
+// Restore interface labels removed from the base English catalog during catalog consolidation.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "دخول الموظفين والدعم":"Вход для сотрудников и поддержки",
+ "إلى":"По",
+ "من تاريخ":"С даты",
+ "إلى تاريخ":"По дату",
+ "إنشاء حساب دعم فني":"Создать учётную запись технической поддержки",
+ "قريباً":"Скоро",
+ "قطعة":"Шт.",
+ "لا توجد ملفات مطابقة.":"Подходящие файлы не найдены.",
+ "مسددة":"Оплачено",
+ "الدفعات":"Платежи",
+ "السبب":"Причина",
+ "الفواتير":"Счета",
+ "حفظ التعديلات":"Сохранить изменения",
+ "خصم الفاتورة":"Скидка по счёту",
+ "طريقة أخرى":"Другой способ",
+ "فاتورة":"Счёт",
+ "فتح الحساب":"Открыть счёт"
+});
