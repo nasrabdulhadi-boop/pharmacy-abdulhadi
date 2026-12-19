@@ -38,13 +38,18 @@ export function sourceInterfaceTexts(value){const text=typeof value==='string'?v
 export const sourceInterfaceText=value=>sourceInterfaceTexts(value)[0];
 export function translateInterfaceText(value,code='ar'){
  if(typeof value!=='string')return value;
- // Normalize the Syrian pound display code in every interface language.
+ // Normalize the Syrian pound display code in every interface language,
+ // but translate surrounding text before applying the display code.
  // Presentation-only: stored values, calculations and currency fields remain untouched.
- const currencyNormalized=value.replace(/ل\.س/g,'SYP').replace(/(^|[\s:])LC(?=$|[\s.,])/g,'$1SYP');
- if(currencyNormalized!==value)return currencyNormalized;
- if(code==='ar')return value;
- if(/^[+-]?[\d,.\s]+\s+ل\.س$/.test(value))return value.replace(/ل\.س$/,'SYP');
+ const normalizeCurrency=text=>text.replace(/ل\\.س/g,'SYP').replace(/(^|[\\s:])LC(?=$|[\\s.,])/g,'$1SYP');
+ if(code==='ar')return normalizeCurrency(value);
  const key=value.trim(),preferred=sourceByEnglish.get(key);
+ const amountWithCurrency=key.match(/^(.+?)(\\s+)([+-]?[\\d,.]+)\\s+ل\\.س$/);
+ if(amountWithCurrency){
+  const prefix=translateInterfaceText(amountWithCurrency[1],code);
+  return normalizeCurrency(prefix+amountWithCurrency[2]+amountWithCurrency[3]+' ل.س');
+ }
+ if(/^[+-]?[\\d,.]+\\s+ل\\.س$/.test(key))return normalizeCurrency(key);
  const candidates=[];
  if(preferred)candidates.push(preferred);
  for(const candidate of reverse.get(key)||[])if(!candidates.includes(candidate))candidates.push(candidate);
@@ -61,5 +66,5 @@ export function translateInterfaceText(value,code='ar'){
  const counted=key.match(/^([\d,.]+)(\s+)(صنف يحتاج مراجعة|صنف يحتاج مراجعة التوريد|دفعة أو صنف حسب مؤشر النظام)$/);
  if(counted){const suffix=translateInterfaceText(counted[3],code);if(suffix!==counted[3])return value.replace(key,counted[1]+counted[2]+suffix);}
  const translated=uniqueResolved.length===1?uniqueResolved[0]:(dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]);
- return typeof translated==='string'?value.replace(key,translated):value;
+ return normalizeCurrency(typeof translated==='string'?value.replace(key,translated):value);
 }
