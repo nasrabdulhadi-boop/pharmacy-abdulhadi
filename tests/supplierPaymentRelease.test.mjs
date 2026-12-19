@@ -17,7 +17,7 @@ test('production login, authentication, products and inventory are unchanged',()
 test('original admin navigation and supplier-ledger root still render',()=>{
  const body=source.slice(0,source.lastIndexOf("createRoot(document.getElementById('root'))"))+'\nexport {Admin,SupplierDebts};';
  const compiled=buildSync({stdin:{contents:body,resolveDir:path.resolve('src'),sourcefile:'main.jsx',loader:'jsx'},bundle:true,write:false,platform:'node',format:'cjs',external:['react','react-dom','react-dom/client'],loader:{'.css':'empty'},define:{'import.meta.env':'{}'}});
- const module={exports:{}};vm.runInNewContext(compiled.outputFiles[0].text,{module,exports:module.exports,require:createRequire(import.meta.url),console,crypto,URL,Headers,Request,Response,AbortController,WebSocket,fetch,setTimeout,clearTimeout,setInterval,clearInterval,process,Buffer});
+ const module={exports:{}};vm.runInNewContext(compiled.outputFiles[0].text,{module,exports:module.exports,require:createRequire(import.meta.url),console,crypto,URL,URLSearchParams,Headers,Request,Response,AbortController,WebSocket,fetch,setTimeout,clearTimeout,setInterval,clearInterval,process,Buffer});
  const html=renderToStaticMarkup(React.createElement(module.exports.Admin,{onLogout:()=>{}}));
  for(const label of ['نقطة البيع','المشتريات','الموردون','ديون الموردين','الصندوق','التقارير','الأمان والتدقيق'])assert.ok(html.includes(label),label);
  assert.ok(renderToStaticMarkup(React.createElement(module.exports.SupplierDebts)).includes('ديون الموردين'));
