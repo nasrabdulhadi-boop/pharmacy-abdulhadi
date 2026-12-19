@@ -2054,8 +2054,6 @@ export default {
   "اتصال الحساب بالخادم نشط.": "Hesabın sunucu bağlantısı etkin.",
   "سطر": "Satır",
   "تصدير جميع الأصناف CSV": "Tüm ürünleri CSV olarak dışa aktar",
-,
-
   "أقسام الموقع":"Site bölümleri",
   "ابحث عن دوائك، أرسل وصفتك، أو تواصل مباشرة مع الصيدلية.":"İlacınızı bulun, reçetenizi gönderin veya doğrudan eczaneyle iletişime geçin.",
   "منتج ضمن النتائج":"sonuçtaki ürün",
