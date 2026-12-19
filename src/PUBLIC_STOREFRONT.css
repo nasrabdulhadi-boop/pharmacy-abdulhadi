@@ -1481,3 +1481,10 @@
   .welcomeOpeningCapsule,.welcomePellets {display:none}
   .pharmacyWelcome .pharmacyWelcomeMessage h1 strong {animation:none}
 }
+
+
+/* Public storefront language selector */
+.publicStorefront .publicLanguageControl{display:inline-flex;align-items:center;min-width:0}
+.publicStorefront .publicLanguageSelect{min-width:104px;max-width:122px;min-height:38px;padding:7px 10px;border:1px solid #b7cbb8;border-radius:10px;background:#fff;color:#164635;font:inherit;font-size:13px;font-weight:750;cursor:pointer}
+.publicStorefront .publicLanguageSelect:focus-visible{outline:3px solid #5d9c73;outline-offset:3px}
+@media(max-width:900px){.publicStorefront .publicLanguageControl{grid-column:1;grid-row:2}.publicStorefront .publicLanguageSelect{width:100%;min-width:0;max-width:none;min-height:36px;padding:6px 8px;font-size:12px}}
