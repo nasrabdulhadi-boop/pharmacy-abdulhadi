@@ -181,4 +181,7 @@ export const BRANCH_EN = Object.freeze({
   'فاتورة شراء':'Purchase invoice','مرتجع':'Return','تحصيل دين':'Debt collection','دفعة مورد':'Supplier payment',
   'تعديل أو حذف':'Edit or deletion','جرد معتمد':'Approved stock count','رقم فاتورة البيع غير متاح':'Sales invoice number unavailable',
   'غير مسجل':'Not recorded','نعم':'Yes','لا':'No','تفاصيل الحركة غير متاحة':'Activity details unavailable',
+  'تسجيل رصيد صنف':'Record item balance','المبيعات':'Sales','نتيجة التشغيل المسجّلة':'Recorded operating result',
+  'إشعار دائن للمورد':'Supplier credit note','إيداع في الصندوق':'Cash deposit',
+  'إغلاق الإشعار':'Close notification','النوع':'Type','العملة':'Currency',
 });
