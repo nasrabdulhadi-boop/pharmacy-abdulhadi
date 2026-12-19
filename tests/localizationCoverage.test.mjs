@@ -1,0 +1,83 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { loadInterfaceLanguage, translateInterfaceText } from '../src/systemLanguageCatalogs.js';
+
+const locales = {
+  fr: {
+    'تصفح المنتجات': 'Parcourir les produits',
+    'تتبع الطلب': 'Suivre la commande',
+    'متابعة الطلب': 'Suivre la commande',
+    'إضافة للطلب': 'Ajouter à la commande',
+    'فتح القائمة': 'Ouvrir le menu',
+    'إرسال وصفة': 'Envoyer une ordonnance',
+    'الدواء': 'Médicament',
+    'إرسال الوصفة الآن': 'Envoyer l’ordonnance maintenant',
+    'منتج ضمن النتائج': 'produits trouvés',
+    'عرض المزيد من المنتجات': 'Voir plus de produits',
+    'قريباً': 'Bientôt disponible',
+    'واتساب أو اتصال مباشر': 'WhatsApp ou appel direct'
+  },
+  de: {
+    'تصفح المنتجات': 'Produkte durchsuchen',
+    'تتبع الطلب': 'Bestellung verfolgen',
+    'إضافة للطلب': 'Zum Auftrag hinzufügen',
+    'فتح القائمة': 'Menü öffnen',
+    'إرسال وصفة': 'Rezept senden',
+    'الدواء': 'Arzneimittel'
+  },
+  tr: {
+    'تصفح المنتجات': 'Ürünlere göz at',
+    'تتبع الطلب': 'Siparişi takip et',
+    'إضافة للطلب': 'Siparişe ekle',
+    'فتح القائمة': 'Menüyü aç',
+    'إرسال وصفة': 'Reçete gönder',
+    'الدواء': 'İlaç'
+  },
+  ro: {
+    'تصفح المنتجات': 'Răsfoiește produsele',
+    'تتبع الطلب': 'Urmărește comanda',
+    'إضافة للطلب': 'Adaugă la comandă',
+    'فتح القائمة': 'Deschide meniul',
+    'إرسال وصفة': 'Trimite o rețetă',
+    'الدواء': 'Medicament'
+  },
+  ru: {
+    'تصفح المنتجات': 'Просмотреть товары',
+    'تتبع الطلب': 'Отследить заказ',
+    'إضافة للطلب': 'Добавить к заказу',
+    'فتح القائمة': 'Открыть меню',
+    'إرسال وصفة': 'Отправить рецепт',
+    'الدواء': 'Лекарство'
+  }
+};
+
+for (const [locale, entries] of Object.entries(locales)) {
+  test(`${locale}: storefront source strings resolve to the intended locale`, async () => {
+    await loadInterfaceLanguage(locale);
+    for (const [source, expected] of Object.entries(entries)) {
+      assert.equal(translateInterfaceText(source, locale), expected, `${locale} translation for ${source}`);
+    }
+  });
+}
+
+test('French reverse lookup translates English text produced by uiText before LocalizedTree visits it', async () => {
+  await loadInterfaceLanguage('fr');
+  const cases = [
+    ['Browse products', 'Parcourir les produits'],
+    ['Track order', 'Suivre la commande'],
+    ['Add to order', 'Ajouter à la commande'],
+    ['Open menu', 'Ouvrir le menu'],
+    ['Send prescription', 'Envoyer une ordonnance'],
+    ['Medicine', 'Médicament'],
+    ['Submit prescription now', 'Envoyer l’ordonnance maintenant']
+  ];
+  for (const [source, expected] of cases) {
+    assert.equal(translateInterfaceText(source, 'fr'), expected, `reverse lookup for ${source}`);
+  }
+});
+
+test('French preserves spacing while translating dynamic result-count and show-more fragments', async () => {
+  await loadInterfaceLanguage('fr');
+  assert.equal(translateInterfaceText(' منتج ضمن النتائج', 'fr'), ' produits trouvés');
+  assert.equal(translateInterfaceText('عرض المزيد من المنتجات ', 'fr'), 'Voir plus de produits ');
+});
