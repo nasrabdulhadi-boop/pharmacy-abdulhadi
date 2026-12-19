@@ -13,10 +13,18 @@ export const ENGLISH_INTERFACE=Object.freeze({
 const dictionaries={en:ENGLISH_INTERFACE},pending={};
 const loaders={ru:()=>import('./locales/ru.js'),tr:()=>import('./locales/tr.js'),ro:()=>import('./locales/ro.js'),fr:()=>import('./locales/fr.js'),de:()=>import('./locales/de.js')};
 const sourceByEnglish=new Map();
-for(const [source,value] of Object.entries(ENGLISH_INTERFACE))if(!sourceByEnglish.has(value))sourceByEnglish.set(value,source);
 const reverse=new Map();
-const addReverse=(value,source)=>{if(!reverse.has(value))reverse.set(value,new Set());reverse.get(value).add(source);};
-for(const [source,value] of Object.entries(ENGLISH_INTERFACE))addReverse(value,source);
+const addReverse=(value,source)=>{
+ const key=typeof value==='string'?value.trim():'';
+ if(!key)return;
+ if(!reverse.has(key))reverse.set(key,new Set());
+ reverse.get(key).add(source);
+};
+for(const [source,value] of Object.entries(ENGLISH_INTERFACE)){
+ const key=typeof value==='string'?value.trim():'';
+ if(key&&!sourceByEnglish.has(key))sourceByEnglish.set(key,source);
+ addReverse(value,source);
+}
 export async function loadInterfaceLanguage(code){
  if(code==='ar'||dictionaries[code])return;
  if(!loaders[code])throw Error('unsupported_language');
@@ -35,7 +43,14 @@ export function translateInterfaceText(value,code='ar'){
  const currencyNormalized=value.replace(/ل\.س/g,'SYP').replace(/(^|[\s:])LC(?=$|[\s.,])/g,'$1SYP');
  if(currencyNormalized!==value)return currencyNormalized;
  if(/^[+-]?[\d,.\s]+\s+ل\.س$/.test(value))return value.replace(/ل\.س$/,'SYP');
- const key=value.trim(),source=sourceByEnglish.get(key)||key;
+ const key=value.trim(),preferred=sourceByEnglish.get(key);
+ const candidates=[];
+ if(preferred)candidates.push(preferred);
+ for(const candidate of reverse.get(key)||[])if(!candidates.includes(candidate))candidates.push(candidate);
+ if(!candidates.includes(key))candidates.push(key);
+ const resolved=candidates.map(source=>dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]).filter(item=>typeof item==='string');
+ const uniqueResolved=[...new Set(resolved)];
+ const source=preferred||key;
  const activityCount=key.match(/^([\d,.]+)(\s+)(?:حركة|حركات)$/);
  if(activityCount){
   const count=Number(activityCount[1].replace(/,/g,''));
@@ -44,6 +59,6 @@ export function translateInterfaceText(value,code='ar'){
  }
  const counted=key.match(/^([\d,.]+)(\s+)(صنف يحتاج مراجعة|صنف يحتاج مراجعة التوريد|دفعة أو صنف حسب مؤشر النظام)$/);
  if(counted){const suffix=translateInterfaceText(counted[3],code);if(suffix!==counted[3])return value.replace(key,counted[1]+counted[2]+suffix);}
- const translated=dictionaries[code]?.[source]??ENGLISH_INTERFACE[source];
+ const translated=uniqueResolved.length===1?uniqueResolved[0]:(dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]);
  return typeof translated==='string'?value.replace(key,translated):value;
 }
