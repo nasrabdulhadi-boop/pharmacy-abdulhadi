@@ -1,0 +1,27 @@
+name: Verify pharmacy build
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - fix/global-syp-currency-and-localization-regressions-20261219
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run test suite and production build
+        run: npm run build
