@@ -13,6 +13,7 @@ export const ENGLISH_INTERFACE=Object.freeze({
 const dictionaries={en:ENGLISH_INTERFACE},pending={};
 const loaders={ru:()=>import('./locales/ru.js'),tr:()=>import('./locales/tr.js'),ro:()=>import('./locales/ro.js'),fr:()=>import('./locales/fr.js'),de:()=>import('./locales/de.js')};
 const sourceByEnglish=new Map();
+const sourceByNormalized=new Map();
 const reverse=new Map();
 const addReverse=(value,source)=>{
  const key=typeof value==='string'?value.trim():'';
@@ -21,7 +22,9 @@ const addReverse=(value,source)=>{
  reverse.get(key).add(source);
 };
 for(const [source,value] of Object.entries(ENGLISH_INTERFACE)){
+ const normalizedSource=typeof source==='string'?source.trim():'';
  const key=typeof value==='string'?value.trim():'';
+ if(normalizedSource&&!sourceByNormalized.has(normalizedSource))sourceByNormalized.set(normalizedSource,source);
  if(key&&!sourceByEnglish.has(key))sourceByEnglish.set(key,source);
  addReverse(value,source);
 }
@@ -56,7 +59,7 @@ export function translateInterfaceText(value,code='ar'){
  if(!candidates.includes(key))candidates.push(key);
  const resolved=candidates.map(source=>dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]).filter(item=>typeof item==='string').map(item=>item.trim());
  const uniqueResolved=[...new Set(resolved)];
- const source=preferred||key;
+ const source=preferred||sourceByNormalized.get(key)||key;
  const activityCount=key.match(/^([\d,.]+)(\s+)(?:حركة|حركات)$/);
  if(activityCount){
   const count=Number(activityCount[1].replace(/,/g,''));
