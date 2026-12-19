@@ -38,3 +38,18 @@ test('administration, recovery and print-template controls resolve in every addi
  }
  await setSystemLanguage('ar');
 });
+
+test('catalog import and medicine-quality review labels are translated across locales',async()=>{
+ const expected={
+  fr:[['استيراد الأصناف والأسعار','Importer les articles et les prix'],['مراجعة جودة دليل الأدوية','Contrôle qualité du catalogue des médicaments'],['باركود متضارب','Code-barres en conflit'],['تأكيد تطبيق الاستيراد','Confirmer l’importation']],
+  de:[['استيراد الأصناف والأسعار','Artikel und Preise importieren'],['مراجعة جودة دليل الأدوية','Qualitätsprüfung des Arzneimittelkatalogs'],['باركود متضارب','Barcode-Konflikt'],['تأكيد تطبيق الاستيراد','Import bestätigen']],
+  tr:[['استيراد الأصناف والأسعار','Ürünleri ve fiyatları içe aktar'],['مراجعة جودة دليل الأدوية','İlaç kataloğu kalite incelemesi'],['باركود متضارب','Çakışan barkod'],['تأكيد تطبيق الاستيراد','İçe aktarmayı onayla']],
+  ro:[['استيراد الأصناف والأسعار','Importă produse și prețuri'],['مراجعة جودة دليل الأدوية','Verificarea calității catalogului de medicamente'],['باركود متضارب','Cod de bare conflictual'],['تأكيد تطبيق الاستيراد','Confirmă importul']],
+  ru:[['استيراد الأصناف والأسعار','Импорт товаров и цен'],['مراجعة جودة دليل الأدوية','Проверка качества каталога лекарств'],['باركود متضارب','Конфликт штрихкода'],['تأكيد تطبيق الاستيراد','Подтвердить импорт']]
+ };
+ for(const [code,cases] of Object.entries(expected)){
+  await setSystemLanguage(code);
+  for(const [source,value] of cases)assert.equal(uiText(source),value,code+' '+source);
+ }
+ await setSystemLanguage('ar');
+});
