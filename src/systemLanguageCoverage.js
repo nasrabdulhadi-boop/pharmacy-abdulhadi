@@ -942,7 +942,7 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
  "8:00 صباحاً — 12:00 منتصف الليل":"8:00 AM — midnight","Medicine":"Medicine","Pharmacy product":"Pharmacy product"
 });
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
- "متابعة الطلب":"Suivre la commande","منتج ضمن النتائج":"produits dans les résultats","عرض المزيد من المنتجات":"Afficher plus de produits",
+ "متابعة الطلب":"Suivre la commande","منتج ضمن النتائج":"produits trouvés","عرض المزيد من المنتجات":"Afficher plus de produits",
  "إرسال وصفة":"Envoyer une ordonnance","إرسال وصفة طبية":"Envoyer une ordonnance","إرسال الوصفة الآن":"Soumettre la prescription maintenant",
  "الدواء":"Médicament","دواء":"Médicament","فتح القائمة":"Ouvrir le menu","تصفح المنتجات":"Parcourir les produits","إضافة للطلب":"Ajouter à la commande",
  "8:00 صباحاً — 12:00 منتصف الليل":"8 h 00 – minuit","Medicine":"Médicament","Pharmacy product":"Produit pharmaceutique",
