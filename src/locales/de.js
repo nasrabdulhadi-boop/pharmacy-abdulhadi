@@ -2054,8 +2054,6 @@ export default {
   "اتصال الحساب بالخادم نشط.": "Die Serververbindung des Kontos ist aktiv.",
   "سطر": "Zeile",
   "تصدير جميع الأصناف CSV": "Alle Artikel als CSV exportieren",
-,
-
   "أقسام الموقع":"Website-Bereiche",
   "ابحث عن دوائك، أرسل وصفتك، أو تواصل مباشرة مع الصيدلية.":"Finden Sie Ihr Medikament, senden Sie Ihr Rezept oder kontaktieren Sie die Apotheke direkt.",
   "منتج ضمن النتائج":"Produkte in den Ergebnissen",
