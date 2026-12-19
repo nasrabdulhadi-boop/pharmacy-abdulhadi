@@ -1008,3 +1008,12 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "شراب":"Сироп","بودرة":"Порошок","اقراص مص":"Пастилки","أقراص مص":"Пастилки","كريم جلدي":"Крем для кожи",
  "شامبو":"Шампунь","صبغة شعر":"Краска для волос","نقط فموية":"Капли для приема внутрь","قطرات فموية":"Капли для приема внутрь","مضغوطة":"Таблетки"
 });
+
+
+// Correct the public map action label; keep map terminology distinct from a product card.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{"فتح الخريطة":"Open map"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{"فتح الخريطة":"Ouvrir la carte"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{"فتح الخريطة":"Karte öffnen"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{"فتح الخريطة":"Haritayı aç"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{"فتح الخريطة":"Deschide harta"});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{"فتح الخريطة":"Открыть карту"});
