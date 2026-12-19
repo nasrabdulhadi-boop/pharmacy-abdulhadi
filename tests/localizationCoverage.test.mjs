@@ -4,7 +4,13 @@ import { loadInterfaceLanguage, translateInterfaceText } from '../src/systemLang
 import { setSystemLanguage, uiText } from '../src/systemLocale.js';
 
 const locales = {
+  en: {
+    'شراب': 'Syrup', 'بودرة': 'Powder', 'اقراص مص': 'Lozenges', 'كريم جلدي': 'Skin cream',
+    'شامبو': 'Shampoo', 'صبغة شعر': 'Hair dye', 'نقط فموية': 'Oral drops', 'مضغوطة': 'Tablets'
+  },
   fr: {
+    'شراب': 'Sirop', 'بودرة': 'Poudre', 'اقراص مص': 'Pastilles', 'كريم جلدي': 'Crème cutanée',
+    'شامبو': 'Shampooing', 'صبغة شعر': 'Teinture pour cheveux', 'نقط فموية': 'Gouttes orales', 'مضغوطة': 'Comprimés',
     'تصفح المنتجات': 'Parcourir les produits',
     'تتبع الطلب': 'Suivre la commande',
     'متابعة الطلب': 'Suivre la commande',
@@ -19,6 +25,8 @@ const locales = {
     'واتساب أو اتصال مباشر': 'WhatsApp ou appel direct'
   },
   de: {
+    'شراب': 'Sirup', 'بودرة': 'Pulver', 'اقراص مص': 'Lutschtabletten', 'كريم جلدي': 'Hautcreme',
+    'شامبو': 'Shampoo', 'صبغة شعر': 'Haarfarbe', 'نقط فموية': 'Orale Tropfen', 'مضغوطة': 'Tabletten',
     'تصفح المنتجات': 'Produkte durchsuchen',
     'تتبع الطلب': 'Bestellung verfolgen',
     'إضافة للطلب': 'Zum Auftrag hinzufügen',
@@ -27,6 +35,8 @@ const locales = {
     'الدواء': 'Arzneimittel'
   },
   tr: {
+    'شراب': 'Şurup', 'بودرة': 'Toz', 'اقراص مص': 'Pastil', 'كريم جلدي': 'Cilt kremi',
+    'شامبو': 'Şampuan', 'صبغة شعر': 'Saç boyası', 'نقط فموية': 'Ağız damlası', 'مضغوطة': 'Tablet',
     'تصفح المنتجات': 'Ürünlere göz at',
     'تتبع الطلب': 'Siparişi takip et',
     'إضافة للطلب': 'Siparişe ekle',
@@ -35,6 +45,8 @@ const locales = {
     'الدواء': 'İlaç'
   },
   ro: {
+    'شراب': 'Sirop', 'بودرة': 'Pulbere', 'اقراص مص': 'Pastile', 'كريم جلدي': 'Cremă cutanată',
+    'شامبو': 'Șampon', 'صبغة شعر': 'Vopsea de păr', 'نقط فموية': 'Picături orale', 'مضغوطة': 'Comprimate',
     'تصفح المنتجات': 'Răsfoiește produsele',
     'تتبع الطلب': 'Urmărește comanda',
     'إضافة للطلب': 'Adaugă la comandă',
@@ -43,6 +55,8 @@ const locales = {
     'الدواء': 'Medicament'
   },
   ru: {
+    'شراب': 'Сироп', 'بودرة': 'Порошок', 'اقراص مص': 'Пастилки', 'كريم جلدي': 'Крем для кожи',
+    'شامبو': 'Шампунь', 'صبغة شعر': 'Краска для волос', 'نقط فموية': 'Капли для приема внутрь', 'مضغوطة': 'Таблетки',
     'تصفح المنتجات': 'Просмотреть товары',
     'تتبع الطلب': 'Отследить заказ',
     'إضافة للطلب': 'Добавить к заказу',
@@ -102,3 +116,27 @@ test('public storefront uiText uses the loaded locale after setSystemLanguage re
     assert.equal(uiText(source), expected, `uiText translation for ${source}`);
   }
 });
+
+
+test('switching back from French re-translates already localized text to English', async () => {
+  await loadInterfaceLanguage('fr');
+  const cases = [
+    ['Parcourir les produits', 'Browse products'],
+    ['Envoyer une ordonnance', 'Send prescription'],
+    ['Ajouter à la commande', 'Add to order'],
+    ['Ouvrir le menu', 'Open menu'],
+    ['Médicament', 'Medicine'],
+    ['Soumettre la prescription maintenant', 'Submit prescription now'],
+    ['Suivre la commande', 'Track order'],
+    ['Afficher plus de produits', 'Show more products'],
+    ['produits trouvés', 'products in results']
+  ];
+  for (const [french, english] of cases) {
+    assert.equal(translateInterfaceText(french, 'en'), english, `reverse translation for ${french}`);
+  }
+  await setSystemLanguage('fr');
+  const frenchButton = uiText('إضافة للطلب');
+  await setSystemLanguage('en');
+  assert.equal(uiText(frenchButton), 'Add to order');
+});
+
