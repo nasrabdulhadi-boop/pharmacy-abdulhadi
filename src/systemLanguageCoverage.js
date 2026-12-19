@@ -863,3 +863,72 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{"لغة الموقع":"Website-Sp
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{"لغة الموقع":"Site dili"});
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{"لغة الموقع":"Limba site-ului"});
 Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{"لغة الموقع":"Язык сайта"});
+
+
+// Audited public-storefront wording: replace incomplete and machine-literal translations.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "التواصل":"Contact","تتبع الطلب":"Track order","تصفح المنتجات":"Browse products"," تصفح المنتجات":" Browse products",
+ "دليل المنتجات":"Product catalog"," منتج ضمن النتائج":" products in results",
+ "ابحث بالاسم أو المادة الفعالة":"Search by name or active ingredient",
+ "اسم الدواء أو المادة الفعالة أو الباركود":"Medicine name, active ingredient, or barcode",
+ "راجع حالة طلبك برقم الطلب":"Check your order status using your order number",
+ "تواصل مع الصيدلية":"Contact the pharmacy","تواصل عبر واتساب":"Contact via WhatsApp",
+ "واتساب":"WhatsApp"," واتساب ":" WhatsApp ","السلة":"Cart","دخول الإدارة":"Admin sign in",
+ "إضافة للطلب":"Add to order"," إضافة للطلب":" Add to order","المفضلة":"Favorites",
+ "دواء":"Medicine","منتج صيدلاني":"Pharmacy product","فتح القائمة":"Open menu","السعر عند الطلب":"Price on request"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "التواصل":"Contact","تتبع الطلب":"Suivre la commande","تصفح المنتجات":"Parcourir les produits"," تصفح المنتجات":" Parcourir les produits",
+ "دليل المنتجات":"Catalogue des produits"," منتج ضمن النتائج":" produits dans les résultats",
+ "ابحث بالاسم أو المادة الفعالة":"Rechercher par nom ou principe actif",
+ "اسم الدواء أو المادة الفعالة أو الباركود":"Nom du médicament, principe actif ou code-barres",
+ "راجع حالة طلبك برقم الطلب":"Consultez le statut avec votre numéro de commande",
+ "تواصل مع الصيدلية":"Contacter la pharmacie","تواصل عبر واتساب":"Contacter via WhatsApp",
+ "واتساب":"WhatsApp"," واتساب ":" WhatsApp ","السلة":"Panier","دخول الإدارة":"Connexion administrateur",
+ "إضافة للطلب":"Ajouter à la commande"," إضافة للطلب":" Ajouter à la commande","المفضلة":"Favoris",
+ "دواء":"Médicament","منتج صيدلاني":"Produit pharmaceutique","فتح القائمة":"Ouvrir le menu","السعر عند الطلب":"Prix sur demande"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "التواصل":"Kontakt","تتبع الطلب":"Bestellung verfolgen","تصفح المنتجات":"Produkte durchsuchen"," تصفح المنتجات":" Produkte durchsuchen",
+ "دليل المنتجات":"Produktkatalog"," منتج ضمن النتائج":" Produkte in den Ergebnissen",
+ "ابحث بالاسم أو المادة الفعالة":"Nach Name oder Wirkstoff suchen",
+ "اسم الدواء أو المادة الفعالة أو الباركود":"Arzneimittelname, Wirkstoff oder Barcode",
+ "راجع حالة طلبك برقم الطلب":"Bestellstatus mit der Bestellnummer prüfen",
+ "تواصل مع الصيدلية":"Apotheke kontaktieren","تواصل عبر واتساب":"Über WhatsApp kontaktieren",
+ "واتساب":"WhatsApp"," واتساب ":" WhatsApp ","السلة":"Warenkorb","دخول الإدارة":"Admin-Anmeldung",
+ "إضافة للطلب":"Zum Auftrag hinzufügen"," إضافة للطلب":" Zum Auftrag hinzufügen","المفضلة":"Favoriten",
+ "دواء":"Arzneimittel","منتج صيدلاني":"Apothekenprodukt","فتح القائمة":"Menü öffnen","السعر عند الطلب":"Preis auf Anfrage"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "التواصل":"İletişim","تتبع الطلب":"Siparişi takip et","تصفح المنتجات":"Ürünlere göz at"," تصفح المنتجات":" Ürünlere göz at",
+ "دليل المنتجات":"Ürün kataloğu"," منتج ضمن النتائج":" sonuçtaki ürün",
+ "ابحث بالاسم أو المادة الفعالة":"İsim veya etken maddeyle ara",
+ "اسم الدواء أو المادة الفعالة أو الباركود":"İlaç adı, etken madde veya barkod",
+ "راجع حالة طلبك برقم الطلب":"Sipariş numarasıyla sipariş durumunu kontrol et",
+ "تواصل مع الصيدلية":"Eczaneyle iletişime geç","تواصل عبر واتساب":"WhatsApp üzerinden iletişim kur",
+ "واتساب":"WhatsApp"," واتساب ":" WhatsApp ","السلة":"Sepet","دخول الإدارة":"Yönetici girişi",
+ "إضافة للطلب":"Siparişe ekle"," إضافة للطلب":" Siparişe ekle","المفضلة":"Favoriler",
+ "دواء":"İlaç","منتج صيدلاني":"Eczane ürünü","فتح القائمة":"Menüyü aç","السعر عند الطلب":"Talep üzerine fiyat"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "التواصل":"Contact","تتبع الطلب":"Urmărește comanda","تصفح المنتجات":"Răsfoiește produsele"," تصفح المنتجات":" Răsfoiește produsele",
+ "دليل المنتجات":"Catalog de produse"," منتج ضمن النتائج":" produse în rezultate",
+ "ابحث بالاسم أو المادة الفعالة":"Caută după nume sau substanță activă",
+ "اسم الدواء أو المادة الفعالة أو الباركود":"Numele medicamentului, substanța activă sau codul de bare",
+ "راجع حالة طلبك برقم الطلب":"Verifică starea comenzii cu numărul comenzii",
+ "تواصل مع الصيدلية":"Contactează farmacia","تواصل عبر واتساب":"Contact prin WhatsApp",
+ "واتساب":"WhatsApp"," واتساب ":" WhatsApp ","السلة":"Coș","دخول الإدارة":"Autentificare administrator",
+ "إضافة للطلب":"Adaugă la comandă"," إضافة للطلب":" Adaugă la comandă","المفضلة":"Favorite",
+ "دواء":"Medicament","منتج صيدلاني":"Produs farmaceutic","فتح القائمة":"Deschide meniul","السعر عند الطلب":"Preț la cerere"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "التواصل":"Контакты","تتبع الطلب":"Отследить заказ","تصفح المنتجات":"Просмотреть товары"," تصفح المنتجات":" Просмотреть товары",
+ "دليل المنتجات":"Каталог товаров"," منتج ضمن النتائج":" товаров в результатах",
+ "ابحث بالاسم أو المادة الفعالة":"Поиск по названию или действующему веществу",
+ "اسم الدواء أو المادة الفعالة أو الباركود":"Название лекарства, действующее вещество или штрихкод",
+ "راجع حالة طلبك برقم الطلب":"Проверьте статус заказа по номеру заказа",
+ "تواصل مع الصيدلية":"Связаться с аптекой","تواصل عبر واتساب":"Связаться через WhatsApp",
+ "واتساب":"WhatsApp"," واتساب ":" WhatsApp ","السلة":"Корзина","دخول الإدارة":"Вход администратора",
+ "إضافة للطلب":"Добавить к заказу"," إضافة للطلب":" Добавить к заказу","المفضلة":"Избранное",
+ "دواء":"Лекарство","منتج صيدلاني":"Аптечный товар","فتح القائمة":"Открыть меню","السعر عند الطلب":"Цена по запросу"
+});
