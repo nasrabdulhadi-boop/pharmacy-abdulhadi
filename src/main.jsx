@@ -232,7 +232,7 @@ function Customer(){
    <div className="publicHeaderActions">
     <label className="publicLanguageControl"><span className="sr-only">{uiText("لغة الموقع")}</span><select className="publicLanguageSelect" aria-label={uiText("لغة الموقع")} title={uiText("لغة الموقع")} value={activeLanguage} onChange={event=>setSystemLanguage(event.target.value).catch(()=>notify("تعذر تغيير لغة الموقع"))}>{SYSTEM_LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.name}</option>)}</select></label>
     <button type="button" className="publicFavorite" aria-label={uiText("المفضلة")} onClick={()=>document.getElementById('favorites')?.scrollIntoView({behavior:'smooth'})}><Heart size={21}/></button>
-    <button type="button" className="publicBasket" onClick={()=>setOpen(true)}><ShoppingCart size={19}/><span>{uiText("السلة")}</span><b aria-label={`${totalQty} قطعة`}>{totalQty}</b></button>
+    <button type="button" className="publicBasket" onClick={()=>setOpen(true)}><ShoppingCart size={19}/><span>{uiText("السلة")}</span><b aria-label={`${totalQty} ${uiText("قطعة")}`}>{totalQty}</b></button>
     <a className="publicAdminEntry" href="#admin"><ShieldCheck size={17}/><span>{uiText("دخول الإدارة")}</span><ChevronLeft size={17} aria-hidden="true"/></a>
    </div>
   </div></header>
