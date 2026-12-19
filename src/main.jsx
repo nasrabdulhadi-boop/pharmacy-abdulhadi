@@ -287,11 +287,11 @@ function PortalModal({onClose,title,children,className=''}){
  const close=()=>onClose?.();
  return createPortal(
   <dialog ref={ref} className={`nativeTopDialog ${className}`.trim()} onMouseDown={e=>{if(e.target===e.currentTarget)close()}} aria-modal="true">
-   <div className="modalBox wide">
+   <LocalizedTree><div className="modalBox wide">
     <button type="button" className="x" onClick={close}>×</button>
     <h2>{title}</h2>
     {children}
-   </div>
+   </div></LocalizedTree>
   </dialog>,
   document.body
  );
@@ -309,11 +309,11 @@ function PurchaseExpiryPickerPortal({year,years,months,currentMonth,onYearChange
  if(typeof document==='undefined')return null;
  return createPortal(
   <dialog ref={ref} className="purchaseExpiryDialog" aria-modal="true" onMouseDown={e=>{if(e.target===e.currentTarget)onClose?.()}}>
-   <div className="purchaseExpiryDialogBox" dir="rtl">
+   <LocalizedTree><div className="purchaseExpiryDialogBox" dir="rtl">
     <div className="expiryPickerHead"><div><b>{uiText("صلاحية الدواء")}</b><small>{uiText("اختر السنة ثم الشهر")}</small></div><button type="button" aria-label={uiText("إغلاق")} onClick={onClose}>×</button></div>
     <label className="expiryYearField">{uiText("السنة")}<select value={year} onChange={e=>onYearChange(Number(e.target.value))}>{years.map(y=><option key={y} value={y}>{y}</option>)}</select></label>
     <div className="expiryMonthsGrid">{months.map((name,mi)=>{const month=mi+1;const selected=currentMonth===month;return <button type="button" key={name} className={selected?'selected':''} onClick={()=>onSelect(month)}><span>{name}</span><small>{String(month).padStart(2,'0')}</small></button>})}</div>
-   </div>
+   </div></LocalizedTree>
   </dialog>,
   document.body
  );

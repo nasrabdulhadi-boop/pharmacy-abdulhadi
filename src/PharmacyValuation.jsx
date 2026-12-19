@@ -1,7 +1,7 @@
 import React,{useCallback,useEffect,useMemo,useState} from 'react';
 import {AlertTriangle,Download,RefreshCw,Search,Wallet,Package,TrendingUp,Receipt,ArrowDownRight,ArrowUpRight,Users,Building2,Calculator,Printer} from 'lucide-react';
 import {calculatePharmacyValuation} from './pharmacyValuationMath.js';
-import {uiText,getSystemDirection} from './systemLocale.js';
+import {uiText,getSystemDirection,getSystemLanguage} from './systemLocale.js';
 import LocalizedTree from './LocalizedTree.jsx';
 import './PHARMACY_VALUATION.css';
 
@@ -174,7 +174,7 @@ export default function PharmacyValuation({supabase}){
     const printWindow=window.open('','_blank');
     if(!printWindow){window.alert(uiText('يرجى السماح بالنوافذ المنبثقة لإتمام الطباعة'));return;}
     printWindow.document.open();
-    printWindow.document.write('<!doctype html><html lang="ar" dir="'+getSystemDirection()+'"><head><meta charset="utf-8"><title>'+escapeHtml(brand+' — '+title)+'</title><style>'+
+    printWindow.document.write('<!doctype html><html lang="'+getSystemLanguage()+'" dir="'+getSystemDirection()+'"><head><meta charset="utf-8"><title>'+escapeHtml(brand+' — '+title)+'</title><style>'+
       'body{font-family:Arial,Tahoma,sans-serif;color:#1c3429;margin:28px;font-size:12px}header{display:flex;align-items:center;gap:14px;border-bottom:3px solid #1f7650;padding-bottom:14px;margin-bottom:16px}header img{width:66px;height:66px;object-fit:contain}h1{font-size:22px;margin:0 0 5px}h2{font-size:16px;margin:24px 0 9px;color:#205c42}.meta{color:#607469;font-size:10px;margin:12px 0 20px;line-height:2}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:16px 0}.cards article{border:1px solid #d6e5dc;border-radius:10px;padding:12px;background:#f6faf7}.cards small{display:block;color:#607469;margin-bottom:8px}.cards b{font-size:17px;color:#174e36}table{border-collapse:collapse;width:100%;margin:8px 0 20px;font-size:10px}th{background:#e8f2eb;color:#174e36;font-weight:700}th,td{border:1px solid #d6e0d9;padding:8px 7px;text-align:start}tr{break-inside:avoid}.net{margin-top:20px;padding:16px;background:#174e36;color:white;border-radius:10px;display:flex;justify-content:space-between;font-size:16px}.net b{font-size:21px}footer{margin-top:24px;border-top:1px solid #d6e0d9;padding-top:10px;color:#708078;font-size:9px}@page{size:A4 landscape;margin:12mm}@media print{body{margin:0}}</style></head><body><header><img src="'+escapeHtml(logo)+'" alt="'+escapeHtml(brand)+'"><div><h1>'+escapeHtml(brand)+'</h1><div>'+escapeHtml(uiText('المركز المالي وتقييم الصيدلية'))+' — '+escapeHtml(title)+'</div></div></header>'+meta+body+'<footer>'+escapeHtml(uiText('مصادر البيانات: دفعات المخزون، بنود الشراء، أسعار المنتجات، الصندوق، حركات ديون العملاء، وحسابات الموردين. لا تُجرى أي كتابة على قاعدة البيانات عند فتح هذا المركز.'))+'</footer><script>window.onload=()=>{const img=document.querySelector("header img");if(img.complete){setTimeout(()=>window.print(),250)}else{img.onload=()=>setTimeout(()=>window.print(),250);img.onerror=()=>window.print()}}</script></body></html>');
     printWindow.document.close();
   };
