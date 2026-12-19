@@ -1,7 +1,8 @@
 import {staffClient} from './staffClient.js';
 import {Staff,Recovery} from './StaffEntry.jsx';
 import {printAdminDocument, printConfiguredReport} from './adminPrintSettings.js';
-import {uiText, getSystemDirection, useSystemLanguage, getSystemDateLocale} from './systemLocale.js';
+import {uiText, getSystemDirection, useSystemLanguage, getSystemDateLocale, setSystemLanguage} from './systemLocale.js';
+import {SYSTEM_LANGUAGES} from './systemLanguages.js';
 import LocalizedTree from './LocalizedTree.jsx';
 import {createRecoveryFlow, recoveryCallbackState} from './passwordRecoveryFlow.js';
 import RecoveryPasswordForm from './RecoveryPasswordForm.jsx';
@@ -180,6 +181,7 @@ function Splash(){return <div className="splash brandSplash"><img className="off
 function ConfigError(){return <div className="center"><h1>{uiText("إعداد النظام غير مكتمل")}</h1><p>{uiText("أضف VITE_SUPABASE_URL و VITE_SUPABASE_PUBLISHABLE_KEY في Vercel ثم أعد النشر.")}</p></div>}
 function BrandLogo({compact=false}){return <div className={`brandLogo ${compact?'compact':''}`}><img className="officialLogo" src="/logo.png" alt={uiText("صيدلية عبدالهادي")}/><div className="brandWords"><b>{uiText("صيدلية عبدالهادي")}</b><small>PHARMACY ABDULHADI</small></div></div>}
 function Customer(){
+ const activeLanguage=useSystemLanguage();
  const [products,setProducts]=useState([]),[offers,setOffers]=useState([]),[q,setQ]=useState(''),[cart,setCart]=useState(()=>readCart()),[open,setOpen]=useState(false),[orderForm,setOrderForm]=useState({name:'',phone:'',address:'',notes:''}),[trackOpen,setTrackOpen]=useState(false),[track,setTrack]=useState({code:'',phone:''}),[trackResult,setTrackResult]=useState(null),[trackBusy,setTrackBusy]=useState(false),[rxOpen,setRxOpen]=useState(false),[rxForm,setRxForm]=useState({name:'',phone:'',notes:''}),[rxFile,setRxFile]=useState(null),[rxBusy,setRxBusy]=useState(false),[missingOpen,setMissingOpen]=useState(false),[missing,setMissing]=useState({name:'',strength:'',phone:''}),[waOpen,setWaOpen]=useState(false),[favorites,setFavorites]=useState(()=>JSON.parse(localStorage.getItem('pharma_favs')||'[]')), [lastOrder,setLastOrder]=useState(()=>JSON.parse(localStorage.getItem('pharma_last_order')||'null')), [sent,setSent]=useState(false),[cartNotice,setCartNotice]=useState('');
  const load=async()=>{const [pr,of]=await Promise.all([supabase.from('products').select('id,name,active_ingredient,dosage_form,strength,manufacturer,category,unit,sale_price,sale_currency,barcode').eq('customer_visible',true).order('name'),supabase.from('offers').select('*').eq('active',true).order('created_at',{ascending:false}).limit(6)]);if(!pr.error)setProducts(pr.data||[]);if(!of.error)setOffers(of.data||[])};
  useEffect(()=>{load()},[]);
@@ -228,6 +230,7 @@ function Customer(){
    <a href="#home" className="publicBrand"><BrandLogo/></a>
    <nav aria-label={uiText("أقسام الموقع")}><a href="#products">{uiText("المنتجات")}</a>{offers.length>0&&<a href="#offers">{uiText("العروض")}</a>}<a href="#rx">{uiText("الوصفات")}</a><a href="#contact">{uiText("التواصل")}</a></nav>
    <div className="publicHeaderActions">
+    <label className="publicLanguageControl"><span className="sr-only">{uiText("لغة الموقع")}</span><select className="publicLanguageSelect" aria-label={uiText("لغة الموقع")} title={uiText("لغة الموقع")} value={activeLanguage} onChange={event=>setSystemLanguage(event.target.value).catch(()=>notify("تعذر تغيير لغة الموقع"))}>{SYSTEM_LANGUAGES.map(item=><option key={item.code} value={item.code}>{item.name}</option>)}</select></label>
     <button type="button" className="publicFavorite" aria-label={uiText("المفضلة")} onClick={()=>document.getElementById('favorites')?.scrollIntoView({behavior:'smooth'})}><Heart size={21}/></button>
     <button type="button" className="publicBasket" onClick={()=>setOpen(true)}><ShoppingCart size={19}/><span>{uiText("السلة")}</span><b aria-label={`${totalQty} قطعة`}>{totalQty}</b></button>
     <a className="publicAdminEntry" href="#admin"><ShieldCheck size={17}/><span>{uiText("دخول الإدارة")}</span><ChevronLeft size={17} aria-hidden="true"/></a>
