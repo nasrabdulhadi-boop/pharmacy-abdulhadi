@@ -1,0 +1,29 @@
+name: Verify pharmacy localization
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - fix/global-syp-currency-and-localization-regressions-20261219
+
+permissions:
+  contents: read
+
+jobs:
+  localization-and-build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install locked dependencies
+        run: npm ci
+      - name: Run localization and currency regression tests
+        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs
+      - name: Build production assets
+        run: npx vite build

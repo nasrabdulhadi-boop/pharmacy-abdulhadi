@@ -1,5 +1,5 @@
 import {normalizeSystemLanguage} from './systemLanguages.js';
-import {getSystemDirection, uiText} from './systemLocale.js';
+import {getSystemDirection, getSystemLanguage, uiText} from './systemLocale.js';
 
 const key = 'pharmacy_manager_device_setup_v1';
 export const printKinds = {
@@ -65,7 +65,7 @@ export function printAdminDocument(kind, {title, columns, rows, total, sample=fa
  frame.style.cssText = 'position:fixed;width:1px;height:1px;opacity:0;pointer-events:none;border:0';
  const logo = new URL('/logo.png', window.location.origin).href;
  const table = rows.map(row => '<tr>'+row.map(cell => '<td>'+escapeHtml(uiText(cell))+'</td>').join('')+'</tr>').join('');
- frame.srcdoc = `<!doctype html><html dir="${getSystemDirection()}"><meta charset="utf-8">
+ frame.srcdoc = `<!doctype html><html lang="${getSystemLanguage()}" dir="${getSystemDirection()}"><meta charset="utf-8">
  <style>@page{size:${template.paper==='80mm'?'auto':'A4'};margin:${template.paper==='80mm'?'3mm':'12mm'}}
  body{font:14px sans-serif;color:#152922;width:${template.paper==='80mm'?'74mm':'auto'};margin:0}
  header{border-bottom:2px solid #207454;margin-bottom:12px}header img{width:42px;float:inline-end}

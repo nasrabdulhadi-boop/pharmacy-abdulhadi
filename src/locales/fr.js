@@ -2069,5 +2069,6 @@ export default {
   "التواصل":"Contact",
   "اسم الدواء أو المادة الفعالة أو الباركود":"Nom du médicament, principe actif ou code-barres",
   "واتساب":"WhatsApp",
+  "تأكيد تنفيذ الطلب على فاتورة الفرع؟":"Confirmer le traitement de la demande de facture de cette succursale ?",
   "PCS":"pièces"
 };

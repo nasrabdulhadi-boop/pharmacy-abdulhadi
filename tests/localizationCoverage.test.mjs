@@ -141,3 +141,33 @@ test('switching back from French re-translates already localized text to English
   assert.equal(uiText(frenchButton), 'Add to order');
 });
 
+
+
+test('Syrian pound display uses the international SYP code in every interface language', async () => {
+  const languages = ['ar', 'en', 'fr', 'de', 'tr', 'ro', 'ru'];
+  for (const language of languages) {
+    if (language !== 'ar' && language !== 'en') await loadInterfaceLanguage(language);
+    assert.equal(translateInterfaceText('ل.س', language), 'SYP', language + ' currency symbol');
+    const mixedAmount = translateInterfaceText('الإجمالي 125 ل.س', language);
+    assert.equal(mixedAmount.includes('125 SYP'), true, language + ' amount currency');
+    if (language === 'ar') assert.ok(mixedAmount.includes('الإجمالي'));
+    else assert.equal(/[\u0600-\u06FF]/.test(mixedAmount), false, language + ' translates text surrounding SYP');
+    assert.equal(translateInterfaceText('12.5 USD', language), '12.5 USD', language + ' USD preservation');
+  }
+});
+
+
+test('branch invoice confirmation is translated in all supported languages', async () => {
+  const expected = {
+    en: 'Confirm this request on the branch invoice?',
+    fr: 'Confirmer le traitement de la demande de facture de cette succursale ?',
+    de: 'Die Bearbeitung dieser Filialrechnungsanfrage bestätigen?',
+    tr: 'Bu şube fatura talebinin işlenmesi onaylansın mı?',
+    ro: 'Confirmați procesarea cererii de factură a acestei filiale?',
+    ru: 'Подтвердить обработку запроса на счёт этого филиала?'
+  };
+  for (const [language, translation] of Object.entries(expected)) {
+    await loadInterfaceLanguage(language);
+    assert.equal(translateInterfaceText('تأكيد تنفيذ الطلب على فاتورة الفرع؟', language), translation, language + ' confirmation');
+  }
+});

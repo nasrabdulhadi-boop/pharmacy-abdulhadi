@@ -19,9 +19,10 @@ export const comparisonMetrics = {
   shortages: 'أصناف بلغت حد الطلب',
 };
 
-const formatter = new Intl.NumberFormat('ar-SY');
+// Keep interface numerals consistent across all languages.
+const formatter = new Intl.NumberFormat('en-US', {maximumFractionDigits:0});
 export const branchNumber = value => formatter.format(BigInt(value ?? 0));
-export const branchMoney = value => `${branchNumber(value)} ل.س`;
+export const branchMoney = value => `${branchNumber(value)} SYP`;
 export const branchToday = () => new Intl.DateTimeFormat('en-CA', {timeZone:'Asia/Damascus'}).format(new Date());
 
 export function orderBranches(branches, metric, descending) {

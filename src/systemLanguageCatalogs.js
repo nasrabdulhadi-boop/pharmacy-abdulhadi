@@ -13,6 +13,7 @@ export const ENGLISH_INTERFACE=Object.freeze({
 const dictionaries={en:ENGLISH_INTERFACE},pending={};
 const loaders={ru:()=>import('./locales/ru.js'),tr:()=>import('./locales/tr.js'),ro:()=>import('./locales/ro.js'),fr:()=>import('./locales/fr.js'),de:()=>import('./locales/de.js')};
 const sourceByEnglish=new Map();
+const sourceByNormalized=new Map();
 const reverse=new Map();
 const addReverse=(value,source)=>{
  const key=typeof value==='string'?value.trim():'';
@@ -21,7 +22,9 @@ const addReverse=(value,source)=>{
  reverse.get(key).add(source);
 };
 for(const [source,value] of Object.entries(ENGLISH_INTERFACE)){
+ const normalizedSource=typeof source==='string'?source.trim():'';
  const key=typeof value==='string'?value.trim():'';
+ if(normalizedSource&&!sourceByNormalized.has(normalizedSource))sourceByNormalized.set(normalizedSource,source);
  if(key&&!sourceByEnglish.has(key))sourceByEnglish.set(key,source);
  addReverse(value,source);
 }
@@ -37,20 +40,29 @@ export async function loadInterfaceLanguage(code){
 export function sourceInterfaceTexts(value){const text=typeof value==='string'?value.trim():'';return reverse.has(text)?[...reverse.get(text)]:[text];}
 export const sourceInterfaceText=value=>sourceInterfaceTexts(value)[0];
 export function translateInterfaceText(value,code='ar'){
- if(code==='ar'||typeof value!=='string')return value;
- // Normalize the Syrian pound display code everywhere in non-Arabic UI text.
- // This is presentation-only; it never changes stored or calculated amounts.
- const currencyNormalized=value.replace(/ل\.س/g,'SYP').replace(/(^|[\s:])LC(?=$|[\s.,])/g,'$1SYP');
- if(currencyNormalized!==value)return currencyNormalized;
- if(/^[+-]?[\d,.\s]+\s+ل\.س$/.test(value))return value.replace(/ل\.س$/,'SYP');
- const key=value.trim(),preferred=sourceByEnglish.get(key);
+ if(typeof value!=='string')return value;
+ // Normalize the Syrian pound display code in every interface language,
+ // but translate surrounding text before applying the display code.
+ // Presentation-only: stored values, calculations and currency fields remain untouched.
+ const normalizeCurrency=text=>text.replace(/ل\.س/g,'SYP').replace(/(^|[\s:])LC(?=$|[\s.,])/g,'$1SYP');
+ if(code==='ar')return normalizeCurrency(value);
+ const key=value.trim(),preferred=sourceByEnglish.get(key),exactSource=Object.hasOwn(ENGLISH_INTERFACE,value)?value:null;
+ const amountWithCurrency=key.match(/^(.+?)(\s+)([+-]?[\d,.]+)\s+ل\.س$/);
+ if(amountWithCurrency){
+  const prefix=translateInterfaceText(amountWithCurrency[1],code);
+  return normalizeCurrency(value.replace(key,prefix+amountWithCurrency[2]+amountWithCurrency[3]+' ل.س'));
+ }
+ if(/^[+-]?[\d,.]+\s+ل\.س$/.test(key))return normalizeCurrency(key);
  const candidates=[];
- if(preferred)candidates.push(preferred);
+ if(exactSource)candidates.push(exactSource);
+ if(preferred&&!candidates.includes(preferred))candidates.push(preferred);
  for(const candidate of reverse.get(key)||[])if(!candidates.includes(candidate))candidates.push(candidate);
+ const normalizedSource=sourceByNormalized.get(key);
+ if(normalizedSource&&!candidates.includes(normalizedSource))candidates.push(normalizedSource);
  if(!candidates.includes(key))candidates.push(key);
  const resolved=candidates.map(source=>dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]).filter(item=>typeof item==='string').map(item=>item.trim());
  const uniqueResolved=[...new Set(resolved)];
- const source=preferred||key;
+ const source=exactSource||preferred||sourceByNormalized.get(key)||key;
  const activityCount=key.match(/^([\d,.]+)(\s+)(?:حركة|حركات)$/);
  if(activityCount){
   const count=Number(activityCount[1].replace(/,/g,''));
@@ -60,5 +72,6 @@ export function translateInterfaceText(value,code='ar'){
  const counted=key.match(/^([\d,.]+)(\s+)(صنف يحتاج مراجعة|صنف يحتاج مراجعة التوريد|دفعة أو صنف حسب مؤشر النظام)$/);
  if(counted){const suffix=translateInterfaceText(counted[3],code);if(suffix!==counted[3])return value.replace(key,counted[1]+counted[2]+suffix);}
  const translated=uniqueResolved.length===1?uniqueResolved[0]:(dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]);
- return typeof translated==='string'?value.replace(key,translated):value;
+ const translatedCore=typeof translated==='string'?translated.trim():translated;
+ return normalizeCurrency(typeof translatedCore==='string'?value.replace(key,translatedCore):value);
 }

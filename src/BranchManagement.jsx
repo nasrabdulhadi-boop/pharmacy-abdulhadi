@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import './BranchManagement.css';
 import LocalizedTree from './LocalizedTree.jsx';
-import {getSystemDateLocale} from './systemLocale.js';
+import {getSystemDateLocale,uiText} from './systemLocale.js';
 import { branchKinds, comparisonMetrics, branchMoney, branchNumber, branchToday, orderBranches, branchLink, readBranchDay, branchOperatorSections } from './branchWorkspace.js';
 
 function BranchTable({ title, columns, rows }) {
@@ -341,8 +341,8 @@ function BranchCatalogForm({client,branchId}) {
     <label>الباركود<input name="barcode" required maxLength={60}/></label>
     <label>الصنف<input name="name" required minLength={2} maxLength={160}/></label>
     <label>الرصيد<input name="stock" type="number" min="0" max="100000000" required/></label>
-    <label>سعر البيع ل.س<input name="price" type="number" min="1" max="1000000000000" required/></label>
-    <label>تكلفة العبوة ل.س<input name="cost" type="number" min="0" max="1000000000000" required/></label>
+    <label>{uiText('سعر البيع')} SYP<input name="price" type="number" min="1" max="1000000000000" required/></label>
+    <label>{uiText('تكلفة العبوة')} SYP<input name="cost" type="number" min="0" max="1000000000000" required/></label>
     <button className="primary" type="submit" disabled={busy}>حفظ الصنف للفرع</button>
     <p role="status">{message}</p>
   </form></LocalizedTree>;
@@ -376,7 +376,7 @@ function BranchOwnerControls({client,branchId,onDecision}) {
     finally { setBusy(false); }
   }
   async function decide(row, approve) {
-    if (approve && !window.confirm('تأكيد تنفيذ الطلب على فاتورة الفرع؟')) return;
+    if (approve && !window.confirm(uiText('تأكيد تنفيذ الطلب على فاتورة الفرع؟'))) return;
     setBusy(true);
     try {
       const {error} = await client.rpc('pharmacy_branch_decide_invoice',{p_request:row.id,p_approve:approve});
