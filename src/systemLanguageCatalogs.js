@@ -54,8 +54,11 @@ export function translateInterfaceText(value,code='ar'){
  }
  if(/^[+-]?[\d,.]+\s+ل\.س$/.test(key))return normalizeCurrency(key);
  const candidates=[];
- if(preferred)candidates.push(preferred);
+ if(exactSource)candidates.push(exactSource);
+ if(preferred&&!candidates.includes(preferred))candidates.push(preferred);
  for(const candidate of reverse.get(key)||[])if(!candidates.includes(candidate))candidates.push(candidate);
+ const normalizedSource=sourceByNormalized.get(key);
+ if(normalizedSource&&!candidates.includes(normalizedSource))candidates.push(normalizedSource);
  if(!candidates.includes(key))candidates.push(key);
  const resolved=candidates.map(source=>dictionaries[code]?.[source]??ENGLISH_INTERFACE[source]).filter(item=>typeof item==='string').map(item=>item.trim());
  const uniqueResolved=[...new Set(resolved)];
