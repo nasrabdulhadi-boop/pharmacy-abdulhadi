@@ -83,3 +83,18 @@ test('debtor profile, account statement and debt settlement labels resolve acros
  }
  await setSystemLanguage('ar');
 });
+
+test('daily activity, cashbox summary and branch portal labels are translated across locales',async()=>{
+ const expected={
+  fr:[['الملخص المالي غير متاح:','Résumé financier indisponible :'],['رصيد الصندوق الافتتاحي المحسوب','Solde d’ouverture calculé de la caisse'],['تحميل 500 حركة إضافية','Charger 500 opérations supplémentaires'],['العودة إلى دخول الإدارة','Retour à la connexion administrateur']],
+  de:[['الملخص المالي غير متاح:','Finanzübersicht nicht verfügbar:'],['رصيد الصندوق الافتتاحي المحسوب','Berechneter Kassenanfangsbestand'],['تحميل 500 حركة إضافية','Weitere 500 Vorgänge laden'],['العودة إلى دخول الإدارة','Zurück zur Administrator-Anmeldung']],
+  tr:[['الملخص المالي غير متاح:','Finansal özet kullanılamıyor:'],['رصيد الصندوق الافتتاحي المحسوب','Hesaplanan açılış kasa bakiyesi'],['تحميل 500 حركة إضافية','500 hareket daha yükle'],['العودة إلى دخول الإدارة','Yönetici girişine dön']],
+  ro:[['الملخص المالي غير متاح:','Rezumatul financiar nu este disponibil:'],['رصيد الصندوق الافتتاحي المحسوب','Soldul inițial calculat al casieriei'],['تحميل 500 حركة إضافية','Încarcă încă 500 de operațiuni'],['العودة إلى دخول الإدارة','Înapoi la autentificarea administratorului']],
+  ru:[['الملخص المالي غير متاح:','Финансовая сводка недоступна:'],['رصيد الصندوق الافتتاحي المحسوب','Расчётный начальный остаток кассы'],['تحميل 500 حركة إضافية','Загрузить ещё 500 операций'],['العودة إلى دخول الإدارة','Вернуться ко входу администратора']]
+ };
+ for(const [code,cases] of Object.entries(expected)){
+  await setSystemLanguage(code);
+  for(const [source,value] of cases)assert.equal(uiText(source),value,code+' '+source);
+ }
+ await setSystemLanguage('ar');
+});
