@@ -47,7 +47,7 @@ export function translateInterfaceText(value,code='ar'){
  const amountWithCurrency=key.match(/^(.+?)(\s+)([+-]?[\d,.]+)\s+ل\.س$/);
  if(amountWithCurrency){
   const prefix=translateInterfaceText(amountWithCurrency[1],code);
-  return normalizeCurrency(prefix+amountWithCurrency[2]+amountWithCurrency[3]+' ل.س');
+  return normalizeCurrency(value.replace(key,prefix+amountWithCurrency[2]+amountWithCurrency[3]+' ل.س'));
  }
  if(/^[+-]?[\d,.]+\s+ل\.س$/.test(key))return normalizeCurrency(key);
  const candidates=[];
