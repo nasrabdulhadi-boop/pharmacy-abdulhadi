@@ -981,3 +981,30 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "Browse products":"Просмотреть товары","Send prescription":"Отправить рецепт","Add to order":"Добавить к заказу",
  "Open menu":"Открыть меню","Submit prescription now":"Отправить рецепт сейчас","Track order":"Отследить заказ","Show more products":"Показать больше товаров"
 });
+
+
+// Localize product-form/category labels at display time without modifying product records.
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.en,{
+ "شراب":"Syrup","بودرة":"Powder","اقراص مص":"Lozenges","أقراص مص":"Lozenges","كريم جلدي":"Skin cream",
+ "شامبو":"Shampoo","صبغة شعر":"Hair dye","نقط فموية":"Oral drops","قطرات فموية":"Oral drops","مضغوطة":"Tablets"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
+ "شراب":"Sirop","بودرة":"Poudre","اقراص مص":"Pastilles","أقراص مص":"Pastilles","كريم جلدي":"Crème cutanée",
+ "شامبو":"Shampooing","صبغة شعر":"Teinture pour cheveux","نقط فموية":"Gouttes orales","قطرات فموية":"Gouttes orales","مضغوطة":"Comprimés"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.de,{
+ "شراب":"Sirup","بودرة":"Pulver","اقراص مص":"Lutschtabletten","أقراص مص":"Lutschtabletten","كريم جلدي":"Hautcreme",
+ "شامبو":"Shampoo","صبغة شعر":"Haarfarbe","نقط فموية":"Orale Tropfen","قطرات فموية":"Orale Tropfen","مضغوطة":"Tabletten"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.tr,{
+ "شراب":"Şurup","بودرة":"Toz","اقراص مص":"Pastil","أقراص مص":"Pastil","كريم جلدي":"Cilt kremi",
+ "شامبو":"Şampuan","صبغة شعر":"Saç boyası","نقط فموية":"Ağız damlası","قطرات فموية":"Ağız damlası","مضغوطة":"Tablet"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ro,{
+ "شراب":"Sirop","بودرة":"Pulbere","اقراص مص":"Pastile","أقراص مص":"Pastile","كريم جلدي":"Cremă cutanată",
+ "شامبو":"Șampon","صبغة شعر":"Vopsea de păr","نقط فموية":"Picături orale","قطرات فموية":"Picături orale","مضغوطة":"Comprimate"
+});
+Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
+ "شراب":"Сироп","بودرة":"Порошок","اقراص مص":"Пастилки","أقراص مص":"Пастилки","كريم جلدي":"Крем для кожи",
+ "شامبو":"Шампунь","صبغة شعر":"Краска для волос","نقط فموية":"Капли для приема внутрь","قطرات فموية":"Капли для приема внутрь","مضغوطة":"Таблетки"
+});
