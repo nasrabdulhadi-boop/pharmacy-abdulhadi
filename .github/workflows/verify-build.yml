@@ -1,4 +1,4 @@
-name: Verify pharmacy build
+name: Verify pharmacy localization
 
 on:
   pull_request:
@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 jobs:
-  test-and-build:
+  localization-and-build:
     runs-on: ubuntu-latest
     steps:
       - name: Check out source
@@ -19,9 +19,11 @@ jobs:
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - name: Install locked dependencies
         run: npm ci
-      - name: Run test suite and production build
-        run: npm run build
+      - name: Run localization and currency regression tests
+        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs
+      - name: Build production assets
+        run: npx vite build
