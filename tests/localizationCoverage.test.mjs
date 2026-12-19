@@ -12,6 +12,7 @@ const locales = {
     'شراب': 'Sirop', 'بودرة': 'Poudre', 'اقراص مص': 'Pastilles', 'كريم جلدي': 'Crème cutanée',
     'شامبو': 'Shampooing', 'صبغة شعر': 'Teinture pour cheveux', 'نقط فموية': 'Gouttes orales', 'مضغوطة': 'Comprimés',
     'تصفح المنتجات': 'Parcourir les produits',
+    'فتح الخريطة': 'Ouvrir la carte',
     'تتبع الطلب': 'Suivre la commande',
     'متابعة الطلب': 'Suivre la commande',
     'إضافة للطلب': 'Ajouter à la commande',
