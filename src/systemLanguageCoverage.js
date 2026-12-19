@@ -2406,7 +2406,7 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.fr,{
  "من تاريخ":"Du",
  "إلى تاريخ":"Au",
  "إنشاء حساب دعم فني":"Créer un compte de support technique",
- "قريباً":"Bientôt",
+ "قريباً":"Bientôt disponible",
  "قطعة":"Article",
  "لا توجد ملفات مطابقة.":"Aucun fichier correspondant.",
  "مسددة":"Payée",
