@@ -155,3 +155,19 @@ test('Syrian pound display uses the international SYP code in every interface la
     assert.equal(translateInterfaceText('12.5 USD', language), '12.5 USD', language + ' USD preservation');
   }
 });
+
+
+test('branch invoice confirmation is translated in all supported languages', async () => {
+  const expected = {
+    en: 'Confirm processing this branch invoice request?',
+    fr: 'Confirmer le traitement de la demande de facture de cette succursale ?',
+    de: 'Die Bearbeitung dieser Filialrechnungsanfrage bestätigen?',
+    tr: 'Bu şube fatura talebinin işlenmesi onaylansın mı?',
+    ro: 'Confirmați procesarea cererii de factură a acestei filiale?',
+    ru: 'Подтвердить обработку запроса на счёт этого филиала?'
+  };
+  for (const [language, translation] of Object.entries(expected)) {
+    await loadInterfaceLanguage(language);
+    assert.equal(translateInterfaceText('تأكيد تنفيذ الطلب على فاتورة الفرع؟', language), translation, language + ' confirmation');
+  }
+});
