@@ -159,7 +159,7 @@ test('Syrian pound display uses the international SYP code in every interface la
 
 test('branch invoice confirmation is translated in all supported languages', async () => {
   const expected = {
-    en: 'Confirm processing this branch invoice request?',
+    en: 'Confirm this request on the branch invoice?',
     fr: 'Confirmer le traitement de la demande de facture de cette succursale ?',
     de: 'Die Bearbeitung dieser Filialrechnungsanfrage bestätigen?',
     tr: 'Bu şube fatura talebinin işlenmesi onaylansın mı?',
