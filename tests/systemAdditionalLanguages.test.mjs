@@ -23,3 +23,18 @@ test('branch administration and financial center labels resolve in every additio
  }
  await setSystemLanguage('ar');
 });
+
+test('administration, recovery and print-template controls resolve in every additional locale',async()=>{
+ const expected={
+  fr:[['أدوات الإدارة','Outils d’administration'],['قوالب الطباعة','Modèles d’impression'],['إدارة الأجهزة','Gestion des appareils'],['معاينة الطباعة','Aperçu avant impression'],['استرداد بالبريد الاحتياطي','Récupérer par e-mail de secours']],
+  de:[['أدوات الإدارة','Verwaltungstools'],['قوالب الطباعة','Druckvorlagen'],['إدارة الأجهزة','Geräteverwaltung'],['معاينة الطباعة','Druckvorschau'],['استرداد بالبريد الاحتياطي','Über die Ersatz-E-Mail wiederherstellen']],
+  tr:[['أدوات الإدارة','Yönetim araçları'],['قوالب الطباعة','Yazdırma şablonları'],['إدارة الأجهزة','Cihaz yönetimi'],['معاينة الطباعة','Yazdırma önizlemesi'],['استرداد بالبريد الاحتياطي','Yedek e-posta ile kurtar']],
+  ro:[['أدوات الإدارة','Instrumente de administrare'],['قوالب الطباعة','Șabloane de imprimare'],['إدارة الأجهزة','Gestionarea dispozitivelor'],['معاينة الطباعة','Previzualizare imprimare'],['استرداد بالبريد الاحتياطي','Recuperare prin e-mailul de rezervă']],
+  ru:[['أدوات الإدارة','Инструменты администрирования'],['قوالب الطباعة','Шаблоны печати'],['إدارة الأجهزة','Управление устройствами'],['معاينة الطباعة','Предпросмотр печати'],['استرداد بالبريد الاحتياطي','Восстановить через резервную почту']]
+ };
+ for(const [code,cases] of Object.entries(expected)){
+  await setSystemLanguage(code);
+  for(const [source,value] of cases)assert.equal(uiText(source),value,code+' '+source);
+ }
+ await setSystemLanguage('ar');
+});
