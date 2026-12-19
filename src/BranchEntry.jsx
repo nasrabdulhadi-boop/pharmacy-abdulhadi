@@ -1,4 +1,5 @@
 import React, {useEffect, useRef, useState} from 'react';
+import LocalizedTree from './LocalizedTree.jsx';
 import {createRoot} from 'react-dom/client';
 import {createClient} from '@supabase/supabase-js';
 import {BranchPortal} from './BranchManagement.jsx';
@@ -44,26 +45,26 @@ function Checkout({onSaved}) {
     }catch{setMessage('تعذّر تأكيد البيع. راجع الرصيد والسعر وأعد المحاولة.');}
     finally{setBusy(false);}
   }
-  return <section className="qaBranchDetail"><h3>بيع نقدي من مخزون الفرع</h3>
+  return <LocalizedTree><section className="qaBranchDetail"><h3>بيع نقدي من مخزون الفرع</h3>
     <label>اسم الصنف أو الباركود<input value={query} onChange={e=>setQuery(e.target.value)}/></label>
     {matches.map(p=><button disabled={busy||!p.stock} key={p.id} onClick={()=>change(p,1)}>{p.name} · {branchMoney(p.sale_price)}</button>)}
     {cart.map(line=><p key={line.id}>{line.name} × {line.quantity} <button disabled={busy} onClick={()=>change(line,-1)}>إنقاص</button></p>)}
     <button className="primary" disabled={busy||!cart.length} onClick={save}>تأكيد البيع · {branchMoney(cart.reduce((s,p)=>s+BigInt(p.quantity)*BigInt(p.sale_price),0n))}</button>
-    <p role="status">{message}</p></section>;
+    <p role="status">{message}</p></section></LocalizedTree>;
 }
 function BranchShell({branch}) {
   const options=branchOperatorSections.filter(item=>!item.locked&&item.id!=='dashboardProfit'&&branch.canOpen(item.id));
   const [selected,setSelected]=useState('dashboard'),[revision,refresh]=useState(0);
   const current=options.find(item=>item.id===selected)??options[0];
   const [mobile,setMobile]=useState(false);
-  return <div dir="rtl" className="adminShell"><aside className={mobile?'open':''}>
+  return <LocalizedTree><div dir="rtl" className="adminShell"><aside className={mobile?'open':''}>
     <div className="sideBrand"><img className="sideLogo" src="/logo.png" alt=""/><div><b>{branch.name}</b><span>حساب الفرع</span></div></div>
     <nav className="navGroup">{branchOperatorSections.filter(i=>i.id!=='dashboardProfit').map(item=><button key={item.id} className={current?.id===item.id?'active':''} disabled={item.locked||!branch.canOpen(item.id)} aria-pressed={current?.id===item.id} onClick={()=>{setSelected(item.id);setMobile(false);}}>{item.label}</button>)}</nav>
     <button onClick={()=>client.auth.signOut()}>تسجيل الخروج</button></aside>
     <main className="adminMain"><div className="mobileBar"><button onClick={()=>setMobile(!mobile)}>الأقسام</button></div>
     <section className="panel qaBranchCenter"><h2>{current?.label||branch.name}</h2>
     {current?.id==='pos'&&<Checkout onSaved={()=>refresh(v=>v+1)}/>}
-    <div key={current?.id+':'+revision}>{current?branch.render(current.id):'لم يمنح المدير صلاحيات تشغيل لهذا الفرع.'}</div></section></main></div>;
+    <div key={current?.id+':'+revision}>{current?branch.render(current.id):'لم يمنح المدير صلاحيات تشغيل لهذا الفرع.'}</div></section></main></div></LocalizedTree>;
 }
 function Entry() {
   const [session,setSession]=useState(undefined);
@@ -71,7 +72,7 @@ function Entry() {
     const {data:{subscription}}=client.auth.onAuthStateChange((event,current)=>setSession(current));
     return ()=>subscription.unsubscribe();
   },[]);
-  if(session===undefined)return <p>جارٍ تحميل الفرع…</p>;
+  if(session===undefined)return <LocalizedTree><p>جارٍ تحميل الفرع…</p></LocalizedTree>;
   return <BranchPortal client={client} branchId={branchId} user={session?.user} renderShell={branch=><BranchShell branch={branch}/>}/>;
 }
 createRoot(document.getElementById('root')).render(<Entry/>);
