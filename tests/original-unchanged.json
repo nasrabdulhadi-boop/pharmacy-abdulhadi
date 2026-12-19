@@ -2,21 +2,21 @@
   "auth_config": {
     "start": "const url=",
     "end": "async function fetchAllAdminProducts",
-    "sha256": "9f4ba080f93ca1c916776bc26ce92b89c941705eb61c3a1cab6391922833dff9"
+    "sha256": "7af7ff1538477b32f464a3115aa4df5b31dd67c92cb8c68d0bc08f809ecd9fdd"
   },
   "login_and_root": {
-    "start": "function Login(){",
+    "start": "function Login(",
     "end": "createRoot(document",
-    "sha256": "699072a072cd59d65820379baaad96e55db98e5630b0dedf1c4e509767aad8aa"
+    "sha256": "c180056ac5c32d4e8352b3baedc5dc794f736d9238f02fc40128e85b84df31fc"
   },
   "products": {
     "start": "function ProductManager(",
     "end": "function Inventory(",
-    "sha256": "f79f07dfb6f58e5a782ae9cd10fee5e839408d3c940050d562d7ccd045da3452"
+    "sha256": "70b3a680b1a26b2b72ef9495c869f6c8c70ff79af25ed4451c332af08b1a0d1f"
   },
   "inventory": {
     "start": "function Inventory(",
     "end": "function POS(",
-    "sha256": "9a95f733c3de39121a16559598ffe58943ddab3b1cc1ea46b4182f584bd0b732"
+    "sha256": "a3bcb419fb77f9f41d98de923841f602cf52e1a20afb2d9c39009b2aaea00b52"
   }
 }
