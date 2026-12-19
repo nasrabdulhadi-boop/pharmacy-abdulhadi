@@ -2193,7 +2193,7 @@ function Root(){
    return result;
   }finally{signingIn.current=false;}
  };
- if(recovery==='ready')return <LocalizedTree><RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
+ if(recovery==='ready')return <RecoveryPasswordForm auth={supabase.auth} enabled recoveryState={recovery} onDone={finishRecovery} onRestart={finishRecovery}/>;
  if(recovery==='pending')return <Splash/>;
  if(recovery==='failed'||recovery==='invalid')return <main className="login"><p role="alert">{uiText("تعذّر التحقق من رابط الاسترداد.")}</p><button onClick={finishRecovery}>{uiText("العودة إلى الدخول")}</button></main>;
  if(!checked||(opening&&isAdminSession(session)))return <AdminWelcome startup/>;
@@ -2202,7 +2202,7 @@ function Root(){
   return <Admin onLogout={()=>supabase.auth.signOut()}/>;
  }
  return <CustomerOrLogin onSignIn={signIn}/>;
-</LocalizedTree>}
+}
 function CustomerOrLogin({onSignIn}){
  const [login,setLogin]=useState(()=>location.hash==='#admin');
  useEffect(()=>{
