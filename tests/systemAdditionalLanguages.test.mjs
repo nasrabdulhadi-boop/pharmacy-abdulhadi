@@ -3,6 +3,7 @@ import{SYSTEM_LANGUAGES}from'../src/systemLanguages.js';
 import{normalizeAdminPreferences,readAdminPreferences,writeAdminPreferences}from'../src/systemAdminPreferences.js';
 import{setSystemLanguage,getSystemLanguage,getSystemDirection,getSystemDateLocale,uiText,uiTemplate,uiSourceText,uiSourceTexts}from'../src/systemLocale.js';
 import{ENGLISH_INTERFACE}from'../src/systemLanguageCatalogs.js';
+import{EXTRA_INTERFACE_TRANSLATIONS}from'../src/systemLanguageCoverage.js';
 const codes=['ru','tr','ro','fr','de'];
 test('all seven languages persist through the existing preference schema',()=>{assert.deepEqual(SYSTEM_LANGUAGES.map(x=>x.code),['ar','en',...codes]);for(const code of codes){const memory=new Map(),storage={getItem:k=>memory.get(k),setItem:(k,v)=>memory.set(k,v)};writeAdminPreferences(storage,{language:code,density:'compact'});assert.deepEqual(readAdminPreferences(storage),{language:code,density:'compact'});}assert.equal(normalizeAdminPreferences({language:'romance'}).language,'ar');});
 test('additional catalogs cover every interface key and preserve every dynamic placeholder',async()=>{for(const code of codes){const data=(await import('../src/locales/'+code+'.js')).default;for(const [key,english]of Object.entries(ENGLISH_INTERFACE)){if(!Object.hasOwn(data,key))continue;assert.deepEqual((key.match(/\{\d+\}/g)||[]).sort(),(english.match(/\{\d+\}/g)||[]).sort(),'source placeholders '+key);assert.equal(typeof data[key],'string',code+' '+key);assert.ok(data[key].trim(),code+' empty');assert.deepEqual((data[key].match(/\{\d+\}/g)||[]).sort(),(english.match(/\{\d+\}/g)||[]).sort(),code+' '+key);}}});
@@ -95,6 +96,22 @@ test('daily activity, cashbox summary and branch portal labels are translated ac
  for(const [code,cases] of Object.entries(expected)){
   await setSystemLanguage(code);
   for(const [source,value] of cases)assert.equal(uiText(source),value,code+' '+source);
+ }
+ await setSystemLanguage('ar');
+});
+
+
+test('every supplemental interface translation resolves exactly after runtime locale loading',async()=>{
+ for(const code of codes){
+  await setSystemLanguage(code);
+  const entries=Object.entries(EXTRA_INTERFACE_TRANSLATIONS[code]||{});
+  assert.ok(entries.length>0,code+' supplemental translations are loaded');
+  for(const [source,expected] of entries){
+   assert.equal(typeof expected,'string',code+' translation type: '+source);
+   assert.ok(expected.trim(),code+' empty supplemental translation: '+source);
+   assert.equal(uiText(source),expected,code+' runtime translation: '+source);
+   assert.deepEqual((source.match(/\\{\\d+\\}/g)||[]).sort(),(expected.match(/\\{\\d+\\}/g)||[]).sort(),code+' placeholders: '+source);
+  }
  }
  await setSystemLanguage('ar');
 });
