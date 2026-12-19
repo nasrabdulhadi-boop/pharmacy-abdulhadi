@@ -150,7 +150,7 @@ test('Syrian pound display uses the international SYP code in every interface la
     assert.equal(translateInterfaceText('ل.س', language), 'SYP', language + ' currency symbol');
     const mixedAmount = translateInterfaceText('الإجمالي 125 ل.س', language);
     assert.equal(mixedAmount.includes('125 SYP'), true, language + ' amount currency');
-    assert.equal(/[\u0600-\u06FF]/.test(mixedAmount), false, language + ' translates text surrounding SYP');
+    if (language === 'ar') assert.ok(mixedAmount.includes('الإجمالي'));\n    else assert.equal(/[\u0600-\u06FF]/.test(mixedAmount), false, language + ' translates text surrounding SYP');
     assert.equal(translateInterfaceText('12.5 USD', language), '12.5 USD', language + ' USD preservation');
   }
 });
