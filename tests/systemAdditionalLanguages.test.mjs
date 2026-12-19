@@ -110,7 +110,7 @@ test('every supplemental interface translation resolves exactly after runtime lo
    assert.equal(typeof expected,'string',code+' translation type: '+source);
    assert.ok(expected.trim(),code+' empty supplemental translation: '+source);
    assert.equal(uiText(source),expected,code+' runtime translation: '+source);
-   assert.deepEqual((source.match(/\\{\\d+\\}/g)||[]).sort(),(expected.match(/\\{\\d+\\}/g)||[]).sort(),code+' placeholders: '+source);
+   assert.deepEqual((source.match(/\{\d+\}/g)||[]).sort(),(expected.match(/\{\d+\}/g)||[]).sort(),code+' placeholders: '+source);
   }
  }
  await setSystemLanguage('ar');
