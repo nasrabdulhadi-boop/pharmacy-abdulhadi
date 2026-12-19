@@ -53,3 +53,18 @@ test('catalog import and medicine-quality review labels are translated across lo
  }
  await setSystemLanguage('ar');
 });
+
+test('supplier account, advance balance and return labels are translated across locales',async()=>{
+ const expected={
+  fr:[['كشف حساب مورد','Relevé fournisseur'],['الأرصدة المقدمة','Avances fournisseurs'],['تسجيل دفعة للمورد','Enregistrer un paiement fournisseur'],['عملة حساب المورد','Devise du compte fournisseur']],
+  de:[['كشف حساب مورد','Lieferantenkontoauszug'],['الأرصدة المقدمة','Lieferantenvorauszahlungen'],['تسجيل دفعة للمورد','Lieferantenzahlung erfassen'],['عملة حساب المورد','Währung des Lieferantenkontos']],
+  tr:[['كشف حساب مورد','Tedarikçi hesap ekstresi'],['الأرصدة المقدمة','Tedarikçi avansları'],['تسجيل دفعة للمورد','Tedarikçi ödemesi kaydet'],['عملة حساب المورد','Tedarikçi hesap para birimi']],
+  ro:[['كشف حساب مورد','Extras de cont furnizor'],['الأرصدة المقدمة','Avansuri către furnizori'],['تسجيل دفعة للمورد','Înregistrează plata către furnizor'],['عملة حساب المورد','Moneda contului furnizorului']],
+  ru:[['كشف حساب مورد','Выписка по счёту поставщика'],['الأرصدة المقدمة','Авансы поставщикам'],['تسجيل دفعة للمورد','Записать платёж поставщику'],['عملة حساب المورد','Валюта счёта поставщика']]
+ };
+ for(const [code,cases] of Object.entries(expected)){
+  await setSystemLanguage(code);
+  for(const [source,value] of cases)assert.equal(uiText(source),value,code+' '+source);
+ }
+ await setSystemLanguage('ar');
+});
