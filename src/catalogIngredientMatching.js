@@ -59,7 +59,7 @@ export function buildActiveIngredientSuggestions(rows, term) {
 
 export function buildCatalogFieldSuggestions(rows, field, term) {
   const query = normalizeIngredientToken(term);
-  if (!query || !['dosage_form', 'manufacturer'].includes(field)) return [];
+  if (query.length < 2 || !['dosage_form', 'manufacturer'].includes(field)) return [];
   const values = new Map();
   for (const row of rows || []) {
     const value = String(row?.[field] ?? '').trim();
