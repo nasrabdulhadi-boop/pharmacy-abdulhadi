@@ -696,7 +696,7 @@ function ProductForm({form,setForm,save,close,edit,busy,aliasCodes,setAliasCodes
    setSuggestionLoading(true);
    let remoteRows=[];
    try{
-    const {data,error}=await supabase.from('products').select(field).ilike(field,'%'+term+'%').limit(150);
+    const {data,error}=await supabase.rpc('admin_product_catalog_currency',{p_query:term,p_manufacturer:null,p_dosage_form:null,p_category:null,p_customer_visible:null,p_limit:200,p_offset:0,p_sort:field,p_desc:false});
     if(error)throw error;
     remoteRows=data||[];
    }catch(error){console.warn('Product field suggestions unavailable',field,error)}
