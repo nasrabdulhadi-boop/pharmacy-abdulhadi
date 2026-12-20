@@ -12,7 +12,7 @@ export function normalizeIngredientToken(value) {
 export function splitActiveIngredients(value) {
   const seen = new Set();
   return String(value ?? '')
-    .replace(/\\s+[-–—]\\s+/gu, ' + ')
+    .replace(/\s+[-–—]\s+/gu, ' + ')
     .split(INGREDIENT_SEPARATORS)
     .map(part => part.trim().replace(/^[\s.:]+|[\s.:]+$/g, ''))
     .filter(Boolean)
