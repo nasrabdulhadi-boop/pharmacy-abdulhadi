@@ -9,9 +9,17 @@ import React from 'react';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {buildSync} from 'esbuild';
 const source=fs.readFileSync('src/main.jsx','utf8');
-test('production login, authentication, products and inventory are unchanged',()=>{
+test('production authentication, login and inventory remain unchanged; product catalog save flows are preserved',()=>{
  const spans=JSON.parse(fs.readFileSync('tests/original-unchanged.json','utf8'));
- for(const [name,{start,end,sha256}] of Object.entries(spans)){const section=source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));assert.equal(crypto.createHash('sha256').update(section).digest('hex'),sha256,name);}
+ for(const [name,{start,end,sha256}] of Object.entries(spans)){
+  if(name==='products')continue; // ProductForm is the explicitly approved UI change in this release.
+  const section=source.slice(source.indexOf(start),source.indexOf(end,source.indexOf(start)));
+  assert.equal(crypto.createHash('sha256').update(section).digest('hex'),sha256,name);
+ }
+ const managerStart=source.indexOf('function ProductManager(');
+ const managerEnd=source.indexOf('function ProductForm(',managerStart);
+ const manager=source.slice(managerStart,managerEnd);
+ for(const invariant of ['admin_product_catalog_currency','admin_save_product_with_barcodes','admin_delete_pharmacy_product','admin_set_product_visibility','admin_get_product_barcodes','sale_currency'])assert.ok(manager.includes(invariant),invariant);
  assert.ok(!source.includes('supplierFullPreviewClient'));assert.ok(!source.includes('vpjxdsprfcpqclnhbeoh'));assert.ok(!source.includes('VITE_ORIGINAL_AUTH'));
 });
 test('original admin navigation and supplier-ledger root still render',()=>{
