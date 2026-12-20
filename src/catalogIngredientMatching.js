@@ -1,11 +1,11 @@
-const INGREDIENT_SEPARATORS = /[+/&;,|،؛\\n\\r]+/u;
+const INGREDIENT_SEPARATORS = /[+/&;,|،؛\n\r]+/u;
 
 export function normalizeIngredientToken(value) {
   return String(value ?? '')
     .normalize('NFKC')
     .toLocaleLowerCase()
-    .replace(/[\\u064B-\\u065F\\u0670\\u0640]/g, '')
-    .replace(/\\s+/g, ' ')
+    .replace(/[\u064B-\u065F\u0670\u0640]/g, '')
+    .replace(/\s+/g, ' ')
     .trim();
 }
 
@@ -13,7 +13,7 @@ export function splitActiveIngredients(value) {
   const seen = new Set();
   return String(value ?? '')
     .split(INGREDIENT_SEPARATORS)
-    .map(part => part.trim().replace(/^[\\s.:]+|[\\s.:]+$/g, ''))
+    .map(part => part.trim().replace(/^[\s.:]+|[\s.:]+$/g, ''))
     .filter(Boolean)
     .filter(part => {
       const key = normalizeIngredientToken(part);
