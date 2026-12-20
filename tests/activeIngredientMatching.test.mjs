@@ -2,6 +2,7 @@ import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {activeIngredientsMatch, canonicalActiveIngredients, splitActiveIngredients, buildActiveIngredientSuggestions, buildCatalogFieldSuggestions} from '../src/catalogIngredientMatching.js';
 import {findCatalogMatches} from '../src/posCatalogMatches.js';
+import {loadInterfaceLanguage,translateInterfaceText} from '../src/systemLanguageCatalogs.js';
 
 const product=(id,active_ingredient)=>({id,active_ingredient,strength:'500 mg',dosage_form:'tablet',stock:4});
 
@@ -47,4 +48,12 @@ test('dosage form and manufacturer autocomplete returns unique stored values',()
   assert.deepEqual(buildCatalogFieldSuggestions(rows,'dosage_form','ta'),['Tablet']);
   assert.deepEqual(buildCatalogFieldSuggestions(rows,'manufacturer','ph'),['Pharma One','Pharma Two']);
   assert.deepEqual(buildCatalogFieldSuggestions(rows,'manufacturer','p'),[]);
+});
+
+test('new product form labels are translated in every supported interface language',async()=>{
+  for(const language of ['en','fr','de','tr','ro','ru']){
+    await loadInterfaceLanguage(language);
+    assert.notEqual(translateInterfaceText('المعلومات الأساسية',language),'المعلومات الأساسية',language);
+    assert.notEqual(translateInterfaceText('لا توجد اقتراحات محفوظة مطابقة؛ يمكنك إدخال قيمة جديدة.',language),'لا توجد اقتراحات محفوظة مطابقة؛ يمكنك إدخال قيمة جديدة.',language);
+  }
 });
