@@ -1,6 +1,6 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
-import {activeIngredientsMatch, canonicalActiveIngredients, splitActiveIngredients, buildActiveIngredientSuggestions} from '../src/catalogIngredientMatching.js';
+import {activeIngredientsMatch, canonicalActiveIngredients, splitActiveIngredients, buildActiveIngredientSuggestions, buildCatalogFieldSuggestions} from '../src/catalogIngredientMatching.js';
 import {findCatalogMatches} from '../src/posCatalogMatches.js';
 
 const product=(id,active_ingredient)=>({id,active_ingredient,strength:'500 mg',dosage_form:'tablet',stock:4});
@@ -36,4 +36,15 @@ test('autocomplete suggests stored combinations and their individual ingredients
   ],'clav');
   assert.ok(values.includes('Clavulanic Acid'));
   assert.ok(values.includes('Amoxicillin + Clavulanic Acid'));
+});
+
+test('dosage form and manufacturer autocomplete returns unique stored values',()=>{
+  const rows=[
+    {dosage_form:'Tablet',manufacturer:'Pharma One'},
+    {dosage_form:'Tablet',manufacturer:'Pharma Two'},
+    {dosage_form:'Syrup',manufacturer:'Pharma One'}
+  ];
+  assert.deepEqual(buildCatalogFieldSuggestions(rows,'dosage_form','ta'),['Tablet']);
+  assert.deepEqual(buildCatalogFieldSuggestions(rows,'manufacturer','ph'),['Pharma One','Pharma Two']);
+  assert.deepEqual(buildCatalogFieldSuggestions(rows,'manufacturer','p'),[]);
 });
