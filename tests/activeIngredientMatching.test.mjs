@@ -19,6 +19,7 @@ test('multi-ingredient matching ignores ingredient order',()=>{
 test('ingredient matching accepts common separators and spacing',()=>{
   assert.equal(activeIngredientsMatch('Amoxicillin / Clavulanic Acid','Clavulanic Acid & Amoxicillin'),true);
   assert.equal(activeIngredientsMatch('A, B; C','C + A / B'),true);
+  assert.equal(activeIngredientsMatch('A - B','B + A'),true);
   assert.deepEqual(splitActiveIngredients('A + B / C & B'),['A','B','C']);
 });
 
