@@ -1,5 +1,5 @@
 /* Product form: premium green/gold workspace and keyboard-friendly autocomplete */
-.productFormPro{border:1px solid #d8e9df!important;border-radius:22px!important;background:linear-gradient(180deg,#ffffff 0%,#f8fcf9 100%)!important;box-shadow:0 24px 70px rgba(5,63,39,.2)!important}
+.productFormPro .modalBox,.modalBox.productFormPro{border:1px solid #d8e9df!important;border-radius:22px!important;background:linear-gradient(180deg,#ffffff 0%,#f8fcf9 100%)!important;box-shadow:0 24px 70px rgba(5,63,39,.2)!important}
 .productFormContent{direction:rtl;min-width:0}
 .productFormHero{display:flex;align-items:center;gap:15px;margin:0 0 18px;padding:20px 22px;border-radius:17px;background:linear-gradient(118deg,#063d2a 0%,#087443 58%,#0b8d5a 100%);color:#fff;box-shadow:0 12px 28px rgba(5,92,53,.17);position:relative;overflow:hidden}
 .productFormHero:after{content:"";position:absolute;inset:auto -28px -64px auto;width:190px;height:190px;border:1px solid rgba(255,255,255,.13);border-radius:50%;box-shadow:0 0 0 22px rgba(255,255,255,.035),0 0 0 45px rgba(255,255,255,.025)}
