@@ -2503,3 +2503,23 @@ Object.assign(EXTRA_INTERFACE_TRANSLATIONS.ru,{
  "فاتورة":"Счёт",
  "فتح الحساب":"Открыть счёт"
 });
+
+// Product creation and catalog autocomplete labels.
+const PRODUCT_FORM_TRANSLATIONS = {
+ "المعلومات الأساسية": {en:"Basic information",fr:"Informations de base",de:"Grundlegende Informationen",tr:"Temel bilgiler",ro:"Informații de bază",ru:"Основная информация"},
+ "الاسم التجاري والباركود": {en:"Product name and barcode",fr:"Nom du produit et code-barres",de:"Produktname und Barcode",tr:"Ürün adı ve barkod",ro:"Numele produsului și codul de bare",ru:"Название товара и штрихкод"},
+ "البيانات الدوائية": {en:"Medicine details",fr:"Détails du médicament",de:"Arzneimitteldaten",tr:"İlaç bilgileri",ro:"Detalii despre medicament",ru:"Сведения о препарате"},
+ "المواد الفعالة والعيار والشكل والشركة": {en:"Active ingredients, strength, dosage form and manufacturer",fr:"Substances actives, dosage, forme pharmaceutique et fabricant",de:"Wirkstoffe, Stärke, Darreichungsform und Hersteller",tr:"Etken maddeler, doz, farmasötik form ve üretici",ro:"Substanțe active, concentrație, formă farmaceutică și producător",ru:"Действующие вещества, дозировка, форма выпуска и производитель"},
+ "بيانات المخزون والتسعير": {en:"Inventory and pricing",fr:"Stock et tarification",de:"Lagerbestand und Preise",tr:"Stok ve fiyatlandırma",ro:"Stoc și prețuri",ru:"Запасы и цены"},
+ "الوحدة والكمية والأسعار والعملة": {en:"Unit, quantity, prices and currency",fr:"Unité, quantité, prix et devise",de:"Einheit, Menge, Preise und Währung",tr:"Birim, miktar, fiyatlar ve para birimi",ro:"Unitate, cantitate, prețuri și monedă",ru:"Единица, количество, цены и валюта"},
+ "الاسم العلمي / المادة الفعالة": {en:"Scientific name / active ingredient",fr:"Nom scientifique / substance active",de:"Wissenschaftlicher Name / Wirkstoff",tr:"Bilimsel ad / etken madde",ro:"Denumire științifică / substanță activă",ru:"Научное название / действующее вещество"},
+ "أدخل بيانات الدواء؛ الاقتراحات تُجلب مباشرة من المنتجات المحفوظة في قاعدة البيانات.": {en:"Enter medicine details; suggestions are loaded directly from products saved in the database.",fr:"Saisissez les informations du médicament ; les suggestions proviennent directement des produits enregistrés dans la base de données.",de:"Geben Sie die Arzneimitteldaten ein; Vorschläge werden direkt aus den in der Datenbank gespeicherten Produkten geladen.",tr:"İlaç bilgilerini girin; öneriler doğrudan veritabanındaki kayıtlı ürünlerden alınır.",ro:"Introduceți detaliile medicamentului; sugestiile sunt preluate direct din produsele salvate în baza de date.",ru:"Введите данные препарата; варианты загружаются непосредственно из товаров, сохранённых в базе данных."},
+ "تُحدّث اقتراحات الاسم العلمي والشكل الصيدلاني والشركة مباشرة من قاعدة منتجات الصيدلية.": {en:"Scientific name, dosage form and manufacturer suggestions are loaded directly from the pharmacy product catalog.",fr:"Les suggestions de nom scientifique, de forme pharmaceutique et de fabricant proviennent directement du catalogue de la pharmacie.",de:"Vorschläge für wissenschaftlichen Namen, Darreichungsform und Hersteller werden direkt aus dem Apothekenkatalog geladen.",tr:"Bilimsel ad, farmasötik form ve üretici önerileri doğrudan eczane ürün kataloğundan yüklenir.",ro:"Sugestiile pentru denumirea științifică, forma farmaceutică și producător sunt preluate direct din catalogul farmaciei.",ru:"Варианты научного названия, лекарственной формы и производителя загружаются непосредственно из каталога аптеки."},
+ "لا توجد اقتراحات محفوظة مطابقة؛ يمكنك إدخال قيمة جديدة.": {en:"No matching saved suggestions; you can enter a new value.",fr:"Aucune suggestion enregistrée correspondante ; vous pouvez saisir une nouvelle valeur.",de:"Keine passenden gespeicherten Vorschläge; Sie können einen neuen Wert eingeben.",tr:"Eşleşen kayıtlı öneri yok; yeni bir değer girebilirsiniz.",ro:"Nu există sugestii salvate corespunzătoare; puteți introduce o valoare nouă.",ru:"Подходящих сохранённых вариантов нет; можно ввести новое значение."},
+ "جارٍ تحميل الاقتراحات…": {en:"Loading suggestions…",fr:"Chargement des suggestions…",de:"Vorschläge werden geladen…",tr:"Öneriler yükleniyor…",ro:"Se încarcă sugestiile…",ru:"Загрузка вариантов…"}
+};
+for (const [source, translations] of Object.entries(PRODUCT_FORM_TRANSLATIONS)) {
+ for (const [language, translated] of Object.entries(translations)) {
+  EXTRA_INTERFACE_TRANSLATIONS[language][source] = translated;
+ }
+}
