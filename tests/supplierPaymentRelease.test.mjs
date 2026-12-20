@@ -20,6 +20,13 @@ test('production authentication, login and inventory remain unchanged; product c
  const managerEnd=source.indexOf('function ProductForm(',managerStart);
  const manager=source.slice(managerStart,managerEnd);
  for(const invariant of ['admin_product_catalog_currency','admin_save_product_with_barcodes','admin_delete_pharmacy_product','admin_set_product_visibility','admin_get_product_barcodes','sale_currency'])assert.ok(manager.includes(invariant),invariant);
+ const formStart=source.indexOf('function ProductForm(');
+ const formEnd=source.indexOf('\\nfunction ProductCard(',formStart);
+ const productForm=source.slice(formStart,formEnd);
+ assert.ok(productForm.includes("supabase.rpc('admin_product_catalog_currency'"));
+ assert.ok(productForm.includes('p_sort:field'));
+ assert.ok(!productForm.includes("supabase.from('products').select(field)"),'autocomplete must use the admin-scoped RPC, not bypass product RLS');
+
  assert.ok(!source.includes('supplierFullPreviewClient'));assert.ok(!source.includes('vpjxdsprfcpqclnhbeoh'));assert.ok(!source.includes('VITE_ORIGINAL_AUTH'));
 });
 test('original admin navigation and supplier-ledger root still render',()=>{
