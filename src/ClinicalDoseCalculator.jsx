@@ -77,7 +77,7 @@ export default function ClinicalDoseCalculator(){
   </div>
   <div className="doseRiskBox">
    <div className="doseSubhead"><b>{t('فحص عوامل الخطورة قبل الحساب')}</b><span>{t('علّم أي عامل ينطبق على المريض')}</span></div>
-   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>['allergy','duplicateIngredient'].includes(key)||(key==='renal'&&(category==='antibiotic'||drugId==='ibuprofen'))||(key==='hepatic'&&drugId==='paracetamol')||(drugId==='ibuprofen'&&['dehydration','ulcer','nsaidAllergy','chickenpox','anticoagulant','pregnancy'].includes(key))).map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
+   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>['allergy','duplicateIngredient'].includes(key)||(key==='renal'||key==='hepatic')||(drugId==='ibuprofen'&&['dehydration','ulcer','nsaidAllergy','chickenpox','anticoagulant','pregnancy'].includes(key))).map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
   </div>
   <button type="button" className="doseCalculate" onClick={handleCalculate}><Calculator size={18}/>{t('احسب الجرعة')}</button>
   {result&&<div className={'doseResult '+(result.ok?'success':'blocked')} aria-live="polite">
