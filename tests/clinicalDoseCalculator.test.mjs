@@ -92,7 +92,13 @@ test('adult azithromycin CAP displays loading and maintenance phases',()=>{
  assert.equal(r.durationDays,5);
 });
 
-test('azithromycin QT risk factors and QT-prolonging medicines block dose output',()=>{\n assert.deepEqual(calc({drugId:'azithromycin',ageMonths:120,weightKg:20,indicationId:'cap',ruleId:'azithromycin-cap-ped',qtRisk:true}).errors,['qtRisk']);\n assert.deepEqual(calc({drugId:'azithromycin',ageMonths:120,weightKg:20,indicationId:'cap',ruleId:'azithromycin-cap-ped',qtDrug:true}).errors,['qtDrug']);\n assert.equal(calc({qtRisk:true}).ok,true);\n});\n\ntest('unmapped indication never falls back to a guessed dose',()=>{
+test('azithromycin QT risk factors and QT-prolonging medicines block dose output',()=>{
+ assert.deepEqual(calc({drugId:'azithromycin',ageMonths:120,weightKg:20,indicationId:'cap',ruleId:'azithromycin-cap-ped',qtRisk:true}).errors,['qtRisk']);
+ assert.deepEqual(calc({drugId:'azithromycin',ageMonths:120,weightKg:20,indicationId:'cap',ruleId:'azithromycin-cap-ped',qtDrug:true}).errors,['qtDrug']);
+ assert.equal(calc({qtRisk:true}).ok,true);
+});
+
+test('unmapped indication never falls back to a guessed dose',()=>{
  const r=calc({indicationId:'unknown'});
  assert.deepEqual(r.errors,['noVerifiedRule']);
 });
