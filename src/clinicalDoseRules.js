@@ -41,7 +41,7 @@ export const CLINICAL_DOSE_RULES = [
  ].map(x=>({
   id:"azithromycin-"+x.id+"-ped",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",
   population:"pediatric",indicationId:x.id,indicationAr:x.ar,indicationEn:x.en,minAgeMonths:x.min,maxAgeMonths:215,mode:x.mode,
-  doseMin:x.doseMin,doseMax:x.doseMax,dosesPerDay:x.dosesPerDay,intervalHours:x.intervalHours,maxDoseMg:x.maxDoseMg,maxDailyDoseMg:x.maxDailyDoseMg,durationDays:x.durationDays,
+  doseMin:x.doseMin,doseMax:x.doseMax,dosesPerDay:x.dosesPerDay,intervalHours:x.intervalHours,maxDoseMg:x.maxDoseMg,maxDailyDoseMg:x.maxDailyDoseMg,durationDays:x.durationDays,phases:x.phases,
   noteAr:x.noteAr||"يُستخدم فقط للاستطباب المحدد وبعد التحقق من ملاءمة المضاد الحيوي ومقاومة الجراثيم.",
   noteEn:x.noteEn||"Use only for the specified indication after confirming antibiotic appropriateness and local resistance.",
   source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ab854bf-eb04-42c4-a403-096b60581bb4",accessed:"2026-12-21"}
