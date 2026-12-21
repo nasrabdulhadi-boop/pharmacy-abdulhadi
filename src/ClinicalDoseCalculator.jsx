@@ -56,7 +56,7 @@ export default function ClinicalDoseCalculator(){
  const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,tabletStrengthMg:tabletStrength,...risks}));
  const doseRange=result?.doseMinMg===result?.doseMaxMg?fmt(result.doseMinMg)+' mg':fmt(result.doseMinMg)+'–'+fmt(result.doseMaxMg)+' mg';
  return <section className="clinicalDose" dir={getSystemDirection()} lang={lang}>
-  <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · SOURCE-LINKED RULES</span></header>
+  <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · {t('قواعد مرتبطة بمصادر')}</span></header>
   <div className="doseSafetyTop"><ShieldCheck size={18}/><span>{t('هذه أداة مساعدة للصيدلي وليست وصفة تلقائية. لا تُظهر جرعة عند نقص البيانات أو وجود عامل خطر معلن.')}</span></div>
   <div className="doseFormGrid">
    <label>{t('الفئة الدوائية')}<select value={category} onChange={e=>handleCategory(e.target.value)}><option value="antibiotic">{t('مضادات حيوية')}</option><option value="antipyretic">{t('خافضات حرارة ومسكنات')}</option></select></label>
