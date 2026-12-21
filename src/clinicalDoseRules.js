@@ -52,6 +52,15 @@ export const CLINICAL_DOSE_RULES = [
   {id:"sinusitis",ar:"التهاب الجيوب الأنفية الجرثومي الحاد",en:"Acute bacterial sinusitis",dose:500,days:3,noteAr:"500 mg مرة واحدة يومياً لمدة 3 أيام.",note:"500 mg once daily for 3 days."}
  ].map(x=>({id:"azithromycin-"+x.id+"-adult",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",population:"adult",indicationId:x.id,indicationAr:x.ar,indicationEn:x.en,minAgeMonths:216,mode:"fixed",doseMin:x.dose,doseMax:x.dose,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:x.days,phases:x.phases?.map(p=>({...p,mode:"fixed",maxDoseMg:p.dose})),noteAr:x.noteAr,noteEn:x.note,source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",accessed:"2026-12-21"}})),
  {
+  id:"amoxicillin-clavulanate-aom-high-dose-ped",drugId:"amoxicillin-clavulanate",category:"antibiotic",nameAr:"أموكسيسيلين/كلافولانات",nameEn:"Amoxicillin / Clavulanate",population:"pediatric",
+  indicationId:"aom-recurrent-persistent",indicationAr:"التهاب الأذن الوسطى المتكرر أو المستمر",indicationEn:"Recurrent or persistent acute otitis media",minAgeMonths:3,maxAgeMonths:144,minWeightKg:8,maxWeightKg:40.000001,
+  mode:"mgkgday",doseMin:90,doseMax:90,dosesPerDay:2,intervalHours:12,maxDoseMg:1800,maxDailyDoseMg:3600,maxDailyClavulanateMgPerKg:6.435,durationDays:10,
+  requiredFormulation:"liquid",requiresDualConcentration:true,expectedAmoxicillinMgPer5ml:600,expectedClavulanateMgPer5ml:42.9,
+  noteAr:"نظام جرعة مرتفعة مخصص لالتهاب الأذن الوسطى الحاد المتكرر أو المستمر فقط، للأطفال بعمر 3 أشهر إلى 12 سنة ووزن 8–40 كغ. يجب استخدام معلق 600 mg/42.9 mg لكل 5 mL تحديداً؛ لا تستبدله بتركيز آخر ولا تعتمد تركيز الأموكسيسيلين وحده. الجرعة محسوبة على مكوّن الأموكسيسيلين، ويجب احتساب الكلافولانات أيضاً.",
+  noteEn:"High-dose regimen only for recurrent or persistent acute otitis media in children aged 3 months to 12 years weighing 8–40 kg. Use specifically the 600 mg/42.9 mg per 5 mL suspension; do not substitute another ratio or rely on amoxicillin concentration alone. Dose is based on the amoxicillin component; clavulanate exposure must also be checked.",
+  source:{title:"DailyMed – Amoxicillin and Clavulanate Potassium for Oral Suspension, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5200ae31-8a79-45f9-84fc-98f8448483a7",accessed:"2026-12-22"}
+ },
+ {
   id:"cefixime-strep-pharyngitis-ped",drugId:"cefixime",category:"antibiotic",nameAr:"سيفيكسيم",nameEn:"Cefixime",
   population:"pediatric",indicationId:"strep-pharyngitis",indicationAr:"التهاب البلعوم/اللوزتين العقدي",indicationEn:"Streptococcal pharyngitis / tonsillitis",
   minAgeMonths:6,maxAgeMonths:144,minWeightKg:5,maxWeightKg:45.001,mode:"mgkgday",doseMin:8,doseMax:8,dosesPerDay:1,intervalHours:24,
@@ -104,6 +113,7 @@ export const CLINICAL_DOSE_RULES = [
 
 export const CLINICAL_DRUGS = [
  {id:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",ingredients:["amoxicillin"]},
+ {id:"amoxicillin-clavulanate",category:"antibiotic",nameAr:"أموكسيسيلين/كلافولانات",nameEn:"Amoxicillin / Clavulanate",ingredients:["amoxicillin","clavulanate"]},
  {id:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",ingredients:["azithromycin"]},
  {id:"cefixime",category:"antibiotic",nameAr:"سيفيكسيم",nameEn:"Cefixime",ingredients:["cefixime"]},
  {id:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",ingredients:["paracetamol","acetaminophen"]},
