@@ -51,6 +51,6 @@ export function calculateClinicalDose(input){
   return {days:p.days,doseMg:phaseDose,volumeMl:input.formulation==="liquid"&&concentration>0?phaseDose*5/concentration:null,tablets:input.formulation==="tablet"&&tabletStrength>0?phaseDose/tabletStrength:null};
  });
  return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
-  dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,durationDays:rule.durationDays??null,phases,
+  dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,intervalMaxHours:rule.intervalMaxHours??null,intervalMinimumOnly:!!rule.intervalMinimumOnly,durationDays:rule.durationDays??null,phases,
   volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
 }
