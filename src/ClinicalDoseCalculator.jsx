@@ -1,5 +1,5 @@
 import React,{useEffect,useMemo,useState} from 'react';
-import {AlertTriangle,Calculator,CheckCircle2,Clock3,ExternalLink,Info,ShieldCheck} from 'lucide-react';
+import {AlertTriangle,Calculator,CheckCircle2,ExternalLink,Info,ShieldCheck} from 'lucide-react';
 import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
 import {clinicalText} from './clinicalCenterI18n.js';
 import {CLINICAL_DRUGS,CLINICAL_DOSE_RULES} from './clinicalDoseRules.js';
@@ -28,7 +28,7 @@ const ERROR_KEYS={
 const fmt=n=>Number.isInteger(n)?String(n):Number(n.toFixed(2)).toString();
 export default function ClinicalDoseCalculator(){
  useSystemLanguage();
- const lang=getSystemLanguage(),t=x=>clinicalText(x,lang),rtl=getSystemDirection()==='rtl';
+ const lang=getSystemLanguage(),t=x=>clinicalText(x,lang);
  const [category,setCategory]=useState('antibiotic');
  const [drugId,setDrugId]=useState('amoxicillin');
  const [ageYears,setAgeYears]=useState('3'),[ageMonths,setAgeMonths]=useState('0'),[weight,setWeight]=useState('15');
@@ -50,9 +50,7 @@ export default function ClinicalDoseCalculator(){
    setRuleId(chosenRules[0].id);setResult(null);
   }
  },[rules,indicationId,chosenRules,ruleId]);
- const drug=drugs.find(d=>d.id===drugId)||drugs[0];
- const isAntibiotic=category==='antibiotic';
- const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setResult(null);};
+  const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setResult(null);};
  const handleDrug=v=>{setDrugId(v);setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
  const handleCalculate=()=>setResult(calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,tabletStrengthMg:tabletStrength,...risks}));
@@ -81,7 +79,7 @@ export default function ClinicalDoseCalculator(){
   </div>
   <div className="doseRiskBox">
    <div className="doseSubhead"><b>{t('فحص عوامل الخطورة قبل الحساب')}</b><span>{t('علّم أي عامل ينطبق على المريض')}</span></div>
-   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>key!=='nsaidAllergy'&&key!=='chickenpox'&&key!=='ulcer'&&key!=='anticoagulant'||drugId==='ibuprofen').map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
+   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>['allergy','duplicateIngredient'].includes(key)||(key==='renal'&&(category==='antibiotic'||drugId==='ibuprofen'))||(key==='hepatic'&&drugId==='paracetamol')||(drugId==='ibuprofen'&&['dehydration','ulcer','nsaidAllergy','chickenpox','anticoagulant','pregnancy'].includes(key))).map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
   </div>
   <button type="button" className="doseCalculate" onClick={handleCalculate}><Calculator size={18}/>{t('احسب الجرعة')}</button>
   {result&&<div className={'doseResult '+(result.ok?'success':'blocked')} aria-live="polite">
@@ -96,7 +94,7 @@ export default function ClinicalDoseCalculator(){
      {result.tabletsMin!==null&&<div><small>{t('عدد الأقراص لكل جرعة')}</small><strong>{fmt(result.tabletsMin)}–{fmt(result.tabletsMax)}</strong></div>}
      {result.durationDays&&<div><small>{t('مدة النظام المرجعي')}</small><strong>{result.durationDays} {t('أيام')}</strong></div>}
     </div>
-    {result.phases?.length>0&&<div className="dosePhases"><b>{t('جدول مراحل الجرعة')}</b>{result.phases.map((p,i)=><div key={i}><span>{t('الأيام')} {p.days}</span><strong>{p.dose} mg {t('مرة يومياً')}</strong></div>)}</div>}
+    {result.phases?.length>0&&<div className="dosePhases"><b>{t('جدول مراحل الجرعة')}</b>{result.phases.map((p,i)=><div key={i}><span>{t('الأيام')} {p.days}</span><strong>{fmt(p.doseMg)} mg {p.volumeMl!==null?' · '+fmt(p.volumeMl)+' mL':p.tablets!==null?' · '+fmt(p.tablets)+' '+t('قرص'):' · '+t('مرة يومياً')}</strong></div>)}</div>}
     <p className="doseClinicalNote"><Info size={16}/>{lang==='ar'?result.noteAr:result.noteEn}</p>
     <div className="doseSource"><span>{t('المصدر العلمي')}</span><a href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}<ExternalLink size={13}/></a><small>{t('تاريخ التحقق')}: {result.source.accessed}</small></div>
    </>:<div className="doseBlocked"><AlertTriangle size={20}/><div><b>{t('تعذر اعتماد نتيجة الجرعة')}</b><ul>{result.errors.map(key=><li key={key}>{t(ERROR_KEYS[key]||'راجع بيانات المريض وقاعدة الجرعة.')}</li>)}</ul></div></div>}
