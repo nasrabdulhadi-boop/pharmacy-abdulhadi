@@ -9,6 +9,7 @@ export function calculateClinicalDose(input){
  if(!drug)errors.push("drug");
  const riskKeys=["allergy","duplicateIngredient","renal","hepatic"];
  if(input.drugId==="ibuprofen")riskKeys.push("dehydration","ulcer","nsaidAllergy","pregnancy","chickenpox","anticoagulant");
+ if(input.drugId==="azithromycin")riskKeys.push("qtRisk","qtDrug");
  for(const key of riskKeys)if(input[key])errors.push(key);
  if(errors.length)return {ok:false,errors};
  const population=ageMonths>=216?"adult":"pediatric";
