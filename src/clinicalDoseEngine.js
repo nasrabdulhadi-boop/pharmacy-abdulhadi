@@ -18,7 +18,7 @@ export function calculateClinicalDose(input){
  if(ageMonths<rule.minAgeMonths||(rule.maxAgeMonths!=null&&ageMonths>rule.maxAgeMonths))return {ok:false,errors:["ageOutOfRange"]};
  if(rule.minWeightKg&&weightKg<rule.minWeightKg)return {ok:false,errors:["weightBelowMinimum"]};
  if(rule.maxWeightKg&&weightKg>=rule.maxWeightKg)return {ok:false,errors:["weightAboveValidatedRange"]};
- if(rule.mode==="fixed"&&population==="adult"&&weightKg<40)return {ok:false,errors:["adultLowWeightReview"]};
+ if(rule.mode==="fixed"&&population==="adult"&&weightKg<(rule.minWeightKg??40))return {ok:false,errors:["adultLowWeightReview"]};
  let minMg,maxMg,dailyMinMg,dailyMaxMg;
  if(rule.mode==="mgkgdose"){
   minMg=weightKg*rule.doseMin;maxMg=weightKg*rule.doseMax;
@@ -29,7 +29,8 @@ export function calculateClinicalDose(input){
  }else{
   minMg=rule.doseMin;maxMg=rule.doseMax;dailyMinMg=minMg*rule.dosesPerDay;dailyMaxMg=maxMg*rule.dosesPerDay;
  }
- const doseCap=Math.min(rule.maxDoseMg??Infinity,(rule.maxDailyDoseMg??Infinity)/rule.dosesPerDay);
+ const maxDailyDose=Math.min(rule.maxDailyDoseMg??Infinity,rule.maxDailyDoseMgPerKg?weightKg*rule.maxDailyDoseMgPerKg:Infinity);
+ const doseCap=Math.min(rule.maxDoseMg??Infinity,maxDailyDose/rule.dosesPerDay);
  maxMg=Math.min(maxMg,doseCap);
  minMg=Math.min(minMg,maxMg);
  dailyMinMg=Math.min(dailyMinMg,rule.maxDailyDoseMg??Infinity);
