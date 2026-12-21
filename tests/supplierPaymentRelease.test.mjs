@@ -25,8 +25,10 @@ test('production authentication, login and inventory remain unchanged; product c
  const productForm=source.slice(formStart,formEnd);
  assert.ok(productForm.includes("supabase.rpc('admin_product_catalog_currency'"));
  assert.ok(productForm.includes('p_sort:field'));
- assert.ok(productForm.includes('p_limit:200'));
- assert.ok(productForm.includes('p_offset:offset'),'autocomplete must page through the admin catalog when needed');
+ assert.ok(productForm.includes('p_limit:120'));
+ assert.ok(productForm.includes('suggestionCache'),'autocomplete should reuse recent field-query results');
+ assert.ok(productForm.includes('},90);'),'autocomplete should debounce briefly and render local matches before the remote lookup');
+ assert.ok(!productForm.includes('p_offset:offset'),'autocomplete should avoid serial page fetches for dropdown suggestions');
  assert.ok(!productForm.includes("supabase.from('products').select(field)"),'autocomplete must use the admin-scoped RPC, not bypass product RLS');
 
  assert.ok(!source.includes('supplierFullPreviewClient'));assert.ok(!source.includes('vpjxdsprfcpqclnhbeoh'));assert.ok(!source.includes('VITE_ORIGINAL_AUTH'));
