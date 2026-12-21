@@ -54,11 +54,9 @@ export default function ClinicalDoseCalculator(){
  const handleDrug=v=>{setDrugId(v);setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
  const handleCalculate=()=>setResult(calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,tabletStrengthMg:tabletStrength,...risks}));
- const sourceTitle=result?.source?.title||activeRule?.source?.title;
- const sourceUrl=result?.source?.url||activeRule?.source?.url;
  const doseRange=result?.doseMinMg===result?.doseMaxMg?fmt(result.doseMinMg)+' mg':fmt(result.doseMinMg)+'–'+fmt(result.doseMaxMg)+' mg';
  return <section className="clinicalDose" dir={getSystemDirection()} lang={lang}>
-  <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · VERIFIED RULES</span></header>
+  <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · SOURCE-LINKED RULES</span></header>
   <div className="doseSafetyTop"><ShieldCheck size={18}/><span>{t('هذه أداة مساعدة للصيدلي وليست وصفة تلقائية. لا تُظهر جرعة عند نقص البيانات أو وجود عامل خطر معلن.')}</span></div>
   <div className="doseFormGrid">
    <label>{t('الفئة الدوائية')}<select value={category} onChange={e=>handleCategory(e.target.value)}><option value="antibiotic">{t('مضادات حيوية')}</option><option value="antipyretic">{t('خافضات حرارة ومسكنات')}</option></select></label>
@@ -96,7 +94,7 @@ export default function ClinicalDoseCalculator(){
     </div>
     {result.phases?.length>0&&<div className="dosePhases"><b>{t('جدول مراحل الجرعة')}</b>{result.phases.map((p,i)=><div key={i}><span>{t('الأيام')} {p.days}</span><strong>{fmt(p.doseMg)} mg {p.volumeMl!==null?' · '+fmt(p.volumeMl)+' mL':p.tablets!==null?' · '+fmt(p.tablets)+' '+t('قرص'):' · '+t('مرة يومياً')}</strong></div>)}</div>}
     <p className="doseClinicalNote"><Info size={16}/>{lang==='ar'?result.noteAr:result.noteEn}</p>
-    <div className="doseSource"><span>{t('المصدر العلمي')}</span><a href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}<ExternalLink size={13}/></a><small>{t('تاريخ التحقق')}: {result.source.accessed}</small></div>
+    <div className="doseSource"><span>{t('المصدر العلمي')}</span><a href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}<ExternalLink size={13}/></a><small>{t('تاريخ الاطلاع على المصدر')}: {result.source.accessed}</small>{result.rule.secondarySource&&<a href={result.rule.secondarySource.url} target="_blank" rel="noreferrer">{result.rule.secondarySource.title}<ExternalLink size={13}/></a>}</div>
    </>:<div className="doseBlocked"><AlertTriangle size={20}/><div><b>{t('تعذر اعتماد نتيجة الجرعة')}</b><ul>{result.errors.map(key=><li key={key}>{t(ERROR_KEYS[key]||'راجع بيانات المريض وقاعدة الجرعة.')}</li>)}</ul></div></div>}
   </div>}
   <footer className="doseFootnote"><AlertTriangle size={15}/><span>{t('الحاسبة الحالية تغطي قواعد فموية محددة فقط. لا تحسب الحقن أو الوريدي أو حديثي الولادة أو تعديل القصور الكلوي/الكبدي، ولا تحدد الاستطباب الطبي أو ضرورة المضاد.')}</span></footer>
