@@ -10,6 +10,7 @@ export function calculateClinicalDose(input){
  const riskKeys=["allergy","duplicateIngredient","renal","hepatic"];
  if(input.drugId==="ibuprofen")riskKeys.push("dehydration","ulcer","nsaidAllergy","pregnancy","chickenpox","anticoagulant");
  if(input.drugId==="azithromycin")riskKeys.push("qtRisk","qtDrug");
+ if(input.drugId==="amoxicillin-clavulanate")riskKeys.push("priorAmoxClavLiver");
  for(const key of riskKeys)if(input[key])errors.push(key);
  if(errors.length)return {ok:false,errors};
  const population=ageMonths>=216?"adult":"pediatric";
@@ -19,6 +20,7 @@ export function calculateClinicalDose(input){
  if(rule.minWeightKg&&weightKg<rule.minWeightKg)return {ok:false,errors:["weightBelowMinimum"]};
  if(rule.maxWeightKg&&weightKg>=rule.maxWeightKg)return {ok:false,errors:["weightAboveValidatedRange"]};
  if(rule.mode==="fixed"&&population==="adult"&&weightKg<(rule.minWeightKg??40))return {ok:false,errors:["adultLowWeightReview"]};
+ if(rule.requiredFormulation&&input.formulation!==rule.requiredFormulation)return {ok:false,errors:["formulationNotSupported"]};
  let minMg,maxMg,dailyMinMg,dailyMaxMg;
  if(rule.mode==="mgkgdose"){
   minMg=weightKg*rule.doseMin;maxMg=weightKg*rule.doseMax;
@@ -37,15 +39,21 @@ export function calculateClinicalDose(input){
  dailyMaxMg=Math.min(dailyMaxMg,maxDailyDose);
  if(!Number.isFinite(minMg)||!Number.isFinite(maxMg)||maxMg<=0)return {ok:false,errors:["calculationError"]};
  const concentration=Number(input.concentrationMgPer5ml);
+ const clavulanateConcentration=Number(input.clavulanateConcentrationMgPer5ml);
  const tabletStrength=Number(input.tabletStrengthMg);
  let volumeMinMl=null,volumeMaxMl=null,tabletsMin=null,tabletsMax=null;
  if(input.formulation==="liquid"){
   if(!Number.isFinite(concentration)||concentration<=0)return {ok:false,errors:["concentrationRequired"]};
+  if(rule.requiresDualConcentration){if(!Number.isFinite(clavulanateConcentration)||clavulanateConcentration<=0)return {ok:false,errors:["concentrationPairRequired"]};if(Math.abs(concentration-rule.expectedAmoxicillinMgPer5ml)>0.05||Math.abs(clavulanateConcentration-rule.expectedClavulanateMgPer5ml)>0.05)return {ok:false,errors:["concentrationPairMismatch"]};}
   volumeMinMl=minMg*5/concentration;volumeMaxMl=maxMg*5/concentration;
  }else if(input.formulation==="tablet"){
   if(!Number.isFinite(tabletStrength)||tabletStrength<=0)return {ok:false,errors:["tabletStrengthRequired"]};
   tabletsMin=minMg/tabletStrength;tabletsMax=maxMg/tabletStrength;
  }
+ const clavulanateDoseMinMg=rule.requiresDualConcentration?minMg*clavulanateConcentration/concentration:null;
+ const clavulanateDoseMaxMg=rule.requiresDualConcentration?maxMg*clavulanateConcentration/concentration:null;
+ const clavulanateDailyMaxMg=rule.requiresDualConcentration?clavulanateDoseMaxMg*rule.dosesPerDay:null;
+ if(rule.requiresDualConcentration&&clavulanateDailyMaxMg>weightKg*rule.maxDailyClavulanateMgPerKg+0.01)return {ok:false,errors:["clavulanateExposureExceeded"]};
  const phases=(rule.phases??[]).map(p=>{
   const rawDose=p.mode==="mgkgdose"?weightKg*p.dose:p.dose;
   const phaseDose=Math.min(rawDose,p.maxDoseMg??Infinity);
@@ -53,5 +61,5 @@ export function calculateClinicalDose(input){
  });
  return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
   dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,intervalMaxHours:rule.intervalMaxHours??null,intervalMinimumOnly:!!rule.intervalMinimumOnly,durationDays:rule.durationDays??null,phases,
-  volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
+  volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,clavulanateDoseMinMg,clavulanateDoseMaxMg,clavulanateDailyMaxMg,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
 }
