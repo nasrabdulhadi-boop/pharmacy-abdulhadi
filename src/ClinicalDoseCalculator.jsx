@@ -93,7 +93,7 @@ export default function ClinicalDoseCalculator(){
      {result.durationDays&&<div><small>{t('مدة النظام المرجعي')}</small><strong>{result.durationDays} {t('أيام')}</strong></div>}
     </div>
     {result.phases?.length>0&&<div className="dosePhases"><b>{t('جدول مراحل الجرعة')}</b>{result.phases.map((p,i)=><div key={i}><span>{t('الأيام')} {p.days}</span><strong>{fmt(p.doseMg)} mg {p.volumeMl!==null?' · '+fmt(p.volumeMl)+' mL':p.tablets!==null?' · '+fmt(p.tablets)+' '+t('قرص'):' · '+t('مرة يومياً')}</strong></div>)}</div>}
-    <p className="doseClinicalNote"><Info size={16}/>{lang==='ar'?result.noteAr:result.noteEn}</p>
+    <p className="doseClinicalNote"><Info size={16}/>{t(result.noteAr)}</p>
     <div className="doseSource"><span>{t('المصدر العلمي')}</span><a href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}<ExternalLink size={13}/></a><small>{t('تاريخ الاطلاع على المصدر')}: {result.source.accessed}</small><small>{t('المراجعة العلمية المحلية مطلوبة قبل اعتماد القاعدة للصرف.')}</small>{result.rule.secondarySource&&<a href={result.rule.secondarySource.url} target="_blank" rel="noreferrer">{result.rule.secondarySource.title}<ExternalLink size={13}/></a>}</div>
    </>:<div className="doseBlocked"><AlertTriangle size={20}/><div><b>{t('تعذر اعتماد نتيجة الجرعة')}</b><ul>{result.errors.map(key=><li key={key}>{t(ERROR_KEYS[key]||'راجع بيانات المريض وقاعدة الجرعة.')}</li>)}</ul></div></div>}
   </div>}
