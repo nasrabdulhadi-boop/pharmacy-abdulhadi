@@ -1,0 +1,51 @@
+import {CLINICAL_DOSE_RULES,CLINICAL_DRUGS} from './clinicalDoseRules.js';
+
+export function calculateClinicalDose(input){
+ const errors=[];
+ const ageMonths=Number(input.ageMonths),weightKg=Number(input.weightKg);
+ if(!Number.isFinite(ageMonths)||ageMonths<0)errors.push("age");
+ if(!Number.isFinite(weightKg)||weightKg<=0)errors.push("weight");
+ const drug=CLINICAL_DRUGS.find(x=>x.id===input.drugId);
+ if(!drug)errors.push("drug");
+ if(input.allergy)errors.push("allergy");
+ if(input.duplicateIngredient)errors.push("duplicateIngredient");
+ const riskMap={renal:"renal",hepatic:"hepatic",dehydration:"dehydration",ulcer:"ulcer",nsaidAllergy:"nsaidAllergy",pregnancy:"pregnancy",chickenpox:"chickenpox",anticoagulant:"anticoagulant"};
+ for(const [key,value] of Object.entries(riskMap))if(input[key])errors.push(value);
+ if(errors.length)return {ok:false,errors};
+ const population=ageMonths>=216?"adult":"pediatric";
+ const rule=CLINICAL_DOSE_RULES.find(r=>r.drugId===input.drugId&&r.population===population&&r.indicationId===input.indicationId&&(!input.ruleId||r.id===input.ruleId));
+ if(!rule)return {ok:false,errors:["noVerifiedRule"]};
+ if(ageMonths<rule.minAgeMonths||(rule.maxAgeMonths!=null&&ageMonths>rule.maxAgeMonths))return {ok:false,errors:["ageOutOfRange"]};
+ if(rule.minWeightKg&&weightKg<rule.minWeightKg)return {ok:false,errors:["weightBelowMinimum"]};
+ if(rule.maxWeightKg&&weightKg>=rule.maxWeightKg)return {ok:false,errors:["weightAboveValidatedRange"]};
+ if(rule.mode==="fixed"&&population==="adult"&&weightKg<40)return {ok:false,errors:["adultLowWeightReview"]};
+ let minMg,maxMg,dailyMinMg,dailyMaxMg;
+ if(rule.mode==="mgkgdose"){
+  minMg=weightKg*rule.doseMin;maxMg=weightKg*rule.doseMax;
+  dailyMinMg=minMg*rule.dosesPerDay;dailyMaxMg=maxMg*rule.dosesPerDay;
+ }else if(rule.mode==="mgkgday"){
+  dailyMinMg=weightKg*rule.doseMin;dailyMaxMg=weightKg*rule.doseMax;
+  minMg=dailyMinMg/rule.dosesPerDay;maxMg=dailyMaxMg/rule.dosesPerDay;
+ }else{
+  minMg=rule.doseMin;maxMg=rule.doseMax;dailyMinMg=minMg*rule.dosesPerDay;dailyMaxMg=maxMg*rule.dosesPerDay;
+ }
+ const doseCap=Math.min(rule.maxDoseMg??Infinity,(rule.maxDailyDoseMg??Infinity)/rule.dosesPerDay);
+ maxMg=Math.min(maxMg,doseCap);
+ minMg=Math.min(minMg,maxMg);
+ dailyMinMg=Math.min(dailyMinMg,rule.maxDailyDoseMg??Infinity);
+ dailyMaxMg=Math.min(dailyMaxMg,rule.maxDailyDoseMg??Infinity);
+ if(!Number.isFinite(minMg)||!Number.isFinite(maxMg)||maxMg<=0)return {ok:false,errors:["calculationError"]};
+ const concentration=Number(input.concentrationMgPer5ml);
+ const tabletStrength=Number(input.tabletStrengthMg);
+ let volumeMinMl=null,volumeMaxMl=null,tabletsMin=null,tabletsMax=null;
+ if(input.formulation==="liquid"){
+  if(!Number.isFinite(concentration)||concentration<=0)return {ok:false,errors:["concentrationRequired"]};
+  volumeMinMl=minMg*5/concentration;volumeMaxMl=maxMg*5/concentration;
+ }else if(input.formulation==="tablet"){
+  if(!Number.isFinite(tabletStrength)||tabletStrength<=0)return {ok:false,errors:["tabletStrengthRequired"]};
+  tabletsMin=minMg/tabletStrength;tabletsMax=maxMg/tabletStrength;
+ }
+ return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
+  dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,durationDays:rule.durationDays??null,
+  volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
+}
