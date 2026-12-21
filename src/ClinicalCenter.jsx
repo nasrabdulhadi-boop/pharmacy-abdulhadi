@@ -19,7 +19,7 @@ export default function ClinicalCenter(){
  const [active,setActive]=useState('dose');
  const [query,setQuery]=useState('');
  const current=SECTIONS.find(x=>x.id===active)||SECTIONS[0];
- const filtered=useMemo(()=>SECTIONS.filter(x=>!query.trim()||[x.label,x.subtitle,x.scope,...x.items].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())),[query]);
+ const filtered=useMemo(()=>SECTIONS.filter(x=>!query.trim()||[x.label,x.subtitle,x.scope,...x.items].map(t).join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())),[query,language]);
  const Icon=current.icon;
  return <section className="clinicalCenter" dir={getSystemDirection()} lang={language} aria-label={t('المركز الصيدلاني')}>
   <header className="clinicalHero">
