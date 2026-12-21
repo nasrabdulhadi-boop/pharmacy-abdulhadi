@@ -2,6 +2,8 @@ import {BRANCH_FR} from '../systemBranchLocales.js';
 // Static interface catalog: offline draft with reviewed core UI terms.
 export default {
   ...BRANCH_FR,
+  "المرجع الصيدلاني": "Référence pharmaceutique",
+  "المركز الصيدلاني": "Centre clinique",
   "دور الحساب": "Rôle de compte",
   "الاستعادة الكاملة": "Restauration complète",
   "تغيير كلمة المرور": "Changer le mot de passe",
