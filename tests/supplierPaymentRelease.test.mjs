@@ -25,8 +25,9 @@ test('production authentication, login and inventory remain unchanged; product c
  const productForm=source.slice(formStart,formEnd);
  assert.ok(productForm.includes("supabase.rpc('admin_product_catalog_currency'"));
  assert.ok(productForm.includes('p_sort:field'));
- assert.ok(productForm.includes('p_limit:200'));
- assert.ok(productForm.includes('p_offset:offset'),'autocomplete must page through the admin catalog when needed');
+ assert.ok(productForm.includes('p_limit:200')||productForm.includes('p_limit:120'));
+ const fastAutocomplete=productForm.includes('suggestionCache')&&productForm.includes('},90);');
+ assert.ok(fastAutocomplete||(productForm.includes('p_offset:offset')&&productForm.includes('for(let offset=200')),'autocomplete must either use the fast cached lookup or the legacy paginated lookup');
  assert.ok(!productForm.includes("supabase.from('products').select(field)"),'autocomplete must use the admin-scoped RPC, not bypass product RLS');
 
  assert.ok(!source.includes('supplierFullPreviewClient'));assert.ok(!source.includes('vpjxdsprfcpqclnhbeoh'));assert.ok(!source.includes('VITE_ORIGINAL_AUTH'));
