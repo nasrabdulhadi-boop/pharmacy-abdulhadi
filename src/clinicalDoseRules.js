@@ -54,15 +54,15 @@ export const CLINICAL_DOSE_RULES = [
  {
   id:"paracetamol-pediatric-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
   population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم الخفيف إلى المتوسط",indicationEn:"Fever or mild-to-moderate pain",
-  minAgeMonths:1,maxAgeMonths:215,mode:"mgkgdose",doseMin:10,doseMax:15,dosesPerDay:4,intervalHours:4,maxDoseMg:1000,maxDailyDoseMgPerKg:60,maxDailyDoseMg:4000,
+  minAgeMonths:1,maxAgeMonths:215,mode:"mgkgdose",doseMin:10,doseMax:15,dosesPerDay:4,intervalHours:4,intervalMinimumOnly:true,intervalMaxHours:6,maxDoseMg:1000,maxDailyDoseMgPerKg:60,maxDailyDoseMg:4000,
   noteAr:"حد أقصى 60 mg/kg خلال 24 ساعة، وبحد أعلى 1000 mg للجرعة و4000 mg يومياً. حديثو الولادة دون شهر خارج هذه القاعدة.",
   noteEn:"Maximum 60 mg/kg in 24 hours, capped at 1000 mg per dose and 4000 mg/day. Neonates under 1 month are outside this rule.",
   source:{title:"Kinderformularium – Paracetamol",url:"https://kinderformularium.nl/geneesmiddel/21/paracetamol/",accessed:"2026-12-21"}
  },
  {
   id:"paracetamol-adult-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
-  population:"adult",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",minAgeMonths:216,
-  mode:"fixed",doseMin:500,doseMax:1000,dosesPerDay:4,intervalHours:4,maxDoseMg:1000,maxDailyDoseMg:4000,
+  population:"adult",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",minAgeMonths:216,minWeightKg:50,
+  mode:"fixed",doseMin:500,doseMax:1000,dosesPerDay:4,intervalHours:4,intervalMinimumOnly:true,maxDoseMg:1000,maxDailyDoseMg:4000,
   noteAr:"الحد المعتاد الأعلى للبالغين؛ قد يلزم حد أقل في نقص الوزن أو مرض الكبد أو سوء التغذية أو تناول الكحول.",
   noteEn:"Usual adult upper limit; a lower limit may be needed with low body weight, liver disease, malnutrition or alcohol use.",
   source:{title:"NHS – Paracetamol for adults",url:"https://www.nhs.uk/medicines/paracetamol-for-adults/",accessed:"2026-12-21"}
@@ -70,7 +70,7 @@ export const CLINICAL_DOSE_RULES = [
  {
   id:"ibuprofen-pediatric-oral",drugId:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",
   population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",
-  minAgeMonths:3,maxAgeMonths:215,minWeightKg:5,mode:"mgkgdose",doseMin:5,doseMax:10,dosesPerDay:3,intervalHours:6,maxDoseMg:400,maxDailyDoseMgPerKg:30,maxDailyDoseMg:1200,
+  minAgeMonths:3,maxAgeMonths:215,minWeightKg:5,mode:"mgkgdose",doseMin:5,doseMax:10,dosesPerDay:3,intervalHours:6,intervalMaxHours:8,maxDoseMg:400,maxDailyDoseMgPerKg:30,maxDailyDoseMg:1200,
   noteAr:"لا يُستخدم بعمر 3–6 أشهر إلا بتقييم مختص، ويُمنع عند التجفاف أو القصور الكلوي أو قرحة/نزف هضمي أو تحسس NSAIDs. لا يُستخدم بجدري الماء.",
   noteEn:"Use at 3–6 months only with professional assessment. Avoid with dehydration, renal impairment, GI ulcer/bleeding, NSAID allergy or chickenpox.",
   source:{title:"IWK Health – Pediatric ibuprofen dosing guidelines",url:"https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped",accessed:"2026-12-21"},secondarySource:{title:"NHS – Ibuprofen for children: precautions",url:"https://www.nhs.uk/medicines/ibuprofen-for-children/"}
@@ -78,7 +78,7 @@ export const CLINICAL_DOSE_RULES = [
  {
   id:"ibuprofen-adult-oral",drugId:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",
   population:"adult",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",
-  minAgeMonths:216,mode:"fixed",doseMin:200,doseMax:400,dosesPerDay:3,intervalHours:4,maxDoseMg:400,maxDailyDoseMg:1200,
+  minAgeMonths:216,minWeightKg:40,mode:"fixed",doseMin:200,doseMax:400,dosesPerDay:3,intervalHours:4,intervalMinimumOnly:true,maxDoseMg:400,maxDailyDoseMg:1200,
   noteAr:"جرعة OTC للبالغين؛ يُفضّل مع/بعد الطعام. يُمنع أو يحتاج تقييماً عند القرحة والنزف والقصور الكلوي/القلبي/الكبدي والحمل والتحسس من NSAIDs.",
   noteEn:"OTC adult regimen; take with/after food. Avoid or assess carefully with ulcer/bleeding, renal/cardiac/hepatic disease, pregnancy or NSAID allergy.",
   source:{title:"NHS – Ibuprofen for adults",url:"https://www.nhs.uk/medicines/ibuprofen-for-adults/",accessed:"2026-12-21"}
