@@ -2,6 +2,8 @@ import {BRANCH_RO} from '../systemBranchLocales.js';
 // Static interface catalog: offline draft with reviewed core UI terms.
 export default {
   ...BRANCH_RO,
+  "المرجع الصيدلاني": "Referință farmaceutică",
+  "المركز الصيدلاني": "Centru clinic",
   "دور الحساب": "Rolul contului",
   "الاستعادة الكاملة": "Restaurare completă",
   "تغيير كلمة المرور": "Schimbă parola",
