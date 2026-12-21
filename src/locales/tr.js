@@ -2,6 +2,8 @@ import {BRANCH_TR} from '../systemBranchLocales.js';
 // Static interface catalog: offline draft with reviewed core UI terms.
 export default {
   ...BRANCH_TR,
+  "المرجع الصيدلاني": "Eczacılık Referansı",
+  "المركز الصيدلاني": "Klinik Merkez",
   "دور الحساب": "Hesap Rolü",
   "الاستعادة الكاملة": "Tam geri yükleme",
   "تغيير كلمة المرور": "Parolayı değiştir",
