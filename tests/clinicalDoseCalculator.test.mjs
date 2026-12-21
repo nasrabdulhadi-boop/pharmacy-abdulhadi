@@ -98,6 +98,30 @@ test('azithromycin QT risk factors and QT-prolonging medicines block dose output
  assert.equal(calc({qtRisk:true}).ok,true);
 });
 
+test('cefixime pediatric streptococcal pharyngitis uses 8 mg/kg/day, max 400 mg, for 10 days',()=>{
+ const r=calc({drugId:'cefixime',ageMonths:120,weightKg:20,indicationId:'strep-pharyngitis',ruleId:'cefixime-strep-pharyngitis-ped',concentrationMgPer5ml:100});
+ assert.equal(r.ok,true);
+ assert.equal(r.doseMinMg,160);
+ assert.equal(r.doseMaxMg,160);
+ assert.equal(r.dailyMaxMg,160);
+ assert.equal(r.volumeMinMl,8);
+ assert.equal(r.durationDays,10);
+});
+
+test('cefixime pediatric rule enforces label age and weight boundaries',()=>{
+ assert.deepEqual(calc({drugId:'cefixime',ageMonths:5,weightKg:8,indicationId:'strep-pharyngitis'}).errors,['noVerifiedRule']);
+ assert.deepEqual(calc({drugId:'cefixime',ageMonths:120,weightKg:45.1,indicationId:'strep-pharyngitis'}).errors,['weightAboveValidatedRange']);
+});
+
+test('cefixime adult rule returns 400 mg daily and renal risk blocks output',()=>{
+ const r=calc({drugId:'cefixime',ageMonths:240,weightKg:70,indicationId:'strep-pharyngitis',ruleId:'cefixime-strep-pharyngitis-adult'});
+ assert.equal(r.ok,true);
+ assert.equal(r.doseMinMg,400);
+ assert.equal(r.dosesPerDay,1);
+ assert.equal(r.durationDays,10);
+ assert.deepEqual(calc({drugId:'cefixime',ageMonths:240,weightKg:70,indicationId:'strep-pharyngitis',renal:true}).errors,['renal']);
+});
+
 test('unmapped indication never falls back to a guessed dose',()=>{
  const r=calc({indicationId:'unknown'});
  assert.deepEqual(r.errors,['noVerifiedRule']);
