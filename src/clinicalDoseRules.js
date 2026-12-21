@@ -61,6 +61,15 @@ export const CLINICAL_DOSE_RULES = [
   source:{title:"DailyMed – Amoxicillin and Clavulanate Potassium for Oral Suspension, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5200ae31-8a79-45f9-84fc-98f8448483a7",accessed:"2026-12-22"}
  },
  {
+  id:"amoxicillin-clavulanate-sinusitis-high-dose-ped",drugId:"amoxicillin-clavulanate",category:"antibiotic",nameAr:"أموكسيسيلين/كلافولانات",nameEn:"Amoxicillin / Clavulanate",population:"pediatric",
+  indicationId:"acute-bacterial-sinusitis",indicationAr:"التهاب الجيوب الأنفية الجرثومي الحاد",indicationEn:"Acute bacterial sinusitis",minAgeMonths:3,maxAgeMonths:144,minWeightKg:8,maxWeightKg:40.000001,
+  mode:"mgkgday",doseMin:90,doseMax:90,dosesPerDay:2,intervalHours:12,maxDoseMg:1800,maxDailyDoseMg:3600,maxDailyClavulanateMgPerKg:6.435,durationDays:null,
+  requiredFormulation:"liquid",requiresDualConcentration:true,expectedAmoxicillinMgPer5ml:600,expectedClavulanateMgPer5ml:42.9,
+  noteAr:"نظام جرعة مرتفعة لالتهاب الجيوب الأنفية الجرثومي الحاد فقط، للأطفال بعمر 3 أشهر إلى 12 سنة ووزن 8–40 كغ، عند تحقق شروط اختيار هذا النظام. يجب استخدام معلق 600 mg/42.9 mg لكل 5 mL تحديداً. الجرعة محسوبة على مكوّن الأموكسيسيلين، ويجب احتساب الكلافولانات أيضاً. لم تُحدد مدة علاج هنا؛ اتبع البروتوكول السريري المعتمد ولا تستنتج المدة من الحاسبة.",
+  noteEn:"High-dose regimen only for acute bacterial sinusitis in children aged 3 months to 12 years weighing 8–40 kg when this regimen is clinically appropriate. Use specifically the 600 mg/42.9 mg per 5 mL suspension. Dose is based on amoxicillin; clavulanate exposure must also be checked. Duration is not specified here; follow the applicable clinical protocol rather than inferring duration from this calculator.",
+  source:{title:"DailyMed – Amoxicillin and Clavulanate Potassium for Oral Suspension, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5200ae31-8a79-45f9-84fc-98f8448483a7",accessed:"2026-12-22"}
+ },
+ {
   id:"cefixime-strep-pharyngitis-ped",drugId:"cefixime",category:"antibiotic",nameAr:"سيفيكسيم",nameEn:"Cefixime",
   population:"pediatric",indicationId:"strep-pharyngitis",indicationAr:"التهاب البلعوم/اللوزتين العقدي",indicationEn:"Streptococcal pharyngitis / tonsillitis",
   minAgeMonths:6,maxAgeMonths:144,minWeightKg:5,maxWeightKg:45.001,mode:"mgkgday",doseMin:8,doseMax:8,dosesPerDay:1,intervalHours:24,
