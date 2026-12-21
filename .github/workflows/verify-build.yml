@@ -24,6 +24,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Run localization and currency regression tests
-        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs
+        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs tests/activeIngredientMatching.test.mjs
       - name: Build production assets
         run: npx vite build

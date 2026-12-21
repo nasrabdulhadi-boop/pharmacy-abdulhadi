@@ -8,6 +8,7 @@ import {createRecoveryFlow, recoveryCallbackState} from './passwordRecoveryFlow.
 import RecoveryPasswordForm from './RecoveryPasswordForm.jsx';
 import ManagerAdministration from './ManagerAdministration.jsx';
 import PosCatalogMatches from './PosCatalogMatches.jsx';
+import {buildActiveIngredientSuggestions,buildCatalogFieldSuggestions} from './catalogIngredientMatching.js';
 import {getPosPurchaseCostDisplay} from './posPurchasePrice.js';
 import {purchaseAdvancePreview} from './supplierAdvanceMath.js';
 import './SUPPLIER_ADVANCES.css';
@@ -36,6 +37,7 @@ import './SUPPLIERS_MODERN.css';
 import './SUPPLIER_DEBTS_MODERN.css';
 import './DEBTORS_MODERN.css';
 import './FINANCIAL_SECTIONS_MODERN.css';
+import './PRODUCT_FORM_PRO.css';
 
 const url=import.meta.env.VITE_SUPABASE_URL; const key=import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
 const recoveryIntent=recoveryCallbackState(window.location,true);
@@ -680,33 +682,126 @@ function ProductManager({mode='pharmacy',catalogId}){
  <div className="tableWrap"><table className="productsTable"><thead><tr><th>{uiText("الباركود")}</th><th>{uiText("اسم الدواء")}</th><th>{uiText("الاسم العلمي")}</th><th>{uiText("الشركة")}</th><th>{uiText("الشكل الصيدلاني")}</th><th>{uiText("سعر الشراء")}</th><th>{uiText("سعر المبيع")}</th><th>{uiText("الموقع")}</th><th>{uiText("بطاقة")}</th><th>{uiText("إجراء")}</th></tr></thead><tbody>{rows.map(r=><tr key={r.id}><td>{r.barcode||'—'}</td><td><b>{r.name} {r.strength||''}</b></td><td>{r.active_ingredient||'—'}</td><td>{r.manufacturer||'—'}</td><td><span className="resultPill">{r.dosage_form||'—'}</span></td><td>{r.catalogPurchasePending||r.catalogPurchaseUnavailable ? '—' : formatCatalogPurchasePrice(r)}</td><td>{r.sale_currency==='USD'?<>{money(r.sale_price)} $</>:<>{money(r.sale_price)} ل.س</>}</td><td><span className={r.customer_visible?'activePill':'mutedPill'}>{r.customer_visible?uiText("ظاهر للزبون"):uiText("مخفي")}</span></td><td><button className="iconBtn" title={uiText("بطاقة المادة")} onClick={()=>openCard(r)}><FileText/></button></td><td className="actions"><button className="iconBtn" title={uiText("تعديل")} onClick={async()=>{setBusy(true);try{const {data,error}=await supabase.rpc('admin_get_product_barcodes',{p_product_id:r.id});if(error)throw error;setEditId(r.id);setForm({...empty,...r,reorder_level:Number(r.reorder_level??1)});setAliasCodesForSave((data||[]).map(x=>x.barcode));setShow(true)}catch(e){notify(e.message||'تعذر تحميل الباركودات')}finally{setBusy(false)}}}>✏️</button>{mode==='pharmacy'&&<button className="iconBtn" title={r.customer_visible?uiText("إخفاء من الموقع"):uiText("إظهار على الموقع")} onClick={()=>toggleVisibility(r)}>{r.customer_visible?'🙈':'👁️'}</button>}<button className="iconBtn danger" title={uiText("حذف المنتج")} onClick={()=>remove(r)} disabled={busy}><Trash2/></button></td></tr>)}</tbody></table>{!rows.length&&!loadingProducts&&<div className="emptyCart">{uiText("لا توجد منتجات مطابقة للفلاتر الحالية.")}</div>}</div><div className="productPagination"><button type="button" className="secondaryAction" disabled={page===0||loadingProducts} onClick={()=>load(page-1)}>{uiText("السابق")}</button><span>{uiText("صفحة ")}<b>{page+1}</b>{uiText(" من ")}<b>{Math.max(1,Math.ceil(totalCount/pageSize))}</b></span><button type="button" className="secondaryAction" disabled={loadingProducts||((page+1)*pageSize>=totalCount)} onClick={()=>load(page+1)}>{uiText("التالي")}</button></div>
  {show&&<ProductForm form={form} setForm={setForm} save={save} close={()=>setShow(false)} edit={!!editId} busy={busy} aliasCodes={aliasCodesForSave} setAliasCodes={setAliasCodesForSave} suggestions={allRows} onUsbBarcode={code=>setForm(f=>({...f,barcode:code}))}/>} {card&&<ProductCard product={card} batches={cardBatches} close={()=>setCard(null)} refresh={load}/>} {scanOpen&&<div className="modal"><div className="modalBox"><button className="x" onClick={()=>setScanOpen(false)}>×</button><h2>{uiText("📷 تصوير باركود المنتج")}</h2><video id="pharmacyProductsBarcodeVideo" className="barcodeVideo" playsInline/><p className="muted">{uiText("وجّه الكاميرا نحو باركود المنتج؛ سيتم البحث عنه تلقائياً.")}</p></div></div>}</></LocalizedTree>
 }
-function ProductForm({form,setForm,save,close,edit,busy,aliasCodes,setAliasCodes,suggestions=[],onUsbBarcode,asPortal=false,inlineError=''}){
- const [aiOpen,setAiOpen]=useState(false);
+function ProductForm({form,setForm,save,close,edit,busy,aliasCodes,setAliasCodes,suggestions=[],onUsbBarcode,asPortal=false,inlineError=''}) {
+ const [suggestionField,setSuggestionField]=useState(null),[suggestionOptions,setSuggestionOptions]=useState([]),[suggestionIndex,setSuggestionIndex]=useState(0),[suggestionLoading,setSuggestionLoading]=useState(false);
  const [aliasInput,setAliasInput]=useState(''),[aliasError,setAliasError]=useState('');
+ const suggestionTerm=suggestionField?String(form[suggestionField]??'').trim():'';
  useEffect(()=>{let active=true;setAliasError('');if(!edit||!form.id)return;supabase.rpc('admin_get_product_barcodes',{p_product_id:form.id}).then(({data,error})=>{if(!active)return;if(error)setAliasError('تعذر قراءة الباركودات الإضافية؛ لن يتم الحفظ حتى تُحل المشكلة.');else setAliasCodes((data||[]).map(x=>x.barcode))});return()=>{active=false}},[edit,form.id]);
  const addAlias=()=>{const code=aliasInput.trim();if(!code)return;if(code===String(form.barcode||'').trim()||aliasCodes.includes(code)){setAliasError('هذا الباركود مكرر.');return}setAliasCodes(x=>[...x,code]);setAliasInput('');setAliasError('')};
- const aiValue=String(form.active_ingredient||'');
- const aiSuggestions=useMemo(()=>{const t=aiValue.trim().toLowerCase();if(t.length<2)return [];const seen=new Set();return suggestions.map(x=>String(x.active_ingredient||'').trim()).filter(x=>x&&x.toLowerCase().includes(t)&&!seen.has(x.toLowerCase())&&seen.add(x.toLowerCase())).slice(0,10)},[suggestions,aiValue]);
+ useEffect(()=>{
+  const field=suggestionField,term=suggestionTerm;
+  if(!field||term.length<2){setSuggestionOptions([]);setSuggestionLoading(false);setSuggestionIndex(0);return}
+  let active=true;
+  const timer=setTimeout(async()=>{
+   setSuggestionLoading(true);
+   let remoteRows=[];
+   let totalCount=0;
+   const buildOptions=rows=>field==='active_ingredient'
+    ?buildActiveIngredientSuggestions(rows,term)
+    :buildCatalogFieldSuggestions(rows,field,term);
+   const args={p_query:term,p_manufacturer:null,p_dosage_form:null,p_category:null,p_customer_visible:null,p_limit:200,p_offset:0,p_sort:field,p_desc:false};
+   try{
+    const {data,error}=await supabase.rpc('admin_product_catalog_currency',args);
+    if(error)throw error;
+    remoteRows=data||[];
+    totalCount=Number(remoteRows[0]?.total_count||remoteRows.length);
+   }catch(error){console.warn('Product field suggestions unavailable',field,error)}
+   if(!active)return;
+   let options=buildOptions([...(suggestions||[]),...remoteRows]);
+   setSuggestionOptions(options.slice(0,12));
+   setSuggestionIndex(0);
+   // Fetch further catalog pages only when the first page did not provide a full dropdown.
+   // The catalog RPC caps each page at 200; sorting by the requested field prioritizes relevant values.
+   for(let offset=200;options.length<12&&offset<Math.min(totalCount,1000);offset+=200){
+    try{
+     const {data,error}=await supabase.rpc('admin_product_catalog_currency',{...args,p_offset:offset});
+     if(error)break;
+     remoteRows.push(...(data||[]));
+     options=buildOptions([...(suggestions||[]),...remoteRows]);
+     if(active)setSuggestionOptions(options.slice(0,12));
+     if(!data?.length)break;
+    }catch(error){console.warn('Additional product suggestions page unavailable',field,error);break}
+    if(!active)return;
+   }
+   if(active)setSuggestionLoading(false);
+  },180);
+  return()=>{active=false;clearTimeout(timer)};
+ },[suggestionField,suggestionTerm,suggestions]);
+ const focusNextProductField=(field)=>{
+  const root=document.activeElement?.closest('.modalBox')||document;
+  const fields=[...root.querySelectorAll('[data-product-field]')];
+  const index=fields.findIndex(element=>element.dataset.productField===field);
+  const next=fields[index+1]||root.querySelector('.productFormContent .primary.full');
+  next?.focus();
+ };
+ const chooseSuggestion=(field,value)=>{
+  setForm(current=>({...current,[field]:value}));
+  setSuggestionField(null);setSuggestionOptions([]);setSuggestionIndex(0);
+  setTimeout(()=>focusNextProductField(field),0);
+ };
+ const handleProductFormKeyDown=event=>{
+  const target=event.target;
+  const field=target?.dataset?.productField;
+  if(!field)return;
+  if(field===suggestionField&&target.tagName==='INPUT'&&(event.key==='ArrowDown'||event.key==='ArrowUp')&&suggestionOptions.length){
+   event.preventDefault();
+   setSuggestionIndex(index=>event.key==='ArrowDown'?(index+1)%suggestionOptions.length:(index-1+suggestionOptions.length)%suggestionOptions.length);
+   return;
+  }
+  if(event.key==='Escape'&&field===suggestionField){event.preventDefault();setSuggestionField(null);setSuggestionOptions([]);return}
+  if(event.key==='Enter'){
+   event.preventDefault();
+   if(field===suggestionField&&suggestionOptions.length){
+    chooseSuggestion(field,suggestionOptions[suggestionIndex]||suggestionOptions[0]);
+    return;
+   }
+   if(field==='alias-barcode'&&aliasInput.trim())addAlias();
+   focusNextProductField(field);
+  }
+ };
  const setNum=(k,v)=>setForm({...form,[k]:v===''?'':Math.max(0,Number(v)||0)});
- const handleUsb=useMemo(()=>code=>{const value=String(code||'').trim();if(document.activeElement?.getAttribute('data-alias-barcode-input')==='true'){setAliasInput(value)}else onUsbBarcode?.(value)},[onUsbBarcode]); useUsbBarcodeCapture(true,handleUsb);
- useEffect(()=>{if(aiSuggestions.length&&aiValue.trim().length>=2)setAiOpen(true);else setAiOpen(false)},[aiSuggestions.length,aiValue]);
- const content=<>{!asPortal&&<><button className="x" onClick={close}>×</button><h2>{edit?uiText("تعديل المنتج"):uiText("إضافة منتج للصيدلية")}</h2></>}<p className="muted">{uiText("قارئ الباركود USB يعمل تلقائياً دون زر. ضع الدواء على القارئ وسيظهر الرقم في حقل الباركود.")}</p><div className="formGrid">
- <label>{uiText("اسم المنتج")}<input value={form.name??''} onChange={e=>setForm({...form,name:e.target.value})}/></label>
- <label>{uiText("الباركود")}<input data-barcode-input="true" autoFocus={!edit} inputMode="numeric" value={form.barcode??''} onChange={e=>setForm({...form,barcode:e.target.value.replace(/\s/g,'')})}/></label>
- <div style={{gridColumn:'1 / -1',padding:12,border:'1px solid #cbd5e1',borderRadius:10}}><strong>{uiText("باركودات إضافية لنفس المنتج")}</strong><p className="muted">{uiText("أضف جميع الباركودات هنا، ثم اضغط حفظ المنتج مرة واحدة. جميعها ترتبط بنفس المنتج والمخزون.")}</p><div style={{display:'flex',gap:8}}><input data-barcode-input="true" data-alias-barcode-input="true" placeholder={uiText("امسح أو أدخل باركوداً إضافياً")} value={aliasInput} onChange={e=>setAliasInput(e.target.value.replace(/\s/g,''))}/><button type="button" className="secondaryAction" onClick={addAlias}>{uiText("إضافة")}</button></div>{aliasCodes.map(code=><div key={code} style={{display:'flex',gap:8,marginTop:6,alignItems:'center'}}><code>{code}</code><button type="button" onClick={()=>setAliasCodes(x=>x.filter(v=>v!==code))}>{uiText("إزالة")}</button></div>)}{aliasError&&<p className="muted">{aliasError}</p>}</div>
- <div className="suggestField"><label>{uiText("الاسم العلمي / المادة الفعالة")}<input value={form.active_ingredient??''} onFocus={()=>setAiOpen(aiSuggestions.length>0)} onChange={e=>setForm({...form,active_ingredient:e.target.value})}/></label>{aiOpen&&<div className="ingredientSuggestions">{aiSuggestions.map((x,i)=><button type="button" key={i} onMouseDown={e=>e.preventDefault()} onClick={()=>{setForm({...form,active_ingredient:x});setAiOpen(false)}}><span>💊</span><b>{x}</b></button>)}</div>}</div>
- <label>{uiText("العيار")}<input value={form.strength??''} onChange={e=>setForm({...form,strength:e.target.value})}/></label>
- <label>{uiText("الشكل الصيدلاني")}<input value={form.dosage_form??''} onChange={e=>setForm({...form,dosage_form:e.target.value})}/></label>
- <label>{uiText("الشركة")}<input value={form.manufacturer??''} onChange={e=>setForm({...form,manufacturer:e.target.value})}/></label>
- <label>{uiText("الوحدة")}<input value={form.unit??'piece'} onChange={e=>setForm({...form,unit:e.target.value})}/></label>
- <label>{uiText("حد إعادة الطلب")}<input type="number" min="0" step="1" value={form.reorder_level??1} onChange={e=>setNum('reorder_level',e.target.value)}/></label>
- <label>{uiText("سعر النت (سعر الشراء — ")}{form.sale_currency==='USD'?uiText("دولار"):uiText("ليرة سورية جديدة")})<input type="number" min="0" step="0.01" value={form.purchase_price??0} onChange={e=>setNum('purchase_price',e.target.value)}/></label>
- <label>{uiText("عملة الشراء والمبيع")}<select value={form.sale_currency||'SYP'} onChange={e=>setForm({...form,sale_currency:e.target.value})}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار أمريكي")}</option></select></label>
- <label>{uiText("سعر المبيع (الصافي — ")}{form.sale_currency==='USD'?uiText("دولار"):uiText("ليرة سورية جديدة")})<input type="number" min="0" step="0.01" value={form.sale_price??0} onChange={e=>setNum('sale_price',e.target.value)}/>{form.sale_currency==='USD'&&<small className="muted">{uiText("السعر محفوظ بالدولار؛ التحويل إلى الليرة يتم حسب سعر الصرف الحالي.")}</small>}</label>
- <label>{uiText("عدد الأجزاء في العلبة")}<input type="number" min="1" step="1" value={form.parts_per_unit??1} onChange={e=>setForm({...form,parts_per_unit:Math.max(1,Number(e.target.value)||1)})}/></label>
- <label className="check"><input type="checkbox" checked={!!form.customer_visible} onChange={e=>setForm({...form,customer_visible:e.target.checked})}/>{uiText(" إظهار المنتج للزبائن على الموقع")}</label>
- </div>{inlineError&&<div role="alert" className="purchaseProductSaveError" style={{color:"#a61b29",background:"#fff1f2",border:"1px solid #f4b4bd",padding:12,borderRadius:10,margin:"12px 0",fontWeight:700,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{inlineError}</div>}<button className="primary full" onClick={save} disabled={busy}>{busy?uiText("جارٍ الحفظ…"):uiText("حفظ المنتج")}</button></>;
- return <LocalizedTree>{asPortal?<PortalModal onClose={close} title={edit?uiText("تعديل المنتج"):uiText("إضافة منتج للصيدلية")} className="purchaseNewProductModal">{content}</PortalModal>:<div className="modal"><div className="modalBox wide">{content}</div></div>}</LocalizedTree>
+ const handleUsb=useMemo(()=>code=>{const value=String(code||'').trim();if(document.activeElement?.getAttribute('data-alias-barcode-input')==='true'){setAliasInput(value)}else onUsbBarcode?.(value)},[onUsbBarcode]);
+ useUsbBarcodeCapture(true,handleUsb);
+ const renderSuggestionField=(field,label,icon)=>{
+  const isOpen=suggestionField===field&&suggestionTerm.length>=2;
+  return <div className="productFormSuggest">
+   <label>{uiText(label)}
+    <input data-product-field={field} value={form[field]??''} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={isOpen&&suggestionOptions.length>0} onFocus={()=>{setSuggestionField(field);setSuggestionIndex(0)}} onBlur={()=>setTimeout(()=>setSuggestionField(current=>current===field&&document.activeElement?.dataset?.productField!==field?null:current),0)} onChange={event=>{setForm(current=>({...current,[field]:event.target.value}));setSuggestionField(field);setSuggestionIndex(0)}}/>
+   </label>
+   {isOpen&&<div className="productFormSuggestions" role="listbox" aria-label={uiText(label)}>
+    {suggestionLoading&&<div className="productFormSuggestionsEmpty">{uiText("جارٍ تحميل الاقتراحات…")}</div>}
+    {!suggestionLoading&&!suggestionOptions.length&&<div className="productFormSuggestionsEmpty">{uiText("لا توجد اقتراحات محفوظة مطابقة؛ يمكنك إدخال قيمة جديدة.")}</div>}
+    {suggestionOptions.map((value,index)=><button type="button" role="option" aria-selected={index===suggestionIndex} key={value} onMouseDown={event=>event.preventDefault()} onMouseEnter={()=>setSuggestionIndex(index)} onClick={()=>chooseSuggestion(field,value)}><span>{icon}</span><b>{value}</b></button>)}
+   </div>}
+  </div>;
+ };
+ const content=<div className="productFormContent">
+  {!asPortal&&<><button className="x" onClick={close}>×</button><div className="productFormHero"><div className="productFormHeroMark">✚</div><div><span className="productFormEyebrow">PHARMACY ABDULHADI · PRODUCT CATALOG</span><h2>{edit?uiText("تعديل المنتج"):uiText("إضافة منتج للصيدلية")}</h2><p>{uiText("أدخل بيانات الدواء؛ الاقتراحات تُجلب مباشرة من المنتجات المحفوظة في قاعدة البيانات.")}</p></div></div></>}
+  {asPortal&&<div className="productFormCompactIntro">{uiText("تُحدّث اقتراحات الاسم العلمي والشكل الصيدلاني والشركة مباشرة من قاعدة منتجات الصيدلية.")}</div>}
+  <p className="muted">{uiText("قارئ الباركود USB يعمل تلقائياً دون زر. ضع الدواء على القارئ وسيظهر الرقم في حقل الباركود.")}</p>
+  <div className="formGrid productFormGrid" onKeyDown={handleProductFormKeyDown}>
+   <div className="productFormSectionTitle"><span>01</span><div><b>{uiText("المعلومات الأساسية")}</b><small>{uiText("الاسم التجاري والباركود")}</small></div></div>
+   <label>{uiText("اسم المنتج")}<input data-product-field="name" value={form.name??''} onChange={e=>setForm({...form,name:e.target.value})}/></label>
+   <label>{uiText("الباركود")}<input data-product-field="barcode" data-barcode-input="true" autoFocus={!edit} inputMode="numeric" value={form.barcode??''} onChange={e=>setForm({...form,barcode:e.target.value.replace(/\s/g,'')})}/></label>
+   <div className="productFormAliasBox"><strong>{uiText("باركودات إضافية لنفس المنتج")}</strong><p className="muted">{uiText("أضف جميع الباركودات هنا، ثم اضغط حفظ المنتج مرة واحدة. جميعها ترتبط بنفس المنتج والمخزون.")}</p><div><input data-product-field="alias-barcode" data-barcode-input="true" data-alias-barcode-input="true" placeholder={uiText("امسح أو أدخل باركوداً إضافياً")} value={aliasInput} onChange={e=>setAliasInput(e.target.value.replace(/\s/g,''))}/><button type="button" className="secondaryAction" onClick={addAlias}>{uiText("إضافة")}</button></div>{aliasCodes.map(code=><div key={code} style={{display:'flex',gap:8,marginTop:6,alignItems:'center'}}><code>{code}</code><button type="button" onClick={()=>setAliasCodes(x=>x.filter(v=>v!==code))}>{uiText("إزالة")}</button></div>)}{aliasError&&<p className="muted">{aliasError}</p>}</div>
+   <div className="productFormSectionTitle"><span>02</span><div><b>{uiText("البيانات الدوائية")}</b><small>{uiText("المواد الفعالة والعيار والشكل والشركة")}</small></div></div>
+   {renderSuggestionField('active_ingredient',"الاسم العلمي / المادة الفعالة","💊")}
+   <label>{uiText("العيار")}<input data-product-field="strength" value={form.strength??''} onChange={e=>setForm({...form,strength:e.target.value})}/></label>
+   {renderSuggestionField('dosage_form',"الشكل الصيدلاني","🧪")}
+   {renderSuggestionField('manufacturer',"الشركة","🏭")}
+   <div className="productFormSectionTitle"><span>03</span><div><b>{uiText("بيانات المخزون والتسعير")}</b><small>{uiText("الوحدة والكمية والأسعار والعملة")}</small></div></div>
+   <label>{uiText("الوحدة")}<input data-product-field="unit" value={form.unit??'piece'} onChange={e=>setForm({...form,unit:e.target.value})}/></label>
+   <label>{uiText("حد إعادة الطلب")}<input data-product-field="reorder_level" type="number" min="0" step="1" value={form.reorder_level??1} onChange={e=>setNum('reorder_level',e.target.value)}/></label>
+   <label>{uiText("سعر النت (سعر الشراء — ")}{form.sale_currency==='USD'?uiText("دولار"):uiText("ليرة سورية جديدة")})<input data-product-field="purchase_price" type="number" min="0" step="0.01" value={form.purchase_price??0} onChange={e=>setNum('purchase_price',e.target.value)}/></label>
+   <label>{uiText("عملة الشراء والمبيع")}<select data-product-field="sale_currency" value={form.sale_currency||'SYP'} onChange={e=>setForm({...form,sale_currency:e.target.value})}><option value="SYP">{uiText("ليرة سورية")}</option><option value="USD">{uiText("دولار أمريكي")}</option></select></label>
+   <label>{uiText("سعر المبيع (الصافي — ")}{form.sale_currency==='USD'?uiText("دولار"):uiText("ليرة سورية جديدة")})<input data-product-field="sale_price" type="number" min="0" step="0.01" value={form.sale_price??0} onChange={e=>setNum('sale_price',e.target.value)}/>{form.sale_currency==='USD'&&<small className="muted">{uiText("السعر محفوظ بالدولار؛ التحويل إلى الليرة يتم حسب سعر الصرف الحالي.")}</small>}</label>
+   <label>{uiText("عدد الأجزاء في العلبة")}<input data-product-field="parts_per_unit" type="number" min="1" step="1" value={form.parts_per_unit??1} onChange={e=>setForm({...form,parts_per_unit:Math.max(1,Number(e.target.value)||1)})}/></label>
+   <label className="check"><input data-product-field="customer_visible" type="checkbox" checked={!!form.customer_visible} onChange={e=>setForm({...form,customer_visible:e.target.checked})}/>{uiText(" إظهار المنتج للزبائن على الموقع")}</label>
+  </div>
+  {inlineError&&<div role="alert" className="purchaseProductSaveError" style={{color:"#a61b29",background:"#fff1f2",border:"1px solid #f4b4bd",padding:12,borderRadius:10,margin:"12px 0",fontWeight:700,whiteSpace:"pre-wrap",overflowWrap:"anywhere"}}>{inlineError}</div>}
+  <button className="primary full" onClick={save} disabled={busy}>{busy?uiText("جارٍ الحفظ…"):uiText("حفظ المنتج")}</button>
+ </div>;
+ return <LocalizedTree>{asPortal?<PortalModal onClose={close} title={edit?uiText("تعديل المنتج"):uiText("إضافة منتج للصيدلية")} className="purchaseNewProductModal productFormPro">{content}</PortalModal>:<div className="modal"><div className="modalBox wide productFormPro">{content}</div></div>}</LocalizedTree>
 }
 function ProductCard({product,batches,close,refresh}){const [localBatches,setLocalBatches]=useState(batches||[]);useEffect(()=>setLocalBatches(batches||[]),[batches]);const updateQty=async(b,value)=>{const next=Math.max(0,Number(value)||0);const delta=next-Number(b.quantity||0);if(!delta)return;const r=await supabase.rpc('adjust_stock',{p_batch_id:b.id,p_delta:delta,p_note:'تعديل كمية من بطاقة المادة'});if(r.error)notify(r.error.message);else{setLocalBatches(bs=>bs.map(x=>x.id===b.id?{...x,quantity:next}:x));refresh()}};const del=async b=>{if(!confirm(`حذف دفعة ${product?.name||'المنتج'}؟`))return;const r=await supabase.rpc('admin_delete_batch',{p_batch_id:b.id});if(r.error)notify(r.error.message);else{setLocalBatches(bs=>bs.filter(x=>x.id!==b.id));refresh()}};return <LocalizedTree><div className="modal" onMouseDown={e=>{if(e.target===e.currentTarget)close()}}><div className="modalBox wide productCardModal"><button className="x" onClick={close}>×</button><div className="productCardHead"><div className="productCardIcon">💊</div><div><span>{uiText("بطاقة المادة")}</span><h2>{product?.name||'—'}</h2><p>{[product?.strength,product?.dosage_form,product?.active_ingredient].filter(Boolean).join(' • ')||'—'}</p></div></div><div className="detailGrid"><div><b>{uiText("الباركود")}</b><span>{product?.barcode||'—'}</span></div><div><b>{uiText("رأس المال / سعر الشراء USD")}</b><span>{Number(product?.purchase_cost_usd)>0?`${money(product.purchase_cost_usd)} $`:uiText("يحتاج تصحيح")}</span></div><div><b>{uiText("سعر المبيع")}</b><span>{product?.sale_currency==='USD'?`${money(product?.sale_price)} $`:`${money(product?.sale_price)} ل.س`}</span></div><div><b>{uiText("الأجزاء في العلبة")}</b><span>{product?.parts_per_unit||1}</span></div><div><b>{uiText("الشركة")}</b><span>{product?.manufacturer||'—'}</span></div><div><b>{uiText("التصنيف")}</b><span>{product?.category||'—'}</span></div></div><h3>{uiText("دفعات المادة — العرض والتتبع")}</h3><div className="tableWrap"><table><thead><tr><th>{uiText("المورد")}</th><th>{uiText("الفاتورة")}</th><th>{uiText("الصلاحية")}</th><th>{uiText("الكمية")}</th><th>{uiText("حذف")}</th></tr></thead><tbody>{localBatches.map(b=><tr key={b.id}><td>{b.supplier_name||'—'}</td><td>{b.invoice_number||'—'}</td><td>{b.expiry_date||'—'}</td><td><b>{money(b.quantity)}</b></td><td>{money(b.purchase_price)}{uiText(" ل.س")}</td><td><button className="iconBtn danger" title={uiText("حذف الدفعة")} onClick={()=>del(b)}><Trash2/></button></td></tr>)}</tbody></table>{!localBatches.length&&<div className="emptyCart">{uiText("لا توجد دفعات لهذه المادة.")}</div>}</div><div className="posCardActions"><button className="secondaryAction" onClick={close}>{uiText("إغلاق")}</button></div></div></div></LocalizedTree>}
 function Inventory({focus}){
