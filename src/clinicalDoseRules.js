@@ -36,7 +36,7 @@ export const CLINICAL_DOSE_RULES = [
  ...[
   {id:"aom",ar:"التهاب الأذن الوسطى الحاد",en:"Acute otitis media",min:6,mode:"mgkgdose",doseMin:30,doseMax:30,dosesPerDay:1,intervalHours:24,maxDoseMg:1500,maxDailyDoseMg:1500,durationDays:1},
   {id:"sinusitis",ar:"التهاب الجيوب الأنفية الجرثومي الحاد",en:"Acute bacterial sinusitis",min:6,mode:"mgkgdose",doseMin:10,doseMax:10,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:3},
-  {id:"cap",ar:"ذات الرئة المكتسبة من المجتمع",en:"Community-acquired pneumonia",min:6,mode:"mgkgdose",doseMin:10,doseMax:10,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:1,noteAr:"جرعة اليوم الأول؛ تتبعها جرعة 5 mg/kg مرة يومياً في الأيام 2–5 وفق النشرة.",noteEn:"Day-1 dose; followed by 5 mg/kg once daily on days 2–5 per label."},
+  {id:"cap",ar:"ذات الرئة المكتسبة من المجتمع",en:"Community-acquired pneumonia",min:6,mode:"mgkgdose",doseMin:10,doseMax:10,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:5,phases:[{days:"1",mode:"mgkgdose",dose:10,maxDoseMg:500},{days:"2–5",mode:"mgkgdose",dose:5,maxDoseMg:250}],noteAr:"جرعة اليوم الأول 10 mg/kg؛ ثم 5 mg/kg مرة يومياً في الأيام 2–5 وفق النشرة.",noteEn:"10 mg/kg on day 1, then 5 mg/kg once daily on days 2–5 per label."},
   {id:"pharyngitis",ar:"التهاب البلعوم/اللوزتين",en:"Pharyngitis/tonsillitis",min:6,mode:"mgkgdose",doseMin:12,doseMax:12,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:5}
  ].map(x=>({
   id:"azithromycin-"+x.id+"-ped",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",
@@ -47,10 +47,10 @@ export const CLINICAL_DOSE_RULES = [
   source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ab854bf-eb04-42c4-a403-096b60581bb4",accessed:"2026-12-21"}
  })),
  ...[
-  {id:"cap",ar:"ذات الرئة المكتسبة من المجتمع",en:"Community-acquired pneumonia",dose:500,days:5,note:"500 mg on day 1, then 250 mg once daily on days 2–5."},
-  {id:"skin",ar:"عدوى الجلد والأنسجة الرخوة غير المعقدة",en:"Uncomplicated skin/skin structure infection",dose:500,days:5,note:"500 mg on day 1, then 250 mg once daily on days 2–5."},
+  {id:"cap",ar:"ذات الرئة المكتسبة من المجتمع",en:"Community-acquired pneumonia",dose:500,days:5,note:"500 mg on day 1, then 250 mg once daily on days 2–5.",phases:[{days:"1",dose:500},{days:"2–5",dose:250}]},
+  {id:"skin",ar:"عدوى الجلد والأنسجة الرخوة غير المعقدة",en:"Uncomplicated skin/skin structure infection",dose:500,days:5,note:"500 mg on day 1, then 250 mg once daily on days 2–5.",phases:[{days:"1",dose:500},{days:"2–5",dose:250}]},
   {id:"sinusitis",ar:"التهاب الجيوب الأنفية الجرثومي الحاد",en:"Acute bacterial sinusitis",dose:500,days:3,note:"500 mg once daily for 3 days."}
- ].map(x=>({id:"azithromycin-"+x.id+"-adult",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",population:"adult",indicationId:x.id,indicationAr:x.ar,indicationEn:x.en,minAgeMonths:216,mode:"fixed",doseMin:x.dose,doseMax:x.dose,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:x.days,noteAr:x.note,noteEn:x.note,source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ab854bf-eb04-42c4-a403-096b60581bb4",accessed:"2026-12-21"}})),
+ ].map(x=>({id:"azithromycin-"+x.id+"-adult",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",population:"adult",indicationId:x.id,indicationAr:x.ar,indicationEn:x.en,minAgeMonths:216,mode:"fixed",doseMin:x.dose,doseMax:x.dose,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:x.days,phases:x.phases?.map(p=>({...p,mode:"fixed",maxDoseMg:p.dose})),noteAr:x.note,noteEn:x.note,source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ab854bf-eb04-42c4-a403-096b60581bb4",accessed:"2026-12-21"}})),
  {
   id:"paracetamol-pediatric-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
   population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم الخفيف إلى المتوسط",indicationEn:"Fever or mild-to-moderate pain",
