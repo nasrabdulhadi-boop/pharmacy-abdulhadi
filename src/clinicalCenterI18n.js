@@ -135,7 +135,7 @@ const dictionaries={
  "500 mg في اليوم الأول، ثم 250 mg مرة يومياً من اليوم الثاني حتى الخامس.":"500 mg on day 1, then 250 mg once daily on days 2–5.",
  "500 mg مرة واحدة يومياً لمدة 3 أيام.":"500 mg once daily for 3 days.",
  "مركز سريري":"CLINICAL CENTER",
- "قواعد مرتبطة بمصادر":"SOURCE-LINKED RULES"
+ "قواعد مرتبطة بمصادر":"SOURCE-LINKED RULES",
  "سيفيكسيم":"Cefixime",
  "التهاب البلعوم/اللوزتين العقدي":"Streptococcal pharyngitis / tonsillitis",
  "يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.":"Use only for confirmed or strongly suspected susceptible bacterial infection. The label requires at least 10 days for Streptococcus pyogenes. Adjust or avoid according to renal function; allergy to cephalosporins is a contraindication.",
@@ -276,7 +276,7 @@ const dictionaries={
  "500 mg في اليوم الأول، ثم 250 mg مرة يومياً من اليوم الثاني حتى الخامس.":"500 mg le premier jour, puis 250 mg une fois par jour du deuxième au cinquième jour.",
  "500 mg مرة واحدة يومياً لمدة 3 أيام.":"500 mg une fois par jour pendant 3 jours.",
  "مركز سريري":"CENTRE CLINIQUE",
- "قواعد مرتبطة بمصادر":"RÈGLES LIÉES AUX SOURCES"
+ "قواعد مرتبطة بمصادر":"RÈGLES LIÉES AUX SOURCES",
  "سيفيكسيم":"Céfixime",
  "التهاب البلعوم/اللوزتين العقدي":"Pharyngite / amygdalite à streptocoque",
  "يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.":"Utiliser uniquement pour une infection bactérienne sensible confirmée ou fortement suspectée. La notice exige au moins 10 jours pour Streptococcus pyogenes. Adapter selon la fonction rénale ; l’allergie aux céphalosporines est une contre-indication.",
@@ -417,7 +417,7 @@ const dictionaries={
  "500 mg في اليوم الأول، ثم 250 mg مرة يومياً من اليوم الثاني حتى الخامس.":"1. gün 500 mg, ardından 2–5. günlerde günde bir kez 250 mg.",
  "500 mg مرة واحدة يومياً لمدة 3 أيام.":"3 gün boyunca günde bir kez 500 mg.",
  "مركز سريري":"KLİNİK MERKEZ",
- "قواعد مرتبطة بمصادر":"KAYNAKLI DOZ KURALLARI"
+ "قواعد مرتبطة بمصادر":"KAYNAKLI DOZ KURALLARI",
  "سيفيكسيم":"Sefiksim",
  "التهاب البلعوم/اللوزتين العقدي":"Streptokok farenjiti / tonsilliti",
  "يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.":"Yalnızca duyarlı bakteriyel enfeksiyon doğrulanmışsa veya güçlü biçimde düşünülüyorsa kullanın. Streptococcus pyogenes için ürün bilgisi en az 10 gün tedavi gerektirir. Böbrek fonksiyonuna göre ayarlayın; sefalosporin alerjisi kontrendikasyondur.",
@@ -558,7 +558,7 @@ const dictionaries={
  "500 mg في اليوم الأول، ثم 250 mg مرة يومياً من اليوم الثاني حتى الخامس.":"500 mg în prima zi, apoi 250 mg o dată pe zi în zilele 2–5.",
  "500 mg مرة واحدة يومياً لمدة 3 أيام.":"500 mg o dată pe zi timp de 3 zile.",
  "مركز سريري":"CENTRU CLINIC",
- "قواعد مرتبطة بمصادر":"REGULI CU SURSE"
+ "قواعد مرتبطة بمصادر":"REGULI CU SURSE",
  "سيفيكسيم":"Cefiximă",
  "التهاب البلعوم/اللوزتين العقدي":"Faringită / amigdalită streptococică",
  "يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.":"Utilizați numai pentru infecție bacteriană sensibilă confirmată sau puternic suspectată. Prospectul cere cel puțin 10 zile pentru Streptococcus pyogenes. Ajustați în funcție de funcția renală; alergia la cefalosporine este contraindicație.",
@@ -699,7 +699,7 @@ const dictionaries={
  "500 mg في اليوم الأول، ثم 250 mg مرة يومياً من اليوم الثاني حتى الخامس.":"500 мг в первый день, затем по 250 мг один раз в сутки со 2-го по 5-й день.",
  "500 mg مرة واحدة يومياً لمدة 3 أيام.":"По 500 мг один раз в сутки в течение 3 дней.",
  "مركز سريري":"КЛИНИЧЕСКИЙ ЦЕНТР",
- "قواعد مرتبطة بمصادر":"ПРАВИЛА С УКАЗАННЫМИ ИСТОЧНИКАМИ"
+ "قواعد مرتبطة بمصادر":"ПРАВИЛА С УКАЗАННЫМИ ИСТОЧНИКАМИ",
  "سيفيكسيم":"Цефиксим",
  "التهاب البلعوم/اللوزتين العقدي":"Стрептококковый фарингит / тонзиллит",
  "يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.":"Применять только при подтверждённой или обоснованно предполагаемой чувствительной бактериальной инфекции. Для Streptococcus pyogenes инструкция требует не менее 10 дней. Корректировать с учётом функции почек; аллергия на цефалоспорины является противопоказанием.",
