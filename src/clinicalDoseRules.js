@@ -52,6 +52,23 @@ export const CLINICAL_DOSE_RULES = [
   {id:"sinusitis",ar:"التهاب الجيوب الأنفية الجرثومي الحاد",en:"Acute bacterial sinusitis",dose:500,days:3,noteAr:"500 mg مرة واحدة يومياً لمدة 3 أيام.",note:"500 mg once daily for 3 days."}
  ].map(x=>({id:"azithromycin-"+x.id+"-adult",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",population:"adult",indicationId:x.id,indicationAr:x.ar,indicationEn:x.en,minAgeMonths:216,mode:"fixed",doseMin:x.dose,doseMax:x.dose,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:x.days,phases:x.phases?.map(p=>({...p,mode:"fixed",maxDoseMg:p.dose})),noteAr:x.noteAr,noteEn:x.note,source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=db52b91e-79f7-4cc1-9564-f2eee8e31c45",accessed:"2026-12-21"}})),
  {
+  id:"cefixime-strep-pharyngitis-ped",drugId:"cefixime",category:"antibiotic",nameAr:"سيفيكسيم",nameEn:"Cefixime",
+  population:"pediatric",indicationId:"strep-pharyngitis",indicationAr:"التهاب البلعوم/اللوزتين العقدي",indicationEn:"Streptococcal pharyngitis / tonsillitis",
+  minAgeMonths:6,maxAgeMonths:144,minWeightKg:5,maxWeightKg:45.001,mode:"mgkgday",doseMin:8,doseMax:8,dosesPerDay:1,intervalHours:24,
+  maxDoseMg:400,maxDailyDoseMg:400,durationDays:10,
+  noteAr:"يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.",
+  noteEn:"Use only for confirmed or strongly suspected susceptible bacterial infection. The label requires at least 10 days for Streptococcus pyogenes. Adjust or avoid according to renal function; allergy to cephalosporins is a contraindication.",
+  source:{title:"DailyMed – Cefixime for oral suspension, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=068e6edd-a5fe-40d8-8dcf-ac82b78dced4",accessed:"2026-12-22"}
+ },
+ {
+  id:"cefixime-strep-pharyngitis-adult",drugId:"cefixime",category:"antibiotic",nameAr:"سيفيكسيم",nameEn:"Cefixime",
+  population:"adult",indicationId:"strep-pharyngitis",indicationAr:"التهاب البلعوم/اللوزتين العقدي",indicationEn:"Streptococcal pharyngitis / tonsillitis",
+  minAgeMonths:216,mode:"fixed",doseMin:400,doseMax:400,dosesPerDay:1,intervalHours:24,maxDoseMg:400,maxDailyDoseMg:400,durationDays:10,
+  noteAr:"يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.",
+  noteEn:"Use only for confirmed or strongly suspected susceptible bacterial infection. The label requires at least 10 days for Streptococcus pyogenes. Adjust or avoid according to renal function; allergy to cephalosporins is a contraindication.",
+  source:{title:"DailyMed – Cefixime capsules, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",accessed:"2026-12-22"}
+ },
+ {
   id:"paracetamol-pediatric-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
   population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم الخفيف إلى المتوسط",indicationEn:"Fever or mild-to-moderate pain",
   minAgeMonths:1,maxAgeMonths:215,mode:"mgkgdose",doseMin:10,doseMax:15,dosesPerDay:4,intervalHours:4,intervalMinimumOnly:true,intervalMaxHours:6,maxDoseMg:1000,maxDailyDoseMgPerKg:60,maxDailyDoseMg:4000,
@@ -88,6 +105,7 @@ export const CLINICAL_DOSE_RULES = [
 export const CLINICAL_DRUGS = [
  {id:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",ingredients:["amoxicillin"]},
  {id:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",ingredients:["azithromycin"]},
+ {id:"cefixime",category:"antibiotic",nameAr:"سيفيكسيم",nameEn:"Cefixime",ingredients:["cefixime"]},
  {id:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",ingredients:["paracetamol","acetaminophen"]},
  {id:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",ingredients:["ibuprofen"]}
 ];
