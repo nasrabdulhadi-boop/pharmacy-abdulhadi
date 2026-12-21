@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {calculateClinicalDose} from '../src/clinicalDoseEngine.js';
+import {clinicalText} from '../src/clinicalCenterI18n.js';
 
 const calc=(overrides={})=>calculateClinicalDose({
  drugId:'amoxicillin',ageMonths:36,weightKg:15,indicationId:'acute-otitis-media',
@@ -94,4 +95,24 @@ test('adult azithromycin CAP displays loading and maintenance phases',()=>{
 test('unmapped indication never falls back to a guessed dose',()=>{
  const r=calc({indicationId:'unknown'});
  assert.deepEqual(r.errors,['noVerifiedRule']);
+});
+
+test('all calculator labels and safety messages resolve in five supported locales',()=>{
+ const keys=[
+ 'حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.',
+ 'هذه أداة مساعدة للصيدلي وليست وصفة تلقائية. لا تُظهر جرعة عند نقص البيانات أو وجود عامل خطر معلن.',
+ 'الفئة الدوائية','مضادات حيوية','خافضات حرارة ومسكنات','اختر الدواء','العمر – سنوات','الأشهر الإضافية','الوزن بالكيلوغرام',
+ 'الاستطباب / سبب الاستخدام','نظام الجرعات','شكل وتركيز المستحضر','الشكل الدوائي','شراب / معلق فموي','قرص / كبسولة',
+ 'التركيز (mg / 5 mL)','عيار الوحدة (mg)','فحص عوامل الخطورة قبل الحساب','وجود حساسية معروفة لهذا الدواء',
+ 'يتناول دواءً آخر يحتوي المادة الفعالة نفسها','قصور أو مرض كلوي','مرض أو قصور كبدي','تجفاف أو قيء/إسهال شديد',
+ 'قرحة أو نزف معدي/معوي','تحسس سابق من الأسبرين أو مضادات الالتهاب NSAIDs','إصابة بجدري الماء','استخدام مميعات الدم','وجود حمل',
+ 'احسب الجرعة','نتيجة الحساب','بالغ','طفل / مراهق','الجرعة الواحدة','عدد المرات','الفاصل الزمني','المجموع اليومي المحسوب',
+ 'حجم الجرعة الواحدة','عدد الأقراص لكل جرعة','مدة النظام المرجعي','جدول مراحل الجرعة','المصدر العلمي',
+ 'تاريخ الاطلاع على المصدر','المراجعة العلمية المحلية مطلوبة قبل اعتماد القاعدة للصرف.','المرحلة الأولى',
+ 'قواعد الجرعات الأولية مرتبطة بمصادر علمية وتحتاج اعتماداً علمياً محلياً قبل استخدامها للصرف. بقية أقسام المركز ما زالت قيد التطوير.',
+ 'الحاسبة الحالية تغطي قواعد فموية محددة فقط. لا تحسب الحقن أو الوريدي أو حديثي الولادة أو تعديل القصور الكلوي/الكبدي، ولا تحدد الاستطباب الطبي أو ضرورة المضاد.'
+ ];
+ for(const language of ['en','fr','tr','ro','ru']){
+  for(const key of keys)assert.notEqual(clinicalText(key,language),key,language+' missing: '+key);
+ }
 });
