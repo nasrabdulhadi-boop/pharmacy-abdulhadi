@@ -684,6 +684,7 @@ function ProductManager({mode='pharmacy',catalogId}){
 }
 function ProductForm({form,setForm,save,close,edit,busy,aliasCodes,setAliasCodes,suggestions=[],onUsbBarcode,asPortal=false,inlineError=''}) {
  const [suggestionField,setSuggestionField]=useState(null),[suggestionOptions,setSuggestionOptions]=useState([]),[suggestionIndex,setSuggestionIndex]=useState(0),[suggestionLoading,setSuggestionLoading]=useState(false);
+ const suggestionCache=useRef(new Map());
  const [aliasInput,setAliasInput]=useState(''),[aliasError,setAliasError]=useState('');
  const suggestionTerm=suggestionField?String(form[suggestionField]??'').trim():'';
  useEffect(()=>{let active=true;setAliasError('');if(!edit||!form.id)return;supabase.rpc('admin_get_product_barcodes',{p_product_id:form.id}).then(({data,error})=>{if(!active)return;if(error)setAliasError('تعذر قراءة الباركودات الإضافية؛ لن يتم الحفظ حتى تُحل المشكلة.');else setAliasCodes((data||[]).map(x=>x.barcode))});return()=>{active=false}},[edit,form.id]);
@@ -692,39 +693,37 @@ function ProductForm({form,setForm,save,close,edit,busy,aliasCodes,setAliasCodes
   const field=suggestionField,term=suggestionTerm;
   if(!field||term.length<2){setSuggestionOptions([]);setSuggestionLoading(false);setSuggestionIndex(0);return}
   let active=true;
+  const buildOptions=rows=>field==='active_ingredient'
+   ?buildActiveIngredientSuggestions(rows,term)
+   :buildCatalogFieldSuggestions(rows,field,term);
+  const cacheKey=field+'|'+term.toLocaleLowerCase('ar');
+  const cached=suggestionCache.current.get(cacheKey);
+  const localOptions=buildOptions(suggestions||[]);
+  const initialOptions=cached||localOptions;
+  setSuggestionOptions(initialOptions.slice(0,12));
+  setSuggestionIndex(0);
+  setSuggestionLoading(!cached);
   const timer=setTimeout(async()=>{
-   setSuggestionLoading(true);
-   let remoteRows=[];
-   let totalCount=0;
-   const buildOptions=rows=>field==='active_ingredient'
-    ?buildActiveIngredientSuggestions(rows,term)
-    :buildCatalogFieldSuggestions(rows,field,term);
-   const args={p_query:term,p_manufacturer:null,p_dosage_form:null,p_category:null,p_customer_visible:null,p_limit:200,p_offset:0,p_sort:field,p_desc:false};
+   const args={p_query:term,p_manufacturer:null,p_dosage_form:null,p_category:null,p_customer_visible:null,p_limit:120,p_offset:0,p_sort:field,p_desc:false};
    try{
     const {data,error}=await supabase.rpc('admin_product_catalog_currency',args);
     if(error)throw error;
-    remoteRows=data||[];
-    totalCount=Number(remoteRows[0]?.total_count||remoteRows.length);
-   }catch(error){console.warn('Product field suggestions unavailable',field,error)}
-   if(!active)return;
-   let options=buildOptions([...(suggestions||[]),...remoteRows]);
-   setSuggestionOptions(options.slice(0,12));
-   setSuggestionIndex(0);
-   // Fetch further catalog pages only when the first page did not provide a full dropdown.
-   // The catalog RPC caps each page at 200; sorting by the requested field prioritizes relevant values.
-   for(let offset=200;options.length<12&&offset<Math.min(totalCount,1000);offset+=200){
-    try{
-     const {data,error}=await supabase.rpc('admin_product_catalog_currency',{...args,p_offset:offset});
-     if(error)break;
-     remoteRows.push(...(data||[]));
-     options=buildOptions([...(suggestions||[]),...remoteRows]);
-     if(active)setSuggestionOptions(options.slice(0,12));
-     if(!data?.length)break;
-    }catch(error){console.warn('Additional product suggestions page unavailable',field,error);break}
     if(!active)return;
+    const remoteRows=Array.isArray(data)?data:[];
+    const options=buildOptions([...(suggestions||[]),...remoteRows]).slice(0,12);
+    suggestionCache.current.set(cacheKey,options);
+    if(suggestionCache.current.size>80){
+     const oldest=suggestionCache.current.keys().next().value;
+     if(oldest)suggestionCache.current.delete(oldest);
+    }
+    setSuggestionOptions(options);
+    setSuggestionIndex(0);
+   }catch(error){
+    if(active)console.warn('Product field suggestions unavailable',field,error);
+   }finally{
+    if(active)setSuggestionLoading(false);
    }
-   if(active)setSuggestionLoading(false);
-  },180);
+  },90);
   return()=>{active=false;clearTimeout(timer)};
  },[suggestionField,suggestionTerm,suggestions]);
  const focusNextProductField=(field)=>{
@@ -769,7 +768,6 @@ function ProductForm({form,setForm,save,close,edit,busy,aliasCodes,setAliasCodes
     <input data-product-field={field} value={form[field]??''} autoComplete="off" role="combobox" aria-autocomplete="list" aria-expanded={isOpen&&suggestionOptions.length>0} onFocus={()=>{setSuggestionField(field);setSuggestionIndex(0)}} onBlur={()=>setTimeout(()=>setSuggestionField(current=>current===field&&document.activeElement?.dataset?.productField!==field?null:current),0)} onChange={event=>{setForm(current=>({...current,[field]:event.target.value}));setSuggestionField(field);setSuggestionIndex(0)}}/>
    </label>
    {isOpen&&<div className="productFormSuggestions" role="listbox" aria-label={uiText(label)}>
-    {suggestionLoading&&<div className="productFormSuggestionsEmpty">{uiText("جارٍ تحميل الاقتراحات…")}</div>}
     {!suggestionLoading&&!suggestionOptions.length&&<div className="productFormSuggestionsEmpty">{uiText("لا توجد اقتراحات محفوظة مطابقة؛ يمكنك إدخال قيمة جديدة.")}</div>}
     {suggestionOptions.map((value,index)=><button type="button" role="option" aria-selected={index===suggestionIndex} key={value} onMouseDown={event=>event.preventDefault()} onMouseEnter={()=>setSuggestionIndex(index)} onClick={()=>chooseSuggestion(field,value)}><span>{icon}</span><b>{value}</b></button>)}
    </div>}
