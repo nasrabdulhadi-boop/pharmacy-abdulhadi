@@ -1,6 +1,7 @@
 import React,{useMemo,useState} from 'react';
 import {Activity,BookOpen,Calculator,ChevronLeft,GitCompareArrows,Layers3,LibraryBig,Search,ShieldAlert,Stethoscope} from 'lucide-react';
-import {getSystemDirection,getSystemLanguage,uiText,useSystemLanguage} from './systemLocale.js';
+import {getSystemDirection,getSystemLanguage,useSystemLanguage} from './systemLocale.js';
+import {clinicalText} from './clinicalCenterI18n.js';
 import './CLINICAL_CENTER.css';
 
 const SECTIONS=[
@@ -14,27 +15,28 @@ const SECTIONS=[
 export default function ClinicalCenter(){
  useSystemLanguage();
  const language=getSystemLanguage();
+ const t=value=>clinicalText(value,language);
  const [active,setActive]=useState('dose');
  const [query,setQuery]=useState('');
  const current=SECTIONS.find(x=>x.id===active)||SECTIONS[0];
  const filtered=useMemo(()=>SECTIONS.filter(x=>!query.trim()||[x.label,x.subtitle,x.scope,...x.items].join(' ').toLocaleLowerCase().includes(query.trim().toLocaleLowerCase())),[query]);
  const Icon=current.icon;
- return <section className="clinicalCenter" dir={getSystemDirection()} lang={language} aria-label={uiText('المركز الصيدلاني')}>
+ return <section className="clinicalCenter" dir={getSystemDirection()} lang={language} aria-label={t('المركز الصيدلاني')}>
   <header className="clinicalHero">
    <div className="clinicalHeroMark"><Stethoscope size={25}/></div>
-   <div className="clinicalHeroCopy"><span className="clinicalEyebrow">PHARMACY ABDULHADI · CLINICAL CENTER</span><h1>{uiText('المركز الصيدلاني')}</h1><p>{uiText('مرجع دوائي وحسابات سريرية وتداخلات وسلامة دوائية في مكان واحد.')}</p></div>
-   <span className="clinicalHeroStatus"><i/> {uiText('وحدة مستقلة')}</span>
+   <div className="clinicalHeroCopy"><span className="clinicalEyebrow">PHARMACY ABDULHADI · CLINICAL CENTER</span><h1>{t('المركز الصيدلاني')}</h1><p>{t('مرجع دوائي وحسابات سريرية وتداخلات وسلامة دوائية في مكان واحد.')}</p></div>
+   <span className="clinicalHeroStatus"><i/> {t('وحدة مستقلة')}</span>
   </header>
-  <div className="clinicalSearch"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={uiText('ابحث داخل أقسام المركز...')} aria-label={uiText('ابحث داخل أقسام المركز...')}/>{query&&<button type="button" onClick={()=>setQuery('')} aria-label={uiText('مسح البحث')}>×</button>}</div>
-  <nav className="clinicalTabs" aria-label={uiText('تبويبات المركز')}>
-   {filtered.map(item=>{const TabIcon=item.icon;return <button type="button" key={item.id} className={active===item.id?'active':''} onClick={()=>setActive(item.id)} aria-current={active===item.id?'page':undefined}><TabIcon size={17}/><span>{uiText(item.label)}</span><ChevronLeft className="clinicalTabArrow" size={15}/></button>})}
-   {!filtered.length&&<p className="clinicalNoResults">{uiText('لا توجد أقسام مطابقة لعبارة البحث.')}</p>}
+  <div className="clinicalSearch"><Search size={18}/><input value={query} onChange={e=>setQuery(e.target.value)} placeholder={t('ابحث داخل أقسام المركز...')} aria-label={t('ابحث داخل أقسام المركز...')}/>{query&&<button type="button" onClick={()=>setQuery('')} aria-label={t('مسح البحث')}>×</button>}</div>
+  <nav className="clinicalTabs" aria-label={t('تبويبات المركز')}>
+   {filtered.map(item=>{const TabIcon=item.icon;return <button type="button" key={item.id} className={active===item.id?'active':''} onClick={()=>setActive(item.id)} aria-current={active===item.id?'page':undefined}><TabIcon size={17}/><span>{t(item.label)}</span><ChevronLeft className="clinicalTabArrow" size={15}/></button>})}
+   {!filtered.length&&<p className="clinicalNoResults">{t('لا توجد أقسام مطابقة لعبارة البحث.')}</p>}
   </nav>
   <div className="clinicalPanel" key={current.id}>
-   <div className="clinicalPanelHead"><span className="clinicalPanelIcon"><Icon size={23}/></span><div><span className="clinicalPanelEyebrow">{uiText('القسم المحدد')}</span><h2>{uiText(current.label)}</h2><p>{uiText(current.subtitle)}</p></div><span className="clinicalStage">{uiText('المرحلة صفر')}</span></div>
-   <div className="clinicalPanelBody"><p className="clinicalScope">{uiText(current.scope)}</p><h3>{uiText('مكونات القسم')}</h3><div className="clinicalFeatureGrid">{current.items.map((item,index)=><div className="clinicalFeature" key={item}><span>{String(index+1).padStart(2,'0')}</span><b>{uiText(item)}</b></div>)}</div></div>
-   <div className="clinicalNotice"><Activity size={17}/><span>{uiText('الهيكل جاهز للتطوير التدريجي. المحتوى والحسابات السريرية لن تُفعّل قبل إدخال قواعد موثقة واختبارها واعتمادها.')}</span></div>
+   <div className="clinicalPanelHead"><span className="clinicalPanelIcon"><Icon size={23}/></span><div><span className="clinicalPanelEyebrow">{t('القسم المحدد')}</span><h2>{t(current.label)}</h2><p>{t(current.subtitle)}</p></div><span className="clinicalStage">{t('المرحلة صفر')}</span></div>
+   <div className="clinicalPanelBody"><p className="clinicalScope">{t(current.scope)}</p><h3>{t('مكونات القسم')}</h3><div className="clinicalFeatureGrid">{current.items.map((item,index)=><div className="clinicalFeature" key={item}><span>{String(index+1).padStart(2,'0')}</span><b>{t(item)}</b></div>)}</div></div>
+   <div className="clinicalNotice"><Activity size={17}/><span>{t('الهيكل جاهز للتطوير التدريجي. المحتوى والحسابات السريرية لن تُفعّل قبل إدخال قواعد موثقة واختبارها واعتمادها.')}</span></div>
   </div>
-  <footer className="clinicalFooter"><span>{uiText('المعلومات السريرية للاستخدام المهني بعد التحقق من المصدر.')}</span><b>ABDULHADI PHARMACY</b></footer>
+  <footer className="clinicalFooter"><span>{t('المعلومات السريرية للاستخدام المهني بعد التحقق من المصدر.')}</span><b>ABDULHADI PHARMACY</b></footer>
  </section>;
 }
