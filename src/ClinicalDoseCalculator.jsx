@@ -16,12 +16,16 @@ const RISK_FIELDS=[
  ['nsaidAllergy','تحسس سابق من الأسبرين أو مضادات الالتهاب NSAIDs'],
  ['chickenpox','إصابة بجدري الماء'],
  ['anticoagulant','استخدام مميعات الدم'],
- ['pregnancy','وجود حمل']
+ ['pregnancy','وجود حمل'],
+ ['qtRisk','تاريخ إطالة QT أو اضطراب نظم أو بطء قلب أو قصور قلب غير معاوض أو نقص بوتاسيوم/مغنيسيوم'],
+ ['qtDrug','استخدام دواء آخر معروف بإطالة فترة QT']
 ];
 const ERROR_KEYS={
  age:'العمر غير صالح.',weight:'أدخل وزناً صحيحاً بالكيلوغرام.',drug:'اختر دواءً.',allergy:'توقف: توجد حساسية معلنة للدواء.',duplicateIngredient:'توقف: احتمال تكرار المادة الفعالة مع دواء آخر.',
  renal:'يلزم تقييم الوظيفة الكلوية وتعديل الجرعة قبل الحساب.',hepatic:'يلزم تقييم الوظيفة الكبدية والحد اليومي قبل الحساب.',dehydration:'تجنب الإيبوبروفين عند التجفاف؛ صحح الحالة واطلب تقييماً سريرياً.',
  ulcer:'الإيبوبروفين غير مناسب دون تقييم عند وجود قرحة أو نزف هضمي.',nsaidAllergy:'لا تستخدم الإيبوبروفين عند تحسس NSAIDs.',chickenpox:'تجنب الإيبوبروفين في جدري الماء.',anticoagulant:'يلزم تقييم خطر النزف والتداخلات قبل استخدام الإيبوبروفين.',pregnancy:'يلزم تقييم خاص قبل اختيار الدواء أثناء الحمل.',
+ qtRisk:'توقف: توجد عوامل خطورة قلبية أو اضطراب شوارد قد يزيد خطر إطالة QT واضطراب النظم مع الأزيثروميسين؛ يلزم تقييم سريري قبل اختياره.',
+ qtDrug:'توقف: يتناول المريض دواءً قد يطيل QT؛ راجع التداخل وخطر اضطراب النظم قبل استخدام الأزيثروميسين.',
  noVerifiedRule:'لا توجد قاعدة جرعة معتمدة لهذا العمر والاستطباب حتى الآن.',ageOutOfRange:'العمر خارج المجال الذي تغطيه القاعدة الموثقة.',weightBelowMinimum:'الوزن أقل من الحد الأدنى الموثق لهذه القاعدة.',weightAboveValidatedRange:'الوزن خارج مجال القاعدة؛ يلزم استخدام جرعة البالغين أو مرجع آخر معتمد.',
  adultLowWeightReview:'وزن البالغ منخفض بالنسبة لهذه القاعدة؛ أوقف الحساب واطلب مراجعة جرعة خاصة بالوزن.',concentrationRequired:'أدخل تركيز الشراب بوحدة mg لكل 5 mL.',tabletStrengthRequired:'أدخل عيار القرص أو الكبسولة بوحدة mg.',calculationError:'تعذر إجراء الحساب؛ راجع المدخلات وقاعدة الجرعة.'
 };
@@ -77,7 +81,7 @@ export default function ClinicalDoseCalculator(){
   </div>
   <div className="doseRiskBox">
    <div className="doseSubhead"><b>{t('فحص عوامل الخطورة قبل الحساب')}</b><span>{t('علّم أي عامل ينطبق على المريض')}</span></div>
-   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>['allergy','duplicateIngredient'].includes(key)||(key==='renal'||key==='hepatic')||(drugId==='ibuprofen'&&['dehydration','ulcer','nsaidAllergy','chickenpox','anticoagulant','pregnancy'].includes(key))).map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
+   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>['allergy','duplicateIngredient'].includes(key)||(key==='renal'||key==='hepatic')||(drugId==='ibuprofen'&&['dehydration','ulcer','nsaidAllergy','chickenpox','anticoagulant','pregnancy'].includes(key))||(drugId==='azithromycin'&&['qtRisk','qtDrug'].includes(key))).map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
   </div>
   <button type="button" className="doseCalculate" onClick={handleCalculate}><Calculator size={18}/>{t('احسب الجرعة')}</button>
   {result&&<div className={'doseResult '+(result.ok?'success':'blocked')} aria-live="polite">
