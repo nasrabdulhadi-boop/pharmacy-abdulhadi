@@ -1,4 +1,4 @@
-import React,{useMemo,useState} from 'react';
+import React,{useEffect,useMemo,useState} from 'react';
 import {AlertTriangle,Calculator,CheckCircle2,Clock3,ExternalLink,Info,ShieldCheck} from 'lucide-react';
 import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
 import {clinicalText} from './clinicalCenterI18n.js';
@@ -34,7 +34,7 @@ export default function ClinicalDoseCalculator(){
  const [ageYears,setAgeYears]=useState('3'),[ageMonths,setAgeMonths]=useState('0'),[weight,setWeight]=useState('15');
  const [indicationId,setIndicationId]=useState('acute-otitis-media');
  const [ruleId,setRuleId]=useState('amoxicillin-aom-ped-bid');
- const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState('250'),[tabletStrength,setTabletStrength]=useState('500');
+ const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState(''),[tabletStrength,setTabletStrength]=useState('');
  const [risks,setRisks]=useState({}),[result,setResult]=useState(null);
  const drugs=useMemo(()=>CLINICAL_DRUGS.filter(d=>d.category===category),[category]);
  const ageTotal=Math.max(0,Number(ageYears||0)*12+Number(ageMonths||0));
@@ -43,6 +43,13 @@ export default function ClinicalDoseCalculator(){
  const indications=useMemo(()=>Array.from(new Map(rules.map(r=>[r.indicationId,{id:r.indicationId,ar:r.indicationAr,en:r.indicationEn}])).values()),[rules]);
  const chosenRules=useMemo(()=>rules.filter(r=>r.indicationId===indicationId),[rules,indicationId]);
  const activeRule=chosenRules.find(r=>r.id===ruleId)||chosenRules[0];
+ useEffect(()=>{
+  if(!rules.some(r=>r.indicationId===indicationId)){
+   const first=rules[0];setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');setResult(null);
+  }else if(!chosenRules.some(r=>r.id===ruleId)&&chosenRules[0]){
+   setRuleId(chosenRules[0].id);setResult(null);
+  }
+ },[rules,indicationId,chosenRules,ruleId]);
  const drug=drugs.find(d=>d.id===drugId)||drugs[0];
  const isAntibiotic=category==='antibiotic';
  const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setResult(null);};
