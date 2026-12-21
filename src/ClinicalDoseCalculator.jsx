@@ -23,7 +23,7 @@ const ERROR_KEYS={
  renal:'يلزم تقييم الوظيفة الكلوية وتعديل الجرعة قبل الحساب.',hepatic:'يلزم تقييم الوظيفة الكبدية والحد اليومي قبل الحساب.',dehydration:'تجنب الإيبوبروفين عند التجفاف؛ صحح الحالة واطلب تقييماً سريرياً.',
  ulcer:'الإيبوبروفين غير مناسب دون تقييم عند وجود قرحة أو نزف هضمي.',nsaidAllergy:'لا تستخدم الإيبوبروفين عند تحسس NSAIDs.',chickenpox:'تجنب الإيبوبروفين في جدري الماء.',anticoagulant:'يلزم تقييم خطر النزف والتداخلات قبل استخدام الإيبوبروفين.',pregnancy:'يلزم تقييم خاص قبل اختيار الدواء أثناء الحمل.',
  noVerifiedRule:'لا توجد قاعدة جرعة معتمدة لهذا العمر والاستطباب حتى الآن.',ageOutOfRange:'العمر خارج المجال الذي تغطيه القاعدة الموثقة.',weightBelowMinimum:'الوزن أقل من الحد الأدنى الموثق لهذه القاعدة.',weightAboveValidatedRange:'الوزن خارج مجال القاعدة؛ يلزم استخدام جرعة البالغين أو مرجع آخر معتمد.',
- adultLowWeightReview:'وزن البالغ أقل من 40 كغ؛ أوقف الحساب واطلب مراجعة جرعة خاصة بالوزن.',concentrationRequired:'أدخل تركيز الشراب بوحدة mg لكل 5 mL.',tabletStrengthRequired:'أدخل عيار القرص أو الكبسولة بوحدة mg.',calculationError:'تعذر إجراء الحساب؛ راجع المدخلات وقاعدة الجرعة.'
+ adultLowWeightReview:'وزن البالغ منخفض بالنسبة لهذه القاعدة؛ أوقف الحساب واطلب مراجعة جرعة خاصة بالوزن.',concentrationRequired:'أدخل تركيز الشراب بوحدة mg لكل 5 mL.',tabletStrengthRequired:'أدخل عيار القرص أو الكبسولة بوحدة mg.',calculationError:'تعذر إجراء الحساب؛ راجع المدخلات وقاعدة الجرعة.'
 };
 const fmt=n=>Number.isInteger(n)?String(n):Number(n.toFixed(2)).toString();
 export default function ClinicalDoseCalculator(){
@@ -53,14 +53,14 @@ export default function ClinicalDoseCalculator(){
   const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setResult(null);};
  const handleDrug=v=>{setDrugId(v);setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
- const handleCalculate=()=>setResult(calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,tabletStrengthMg:tabletStrength,...risks}));
+ const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,tabletStrengthMg:tabletStrength,...risks}));
  const doseRange=result?.doseMinMg===result?.doseMaxMg?fmt(result.doseMinMg)+' mg':fmt(result.doseMinMg)+'–'+fmt(result.doseMaxMg)+' mg';
  return <section className="clinicalDose" dir={getSystemDirection()} lang={lang}>
   <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · SOURCE-LINKED RULES</span></header>
   <div className="doseSafetyTop"><ShieldCheck size={18}/><span>{t('هذه أداة مساعدة للصيدلي وليست وصفة تلقائية. لا تُظهر جرعة عند نقص البيانات أو وجود عامل خطر معلن.')}</span></div>
   <div className="doseFormGrid">
    <label>{t('الفئة الدوائية')}<select value={category} onChange={e=>handleCategory(e.target.value)}><option value="antibiotic">{t('مضادات حيوية')}</option><option value="antipyretic">{t('خافضات حرارة ومسكنات')}</option></select></label>
-   <label>{t('اختر الدواء')}<select value={drugId} onChange={e=>handleDrug(e.target.value)}>{drugs.map(d=><option key={d.id} value={d.id}>{d.nameAr} · {d.nameEn}</option>)}</select></label>
+   <label>{t('اختر الدواء')}<select value={drugId} onChange={e=>handleDrug(e.target.value)}>{drugs.map(d=><option key={d.id} value={d.id}>{lang==='ar'?d.nameAr:d.nameEn}</option>)}</select></label>
    <label>{t('العمر – سنوات')}<input type="number" min="0" max="120" step="1" value={ageYears} onChange={e=>{setAgeYears(e.target.value);setResult(null);}}/></label>
    <label>{t('الأشهر الإضافية')}<input type="number" min="0" max="11" step="1" value={ageMonths} onChange={e=>{setAgeMonths(e.target.value);setResult(null);}}/></label>
    <label>{t('الوزن بالكيلوغرام')}<input type="number" min="0.1" max="250" step="0.1" value={weight} onChange={e=>{setWeight(e.target.value);setResult(null);}}/></label>
@@ -94,7 +94,7 @@ export default function ClinicalDoseCalculator(){
     </div>
     {result.phases?.length>0&&<div className="dosePhases"><b>{t('جدول مراحل الجرعة')}</b>{result.phases.map((p,i)=><div key={i}><span>{t('الأيام')} {p.days}</span><strong>{fmt(p.doseMg)} mg {p.volumeMl!==null?' · '+fmt(p.volumeMl)+' mL':p.tablets!==null?' · '+fmt(p.tablets)+' '+t('قرص'):' · '+t('مرة يومياً')}</strong></div>)}</div>}
     <p className="doseClinicalNote"><Info size={16}/>{lang==='ar'?result.noteAr:result.noteEn}</p>
-    <div className="doseSource"><span>{t('المصدر العلمي')}</span><a href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}<ExternalLink size={13}/></a><small>{t('تاريخ الاطلاع على المصدر')}: {result.source.accessed}</small>{result.rule.secondarySource&&<a href={result.rule.secondarySource.url} target="_blank" rel="noreferrer">{result.rule.secondarySource.title}<ExternalLink size={13}/></a>}</div>
+    <div className="doseSource"><span>{t('المصدر العلمي')}</span><a href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}<ExternalLink size={13}/></a><small>{t('تاريخ الاطلاع على المصدر')}: {result.source.accessed}</small><small>{t('المراجعة العلمية المحلية مطلوبة قبل اعتماد القاعدة للصرف.')}</small>{result.rule.secondarySource&&<a href={result.rule.secondarySource.url} target="_blank" rel="noreferrer">{result.rule.secondarySource.title}<ExternalLink size={13}/></a>}</div>
    </>:<div className="doseBlocked"><AlertTriangle size={20}/><div><b>{t('تعذر اعتماد نتيجة الجرعة')}</b><ul>{result.errors.map(key=><li key={key}>{t(ERROR_KEYS[key]||'راجع بيانات المريض وقاعدة الجرعة.')}</li>)}</ul></div></div>}
   </div>}
   <footer className="doseFootnote"><AlertTriangle size={15}/><span>{t('الحاسبة الحالية تغطي قواعد فموية محددة فقط. لا تحسب الحقن أو الوريدي أو حديثي الولادة أو تعديل القصور الكلوي/الكبدي، ولا تحدد الاستطباب الطبي أو ضرورة المضاد.')}</span></footer>
