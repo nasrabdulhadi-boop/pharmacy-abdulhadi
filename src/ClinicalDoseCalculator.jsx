@@ -86,7 +86,7 @@ export default function ClinicalDoseCalculator(){
     <div className="doseMetrics">
      <div><small>{t('الجرعة الواحدة')}</small><strong>{doseRange}</strong></div>
      <div><small>{t('عدد المرات')}</small><strong>{result.dosesPerDay} {t('مرات يومياً')}</strong></div>
-     <div><small>{t('الفاصل الزمني')}</small><strong>{result.intervalHours} {t('ساعة')}</strong></div>
+     <div><small>{t('الفاصل الزمني')}</small><strong>{result.intervalMaxHours?result.intervalHours+'–'+result.intervalMaxHours+' '+t('ساعة'):result.intervalMinimumOnly?t('على الأقل')+' '+result.intervalHours+' '+t('ساعة'):result.intervalHours+' '+t('ساعة')}</strong></div>
      <div><small>{t('المجموع اليومي المحسوب')}</small><strong>{fmt(result.dailyMinMg)}–{fmt(result.dailyMaxMg)} mg</strong></div>
      {result.volumeMinMl!==null&&<div><small>{t('حجم الجرعة الواحدة')}</small><strong>{fmt(result.volumeMinMl)}–{fmt(result.volumeMaxMl)} mL</strong></div>}
      {result.tabletsMin!==null&&<div><small>{t('عدد الأقراص لكل جرعة')}</small><strong>{fmt(result.tabletsMin)}–{fmt(result.tabletsMax)}</strong></div>}
