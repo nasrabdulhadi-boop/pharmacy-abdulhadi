@@ -33,8 +33,8 @@ export function calculateClinicalDose(input){
  const doseCap=Math.min(rule.maxDoseMg??Infinity,maxDailyDose/rule.dosesPerDay);
  maxMg=Math.min(maxMg,doseCap);
  minMg=Math.min(minMg,maxMg);
- dailyMinMg=Math.min(dailyMinMg,rule.maxDailyDoseMg??Infinity);
- dailyMaxMg=Math.min(dailyMaxMg,rule.maxDailyDoseMg??Infinity);
+ dailyMinMg=Math.min(dailyMinMg,maxDailyDose);
+ dailyMaxMg=Math.min(dailyMaxMg,maxDailyDose);
  if(!Number.isFinite(minMg)||!Number.isFinite(maxMg)||maxMg<=0)return {ok:false,errors:["calculationError"]};
  const concentration=Number(input.concentrationMgPer5ml);
  const tabletStrength=Number(input.tabletStrengthMg);
@@ -46,7 +46,8 @@ export function calculateClinicalDose(input){
   if(!Number.isFinite(tabletStrength)||tabletStrength<=0)return {ok:false,errors:["tabletStrengthRequired"]};
   tabletsMin=minMg/tabletStrength;tabletsMax=maxMg/tabletStrength;
  }
+ const phases=(rule.phases??[]).map(p=>({days:p.days,doseMg:p.dose,volumeMl:input.formulation==="liquid"&&concentration>0?p.dose*5/concentration:null,tablets:input.formulation==="tablet"&&tabletStrength>0?p.dose/tabletStrength:null}));
  return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
-  dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,durationDays:rule.durationDays??null,phases:rule.phases??null,
+  dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,durationDays:rule.durationDays??null,phases,
   volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
 }
