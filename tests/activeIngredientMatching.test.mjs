@@ -56,5 +56,7 @@ test('new product form labels are translated in every supported interface langua
     await loadInterfaceLanguage(language);
     assert.notEqual(translateInterfaceText('المعلومات الأساسية',language),'المعلومات الأساسية',language);
     assert.notEqual(translateInterfaceText('لا توجد اقتراحات محفوظة مطابقة؛ يمكنك إدخال قيمة جديدة.',language),'لا توجد اقتراحات محفوظة مطابقة؛ يمكنك إدخال قيمة جديدة.',language);
+    assert.notEqual(translateInterfaceText('شمل البحث أول 100 نتيجة لكل مكوّن من مكونات المادة الفعالة.',language),'شمل البحث أول 100 نتيجة لكل مكوّن من مكونات المادة الفعالة.',language);
+    assert.notEqual(translateInterfaceText('ما ظهر صنف آخر بنفس مجموعة المواد الفعالة والعيار والشكل الصيدلاني ضمن نتائج البحث.',language),'ما ظهر صنف آخر بنفس مجموعة المواد الفعالة والعيار والشكل الصيدلاني ضمن نتائج البحث.',language);
   }
 });
