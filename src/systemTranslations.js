@@ -1,4 +1,6 @@
 export const SYSTEM_EN=Object.freeze({
+  "المرجع الصيدلاني": "Clinical Reference",
+  "المركز الصيدلاني": "Clinical Center",
   "تصدير جميع الأصناف CSV": "Export all items CSV",
   "سطر": "Line",
   "استرداد بالبريد الاحتياطي": "Recover with backup email",
