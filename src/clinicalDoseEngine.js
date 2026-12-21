@@ -7,10 +7,8 @@ export function calculateClinicalDose(input){
  if(!Number.isFinite(weightKg)||weightKg<=0)errors.push("weight");
  const drug=CLINICAL_DRUGS.find(x=>x.id===input.drugId);
  if(!drug)errors.push("drug");
- if(input.allergy)errors.push("allergy");
- if(input.duplicateIngredient)errors.push("duplicateIngredient");
  const riskKeys=["allergy","duplicateIngredient","renal","hepatic"];
- if(input.drugId==="ibuprofen")riskKeys.push("renal","dehydration","ulcer","nsaidAllergy","pregnancy","chickenpox","anticoagulant");
+ if(input.drugId==="ibuprofen")riskKeys.push("dehydration","ulcer","nsaidAllergy","pregnancy","chickenpox","anticoagulant");
  for(const key of riskKeys)if(input[key])errors.push(key);
  if(errors.length)return {ok:false,errors};
  const population=ageMonths>=216?"adult":"pediatric";
