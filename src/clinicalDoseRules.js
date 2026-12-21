@@ -73,7 +73,7 @@ export const CLINICAL_DOSE_RULES = [
   minAgeMonths:3,maxAgeMonths:215,minWeightKg:5,mode:"mgkgdose",doseMin:5,doseMax:10,dosesPerDay:3,intervalHours:6,maxDoseMg:400,maxDailyDoseMgPerKg:30,maxDailyDoseMg:1200,
   noteAr:"لا يُستخدم بعمر 3–6 أشهر إلا بتقييم مختص، ويُمنع عند التجفاف أو القصور الكلوي أو قرحة/نزف هضمي أو تحسس NSAIDs. لا يُستخدم بجدري الماء.",
   noteEn:"Use at 3–6 months only with professional assessment. Avoid with dehydration, renal impairment, GI ulcer/bleeding, NSAID allergy or chickenpox.",
-  source:{title:"NHS – Ibuprofen for children",url:"https://www.nhs.uk/medicines/ibuprofen-for-children/",accessed:"2026-12-21"}
+  source:{title:"IWK Health – Pediatric ibuprofen dosing guidelines",url:"https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped",accessed:"2026-12-21"},secondarySource:{title:"NHS – Ibuprofen for children: precautions",url:"https://www.nhs.uk/medicines/ibuprofen-for-children/"}
  },
  {
   id:"ibuprofen-adult-oral",drugId:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",
