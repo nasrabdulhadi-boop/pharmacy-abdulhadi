@@ -98,6 +98,23 @@ test('azithromycin QT risk factors and QT-prolonging medicines block dose output
  assert.equal(calc({qtRisk:true}).ok,true);
 });
 
+test('amoxicillin clavulanate high-dose pediatric AOM validates both ingredients and calculates volume',()=>{
+ const r=calc({drugId:'amoxicillin-clavulanate',ageMonths:60,weightKg:20,indicationId:'aom-recurrent-persistent',ruleId:'amoxicillin-clavulanate-aom-high-dose-ped',formulation:'liquid',concentrationMgPer5ml:600,clavulanateConcentrationMgPer5ml:42.9});
+ assert.equal(r.ok,true);assert.equal(r.doseMinMg,900);assert.equal(r.doseMaxMg,900);assert.equal(r.volumeMinMl,7.5);assert.equal(r.clavulanateDoseMinMg,64.35);assert.equal(r.clavulanateDailyMaxMg,128.7);assert.equal(r.durationDays,10);
+});
+test('amoxicillin clavulanate refuses missing or mismatched component concentrations and tablets',()=>{
+ const b={drugId:'amoxicillin-clavulanate',ageMonths:60,weightKg:20,indicationId:'aom-recurrent-persistent',ruleId:'amoxicillin-clavulanate-aom-high-dose-ped',formulation:'liquid'};
+ assert.deepEqual(calc({...b,concentrationMgPer5ml:600}).errors,['concentrationPairRequired']);
+ assert.deepEqual(calc({...b,concentrationMgPer5ml:400,clavulanateConcentrationMgPer5ml:57}).errors,['concentrationPairMismatch']);
+ assert.deepEqual(calc({...b,formulation:'tablet',tabletStrengthMg:875}).errors,['formulationNotSupported']);
+});
+test('amoxicillin clavulanate enforces age, weight and associated liver history',()=>{
+ const b={drugId:'amoxicillin-clavulanate',indicationId:'aom-recurrent-persistent',ruleId:'amoxicillin-clavulanate-aom-high-dose-ped',formulation:'liquid',concentrationMgPer5ml:600,clavulanateConcentrationMgPer5ml:42.9};
+ assert.deepEqual(calc({...b,ageMonths:2,weightKg:9}).errors,['ageOutOfRange']);
+ assert.deepEqual(calc({...b,ageMonths:60,weightKg:7.9}).errors,['weightBelowMinimum']);
+ assert.deepEqual(calc({...b,ageMonths:60,weightKg:40}).errors,['weightAboveValidatedRange']);
+ assert.deepEqual(calc({...b,ageMonths:60,weightKg:20,priorAmoxClavLiver:true}).errors,['priorAmoxClavLiver']);
+});
 test('cefixime pediatric streptococcal pharyngitis uses 8 mg/kg/day, max 400 mg, for 10 days',()=>{
  const r=calc({drugId:'cefixime',ageMonths:120,weightKg:20,indicationId:'strep-pharyngitis',ruleId:'cefixime-strep-pharyngitis-ped',concentrationMgPer5ml:100});
  assert.equal(r.ok,true);
@@ -152,7 +169,7 @@ test('all calculator labels and safety messages resolve in five supported locale
  'الحد المعتاد الأعلى للبالغين؛ قد يلزم حد أقل في نقص الوزن أو مرض الكبد أو سوء التغذية أو تناول الكحول.',
  'لا يُستخدم بعمر 3–6 أشهر إلا بتقييم مختص، ويُمنع عند التجفاف أو القصور الكلوي أو قرحة/نزف هضمي أو تحسس NSAIDs. لا يُستخدم بجدري الماء.',
  'جرعة OTC للبالغين؛ يُفضّل مع/بعد الطعام. يُمنع أو يحتاج تقييماً عند القرحة والنزف والقصور الكلوي/القلبي/الكبدي والحمل والتحسس من NSAIDs.',
- 'سيفيكسيم','التهاب البلعوم/اللوزتين العقدي','يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.',
+ 'أموكسيسيلين/كلافولانات','التهاب الأذن الوسطى المتكرر أو المستمر','تركيز الأموكسيسيلين (mg / 5 mL)','تركيز الكلافولانات (mg / 5 mL)','الكلافولانات في الجرعة الواحدة','سابق يرقان ركودي أو خلل كبدي مرتبط بأموكسيسيلين/كلافولانات','يُمنع أموكسيسيلين/كلافولانات عند وجود تاريخ يرقان ركودي أو خلل كبدي مرتبط به.','هذه القاعدة موثقة للمعلق الفموي المحدد فقط؛ لا تستخدم شكلًا دوائياً آخر.','أدخل تركيز المادتين الفعالتين معاً بوحدة mg لكل 5 mL.','التركيز المدخل لا يطابق المعلق الموثق 600 mg/42.9 mg لكل 5 mL؛ أوقف الحساب.','تعرض الكلافولانات تجاوز الحد المرجعي لهذه القاعدة؛ أوقف الحساب وراجع التركيز.','سيفيكسيم','التهاب البلعوم/اللوزتين العقدي','يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.',
  '500 mg في اليوم الأول، ثم 250 mg مرة يومياً من اليوم الثاني حتى الخامس.',
  '500 mg مرة واحدة يومياً لمدة 3 أيام.'
  ];
