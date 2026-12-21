@@ -109,7 +109,7 @@ test('cefixime pediatric streptococcal pharyngitis uses 8 mg/kg/day, max 400 mg,
 });
 
 test('cefixime pediatric rule enforces label age and weight boundaries',()=>{
- assert.deepEqual(calc({drugId:'cefixime',ageMonths:5,weightKg:8,indicationId:'strep-pharyngitis',ruleId:'cefixime-strep-pharyngitis-ped'}).errors,['noVerifiedRule']);
+ assert.deepEqual(calc({drugId:'cefixime',ageMonths:5,weightKg:8,indicationId:'strep-pharyngitis',ruleId:'cefixime-strep-pharyngitis-ped'}).errors,['ageOutOfRange']);
  assert.deepEqual(calc({drugId:'cefixime',ageMonths:120,weightKg:45.1,indicationId:'strep-pharyngitis',ruleId:'cefixime-strep-pharyngitis-ped'}).errors,['weightAboveValidatedRange']);
 });
 
