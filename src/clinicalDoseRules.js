@@ -1,0 +1,93 @@
+export const CLINICAL_DOSE_RULES = [
+ {
+  id:"amoxicillin-aom-ped-bid",drugId:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",
+  population:"pediatric",indicationId:"acute-otitis-media",indicationAr:"التهاب الأذن الوسطى الحاد",indicationEn:"Acute otitis media",
+  minAgeMonths:3,maxAgeMonths:215,maxWeightKg:40,mode:"mgkgday",doseMin:75,doseMax:90,dosesPerDay:2,intervalHours:12,
+  maxDoseMg:2000,maxDailyDoseMg:4000,durationDays:null,
+  noteAr:"نظام مرتين يومياً؛ لا يُستخدم إلا عند تشخيص التهاب الأذن الوسطى الحاد وتحقق شروط العلاج بالمضاد.",
+  noteEn:"Twice-daily regimen; use only for diagnosed acute otitis media when antibiotic treatment is indicated.",
+  source:{title:"Canadian Paediatric Society – Acute otitis media",url:"https://cps.ca/en/documents/position/acute-otitis-media",accessed:"2026-12-21"}
+ },
+ {
+  id:"amoxicillin-aom-ped-tid",drugId:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",
+  population:"pediatric",indicationId:"acute-otitis-media",indicationAr:"التهاب الأذن الوسطى الحاد",indicationEn:"Acute otitis media",
+  minAgeMonths:3,maxAgeMonths:215,maxWeightKg:40,mode:"mgkgday",doseMin:45,doseMax:60,dosesPerDay:3,intervalHours:8,
+  maxDoseMg:2000,maxDailyDoseMg:4000,durationDays:null,
+  noteAr:"نظام ثلاث مرات يومياً؛ اختر نظاماً واحداً فقط ولا تجمعه مع النظام مرتين يومياً.",
+  noteEn:"Three-times-daily regimen; select one regimen only and do not combine with the twice-daily regimen.",
+  source:{title:"Canadian Paediatric Society – Acute otitis media",url:"https://cps.ca/en/documents/position/acute-otitis-media",accessed:"2026-12-21"}
+ },
+ {
+  id:"amoxicillin-adult-ent-standard",drugId:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",
+  population:"adult",indicationId:"ent-mild-moderate",indicationAr:"عدوى الأنف والأذن والحنجرة الخفيفة إلى المتوسطة",indicationEn:"Mild-to-moderate ENT infection",
+  minAgeMonths:216,mode:"fixed",doseMin:500,doseMax:500,dosesPerDay:2,intervalHours:12,maxDoseMg:875,maxDailyDoseMg:1750,
+  noteAr:"جرعة مرجعية للبالغين حسب النشرة؛ يجب مطابقة التشخيص وشدة العدوى والحساسية الجرثومية.",
+  noteEn:"Adult label regimen; confirm diagnosis, infection severity and organism susceptibility.",
+  source:{title:"DailyMed – Amoxicillin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ad804b34-169c-44bf-a469-f1149433d96b",accessed:"2026-12-21"}
+ },
+ {
+  id:"amoxicillin-adult-ent-severe",drugId:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",
+  population:"adult",indicationId:"ent-severe",indicationAr:"عدوى الأنف والأذن والحنجرة الشديدة",indicationEn:"Severe ENT infection",
+  minAgeMonths:216,mode:"fixed",doseMin:875,doseMax:875,dosesPerDay:2,intervalHours:12,maxDoseMg:875,maxDailyDoseMg:1750,
+  noteAr:"جرعة مرجعية للبالغين حسب النشرة؛ يلزم تقييم الشدة والوظيفة الكلوية.",
+  noteEn:"Adult label regimen; assess severity and renal function.",
+  source:{title:"DailyMed – Amoxicillin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ad804b34-169c-44bf-a469-f1149433d96b",accessed:"2026-12-21"}
+ },
+ ...[
+  {id:"aom",ar:"التهاب الأذن الوسطى الحاد",en:"Acute otitis media",min:6,mode:"mgkgdose",doseMin:30,doseMax:30,dosesPerDay:1,intervalHours:24,maxDoseMg:1500,maxDailyDoseMg:1500,durationDays:1},
+  {id:"sinusitis",ar:"التهاب الجيوب الأنفية الجرثومي الحاد",en:"Acute bacterial sinusitis",min:6,mode:"mgkgdose",doseMin:10,doseMax:10,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:3},
+  {id:"cap",ar:"ذات الرئة المكتسبة من المجتمع",en:"Community-acquired pneumonia",min:6,mode:"mgkgdose",doseMin:10,doseMax:10,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:1,noteAr:"جرعة اليوم الأول؛ تتبعها جرعة 5 mg/kg مرة يومياً في الأيام 2–5 وفق النشرة.",noteEn:"Day-1 dose; followed by 5 mg/kg once daily on days 2–5 per label."},
+  {id:"pharyngitis",ar:"التهاب البلعوم/اللوزتين",en:"Pharyngitis/tonsillitis",min:6,mode:"mgkgdose",doseMin:12,doseMax:12,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:5}
+ ].map(x=>({
+  id:"azithromycin-"+x.id+"-ped",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",
+  population:"pediatric",indicationId:x.id,indicationAr:x.ar,indicationEn:x.en,minAgeMonths:x.min,maxAgeMonths:215,mode:x.mode,
+  doseMin:x.doseMin,doseMax:x.doseMax,dosesPerDay:x.dosesPerDay,intervalHours:x.intervalHours,maxDoseMg:x.maxDoseMg,maxDailyDoseMg:x.maxDailyDoseMg,durationDays:x.durationDays,
+  noteAr:x.noteAr||"يُستخدم فقط للاستطباب المحدد وبعد التحقق من ملاءمة المضاد الحيوي ومقاومة الجراثيم.",
+  noteEn:x.noteEn||"Use only for the specified indication after confirming antibiotic appropriateness and local resistance.",
+  source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ab854bf-eb04-42c4-a403-096b60581bb4",accessed:"2026-12-21"}
+ })),
+ ...[
+  {id:"cap",ar:"ذات الرئة المكتسبة من المجتمع",en:"Community-acquired pneumonia",dose:500,days:5,note:"500 mg on day 1, then 250 mg once daily on days 2–5."},
+  {id:"skin",ar:"عدوى الجلد والأنسجة الرخوة غير المعقدة",en:"Uncomplicated skin/skin structure infection",dose:500,days:5,note:"500 mg on day 1, then 250 mg once daily on days 2–5."},
+  {id:"sinusitis",ar:"التهاب الجيوب الأنفية الجرثومي الحاد",en:"Acute bacterial sinusitis",dose:500,days:3,note:"500 mg once daily for 3 days."}
+ ].map(x=>({id:"azithromycin-"+x.id+"-adult",drugId:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",population:"adult",indicationId:x.id,indicationAr:x.ar,indicationEn:x.en,minAgeMonths:216,mode:"fixed",doseMin:x.dose,doseMax:x.dose,dosesPerDay:1,intervalHours:24,maxDoseMg:500,maxDailyDoseMg:500,durationDays:x.days,noteAr:x.note,noteEn:x.note,source:{title:"DailyMed – Azithromycin prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7ab854bf-eb04-42c4-a403-096b60581bb4",accessed:"2026-12-21"}})),
+ {
+  id:"paracetamol-pediatric-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
+  population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم الخفيف إلى المتوسط",indicationEn:"Fever or mild-to-moderate pain",
+  minAgeMonths:1,maxAgeMonths:215,mode:"mgkgdose",doseMin:10,doseMax:15,dosesPerDay:4,intervalHours:4,maxDoseMg:1000,maxDailyDoseMg:60,
+  noteAr:"حد أقصى 60 mg/kg خلال 24 ساعة، وبحد أعلى 1000 mg للجرعة و4000 mg يومياً. حديثو الولادة دون شهر خارج هذه القاعدة.",
+  noteEn:"Maximum 60 mg/kg in 24 hours, capped at 1000 mg per dose and 4000 mg/day. Neonates under 1 month are outside this rule.",
+  source:{title:"Kinderformularium – Paracetamol",url:"https://kinderformularium.nl/geneesmiddel/21/paracetamol/",accessed:"2026-12-21"}
+ },
+ {
+  id:"paracetamol-adult-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
+  population:"adult",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",minAgeMonths:216,
+  mode:"fixed",doseMin:500,doseMax:1000,dosesPerDay:4,intervalHours:4,maxDoseMg:1000,maxDailyDoseMg:4000,
+  noteAr:"الحد المعتاد الأعلى للبالغين؛ قد يلزم حد أقل في نقص الوزن أو مرض الكبد أو سوء التغذية أو تناول الكحول.",
+  noteEn:"Usual adult upper limit; a lower limit may be needed with low body weight, liver disease, malnutrition or alcohol use.",
+  source:{title:"NHS – Paracetamol for adults",url:"https://www.nhs.uk/medicines/paracetamol-for-adults/",accessed:"2026-12-21"}
+ },
+ {
+  id:"ibuprofen-pediatric-oral",drugId:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",
+  population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",
+  minAgeMonths:3,maxAgeMonths:215,minWeightKg:5,mode:"mgkgdose",doseMin:5,doseMax:10,dosesPerDay:3,intervalHours:6,maxDoseMg:400,maxDailyDoseMg:30,
+  noteAr:"لا يُستخدم بعمر 3–6 أشهر إلا بتقييم مختص، ويُمنع عند التجفاف أو القصور الكلوي أو قرحة/نزف هضمي أو تحسس NSAIDs. لا يُستخدم بجدري الماء.",
+  noteEn:"Use at 3–6 months only with professional assessment. Avoid with dehydration, renal impairment, GI ulcer/bleeding, NSAID allergy or chickenpox.",
+  source:{title:"NHS – Ibuprofen for children",url:"https://www.nhs.uk/medicines/ibuprofen-for-children/",accessed:"2026-12-21"}
+ },
+ {
+  id:"ibuprofen-adult-oral",drugId:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",
+  population:"adult",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",
+  minAgeMonths:216,mode:"fixed",doseMin:200,doseMax:400,dosesPerDay:3,intervalHours:4,maxDoseMg:400,maxDailyDoseMg:1200,
+  noteAr:"جرعة OTC للبالغين؛ يُفضّل مع/بعد الطعام. يُمنع أو يحتاج تقييماً عند القرحة والنزف والقصور الكلوي/القلبي/الكبدي والحمل والتحسس من NSAIDs.",
+  noteEn:"OTC adult regimen; take with/after food. Avoid or assess carefully with ulcer/bleeding, renal/cardiac/hepatic disease, pregnancy or NSAID allergy.",
+  source:{title:"NHS – Ibuprofen for adults",url:"https://www.nhs.uk/medicines/ibuprofen-for-adults/",accessed:"2026-12-21"}
+ }
+];
+
+export const CLINICAL_DRUGS = [
+ {id:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",ingredients:["amoxicillin"]},
+ {id:"azithromycin",category:"antibiotic",nameAr:"أزيثروميسين",nameEn:"Azithromycin",ingredients:["azithromycin"]},
+ {id:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",ingredients:["paracetamol","acetaminophen"]},
+ {id:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",ingredients:["ibuprofen"]}
+];
