@@ -30,6 +30,8 @@ import './SUPPLIER_RETURN_HISTORY.css';
 import './POS_INVOICE_DISCOUNT.css';
 import './POS_COMPACT.css';
 import DailyActivityCenter from './DailyActivityCenter.jsx';
+import ClinicalCenter from './ClinicalCenter.jsx';
+import './CLINICAL_CENTER.css';
 import PharmacyValuation from './PharmacyValuation.jsx';
 import './ADMIN_NIGHT.css';
 import './PUBLIC_STOREFRONT.css';
@@ -362,6 +364,7 @@ function Admin({onLogout,staff}){
   {title:'المخزون والشراء',items:[['pharmacyProducts','منتجات الصيدلية',Package],['siteProducts','منتجات الموقع',ExternalLink],['inventory','المخزون',BarChart3],['smart','المخزون الذكي',Sparkles],['purchases','المشتريات',Receipt],['suppliers','الموردون',Truck],['supplierDebts','ديون الموردين',WalletCards]]},
   {title:'العملاء والخدمات',items:[['orders','الطلبات',ClipboardList],['prescriptions','الوصفات',Upload],['requests','طلبات الأدوية',SearchCheck],['customers','العملاء',Users],['debtors','المتدينين',Users],['offers','العروض',Tag]]},
   {title:'المال والتقارير',items:[['cashbox','الصندوق',Receipt],['returns','المرتجعات',Receipt],['reports','التقارير',TrendingUp],['profitCenterPreview','مركز الأرباح الذكي',BarChart3],['financialValuation','المركز المالي وتقييم الصيدلية',WalletCards],['dailyActivity','مركز الحركة اليومية',Activity]]},
+  {title:'المرجع الصيدلاني',items:[['clinicalCenter','المركز الصيدلاني',Activity]]},
   {title:'الحماية',items:[['managerAdministration','مركز إدارة النظام',ShieldCheck],['security','الأمان والتدقيق',ShieldCheck]]}
  ];
  if(staff)navGroups.push({title:'إدارة الحساب',items:[['branches','دليل الفروع',Home],['admin','إعدادات حساب العمل',Users]]});
@@ -374,7 +377,7 @@ function Admin({onLogout,staff}){
  suppliers:'مورد موردون الشركات',supplierDebts:'ديون الموردين ذمم الموردين مستحقات الموردين',
  orders:'طلبات طلبات الزبائن الطلبات الجديدة',prescriptions:'وصفات روشتات وصفة طبية',requests:'طلب دواء طلبات الأدوية',customers:'زبائن عملاء',debtors:'مدينين متدينين ديون الزبائن',
  offers:'عروض حسومات',cashbox:'الصندوق نقدية قبض صرف خزنة',returns:'مرتجعات استرجاع إرجاع',reports:'تقارير إحصائيات',profitCenterPreview:'أرباح ربح مركز الأرباح',
- financialValuation:'رأس المال تقييم الصيدلية المركز المالي',dailyActivity:'حركة يومية سجل الحركة',managerAdministration:'إدارة النظام مدير صلاحيات إعدادات',security:'أمان حماية تدقيق سجل التدقيق',
+ financialValuation:'رأس المال تقييم الصيدلية المركز المالي',dailyActivity:'حركة يومية سجل الحركة',clinicalCenter:'مرجع صيدلاني دليل أدوية حاسبة جرعات أطفال مضادات حيوية تداخلات دوائية مجموعات دوائية سلامة وتحذيرات',managerAdministration:'إدارة النظام مدير صلاحيات إعدادات',security:'أمان حماية تدقيق سجل التدقيق',
  branches:'فروع الفرع',admin:'إعدادات الحساب',diagnostics:'تشخيص دعم فني'
 };
 const normalizeQuickSearch=value=>String(value||'').toLocaleLowerCase().normalize('NFD').replace(/[\u064B-\u065F\u0670]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/[^a-z0-9\u0600-\u06FF]+/g,' ').trim();
@@ -401,7 +404,7 @@ const runQuickSearch=()=>{if(!quickSearchQuery)return;const hit=quickSearchResul
    {staff&&tab==='diagnostics'&&<section className="panel"><h3>{uiText('التشخيص التقني')}</h3><p>{uiText('اتصال الحساب بالخادم نشط.')}</p></section>}
    {tab==='financialValuation'&&<PharmacyValuation supabase={supabase}/>}
     {tab==='managerAdministration' &&<ManagerAdministration openSection={go} openProduct={row=>go('pharmacyProducts',{catalogId:row.id})} client={supabase} darkMode={darkMode} setDarkMode={setDarkMode} openAudit={()=>go('security')}/>}
-   {tab==='dashboard'&&<Dashboard go={go}/>} {tab==='pos'&&<POS/>}{tab==='pharmacyProducts'&&<ProductManager mode="pharmacy" catalogId={focus?.catalogId}/>}{tab==='siteProducts'&&<ProductManager mode="site"/>}{tab==='inventory'&&<Inventory focus={focus}/>}{tab==='smart'&&<SmartInventory/>}{tab==='orders'&&<Orders/>}{tab==='prescriptions'&&<Prescriptions/>}{tab==='requests'&&<Requests/>}{tab==='offers'&&<Offers/>}{tab==='dailyActivity'&&<DailyActivityCenter supabase={supabase} RefreshButton={RefreshButton}/>} {tab==='reports'&&<Reports/>}{tab==='profitCenterPreview'&&<ProfitCenterPreview/>}{tab==='cashbox'&&<Cashbox/>}{tab==='debtors'&&<Debtors/>}{tab==='purchases'&&<Purchases focus={focus} go={go}/>} {tab==='supplierDebts'&&<SupplierDebts go={go}/>}{tab==='suppliers'&&<Suppliers/>}{tab==='customers'&&<Customers/>}{tab==='returns'&&<Returns/>}{tab==='security'&&<Security/>}
+   {tab==='clinicalCenter'&&<ClinicalCenter/>}{tab==='dashboard'&&<Dashboard go={go}/>} {tab==='pos'&&<POS/>}{tab==='pharmacyProducts'&&<ProductManager mode="pharmacy" catalogId={focus?.catalogId}/>}{tab==='siteProducts'&&<ProductManager mode="site"/>}{tab==='inventory'&&<Inventory focus={focus}/>}{tab==='smart'&&<SmartInventory/>}{tab==='orders'&&<Orders/>}{tab==='prescriptions'&&<Prescriptions/>}{tab==='requests'&&<Requests/>}{tab==='offers'&&<Offers/>}{tab==='dailyActivity'&&<DailyActivityCenter supabase={supabase} RefreshButton={RefreshButton}/>} {tab==='reports'&&<Reports/>}{tab==='profitCenterPreview'&&<ProfitCenterPreview/>}{tab==='cashbox'&&<Cashbox/>}{tab==='debtors'&&<Debtors/>}{tab==='purchases'&&<Purchases focus={focus} go={go}/>} {tab==='supplierDebts'&&<SupplierDebts go={go}/>}{tab==='suppliers'&&<Suppliers/>}{tab==='customers'&&<Customers/>}{tab==='returns'&&<Returns/>}{tab==='security'&&<Security/>}
    </React.Fragment>
   </main>
  </div></LocalizedTree>;
