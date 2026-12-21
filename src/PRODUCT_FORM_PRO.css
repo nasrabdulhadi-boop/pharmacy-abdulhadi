@@ -36,3 +36,153 @@
 .purchaseNewProductModal .modalBox{border:1px solid #d8e9df!important;border-radius:20px!important;background:linear-gradient(180deg,#fff,#f8fcf9)!important}
 .purchaseNewProductModal .productFormContent .formGrid{margin-top:13px!important}
 @media(max-width:700px){.productFormGrid{grid-template-columns:minmax(0,1fr)!important}.productFormHero{padding:15px}.productFormHero h2{font-size:18px!important}.productFormHeroMark{width:46px;height:46px;flex-basis:46px}.productFormSectionTitle{margin-top:5px}.productFormSuggestions{max-height:210px}}
+
+
+/* 2026-12-21: compact product dialog, clearer green typography, and non-blocking autocomplete */
+dialog.nativeTopDialog.purchaseNewProductModal{
+ padding:10px!important;
+}
+dialog.nativeTopDialog.purchaseNewProductModal .modalBox{
+ width:min(940px,96vw)!important;
+ max-width:940px!important;
+ max-height:94dvh!important;
+ padding:17px 19px!important;
+ overflow-y:auto!important;
+ overscroll-behavior:contain;
+ border:1px solid #c9dfd0!important;
+ border-radius:17px!important;
+ background:linear-gradient(180deg,#fff 0%,#f7fbf8 100%)!important;
+ color:#123e2b!important;
+}
+dialog.nativeTopDialog.purchaseNewProductModal .modalBox>.x{
+ position:absolute!important;
+ top:12px!important;
+ left:12px!important;
+ right:auto!important;
+ z-index:20!important;
+ width:34px!important;
+ height:34px!important;
+ display:grid!important;
+ place-items:center!important;
+ border:1px solid #c6ddce!important;
+ border-radius:10px!important;
+ background:#eaf5ed!important;
+ color:#075b38!important;
+ font-size:23px!important;
+ line-height:1!important;
+}
+dialog.nativeTopDialog.purchaseNewProductModal .modalBox>h2{
+ display:block!important;
+ width:100%!important;
+ max-width:100%!important;
+ box-sizing:border-box!important;
+ margin:0 0 9px!important;
+ padding:5px 52px 7px 0!important;
+ color:#06452c!important;
+ font-size:18px!important;
+ line-height:1.45!important;
+ font-weight:900!important;
+ text-align:right!important;
+ overflow-wrap:anywhere!important;
+ border-bottom:1px solid #e0ece4;
+}
+.productFormContent{color:#153f2d}
+.productFormCompactIntro,.productFormContent>p.muted{display:none!important}
+.productFormGrid{gap:9px!important;margin:8px 0 11px!important}
+.productFormSectionTitle{
+ gap:9px!important;
+ padding:7px 10px!important;
+ margin-top:1px!important;
+ border-color:#cfe3d5!important;
+ border-right-width:4px!important;
+ border-radius:10px!important;
+ background:linear-gradient(90deg,#eaf5ed 0%,#f7fbf8 100%)!important;
+ color:#06452c!important;
+}
+.productFormSectionTitle b{font-size:12px!important;color:#06452c!important}
+.productFormSectionTitle small{display:none!important}
+.productFormSectionTitle>span{
+ width:25px!important;height:25px!important;
+ background:#0b6841!important;color:#f5dfa4!important;
+ font-size:10px!important;
+}
+.productFormGrid>label,.productFormSuggest{
+ padding:8px 10px!important;
+ border-color:#d5e5da!important;
+ border-radius:10px!important;
+ background:#fff!important;
+ color:#12452e!important;
+ font-size:11.5px!important;
+ font-weight:800!important;
+}
+.productFormGrid>label input,.productFormGrid>label select,.productFormSuggest input{
+ min-height:37px!important;
+ margin-top:5px!important;
+ padding:7px 9px!important;
+ border-color:#cbded1!important;
+ border-radius:8px!important;
+ background:#fff!important;
+ color:#103e29!important;
+ font-size:13px!important;
+ font-weight:600!important;
+}
+.productFormGrid>label input::placeholder,.productFormSuggest input::placeholder{color:#7b9283!important}
+.productFormSuggest>label{color:#10452d!important;font-size:11.5px!important}
+.productFormSuggestions{
+ top:calc(100% + 4px)!important;
+ max-height:205px!important;
+ padding:5px!important;
+ border-color:#b9d8c3!important;
+ background:#fff!important;
+ box-shadow:0 12px 28px rgba(7,53,33,.17)!important;
+}
+.productFormSuggestions button{
+ padding:8px 9px!important;
+ background:#f2f8f3!important;
+ color:#10472f!important;
+ font-size:12px!important;
+}
+.productFormSuggestions button:hover,.productFormSuggestions button[aria-selected="true"]{
+ background:#dff0e4!important;border-color:#a9d2b6!important;color:#064d2e!important;
+}
+.productFormSuggestionsEmpty{color:#426c53!important;padding:8px!important}
+.productFormAliasBox{
+ padding:9px 11px!important;
+ border-color:#c4ddcc!important;
+ background:#f3f9f4!important;
+}
+.productFormAliasBox>strong{color:#06452c!important;font-size:12px!important}
+.productFormAliasBox>p{display:none!important}
+.productFormAliasBox input{min-height:36px!important}
+.productFormContent>.primary.full{
+ min-height:43px!important;
+ margin-top:2px!important;
+ border-radius:10px!important;
+ background:linear-gradient(110deg,#064d30,#087a49)!important;
+ color:#fff!important;
+ font-size:14px!important;
+}
+@media(max-width:520px){
+ dialog.nativeTopDialog.purchaseNewProductModal{padding:5px!important}
+ dialog.nativeTopDialog.purchaseNewProductModal .modalBox{
+  width:calc(100vw - 10px)!important;
+  max-height:96dvh!important;
+  padding:12px 11px!important;
+  border-radius:13px!important;
+ }
+ dialog.nativeTopDialog.purchaseNewProductModal .modalBox>h2{
+  padding-right:42px!important;
+  padding-left:42px!important;
+  font-size:16px!important;
+ }
+ dialog.nativeTopDialog.purchaseNewProductModal .modalBox>.x{top:9px!important;left:9px!important;width:31px!important;height:31px!important}
+ .productFormGrid{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+ .productFormGrid>label,.productFormSuggest{padding:7px!important;font-size:10.5px!important}
+ .productFormGrid>label input,.productFormGrid>label select,.productFormSuggest input{min-height:35px!important;font-size:12px!important}
+ .productFormSectionTitle{grid-column:1/-1!important}
+ .productFormAliasBox{grid-column:1/-1!important}
+ .productFormSectionTitle b{font-size:11.5px!important}
+}
+@media(max-width:360px){
+ .productFormGrid{grid-template-columns:minmax(0,1fr)!important}
+}
