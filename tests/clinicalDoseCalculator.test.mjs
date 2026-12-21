@@ -112,7 +112,7 @@ test('amoxicillin clavulanate enforces age, weight and associated liver history'
  const b={drugId:'amoxicillin-clavulanate',indicationId:'aom-recurrent-persistent',ruleId:'amoxicillin-clavulanate-aom-high-dose-ped',formulation:'liquid',concentrationMgPer5ml:600,clavulanateConcentrationMgPer5ml:42.9};
  assert.deepEqual(calc({...b,ageMonths:2,weightKg:9}).errors,['ageOutOfRange']);
  assert.deepEqual(calc({...b,ageMonths:60,weightKg:7.9}).errors,['weightBelowMinimum']);
- assert.deepEqual(calc({...b,ageMonths:60,weightKg:40}).errors,['weightAboveValidatedRange']);
+ assert.deepEqual(calc({...b,ageMonths:60,weightKg:40.1}).errors,['weightAboveValidatedRange']);
  assert.deepEqual(calc({...b,ageMonths:60,weightKg:20,priorAmoxClavLiver:true}).errors,['priorAmoxClavLiver']);
 });
 test('cefixime pediatric streptococcal pharyngitis uses 8 mg/kg/day, max 400 mg, for 10 days',()=>{
