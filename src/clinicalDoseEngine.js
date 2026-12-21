@@ -9,9 +9,7 @@ export function calculateClinicalDose(input){
  if(!drug)errors.push("drug");
  if(input.allergy)errors.push("allergy");
  if(input.duplicateIngredient)errors.push("duplicateIngredient");
- const riskKeys=["allergy","duplicateIngredient"];
- if(drug?.category==="antibiotic")riskKeys.push("renal");
- if(input.drugId==="paracetamol")riskKeys.push("hepatic");
+ const riskKeys=["allergy","duplicateIngredient","renal","hepatic"];
  if(input.drugId==="ibuprofen")riskKeys.push("renal","dehydration","ulcer","nsaidAllergy","pregnancy","chickenpox","anticoagulant");
  for(const key of riskKeys)if(input[key])errors.push(key);
  if(errors.length)return {ok:false,errors};
