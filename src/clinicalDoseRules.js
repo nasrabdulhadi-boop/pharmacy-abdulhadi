@@ -6,7 +6,7 @@ export const CLINICAL_DOSE_RULES = [
   maxDoseMg:2000,maxDailyDoseMg:4000,durationDays:null,
   noteAr:"نظام مرتين يومياً؛ لا يُستخدم إلا عند تشخيص التهاب الأذن الوسطى الحاد وتحقق شروط العلاج بالمضاد.",
   noteEn:"Twice-daily regimen; use only for diagnosed acute otitis media when antibiotic treatment is indicated.",
-  source:{title:"Canadian Paediatric Society – Acute otitis media",url:"https://cps.ca/en/documents/position/acute-otitis-media",accessed:"2026-12-21"}
+  source:{title:"Canadian Paediatric Society – Acute otitis media",url:"https://cps.ca/en/documents/position/acute-otitis-media",accessed:"2026-12-21"},secondarySource:{title:"American Academy of Pediatrics – Initial antibiotic dosage table",url:"https://eqipp.aap.org/File%20Library/Courses/Antibiotics/InitialAntibioticManagementDosageAndCourseTable.pdf"}
  },
  {
   id:"amoxicillin-aom-ped-tid",drugId:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",
@@ -15,7 +15,7 @@ export const CLINICAL_DOSE_RULES = [
   maxDoseMg:2000,maxDailyDoseMg:4000,durationDays:null,
   noteAr:"نظام ثلاث مرات يومياً؛ اختر نظاماً واحداً فقط ولا تجمعه مع النظام مرتين يومياً.",
   noteEn:"Three-times-daily regimen; select one regimen only and do not combine with the twice-daily regimen.",
-  source:{title:"Canadian Paediatric Society – Acute otitis media",url:"https://cps.ca/en/documents/position/acute-otitis-media",accessed:"2026-12-21"}
+  source:{title:"Canadian Paediatric Society – Acute otitis media",url:"https://cps.ca/en/documents/position/acute-otitis-media",accessed:"2026-12-21"},secondarySource:{title:"American Academy of Pediatrics – Initial antibiotic dosage table",url:"https://eqipp.aap.org/File%20Library/Courses/Antibiotics/InitialAntibioticManagementDosageAndCourseTable.pdf"}
  },
  {
   id:"amoxicillin-adult-ent-standard",drugId:"amoxicillin",category:"antibiotic",nameAr:"أموكسيسيلين",nameEn:"Amoxicillin",
