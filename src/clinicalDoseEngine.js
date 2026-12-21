@@ -46,6 +46,6 @@ export function calculateClinicalDose(input){
   tabletsMin=minMg/tabletStrength;tabletsMax=maxMg/tabletStrength;
  }
  return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
-  dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,durationDays:rule.durationDays??null,
+  dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,durationDays:rule.durationDays??null,phases:rule.phases??null,
   volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
 }
