@@ -54,7 +54,7 @@ export const CLINICAL_DOSE_RULES = [
  {
   id:"paracetamol-pediatric-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
   population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم الخفيف إلى المتوسط",indicationEn:"Fever or mild-to-moderate pain",
-  minAgeMonths:1,maxAgeMonths:215,mode:"mgkgdose",doseMin:10,doseMax:15,dosesPerDay:4,intervalHours:4,maxDoseMg:1000,maxDailyDoseMg:60,
+  minAgeMonths:1,maxAgeMonths:215,mode:"mgkgdose",doseMin:10,doseMax:15,dosesPerDay:4,intervalHours:4,maxDoseMg:1000,maxDailyDoseMgPerKg:60,maxDailyDoseMg:4000,
   noteAr:"حد أقصى 60 mg/kg خلال 24 ساعة، وبحد أعلى 1000 mg للجرعة و4000 mg يومياً. حديثو الولادة دون شهر خارج هذه القاعدة.",
   noteEn:"Maximum 60 mg/kg in 24 hours, capped at 1000 mg per dose and 4000 mg/day. Neonates under 1 month are outside this rule.",
   source:{title:"Kinderformularium – Paracetamol",url:"https://kinderformularium.nl/geneesmiddel/21/paracetamol/",accessed:"2026-12-21"}
@@ -70,7 +70,7 @@ export const CLINICAL_DOSE_RULES = [
  {
   id:"ibuprofen-pediatric-oral",drugId:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",
   population:"pediatric",indicationId:"fever-pain",indicationAr:"الحمى أو الألم",indicationEn:"Fever or pain",
-  minAgeMonths:3,maxAgeMonths:215,minWeightKg:5,mode:"mgkgdose",doseMin:5,doseMax:10,dosesPerDay:3,intervalHours:6,maxDoseMg:400,maxDailyDoseMg:30,
+  minAgeMonths:3,maxAgeMonths:215,minWeightKg:5,mode:"mgkgdose",doseMin:5,doseMax:10,dosesPerDay:3,intervalHours:6,maxDoseMg:400,maxDailyDoseMgPerKg:30,maxDailyDoseMg:1200,
   noteAr:"لا يُستخدم بعمر 3–6 أشهر إلا بتقييم مختص، ويُمنع عند التجفاف أو القصور الكلوي أو قرحة/نزف هضمي أو تحسس NSAIDs. لا يُستخدم بجدري الماء.",
   noteEn:"Use at 3–6 months only with professional assessment. Avoid with dehydration, renal impairment, GI ulcer/bleeding, NSAID allergy or chickenpox.",
   source:{title:"NHS – Ibuprofen for children",url:"https://www.nhs.uk/medicines/ibuprofen-for-children/",accessed:"2026-12-21"}
