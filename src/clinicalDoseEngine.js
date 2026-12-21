@@ -9,8 +9,11 @@ export function calculateClinicalDose(input){
  if(!drug)errors.push("drug");
  if(input.allergy)errors.push("allergy");
  if(input.duplicateIngredient)errors.push("duplicateIngredient");
- const riskMap={renal:"renal",hepatic:"hepatic",dehydration:"dehydration",ulcer:"ulcer",nsaidAllergy:"nsaidAllergy",pregnancy:"pregnancy",chickenpox:"chickenpox",anticoagulant:"anticoagulant"};
- for(const [key,value] of Object.entries(riskMap))if(input[key])errors.push(value);
+ const riskKeys=["allergy","duplicateIngredient"];
+ if(drug?.category==="antibiotic")riskKeys.push("renal");
+ if(input.drugId==="paracetamol")riskKeys.push("hepatic");
+ if(input.drugId==="ibuprofen")riskKeys.push("renal","dehydration","ulcer","nsaidAllergy","pregnancy","chickenpox","anticoagulant");
+ for(const key of riskKeys)if(input[key])errors.push(key);
  if(errors.length)return {ok:false,errors};
  const population=ageMonths>=216?"adult":"pediatric";
  const rule=CLINICAL_DOSE_RULES.find(r=>r.drugId===input.drugId&&r.population===population&&r.indicationId===input.indicationId&&(!input.ruleId||r.id===input.ruleId));
@@ -46,7 +49,11 @@ export function calculateClinicalDose(input){
   if(!Number.isFinite(tabletStrength)||tabletStrength<=0)return {ok:false,errors:["tabletStrengthRequired"]};
   tabletsMin=minMg/tabletStrength;tabletsMax=maxMg/tabletStrength;
  }
- const phases=(rule.phases??[]).map(p=>({days:p.days,doseMg:p.dose,volumeMl:input.formulation==="liquid"&&concentration>0?p.dose*5/concentration:null,tablets:input.formulation==="tablet"&&tabletStrength>0?p.dose/tabletStrength:null}));
+ const phases=(rule.phases??[]).map(p=>{
+  const rawDose=p.mode==="mgkgdose"?weightKg*p.dose:p.dose;
+  const phaseDose=Math.min(rawDose,p.maxDoseMg??Infinity);
+  return {days:p.days,doseMg:phaseDose,volumeMl:input.formulation==="liquid"&&concentration>0?phaseDose*5/concentration:null,tablets:input.formulation==="tablet"&&tabletStrength>0?phaseDose/tabletStrength:null};
+ });
  return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
   dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,durationDays:rule.durationDays??null,phases,
   volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
