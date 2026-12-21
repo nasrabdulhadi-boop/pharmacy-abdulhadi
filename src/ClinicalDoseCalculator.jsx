@@ -18,7 +18,8 @@ const RISK_FIELDS=[
  ['anticoagulant','استخدام مميعات الدم'],
  ['pregnancy','وجود حمل'],
  ['qtRisk','تاريخ إطالة QT أو اضطراب نظم أو بطء قلب أو قصور قلب غير معاوض أو نقص بوتاسيوم/مغنيسيوم'],
- ['qtDrug','استخدام دواء آخر معروف بإطالة فترة QT']
+ ['qtDrug','استخدام دواء آخر معروف بإطالة فترة QT'],
+ ['priorAmoxClavLiver','سابق يرقان ركودي أو خلل كبدي مرتبط بأموكسيسيلين/كلافولانات']
 ];
 const ERROR_KEYS={
  age:'العمر غير صالح.',weight:'أدخل وزناً صحيحاً بالكيلوغرام.',drug:'اختر دواءً.',allergy:'توقف: توجد حساسية معلنة للدواء.',duplicateIngredient:'توقف: احتمال تكرار المادة الفعالة مع دواء آخر.',
@@ -26,8 +27,9 @@ const ERROR_KEYS={
  ulcer:'الإيبوبروفين غير مناسب دون تقييم عند وجود قرحة أو نزف هضمي.',nsaidAllergy:'لا تستخدم الإيبوبروفين عند تحسس NSAIDs.',chickenpox:'تجنب الإيبوبروفين في جدري الماء.',anticoagulant:'يلزم تقييم خطر النزف والتداخلات قبل استخدام الإيبوبروفين.',pregnancy:'يلزم تقييم خاص قبل اختيار الدواء أثناء الحمل.',
  qtRisk:'توقف: توجد عوامل خطورة قلبية أو اضطراب شوارد قد يزيد خطر إطالة QT واضطراب النظم مع الأزيثروميسين؛ يلزم تقييم سريري قبل اختياره.',
  qtDrug:'توقف: يتناول المريض دواءً قد يطيل QT؛ راجع التداخل وخطر اضطراب النظم قبل استخدام الأزيثروميسين.',
+ priorAmoxClavLiver:'يُمنع أموكسيسيلين/كلافولانات عند وجود تاريخ يرقان ركودي أو خلل كبدي مرتبط به.',
  noVerifiedRule:'لا توجد قاعدة جرعة معتمدة لهذا العمر والاستطباب حتى الآن.',ageOutOfRange:'العمر خارج المجال الذي تغطيه القاعدة الموثقة.',weightBelowMinimum:'الوزن أقل من الحد الأدنى الموثق لهذه القاعدة.',weightAboveValidatedRange:'الوزن خارج مجال القاعدة؛ يلزم استخدام جرعة البالغين أو مرجع آخر معتمد.',
- adultLowWeightReview:'وزن البالغ منخفض بالنسبة لهذه القاعدة؛ أوقف الحساب واطلب مراجعة جرعة خاصة بالوزن.',concentrationRequired:'أدخل تركيز الشراب بوحدة mg لكل 5 mL.',tabletStrengthRequired:'أدخل عيار القرص أو الكبسولة بوحدة mg.',calculationError:'تعذر إجراء الحساب؛ راجع المدخلات وقاعدة الجرعة.'
+ adultLowWeightReview:'وزن البالغ منخفض بالنسبة لهذه القاعدة؛ أوقف الحساب واطلب مراجعة جرعة خاصة بالوزن.',formulationNotSupported:'هذه القاعدة موثقة للمعلق الفموي المحدد فقط؛ لا تستخدم شكلًا دوائياً آخر.',concentrationPairRequired:'أدخل تركيز المادتين الفعالتين معاً بوحدة mg لكل 5 mL.',concentrationPairMismatch:'التركيز المدخل لا يطابق المعلق الموثق 600 mg/42.9 mg لكل 5 mL؛ أوقف الحساب.',clavulanateExposureExceeded:'تعرض الكلافولانات تجاوز الحد المرجعي لهذه القاعدة؛ أوقف الحساب وراجع التركيز.',concentrationRequired:'أدخل تركيز الشراب بوحدة mg لكل 5 mL.',tabletStrengthRequired:'أدخل عيار القرص أو الكبسولة بوحدة mg.',calculationError:'تعذر إجراء الحساب؛ راجع المدخلات وقاعدة الجرعة.'
 };
 const fmt=n=>Number.isInteger(n)?String(n):Number(n.toFixed(2)).toString();
 export default function ClinicalDoseCalculator(){
@@ -38,7 +40,7 @@ export default function ClinicalDoseCalculator(){
  const [ageYears,setAgeYears]=useState('3'),[ageMonths,setAgeMonths]=useState('0'),[weight,setWeight]=useState('15');
  const [indicationId,setIndicationId]=useState('acute-otitis-media');
  const [ruleId,setRuleId]=useState('amoxicillin-aom-ped-bid');
- const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState(''),[tabletStrength,setTabletStrength]=useState('');
+ const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState(''),[clavulanateConcentration,setClavulanateConcentration]=useState(''),[tabletStrength,setTabletStrength]=useState('');
  const [risks,setRisks]=useState({}),[result,setResult]=useState(null);
  const drugs=useMemo(()=>CLINICAL_DRUGS.filter(d=>d.category===category),[category]);
  const ageTotal=Math.max(0,Number(ageYears||0)*12+Number(ageMonths||0));
@@ -57,7 +59,7 @@ export default function ClinicalDoseCalculator(){
   const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setResult(null);};
  const handleDrug=v=>{setDrugId(v);setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
- const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,tabletStrengthMg:tabletStrength,...risks}));
+ const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,clavulanateConcentrationMgPer5ml:clavulanateConcentration,tabletStrengthMg:tabletStrength,...risks}));
  const doseRange=result?.doseMinMg===result?.doseMaxMg?fmt(result.doseMinMg)+' mg':fmt(result.doseMinMg)+'–'+fmt(result.doseMaxMg)+' mg';
  return <section className="clinicalDose" dir={getSystemDirection()} lang={lang}>
   <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · {t('قواعد مرتبطة بمصادر')}</span></header>
@@ -75,13 +77,13 @@ export default function ClinicalDoseCalculator(){
    <div className="doseSubhead"><b>{t('شكل وتركيز المستحضر')}</b><span>{t('الحساب يعتمد على تركيز العبوة الفعلية')}</span></div>
    <div className="doseFormGrid">
     <label>{t('الشكل الدوائي')}<select value={formulation} onChange={e=>{setFormulation(e.target.value);setResult(null);}}><option value="liquid">{t('شراب / معلق فموي')}</option><option value="tablet">{t('قرص / كبسولة')}</option><option value="none">{t('جرعة mg فقط')}</option></select></label>
-    {formulation==='liquid'&&<label>{t('التركيز (mg / 5 mL)')}<input type="number" min="0.01" step="0.01" value={concentration} onChange={e=>{setConcentration(e.target.value);setResult(null);}}/></label>}
+    {formulation==='liquid'&&activeRule?.requiresDualConcentration?<><label>{t('تركيز الأموكسيسيلين (mg / 5 mL)')}<input type="number" min="0.01" step="0.01" value={concentration} onChange={e=>{setConcentration(e.target.value);setResult(null);}}/></label><label>{t('تركيز الكلافولانات (mg / 5 mL)')}<input type="number" min="0.01" step="0.01" value={clavulanateConcentration} onChange={e=>{setClavulanateConcentration(e.target.value);setResult(null);}}/></label></>:formulation==='liquid'&&<label>{t('التركيز (mg / 5 mL)')}<input type="number" min="0.01" step="0.01" value={concentration} onChange={e=>{setConcentration(e.target.value);setResult(null);}}/></label>}
     {formulation==='tablet'&&<label>{t('عيار الوحدة (mg)')}<input type="number" min="0.01" step="0.01" value={tabletStrength} onChange={e=>{setTabletStrength(e.target.value);setResult(null);}}/></label>}
    </div>
   </div>
   <div className="doseRiskBox">
    <div className="doseSubhead"><b>{t('فحص عوامل الخطورة قبل الحساب')}</b><span>{t('علّم أي عامل ينطبق على المريض')}</span></div>
-   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>['allergy','duplicateIngredient'].includes(key)||(key==='renal'||key==='hepatic')||(drugId==='ibuprofen'&&['dehydration','ulcer','nsaidAllergy','chickenpox','anticoagulant','pregnancy'].includes(key))||(drugId==='azithromycin'&&['qtRisk','qtDrug'].includes(key))).map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
+   <div className="doseRiskGrid">{RISK_FIELDS.filter(([key])=>['allergy','duplicateIngredient'].includes(key)||(key==='renal'||key==='hepatic')||(drugId==='ibuprofen'&&['dehydration','ulcer','nsaidAllergy','chickenpox','anticoagulant','pregnancy'].includes(key))||(drugId==='azithromycin'&&['qtRisk','qtDrug'].includes(key))||(drugId==='amoxicillin-clavulanate'&&key==='priorAmoxClavLiver')).map(([key,label])=><label key={key} className={risks[key]?'checked':''}><input type="checkbox" checked={!!risks[key]} onChange={e=>{setRisks(old=>({...old,[key]:e.target.checked}));setResult(null);}}/><span>{t(label)}</span></label>)}</div>
   </div>
   <button type="button" className="doseCalculate" onClick={handleCalculate}><Calculator size={18}/>{t('احسب الجرعة')}</button>
   {result&&<div className={'doseResult '+(result.ok?'success':'blocked')} aria-live="polite">
@@ -93,6 +95,7 @@ export default function ClinicalDoseCalculator(){
      <div><small>{t('الفاصل الزمني')}</small><strong>{result.intervalMaxHours?result.intervalHours+'–'+result.intervalMaxHours+' '+t('ساعة'):result.intervalMinimumOnly?t('على الأقل')+' '+result.intervalHours+' '+t('ساعة'):result.intervalHours+' '+t('ساعة')}</strong></div>
      <div><small>{t('المجموع اليومي المحسوب')}</small><strong>{fmt(result.dailyMinMg)}–{fmt(result.dailyMaxMg)} mg</strong></div>
      {result.volumeMinMl!==null&&<div><small>{t('حجم الجرعة الواحدة')}</small><strong>{fmt(result.volumeMinMl)}–{fmt(result.volumeMaxMl)} mL</strong></div>}
+     {result.clavulanateDoseMaxMg!==null&&<div><small>{t('الكلافولانات في الجرعة الواحدة')}</small><strong>{fmt(result.clavulanateDoseMinMg)}–{fmt(result.clavulanateDoseMaxMg)} mg</strong></div>}
      {result.tabletsMin!==null&&<div><small>{t('عدد الأقراص لكل جرعة')}</small><strong>{fmt(result.tabletsMin)}–{fmt(result.tabletsMax)}</strong></div>}
      {result.durationDays&&<div><small>{t('مدة النظام المرجعي')}</small><strong>{result.durationDays} {t('أيام')}</strong></div>}
     </div>
