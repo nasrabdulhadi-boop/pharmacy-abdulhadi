@@ -81,45 +81,45 @@ export const CLINICAL_DOSE_RULES = [
  {
   id:"cefixime-strep-pharyngitis-adult",drugId:"cefixime",category:"antibiotic",nameAr:"سيفيكسيم",nameEn:"Cefixime",
   population:"adult",indicationId:"strep-pharyngitis",indicationAr:"التهاب البلعوم/اللوزتين العقدي",indicationEn:"Streptococcal pharyngitis / tonsillitis",
-  minAgeMonths:216,mode:"fixed",doseMin:400,doseMax:400,dosesPerDay:1,intervalHours:24,maxDoseMg:400,maxDailyDoseMg:400,durationDays:10,
+  minAgeMonths:0,mode:"fixed",doseMin:400,doseMax:400,dosesPerDay:1,intervalHours:24,maxDoseMg:400,maxDailyDoseMg:400,durationDays:10,
   noteAr:"يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.",
   noteEn:"Use only for confirmed or strongly suspected susceptible bacterial infection. The label requires at least 10 days for Streptococcus pyogenes. Adjust or avoid according to renal function; allergy to cephalosporins is a contraindication.",
   source:{title:"DailyMed – Cefixime capsules, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=3194433c-c04e-442b-9668-fbeb0a15bac7",accessed:"2026-12-22"}
  },
  {
   id:"amoxicillin-clavulanate-adult-mild-500-125-q12",drugId:"amoxicillin-clavulanate",category:"antibiotic",nameAr:"أموكسيسيلين/كلافولانات",nameEn:"Amoxicillin / Clavulanate",population:"adult",
-  indicationId:"adult-mild-moderate-infection",indicationAr:"عدوى خفيفة إلى متوسطة",indicationEn:"Mild-to-moderate infection",minAgeMonths:216,minWeightKg:40,
+  indicationId:"adult-mild-moderate-infection",indicationAr:"عدوى خفيفة إلى متوسطة",indicationEn:"Mild-to-moderate infection",minAgeMonths:0,minWeightKg:40,
   mode:"fixed",doseMin:500,doseMax:500,dosesPerDay:2,intervalHours:12,maxDoseMg:500,maxDailyDoseMg:1000,durationDays:null,
   requiredFormulation:"tablet",requiresDualConcentration:true,expectedAmoxicillinMgPerTablet:500,expectedClavulanateMgPerTablet:125,
-  noteAr:"جرعة مرجعية للبالغين ووزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
-  noteEn:"Reference regimen for adults and patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
+  noteAr:"جرعة مرجعية للبالغين أو المرضى بوزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
+  noteEn:"Reference regimen for adults or patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
   source:{title:"DailyMed – Amoxicillin and Clavulanate Potassium Tablets, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a1d6bf78-4bb7-469e-ba39-318e14aaee29",accessed:"2026-12-22"}
  },
  {
   id:"amoxicillin-clavulanate-adult-mild-250-125-q8",drugId:"amoxicillin-clavulanate",category:"antibiotic",nameAr:"أموكسيسيلين/كلافولانات",nameEn:"Amoxicillin / Clavulanate",population:"adult",
-  indicationId:"adult-mild-moderate-infection",indicationAr:"عدوى خفيفة إلى متوسطة",indicationEn:"Mild-to-moderate infection",minAgeMonths:216,minWeightKg:40,
+  indicationId:"adult-mild-moderate-infection",indicationAr:"عدوى خفيفة إلى متوسطة",indicationEn:"Mild-to-moderate infection",minAgeMonths:0,minWeightKg:40,
   mode:"fixed",doseMin:250,doseMax:250,dosesPerDay:3,intervalHours:8,maxDoseMg:250,maxDailyDoseMg:750,durationDays:null,
   requiredFormulation:"tablet",requiresDualConcentration:true,expectedAmoxicillinMgPerTablet:250,expectedClavulanateMgPerTablet:125,
-  noteAr:"جرعة مرجعية للبالغين ووزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
-  noteEn:"Reference regimen for adults and patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
+  noteAr:"جرعة مرجعية للبالغين أو المرضى بوزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
+  noteEn:"Reference regimen for adults or patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
   source:{title:"DailyMed – Amoxicillin and Clavulanate Potassium Tablets, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a1d6bf78-4bb7-469e-ba39-318e14aaee29",accessed:"2026-12-22"}
  },
  {
   id:"amoxicillin-clavulanate-adult-severe-875-125-q12",drugId:"amoxicillin-clavulanate",category:"antibiotic",nameAr:"أموكسيسيلين/كلافولانات",nameEn:"Amoxicillin / Clavulanate",population:"adult",
-  indicationId:"adult-severe-respiratory-infection",indicationAr:"عدوى شديدة أو عدوى الجهاز التنفسي",indicationEn:"Severe infection or respiratory tract infection",minAgeMonths:216,minWeightKg:40,
+  indicationId:"adult-severe-respiratory-infection",indicationAr:"عدوى شديدة أو عدوى الجهاز التنفسي",indicationEn:"Severe infection or respiratory tract infection",minAgeMonths:0,minWeightKg:40,
   mode:"fixed",doseMin:875,doseMax:875,dosesPerDay:2,intervalHours:12,maxDoseMg:875,maxDailyDoseMg:1750,durationDays:null,
   requiredFormulation:"tablet",requiresDualConcentration:true,expectedAmoxicillinMgPerTablet:875,expectedClavulanateMgPerTablet:125,
-  noteAr:"جرعة مرجعية للبالغين ووزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
-  noteEn:"Reference regimen for adults and patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
+  noteAr:"جرعة مرجعية للبالغين أو المرضى بوزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
+  noteEn:"Reference regimen for adults or patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
   source:{title:"DailyMed – Amoxicillin and Clavulanate Potassium Tablets, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a1d6bf78-4bb7-469e-ba39-318e14aaee29",accessed:"2026-12-22"}
  },
  {
   id:"amoxicillin-clavulanate-adult-severe-500-125-q8",drugId:"amoxicillin-clavulanate",category:"antibiotic",nameAr:"أموكسيسيلين/كلافولانات",nameEn:"Amoxicillin / Clavulanate",population:"adult",
-  indicationId:"adult-severe-respiratory-infection",indicationAr:"عدوى شديدة أو عدوى الجهاز التنفسي",indicationEn:"Severe infection or respiratory tract infection",minAgeMonths:216,minWeightKg:40,
+  indicationId:"adult-severe-respiratory-infection",indicationAr:"عدوى شديدة أو عدوى الجهاز التنفسي",indicationEn:"Severe infection or respiratory tract infection",minAgeMonths:0,minWeightKg:40,
   mode:"fixed",doseMin:500,doseMax:500,dosesPerDay:3,intervalHours:8,maxDoseMg:500,maxDailyDoseMg:1500,durationDays:null,
   requiredFormulation:"tablet",requiresDualConcentration:true,expectedAmoxicillinMgPerTablet:500,expectedClavulanateMgPerTablet:125,
-  noteAr:"جرعة مرجعية للبالغين ووزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
-  noteEn:"Reference regimen for adults and patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
+  noteAr:"جرعة مرجعية للبالغين أو المرضى بوزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.",
+  noteEn:"Reference regimen for adults or patients weighing at least 40 kg, selected by infection severity and label. Verify both tablet components; tablet strengths are not freely interchangeable. Administer at the start of a meal. Duration is not specified; follow the diagnosis and local protocol.",
   source:{title:"DailyMed – Amoxicillin and Clavulanate Potassium Tablets, prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a1d6bf78-4bb7-469e-ba39-318e14aaee29",accessed:"2026-12-22"}
  },
  {
