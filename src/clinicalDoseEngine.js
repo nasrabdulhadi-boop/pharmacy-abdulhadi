@@ -48,10 +48,12 @@ export function calculateClinicalDose(input){
   volumeMinMl=minMg*5/concentration;volumeMaxMl=maxMg*5/concentration;
  }else if(input.formulation==="tablet"){
   if(!Number.isFinite(tabletStrength)||tabletStrength<=0)return {ok:false,errors:["tabletStrengthRequired"]};
+  if(rule.requiresDualConcentration){const clavulanateTabletStrength=Number(input.clavulanateTabletStrengthMg);if(!Number.isFinite(clavulanateTabletStrength)||clavulanateTabletStrength<=0)return {ok:false,errors:["tabletStrengthPairRequired"]};if(Math.abs(tabletStrength-rule.expectedAmoxicillinMgPerTablet)>0.05||Math.abs(clavulanateTabletStrength-rule.expectedClavulanateMgPerTablet)>0.05)return {ok:false,errors:["tabletStrengthPairMismatch"]};}
   tabletsMin=minMg/tabletStrength;tabletsMax=maxMg/tabletStrength;
  }
- const clavulanateDoseMinMg=rule.requiresDualConcentration?minMg*clavulanateConcentration/concentration:null;
- const clavulanateDoseMaxMg=rule.requiresDualConcentration?maxMg*clavulanateConcentration/concentration:null;
+ const clavulanateRatio=rule.requiresDualConcentration?(input.formulation==="tablet"?Number(input.clavulanateTabletStrengthMg)/tabletStrength:clavulanateConcentration/concentration):null;
+ const clavulanateDoseMinMg=rule.requiresDualConcentration?minMg*clavulanateRatio:null;
+ const clavulanateDoseMaxMg=rule.requiresDualConcentration?maxMg*clavulanateRatio:null;
  const clavulanateDailyMaxMg=rule.requiresDualConcentration?clavulanateDoseMaxMg*rule.dosesPerDay:null;
  if(rule.requiresDualConcentration&&clavulanateDailyMaxMg>weightKg*rule.maxDailyClavulanateMgPerKg+0.01)return {ok:false,errors:["clavulanateExposureExceeded"]};
  const phases=(rule.phases??[]).map(p=>{
