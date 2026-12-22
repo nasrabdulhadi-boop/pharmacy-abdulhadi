@@ -14,7 +14,7 @@ export function calculateClinicalDose(input){
  for(const key of riskKeys)if(input[key])errors.push(key);
  if(errors.length)return {ok:false,errors};
  const population=ageMonths>=216||(input.drugId==="amoxicillin-clavulanate"&&weightKg>=40)||(input.drugId==="cefixime"&&(ageMonths>144||weightKg>45))?"adult":"pediatric";
- const rule=CLINICAL_DOSE_RULES.find(r=>r.drugId===input.drugId&&r.population===population&&r.indicationId===input.indicationId&&(!input.ruleId||r.id===input.ruleId));
+ const rule=input.ruleId?CLINICAL_DOSE_RULES.find(r=>r.id===input.ruleId&&r.drugId===input.drugId&&r.indicationId===input.indicationId):CLINICAL_DOSE_RULES.find(r=>r.drugId===input.drugId&&r.population===population&&r.indicationId===input.indicationId);
  if(!rule)return {ok:false,errors:["noVerifiedRule"]};
  if(ageMonths<rule.minAgeMonths||(rule.maxAgeMonths!=null&&ageMonths>rule.maxAgeMonths))return {ok:false,errors:["ageOutOfRange"]};
  if(rule.minWeightKg&&weightKg<rule.minWeightKg)return {ok:false,errors:["weightBelowMinimum"]};
