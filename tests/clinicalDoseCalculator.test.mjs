@@ -166,6 +166,19 @@ test('adult amoxicillin clavulanate rejects wrong component pair, low weight and
  assert.deepEqual(calc({...base,clavulanateTabletStrengthMg:125,renal:true}).errors,['renal']);
 });
 
+
+test('cefixime uses label adult dose for adolescents over 12 years or patients over 45 kg',()=>{
+ const base={drugId:'cefixime',indicationId:'strep-pharyngitis',ruleId:'cefixime-strep-pharyngitis-adult',formulation:'tablet',tabletStrengthMg:400};
+ const olderAdolescent=calc({...base,ageMonths:156,weightKg:42});
+ assert.equal(olderAdolescent.ok,true);assert.equal(olderAdolescent.doseMinMg,400);
+ const heavierChild=calc({...base,ageMonths:132,weightKg:46});
+ assert.equal(heavierChild.ok,true);assert.equal(heavierChild.doseMinMg,400);
+});
+test('amoxicillin clavulanate tablets use the labeled 40 kg threshold even before age 18',()=>{
+ const r=calc({drugId:'amoxicillin-clavulanate',ageMonths:144,weightKg:40,indicationId:'adult-mild-moderate-infection',ruleId:'amoxicillin-clavulanate-adult-mild-500-125-q12',formulation:'tablet',tabletStrengthMg:500,clavulanateTabletStrengthMg:125});
+ assert.equal(r.ok,true);assert.equal(r.doseMinMg,500);assert.equal(r.clavulanateDoseMaxMg,125);
+});
+
 test('unmapped indication never falls back to a guessed dose',()=>{
  const r=calc({indicationId:'unknown'});
  assert.deepEqual(r.errors,['noVerifiedRule']);
