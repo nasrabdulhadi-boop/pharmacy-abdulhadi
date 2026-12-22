@@ -7,6 +7,7 @@ on:
       - main
       - fix/global-syp-currency-and-localization-regressions-20261219
       - feature/clinical-center-shell-20261221
+      - feature/clinical-dose-calculator-20261221
 
 permissions:
   contents: read
@@ -25,6 +26,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Run localization and currency regression tests
-        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs tests/activeIngredientMatching.test.mjs tests/clinicalCenterI18n.test.mjs
+        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs tests/activeIngredientMatching.test.mjs tests/clinicalCenterI18n.test.mjs tests/clinicalDoseCalculator.test.mjs
       - name: Build production assets
         run: npx vite build

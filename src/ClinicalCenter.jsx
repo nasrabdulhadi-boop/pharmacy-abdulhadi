@@ -3,6 +3,7 @@ import {Activity,BookOpen,Calculator,ChevronLeft,GitCompareArrows,Layers3,Librar
 import {getSystemDirection,getSystemLanguage,useSystemLanguage} from './systemLocale.js';
 import {clinicalText} from './clinicalCenterI18n.js';
 import './CLINICAL_CENTER.css';
+import ClinicalDoseCalculator from './ClinicalDoseCalculator.jsx';
 
 const SECTIONS=[
  {id:'dose',label:'حاسبة الجرعات',subtitle:'حساب جرعات الأطفال والبالغين وفق قواعد موثقة',icon:Calculator,scope:'نبدأ بمضادات حيوية الأطفال، ثم خافضات الحرارة، ثم بقية الفئات.',items:['حساب الجرعة بالمليغرام','تحويل الجرعة إلى mL حسب تركيز المستحضر','عدد الجرعات والفاصل الزمني','الحد الأعلى والتنبيهات']},
@@ -33,9 +34,9 @@ export default function ClinicalCenter(){
    {!filtered.length&&<p className="clinicalNoResults">{t('لا توجد أقسام مطابقة لعبارة البحث.')}</p>}
   </nav>
   <div className="clinicalPanel" key={current.id}>
-   <div className="clinicalPanelHead"><span className="clinicalPanelIcon"><Icon size={23}/></span><div><span className="clinicalPanelEyebrow">{t('القسم المحدد')}</span><h2>{t(current.label)}</h2><p>{t(current.subtitle)}</p></div><span className="clinicalStage">{t('المرحلة صفر')}</span></div>
-   <div className="clinicalPanelBody"><p className="clinicalScope">{t(current.scope)}</p><h3>{t('مكونات القسم')}</h3><div className="clinicalFeatureGrid">{current.items.map((item,index)=><div className="clinicalFeature" key={item}><span>{String(index+1).padStart(2,'0')}</span><b>{t(item)}</b></div>)}</div></div>
-   <div className="clinicalNotice"><Activity size={17}/><span>{t('الهيكل جاهز للتطوير التدريجي. المحتوى والحسابات السريرية لن تُفعّل قبل إدخال قواعد موثقة واختبارها واعتمادها.')}</span></div>
+   <div className="clinicalPanelHead"><span className="clinicalPanelIcon"><Icon size={23}/></span><div><span className="clinicalPanelEyebrow">{t('القسم المحدد')}</span><h2>{t(current.label)}</h2><p>{t(current.subtitle)}</p></div><span className="clinicalStage">{current.id==='dose'?t('المرحلة الأولى'):t('المرحلة صفر')}</span></div>
+   {current.id==='dose'?<div className="clinicalPanelBody clinicalDosePanel"><ClinicalDoseCalculator/></div>:<div className="clinicalPanelBody"><p className="clinicalScope">{t(current.scope)}</p><h3>{t('مكونات القسم')}</h3><div className="clinicalFeatureGrid">{current.items.map((item,index)=><div className="clinicalFeature" key={item}><span>{String(index+1).padStart(2,'0')}</span><b>{t(item)}</b></div>)}</div></div>}
+   <div className="clinicalNotice"><Activity size={17}/><span>{current.id==='dose'?t('قواعد الجرعات الأولية مرتبطة بمصادر علمية وتحتاج اعتماداً علمياً محلياً قبل استخدامها للصرف. بقية أقسام المركز ما زالت قيد التطوير.'):t('الهيكل جاهز للتطوير التدريجي. المحتوى والحسابات السريرية لن تُفعّل قبل إدخال قواعد موثقة واختبارها واعتمادها.')}</span></div>
   </div>
   <footer className="clinicalFooter"><span>{t('المعلومات السريرية للاستخدام المهني بعد التحقق من المصدر.')}</span><b>ABDULHADI PHARMACY</b></footer>
  </section>;
