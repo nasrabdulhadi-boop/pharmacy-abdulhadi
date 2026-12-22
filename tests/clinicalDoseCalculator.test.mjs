@@ -143,6 +143,29 @@ test('cefixime adult rule returns 400 mg daily and renal risk blocks output',()=
  assert.deepEqual(calc({drugId:'cefixime',ageMonths:240,weightKg:70,indicationId:'strep-pharyngitis',renal:true}).errors,['renal']);
 });
 
+
+test('adult amoxicillin clavulanate mild-to-moderate tablet regimens validate both strengths',()=>{
+ const base={drugId:'amoxicillin-clavulanate',ageMonths:360,weightKg:70,indicationId:'adult-mild-moderate-infection',formulation:'tablet'};
+ const q12=calc({...base,ruleId:'amoxicillin-clavulanate-adult-mild-500-125-q12',tabletStrengthMg:500,clavulanateTabletStrengthMg:125});
+ assert.equal(q12.ok,true);assert.equal(q12.doseMinMg,500);assert.equal(q12.dosesPerDay,2);assert.equal(q12.tabletsMin,1);assert.equal(q12.clavulanateDoseMaxMg,125);assert.equal(q12.durationDays,null);
+ const q8=calc({...base,ruleId:'amoxicillin-clavulanate-adult-mild-250-125-q8',tabletStrengthMg:250,clavulanateTabletStrengthMg:125});
+ assert.equal(q8.ok,true);assert.equal(q8.dosesPerDay,3);assert.equal(q8.clavulanateDailyMaxMg,375);
+});
+test('adult amoxicillin clavulanate severe or respiratory regimens validate label tablet pairs',()=>{
+ const base={drugId:'amoxicillin-clavulanate',ageMonths:300,weightKg:65,indicationId:'adult-severe-respiratory-infection',formulation:'tablet'};
+ const q12=calc({...base,ruleId:'amoxicillin-clavulanate-adult-severe-875-125-q12',tabletStrengthMg:875,clavulanateTabletStrengthMg:125});
+ assert.equal(q12.ok,true);assert.equal(q12.doseMaxMg,875);assert.equal(q12.clavulanateDoseMaxMg,125);
+ const q8=calc({...base,ruleId:'amoxicillin-clavulanate-adult-severe-500-125-q8',tabletStrengthMg:500,clavulanateTabletStrengthMg:125});
+ assert.equal(q8.ok,true);assert.equal(q8.dosesPerDay,3);
+});
+test('adult amoxicillin clavulanate rejects wrong component pair, low weight and renal risk',()=>{
+ const base={drugId:'amoxicillin-clavulanate',ageMonths:360,weightKg:70,indicationId:'adult-severe-respiratory-infection',ruleId:'amoxicillin-clavulanate-adult-severe-875-125-q12',formulation:'tablet',tabletStrengthMg:875};
+ assert.deepEqual(calc({...base}).errors,['tabletStrengthPairRequired']);
+ assert.deepEqual(calc({...base,clavulanateTabletStrengthMg:62.5}).errors,['tabletStrengthPairMismatch']);
+ assert.deepEqual(calc({...base,clavulanateTabletStrengthMg:125,weightKg:39.9}).errors,['weightBelowMinimum']);
+ assert.deepEqual(calc({...base,clavulanateTabletStrengthMg:125,renal:true}).errors,['renal']);
+});
+
 test('unmapped indication never falls back to a guessed dose',()=>{
  const r=calc({indicationId:'unknown'});
  assert.deepEqual(r.errors,['noVerifiedRule']);
@@ -173,7 +196,7 @@ test('all calculator labels and safety messages resolve in five supported locale
  'الحد المعتاد الأعلى للبالغين؛ قد يلزم حد أقل في نقص الوزن أو مرض الكبد أو سوء التغذية أو تناول الكحول.',
  'لا يُستخدم بعمر 3–6 أشهر إلا بتقييم مختص، ويُمنع عند التجفاف أو القصور الكلوي أو قرحة/نزف هضمي أو تحسس NSAIDs. لا يُستخدم بجدري الماء.',
  'جرعة OTC للبالغين؛ يُفضّل مع/بعد الطعام. يُمنع أو يحتاج تقييماً عند القرحة والنزف والقصور الكلوي/القلبي/الكبدي والحمل والتحسس من NSAIDs.',
- 'أموكسيسيلين/كلافولانات','التهاب الأذن الوسطى المتكرر أو المستمر','التهاب الجيوب الأنفية الجرثومي الحاد','نظام جرعة مرتفعة لالتهاب الجيوب الأنفية الجرثومي الحاد فقط، للأطفال بعمر 3 أشهر إلى 12 سنة ووزن 8–40 كغ، عند تحقق شروط اختيار هذا النظام. يجب استخدام معلق 600 mg/42.9 mg لكل 5 mL تحديداً. الجرعة محسوبة على مكوّن الأموكسيسيلين، ويجب احتساب الكلافولانات أيضاً. لم تُحدد مدة علاج هنا؛ اتبع البروتوكول السريري المعتمد ولا تستنتج المدة من الحاسبة.','تركيز الأموكسيسيلين (mg / 5 mL)','تركيز الكلافولانات (mg / 5 mL)','الكلافولانات في الجرعة الواحدة','سابق يرقان ركودي أو خلل كبدي مرتبط بأموكسيسيلين/كلافولانات','يُمنع أموكسيسيلين/كلافولانات عند وجود تاريخ يرقان ركودي أو خلل كبدي مرتبط به.','هذه القاعدة موثقة للمعلق الفموي المحدد فقط؛ لا تستخدم شكلًا دوائياً آخر.','أدخل تركيز المادتين الفعالتين معاً بوحدة mg لكل 5 mL.','التركيز المدخل لا يطابق المعلق الموثق 600 mg/42.9 mg لكل 5 mL؛ أوقف الحساب.','تعرض الكلافولانات تجاوز الحد المرجعي لهذه القاعدة؛ أوقف الحساب وراجع التركيز.','سيفيكسيم','التهاب البلعوم/اللوزتين العقدي','يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.',
+ 'أموكسيسيلين/كلافولانات','التهاب الأذن الوسطى المتكرر أو المستمر','التهاب الجيوب الأنفية الجرثومي الحاد','نظام جرعة مرتفعة لالتهاب الجيوب الأنفية الجرثومي الحاد فقط، للأطفال بعمر 3 أشهر إلى 12 سنة ووزن 8–40 كغ، عند تحقق شروط اختيار هذا النظام. يجب استخدام معلق 600 mg/42.9 mg لكل 5 mL تحديداً. الجرعة محسوبة على مكوّن الأموكسيسيلين، ويجب احتساب الكلافولانات أيضاً. لم تُحدد مدة علاج هنا؛ اتبع البروتوكول السريري المعتمد ولا تستنتج المدة من الحاسبة.','تركيز الأموكسيسيلين (mg / 5 mL)','عيار الأموكسيسيلين في القرص (mg)','عيار الكلافولانات في القرص (mg)','عدوى خفيفة إلى متوسطة','عدوى شديدة أو عدوى الجهاز التنفسي','عيار الكلافولانات في القرص غير صالح أو مفقود.','عيار القرص لا يطابق التركيبة الموثقة للمادتين؛ أوقف الحساب.','جرعة مرجعية للبالغين ووزن 40 كغ فأكثر، وفق نوع العدوى والنشرة. يجب مطابقة عيار المادتين في القرص معاً؛ لا تستبدل تراكيز الأقراص بعضها ببعض. يُفضّل تناول الجرعة في بداية الوجبة. لا تحدد هذه القاعدة مدة العلاج؛ اتبع التشخيص والبروتوكول المحلي.','تركيز الكلافولانات (mg / 5 mL)','الكلافولانات في الجرعة الواحدة','سابق يرقان ركودي أو خلل كبدي مرتبط بأموكسيسيلين/كلافولانات','يُمنع أموكسيسيلين/كلافولانات عند وجود تاريخ يرقان ركودي أو خلل كبدي مرتبط به.','هذه القاعدة موثقة للمعلق الفموي المحدد فقط؛ لا تستخدم شكلًا دوائياً آخر.','أدخل تركيز المادتين الفعالتين معاً بوحدة mg لكل 5 mL.','التركيز المدخل لا يطابق المعلق الموثق 600 mg/42.9 mg لكل 5 mL؛ أوقف الحساب.','تعرض الكلافولانات تجاوز الحد المرجعي لهذه القاعدة؛ أوقف الحساب وراجع التركيز.','سيفيكسيم','التهاب البلعوم/اللوزتين العقدي','يُستخدم فقط عند ثبوت أو ترجيح عدوى جرثومية حساسة. تنص النشرة على علاج Streptococcus pyogenes لمدة لا تقل عن 10 أيام. يلزم تعديل الجرعة حسب الوظيفة الكلوية؛ ويُمنع عند الحساسية للسيفالوسبورينات.',
  '500 mg في اليوم الأول، ثم 250 mg مرة يومياً من اليوم الثاني حتى الخامس.',
  '500 mg مرة واحدة يومياً لمدة 3 أيام.'
  ];
