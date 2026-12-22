@@ -44,7 +44,7 @@ export default function ClinicalDoseCalculator(){
  const [risks,setRisks]=useState({}),[result,setResult]=useState(null);
  const drugs=useMemo(()=>CLINICAL_DRUGS.filter(d=>d.category===category),[category]);
  const ageTotal=Math.max(0,Number(ageYears||0)*12+Number(ageMonths||0));
- const population=ageTotal>=216?'adult':'pediatric';
+ const patientWeight=Number(weight);\n const population=ageTotal>=216||(drugId==="amoxicillin-clavulanate"&&patientWeight>=40)||(drugId==="cefixime"&&(ageTotal>144||patientWeight>45))?"adult":"pediatric";
  const rules=useMemo(()=>CLINICAL_DOSE_RULES.filter(r=>r.drugId===drugId&&r.population===population),[drugId,population]);
  const indications=useMemo(()=>Array.from(new Map(rules.map(r=>[r.indicationId,{id:r.indicationId,ar:r.indicationAr,en:r.indicationEn}])).values()),[rules]);
  const chosenRules=useMemo(()=>rules.filter(r=>r.indicationId===indicationId),[rules,indicationId]);
@@ -88,7 +88,7 @@ export default function ClinicalDoseCalculator(){
   <button type="button" className="doseCalculate" onClick={handleCalculate}><Calculator size={18}/>{t('احسب الجرعة')}</button>
   {result&&<div className={'doseResult '+(result.ok?'success':'blocked')} aria-live="polite">
    {result.ok?<>
-    <div className="doseResultHead"><CheckCircle2 size={20}/><b>{t('نتيجة الحساب')}</b><span>{result.population==='adult'?t('بالغ'):t('طفل / مراهق')}</span></div>
+    <div className="doseResultHead"><CheckCircle2 size={20}/><b>{t('نتيجة الحساب')}</b><span>{result.ageMonths>=216?t('بالغ'):t('طفل / مراهق')}</span></div>
     <div className="doseMetrics">
      <div><small>{t('الجرعة الواحدة')}</small><strong>{doseRange}</strong></div>
      <div><small>{t('عدد المرات')}</small><strong>{result.dosesPerDay} {t('مرات يومياً')}</strong></div>
