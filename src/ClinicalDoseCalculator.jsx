@@ -40,7 +40,7 @@ export default function ClinicalDoseCalculator(){
  const [ageYears,setAgeYears]=useState('3'),[ageMonths,setAgeMonths]=useState('0'),[weight,setWeight]=useState('15');
  const [indicationId,setIndicationId]=useState('acute-otitis-media');
  const [ruleId,setRuleId]=useState('amoxicillin-aom-ped-bid');
- const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState(''),[clavulanateConcentration,setClavulanateConcentration]=useState(''),[tabletStrength,setTabletStrength]=useState('');
+ const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState(''),[clavulanateConcentration,setClavulanateConcentration]=useState(''),[tabletStrength,setTabletStrength]=useState(''),[clavulanateTabletStrength,setClavulanateTabletStrength]=useState('');
  const [risks,setRisks]=useState({}),[result,setResult]=useState(null);
  const drugs=useMemo(()=>CLINICAL_DRUGS.filter(d=>d.category===category),[category]);
  const ageTotal=Math.max(0,Number(ageYears||0)*12+Number(ageMonths||0));
@@ -59,7 +59,7 @@ export default function ClinicalDoseCalculator(){
   const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setResult(null);};
  const handleDrug=v=>{setDrugId(v);setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
- const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,clavulanateConcentrationMgPer5ml:clavulanateConcentration,tabletStrengthMg:tabletStrength,...risks}));
+ const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,clavulanateConcentrationMgPer5ml:clavulanateConcentration,tabletStrengthMg:tabletStrength,clavulanateTabletStrengthMg:clavulanateTabletStrength,...risks}));
  const doseRange=result?.doseMinMg===result?.doseMaxMg?fmt(result.doseMinMg)+' mg':fmt(result.doseMinMg)+'–'+fmt(result.doseMaxMg)+' mg';
  return <section className="clinicalDose" dir={getSystemDirection()} lang={lang}>
   <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · {t('قواعد مرتبطة بمصادر')}</span></header>
@@ -78,7 +78,7 @@ export default function ClinicalDoseCalculator(){
    <div className="doseFormGrid">
     <label>{t('الشكل الدوائي')}<select value={formulation} onChange={e=>{setFormulation(e.target.value);setResult(null);}}><option value="liquid">{t('شراب / معلق فموي')}</option><option value="tablet">{t('قرص / كبسولة')}</option><option value="none">{t('جرعة mg فقط')}</option></select></label>
     {formulation==='liquid'&&activeRule?.requiresDualConcentration?<><label>{t('تركيز الأموكسيسيلين (mg / 5 mL)')}<input type="number" min="0.01" step="0.01" value={concentration} onChange={e=>{setConcentration(e.target.value);setResult(null);}}/></label><label>{t('تركيز الكلافولانات (mg / 5 mL)')}<input type="number" min="0.01" step="0.01" value={clavulanateConcentration} onChange={e=>{setClavulanateConcentration(e.target.value);setResult(null);}}/></label></>:formulation==='liquid'&&<label>{t('التركيز (mg / 5 mL)')}<input type="number" min="0.01" step="0.01" value={concentration} onChange={e=>{setConcentration(e.target.value);setResult(null);}}/></label>}
-    {formulation==='tablet'&&<label>{t('عيار الوحدة (mg)')}<input type="number" min="0.01" step="0.01" value={tabletStrength} onChange={e=>{setTabletStrength(e.target.value);setResult(null);}}/></label>}
+    {formulation==='tablet'&&activeRule?.requiresDualConcentration?<><label>{t('عيار الأموكسيسيلين في القرص (mg)')}<input type="number" min="0.01" step="0.01" value={tabletStrength} onChange={e=>{setTabletStrength(e.target.value);setResult(null);}}/></label><label>{t('عيار الكلافولانات في القرص (mg)')}<input type="number" min="0.01" step="0.01" value={clavulanateTabletStrength} onChange={e=>{setClavulanateTabletStrength(e.target.value);setResult(null);}}/></label></>:formulation==='tablet'&&<label>{t('عيار الوحدة (mg)')}<input type="number" min="0.01" step="0.01" value={tabletStrength} onChange={e=>{setTabletStrength(e.target.value);setResult(null);}}/></label>}
    </div>
   </div>
   <div className="doseRiskBox">
