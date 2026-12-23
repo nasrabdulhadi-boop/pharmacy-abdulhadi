@@ -8,6 +8,7 @@ on:
       - fix/global-syp-currency-and-localization-regressions-20261219
       - feature/clinical-center-shell-20261221
       - feature/clinical-dose-calculator-20261221
+      - feature/clinical-drug-guide-20261223
 
 permissions:
   contents: read
