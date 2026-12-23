@@ -55,3 +55,26 @@ test('antifungal formulations and TB/ARV interaction cautions are explicit',()=>
  const arv=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antiretroviral-hiv-classes');
  assert.ok(arv.subgroupsEn.some(x=>x.includes('INSTIs')));
 });
+
+test('analgesic, antipyretic, NSAID, corticosteroid and opioid profiles are present and clinically guarded',()=>{
+ for(const id of ['analgesic-antipyretic-paracetamol','nsaid-nonselective','corticosteroids-systemic','opioid-analgesics']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  assert.ok(g.sources.length>=2);
+  assert.ok(g.mechanismAr.length>80 && g.mechanismEn.length>80);
+  assert.ok(g.indicationsAr.length>=2 && g.indicationsEn.length>=2);
+  assert.ok(g.contraAr.length>=2 && g.contraEn.length>=2);
+  assert.ok(g.adverseAr.length>=2 && g.adverseEn.length>=2);
+  assert.ok(g.interactionsAr.length>=2 && g.interactionsEn.length>=2);
+  assert.match(g.doseAr,/لا توجد جرعة/);
+  assert.match(g.doseEn,/No class-wide dose/);
+ }
+});
+test('opioid and NSAID high-risk interactions are documented',()=>{
+ const op=CLINICAL_DRUG_CLASSES.find(x=>x.id==='opioid-analgesics');
+ assert.ok(op.interactionsAr.some(x=>x.includes('بنزوديازيبينات')));
+ const n=CLINICAL_DRUG_CLASSES.find(x=>x.id==='nsaid-nonselective');
+ assert.ok(n.interactionsEn.some(x=>x.includes('ACE inhibitors')));
+ const p=CLINICAL_DRUG_CLASSES.find(x=>x.id==='analgesic-antipyretic-paracetamol');
+ assert.ok(p.precautionsEn.some(x=>x.includes('overdose')));
+});
