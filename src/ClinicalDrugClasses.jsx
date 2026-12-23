@@ -3,7 +3,7 @@ import {Activity,BookOpen,Search,ShieldAlert,Layers3,ExternalLink,ChevronDown,Ch
 import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
 import {CLINICAL_DRUG_CLASSES} from './clinicalDrugClassesData.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
-import './CLINICAL_DRUG_CLASSES.css';
+import './CLINICAL_DRUG_CLASSES_REF.css';
 
 const UI={
  ar:{title:"مرجع المجموعات الدوائية",sub:"التصنيف، العائلات الفرعية، الأجيال، آلية العمل والتطبيقات السريرية",search:"ابحث عن المجموعة أو المادة أو الجيل...",all:"كل المجموعات",count:"مجموعة موثقة",family:"العائلة الكبرى",mechanism:"آلية العمل",subgroups:"الزمر الفرعية",generations:"الأجيال والتقسيمات",examples:"أمثلة الأدوية",indications:"الاستطبابات",contra:"موانع الاستعمال والاحتياطات",adverse:"الآثار الجانبية",interactions:"التداخلات الدوائية المهمة",dose:"مبادئ الجرعات",precautions:"نقاط عملية للصيدلي",resistance:"آليات المقاومة",sources:"المراجع العلمية",review:"آخر مراجعة",noResults:"لا توجد مجموعات مطابقة.",related:"أدوية موجودة في دليل الأدوية",noRelated:"لم تُربط أدوية مفردة بهذه المجموعة بعد.",notDose:"الجرعات المذكورة مبادئ عامة وليست جرعة قابلة للصرف. يجب الرجوع إلى ملف المادة والنشرة والبروتوكول حسب الاستطباب والمريض.",generationCaution:"عدد الأجيال ليس موحداً في كل المجموعات؛ بعض الزمر لا تملك أجيالاً أصلاً، وبعض التصنيفات التعليمية تختلف.",scope:"المرحلة الحالية: المجموعات المضادة للجراثيم. ستضاف بقية المجموعات العلاجية على دفعات منفصلة مع الحفاظ على هذا القالب العلمي."},
