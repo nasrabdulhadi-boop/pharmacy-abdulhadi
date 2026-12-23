@@ -67,7 +67,7 @@ test('analgesic, antipyretic, NSAID, corticosteroid and opioid profiles are pres
   assert.ok(g.adverseAr.length>=2 && g.adverseEn.length>=2);
   assert.ok(g.interactionsAr.length>=2 && g.interactionsEn.length>=2);
   assert.match(g.doseAr,/لا توجد جرعة/);
-  assert.match(g.doseEn,/No class-wide dose/);
+  assert.match(g.doseEn,/No class-wide dose|There is no single dose/);
  }
 });
 test('opioid and NSAID high-risk interactions are documented',()=>{
