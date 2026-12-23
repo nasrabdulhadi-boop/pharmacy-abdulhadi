@@ -1,5 +1,5 @@
 import React,{useMemo,useState} from 'react';
-import {BookOpen,Search,ShieldAlert,Activity,Info,ExternalLink,ArrowUpRight, Pill,Filter,CheckCircle2} from 'lucide-react';
+import {BookOpen,Search,ShieldAlert,Activity,Info,ExternalLink,ArrowUpRight,Pill,Filter,CheckCircle2,Calculator} from 'lucide-react';
 import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
 import './CLINICAL_DRUG_GUIDE.css';
