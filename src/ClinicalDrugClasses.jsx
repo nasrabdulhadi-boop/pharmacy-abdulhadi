@@ -21,7 +21,8 @@ export default function ClinicalDrugClasses(){
  const filtered=useMemo(()=>CLINICAL_DRUG_CLASSES.filter(g=>!query.trim()||[g.nameAr,g.nameEn,g.familyAr,g.familyEn,g.mechanismAr,g.mechanismEn,...(g.subgroupsAr||[]),...(g.subgroupsEn||[]),...(g.examplesAr||[]),...(g.examplesEn||[]),...(g.generations||[]).flatMap(x=>[x.nameAr,x.nameEn,...x.drugs])].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query]);
  const active=filtered.find(g=>g.id===selected)||filtered[0]||null;
  const field=(d,key)=>ar?d[key+"Ar"]:d[key+"En"];
- const related=active?.relatedDrugIds?.map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean)||[];
+ const RELATED={penicillins:["amoxicillin","amoxicillin-clavulanate"],cephalosporins:["cephalexin","cefuroxime","cefixime"],macrolides:["azithromycin"],tetracyclines:["doxycycline"],nitroimidazoles:["metronidazole"],lincosamides:["clindamycin"],nitrofurans:["nitrofurantoin"]};
+ const related=(RELATED[active?.id]||[]).map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean);
  return <section className="drugClasses" dir={getSystemDirection()} lang={lang}>
   <header className="drugClassesIntro"><span><Layers3 size={22}/></span><div><h3>{t.title}</h3><p>{t.sub}</p></div><b>{CLINICAL_DRUG_CLASSES.length} {t.count}</b></header>
   <div className="drugClassesScope"><BookOpen size={17}/><span>{t.scope}</span></div>
