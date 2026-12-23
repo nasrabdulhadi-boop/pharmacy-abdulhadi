@@ -95,3 +95,34 @@ test('respiratory reference explicitly prevents unsafe asthma monotherapy and re
  const leuk=CLINICAL_DRUG_CLASSES.find(x=>x.id==='leukotriene-modifiers');
  assert.ok(leuk.adverseEn.some(x=>x.toLowerCase().includes('neuropsychiatric')));
 });
+
+test('cardiovascular class reference includes seven sourced, bilingual profiles with safety sections',()=>{
+ const ids=['ace-inhibitors','arbs','calcium-channel-blockers','beta-blockers','diuretics','antiplatelets','anticoagulants'];
+ for(const id of ids){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  assert.equal(g.category,'cardiovascular');
+  for(const key of ['mechanismAr','mechanismEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn']) assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=2,id+' missing references');
+  assert.ok(g.sources.every(s=>/^https:\/\//.test(s.url)),id+' has invalid source URL');
+  assert.match(g.doseAr,/لا توجد جرعة/);
+  assert.match(g.doseEn,/No class-wide dose/);
+ }
+});
+test('cardiovascular profiles retain critical contraindication and interaction safeguards',()=>{
+ const ace=CLINICAL_DRUG_CLASSES.find(x=>x.id==='ace-inhibitors');
+ assert.ok(ace.contraEn.some(x=>x.toLowerCase().includes('pregnancy')));
+ assert.ok(ace.interactionsEn.some(x=>x.includes('NSAIDs')));
+ const arb=CLINICAL_DRUG_CLASSES.find(x=>x.id==='arbs');
+ assert.ok(arb.contraEn.some(x=>x.toLowerCase().includes('pregnancy')));
+ const ccb=CLINICAL_DRUG_CLASSES.find(x=>x.id==='calcium-channel-blockers');
+ assert.ok(ccb.contraEn.some(x=>x.includes('HFrEF')));
+ const bb=CLINICAL_DRUG_CLASSES.find(x=>x.id==='beta-blockers');
+ assert.ok(bb.contraEn.some(x=>x.toLowerCase().includes('abrupt')));
+ const di=CLINICAL_DRUG_CLASSES.find(x=>x.id==='diuretics');
+ assert.ok(di.interactionsEn.some(x=>x.includes('Digoxin')));
+ const ap=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antiplatelets');
+ assert.ok(ap.precautionsEn.some(x=>x.toLowerCase().includes('stent')));
+ const ac=CLINICAL_DRUG_CLASSES.find(x=>x.id==='anticoagulants');
+ assert.ok(ac.contraEn.some(x=>x.toLowerCase().includes('mechanical heart valve')));
+});
