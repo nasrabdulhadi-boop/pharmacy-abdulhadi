@@ -12,6 +12,7 @@ on:
       - feature/clinical-pharmacology-groups-20261223
       - feature/clinical-antifungal-antiviral-tb-20261223
       - feature/clinical-analgesic-antiinflammatory-classes-20261223
+      - feature/clinical-respiratory-allergy-classes-20261223
 
 permissions:
   contents: read
