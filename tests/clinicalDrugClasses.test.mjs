@@ -34,3 +34,24 @@ test('all twelve existing medicine profiles have interaction notes in Arabic and
   assert.ok(item?.en?.length>=2,d.id+' missing English interaction notes');
  }
 });
+
+test('antifungal, antiviral and antitubercular class sections are present and sourced',()=>{
+ for(const id of ['antifungal-azoles','antifungal-polyenes','antifungal-echinocandins','antifungal-allylamines','antiretroviral-hiv-classes','antitubercular-first-line','antitubercular-second-line']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  assert.ok(['antifungal','antiviral','antimycobacterial'].includes(g.category));
+  assert.ok(g.sources.length>=2);
+  assert.ok(g.mechanismAr.length>80 && g.mechanismEn.length>80);
+  assert.ok(g.interactionsAr.length>=2 && g.interactionsEn.length>=2);
+  assert.match(g.doseAr,/لا توجد جرعة|لا توجد جرعة موحدة|لا توجد جرعة فئوية/);
+  assert.match(g.doseEn,/No class-wide dose|No class-wide dose|No class-wide dose/);
+ }
+});
+test('antifungal formulations and TB/ARV interaction cautions are explicit',()=>{
+ const poly=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antifungal-polyenes');
+ assert.ok(poly.doseAr.includes('الصيغة'));
+ const tb=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antitubercular-first-line');
+ assert.ok(tb.interactionsEn.some(x=>x.includes('Rifampin')));
+ const arv=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antiretroviral-hiv-classes');
+ assert.ok(arv.subgroupsEn.some(x=>x.includes('INSTIs')));
+});
