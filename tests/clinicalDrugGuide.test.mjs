@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 
-test('clinical drug guide contains the nine current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,9);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole']);
+test('clinical drug guide contains the twelve current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,12);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -17,9 +17,20 @@ test('every medicine profile has bilingual core sections and a source URL',()=>{
 });
 test('brand aliases and active ingredients are searchable fields',()=>{
  const all=CLINICAL_DRUG_PROFILES.flatMap(x=>[x.nameAr,x.nameEn,x.generic,...x.aliases,...x.ingredients]).join(' ').toLowerCase();
- for(const term of ['augmentin','panadol','brufen','suprax','amoxil','acetaminophen','clavulanic acid','keflex','zinnat','flagyl'])assert.ok(all.includes(term.toLowerCase()),'missing '+term);
+ for(const term of ['augmentin','panadol','brufen','suprax','amoxil','acetaminophen','clavulanic acid','keflex','zinnat','flagyl','vibramycin','dalacin c','macrobid'])assert.ok(all.includes(term.toLowerCase()),'missing '+term);
 });
 test('antibiotic and antipyretic categories remain distinct',()=>{
- assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length>=7);
+ assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length>=10);
  assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antipyretic').length>=2);
+});
+
+test('high-risk antibiotic counselling is explicitly represented',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ assert.ok(byId.clindamycin.counselingAr.some(x=>x.includes('إسهال شديد')));
+ assert.ok(byId.doxycycline.counselingAr.some(x=>x.includes('كوب ماء')));
+ assert.ok(byId.nitrofurantoin.indicationsAr.some(x=>x.includes('لا يُستخدم لعلاج التهاب الحويضة')));
+});
+test('all profile identifiers are unique and all references use HTTPS',()=>{
+ assert.equal(new Set(CLINICAL_DRUG_PROFILES.map(x=>x.id)).size,CLINICAL_DRUG_PROFILES.length);
+ for(const d of CLINICAL_DRUG_PROFILES)for(const source of d.sources)assert.match(source.url,/^https:\/\//);
 });
