@@ -90,7 +90,7 @@ test('respiratory and allergy class profiles have bilingual safety-critical sect
 test('respiratory reference explicitly prevents unsafe asthma monotherapy and reliever substitution',()=>{
  const beta=CLINICAL_DRUG_CLASSES.find(x=>x.id==='asthma-beta2-agonists');
  const ics=CLINICAL_DRUG_CLASSES.find(x=>x.id==='inhaled-corticosteroids');
- assert.ok(beta.precautionsEn.some(x=>x.includes('LABA alone')));
+ assert.ok(beta.contraEn.some(x=>x.includes('LABA alone')));
  assert.ok(ics.precautionsEn.some(x=>x.includes('not every ICS-LABA')));
  const leuk=CLINICAL_DRUG_CLASSES.find(x=>x.id==='leukotriene-modifiers');
  assert.ok(leuk.adverseEn.some(x=>x.includes('neuropsychiatric')));
