@@ -4,6 +4,7 @@ import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLo
 import {clinicalText} from './clinicalCenterI18n.js';
 import {CLINICAL_DRUGS,CLINICAL_DOSE_RULES} from './clinicalDoseRules.js';
 import {calculateClinicalDose} from './clinicalDoseEngine.js';
+import {formatClinicalDoseRange} from './clinicalDosePresentation.js';
 import './CLINICAL_DOSE.css';
 
 const RISK_FIELDS=[
@@ -61,7 +62,7 @@ export default function ClinicalDoseCalculator(){
  const handleDrug=v=>{setDrugId(v);setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
  const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:weight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,clavulanateConcentrationMgPer5ml:clavulanateConcentration,tabletStrengthMg:tabletStrength,clavulanateTabletStrengthMg:clavulanateTabletStrength,...risks}));
- const doseRange=result?.doseMinMg===result?.doseMaxMg?fmt(result.doseMinMg)+' mg':fmt(result.doseMinMg)+'–'+fmt(result.doseMaxMg)+' mg';
+ const doseRange=formatClinicalDoseRange(result);
  return <section className="clinicalDose" dir={getSystemDirection()} lang={lang}>
   <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V1 · {t('قواعد مرتبطة بمصادر')}</span></header>
   <div className="doseSafetyTop"><ShieldCheck size={18}/><span>{t('هذه أداة مساعدة للصيدلي وليست وصفة تلقائية. لا تُظهر جرعة عند نقص البيانات أو وجود عامل خطر معلن.')}</span></div>

@@ -32,6 +32,6 @@ jobs:
       - name: Install locked dependencies
         run: npm ci
       - name: Run localization and currency regression tests
-        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs tests/activeIngredientMatching.test.mjs tests/clinicalCenterI18n.test.mjs tests/clinicalDoseCalculator.test.mjs tests/clinicalDrugGuide.test.mjs tests/clinicalDrugClasses.test.mjs
+        run: node --test tests/localizationCoverage.test.mjs tests/systemAdditionalLanguages.test.mjs tests/branchWorkspaceLocale.test.mjs tests/activeIngredientMatching.test.mjs tests/clinicalCenterI18n.test.mjs tests/clinicalDoseCalculator.test.mjs tests/clinicalDosePresentation.test.mjs tests/clinicalDrugGuide.test.mjs tests/clinicalDrugClasses.test.mjs
       - name: Build production assets
         run: npx vite build
