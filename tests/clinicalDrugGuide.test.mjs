@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the fourteen current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,14);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole']);
+test('clinical drug guide contains the twenty current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,20);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -48,4 +48,22 @@ test('new metabolic and gastrointestinal profiles have current review metadata a
  }
  assert.ok(byId.metformin.contraindicationsAr.some(x=>x.includes('30')));
  assert.ok(byId.omeprazole.counselingAr.some(x=>x.includes('كلوبيدوغريل')));
+});
+
+test('second expansion batch adds sourced antihistamine, cardiovascular and gastrointestinal profiles',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].review,'2026-12-25');
+  assert.ok(byId[id].sources.length>0);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+  assert.ok(byId[id].nameAr && byId[id].nameEn && byId[id].ingredients.length);
+ }
+ assert.equal(byId.cetirizine.category,'antihistamine');
+ assert.equal(byId.loratadine.category,'antihistamine');
+ assert.equal(byId.amlodipine.category,'cardiovascular');
+ assert.equal(byId.losartan.category,'cardiovascular');
+ assert.equal(byId.atorvastatin.category,'cardiovascular');
+ assert.equal(byId.pantoprazole.category,'gastrointestinal');
 });
