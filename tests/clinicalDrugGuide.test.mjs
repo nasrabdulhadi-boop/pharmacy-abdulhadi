@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the twenty current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,20);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole']);
+test('clinical drug guide contains the twenty-six current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,26);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -66,4 +66,24 @@ test('second expansion batch adds sourced antihistamine, cardiovascular and gast
  assert.equal(byId.losartan.category,'cardiovascular');
  assert.equal(byId.atorvastatin.category,'cardiovascular');
  assert.equal(byId.pantoprazole.category,'gastrointestinal');
+});
+
+test('third expansion batch adds sourced respiratory, musculoskeletal, antifungal, endocrine and antiplatelet profiles',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].review,'2026-12-25');
+  assert.ok(byId[id].sources.length>0);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+ }
+ assert.equal(byId.albuterol.category,'respiratory');
+ assert.equal(byId.montelukast.category,'respiratory');
+ assert.equal(byId.diclofenac.category,'musculoskeletal');
+ assert.equal(byId.fluconazole.category,'antifungal');
+ assert.equal(byId.levothyroxine.category,'endocrine');
+ assert.equal(byId.clopidogrel.category,'hematologic');
+ assert.ok(byId.montelukast.adverseAr.some(x=>x.includes('أفكار أو سلوك انتحاري')));
+ assert.ok(byId.clopidogrel.counselingEn.some(x=>x.includes('omeprazole')));
+ assert.ok(byId.levothyroxine.counselingAr.some(x=>x.includes('4 ساعات')));
 });
