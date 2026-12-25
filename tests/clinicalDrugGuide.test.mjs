@@ -1,10 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
+import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the twelve current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,12);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin']);
+test('clinical drug guide contains the fourteen current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,14);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -17,7 +18,7 @@ test('every medicine profile has bilingual core sections and a source URL',()=>{
 });
 test('brand aliases and active ingredients are searchable fields',()=>{
  const all=CLINICAL_DRUG_PROFILES.flatMap(x=>[x.nameAr,x.nameEn,x.generic,...x.aliases,...x.ingredients]).join(' ').toLowerCase();
- for(const term of ['augmentin','panadol','brufen','suprax','amoxil','acetaminophen','clavulanic acid','keflex','zinnat','flagyl','vibramycin','dalacin c','macrobid'])assert.ok(all.includes(term.toLowerCase()),'missing '+term);
+ for(const term of ['augmentin','panadol','brufen','suprax','amoxil','acetaminophen','clavulanic acid','keflex','zinnat','flagyl','vibramycin','dalacin c','macrobid','glucophage','losec','metformin','omeprazole'])assert.ok(all.includes(term.toLowerCase()),'missing '+term);
 });
 test('antibiotic and antipyretic categories remain distinct',()=>{
  assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length>=10);
@@ -33,4 +34,18 @@ test('high-risk antibiotic counselling is explicitly represented',()=>{
 test('all profile identifiers are unique and all references use HTTPS',()=>{
  assert.equal(new Set(CLINICAL_DRUG_PROFILES.map(x=>x.id)).size,CLINICAL_DRUG_PROFILES.length);
  for(const d of CLINICAL_DRUG_PROFILES)for(const source of d.sources)assert.match(source.url,/^https:\/\//);
+});
+
+test('new metabolic and gastrointestinal profiles have current review metadata and interaction guidance',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ assert.equal(byId.metformin.category,'metabolic');
+ assert.equal(byId.omeprazole.category,'gastrointestinal');
+ for(const id of ['metformin','omeprazole']){
+  assert.equal(byId[id].review,'2026-12-25');
+  assert.ok(byId[id].sources.length>0);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=3);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=3);
+ }
+ assert.ok(byId.metformin.contraindicationsAr.some(x=>x.includes('30')));
+ assert.ok(byId.omeprazole.counselingAr.some(x=>x.includes('كلوبيدوغريل')));
 });
