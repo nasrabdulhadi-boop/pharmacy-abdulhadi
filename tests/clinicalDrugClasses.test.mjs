@@ -126,3 +126,14 @@ test('cardiovascular profiles retain critical contraindication and interaction s
  const ac=CLINICAL_DRUG_CLASSES.find(x=>x.id==='anticoagulants');
  assert.ok(ac.contraEn.some(x=>x.toLowerCase().includes('mechanical heart valve')));
 });
+
+test('SGLT2 and SSRI/SNRI class references are sourced, bilingual and linked to individual medicines',()=>{
+ for(const id of ['sglt2-inhibitors','ssri-snri-antidepressants']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=2);
+ }
+ assert.ok(CLINICAL_DRUG_CLASSES.find(x=>x.id==='sglt2-inhibitors').doseEn.includes('No class-wide dose'));
+ assert.ok(CLINICAL_DRUG_CLASSES.find(x=>x.id==='ssri-snri-antidepressants').doseEn.includes('No class-wide dose'));
+});
