@@ -177,3 +177,14 @@ test('eighth expansion batch adds sourced DPP-4 and 5-HT3 class references with 
   assert.ok(g.doseEn.includes('No class-wide dose'));
  }
 });
+
+
+test('tenth expansion batch adds five unique immunology and oncology class references',()=>{
+ for(const id of ['antimetabolite-dmards','thiopurine-immunosuppressants','4-aminoquinoline-dmards','aromatase-inhibitors','selective-estrogen-receptor-modulators']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
