@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the thirty-one current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,31);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline']);
+test('clinical drug guide contains the thirty-six current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,36);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -102,4 +102,19 @@ test('fourth expansion batch adds sourced anticoagulant, beta-blocker, ARB, SGLT
  assert.ok(byId.apixaban.doseNoteAr.includes('≥80'));
  assert.ok(byId.dapagliflozin.counselingEn.some(x=>x.includes('3 days')));
  assert.ok(byId.sertraline.contraindicationsEn.some(x=>x.includes('MAO')));
+});
+
+test('fifth expansion batch adds five sourced profiles with bilingual interaction notes',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['ramipril','spironolactone','pregabalin','gabapentin','glipizide']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].review,'2026-12-26');
+  assert.ok(byId[id].sources.length>0);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+ }
+ assert.equal(byId.pregabalin.category,'neurologic');
+ assert.equal(byId.gabapentin.category,'neurologic');
+ assert.ok(byId.spironolactone.counselingAr.some(x=>x.includes('أسبوع')));
+ assert.ok(byId.glipizide.doseNoteEn.includes('immediate-release'));
 });
