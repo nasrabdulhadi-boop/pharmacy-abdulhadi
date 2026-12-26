@@ -54,4 +54,73 @@ export const CLINICAL_DRUG_INTERACTIONS = {
  "allopurinol":{"ar":["أزاثيوبرين وميركابتوبورين: يثبط استقلابها وقد يسبب تثبيط نقي العظم الشديد؛ تجنب المشاركة أو خفض الجرعة كثيراً تحت إشراف اختصاصي.","أمبيسيلين أو أموكسيسيلين قد يزيدان حدوث الطفح.","الثيازيدات مع القصور الكلوي قد تزيد خطر فرط التحسس للألوبورينول."],"en":["Azathioprine and mercaptopurine: metabolism is inhibited and severe bone-marrow toxicity may occur; avoid or markedly reduce doses under specialist supervision.","Ampicillin or amoxicillin may increase rash incidence.","Thiazides in renal impairment may increase allopurinol hypersensitivity risk."]},
  "duloxetine":{"ar":["MAOIs واللينيزوليد والميثيلين الأزرق الوريدي: خطر متلازمة السيروتونين؛ المشاركة مضادة للاستطباب في حالات النشرة.","مضادات التخثر ومضادات الصفيحات وNSAIDs قد تزيد خطر النزف.","مثبطات CYP1A2 القوية قد ترفع التعرض؛ تجنب المشاركة وفق النشرة.","أدوية سيروتونينية أخرى مثل ترامادول أو تريبتانات أو SSRI/SNRI تزيد خطر متلازمة السيروتونين."],"en":["MAOIs, linezolid and intravenous methylene blue: serotonin-syndrome risk; combinations are contraindicated as specified by labeling.","Anticoagulants, antiplatelets and NSAIDs may increase bleeding risk.","Strong CYP1A2 inhibitors may increase exposure; avoid the combination according to labeling.","Other serotonergic agents such as tramadol, triptans or SSRIs/SNRIs increase serotonin-syndrome risk."]},
  "levetiracetam":{"ar":["لا توجد تداخلات استقلابية واسعة بسبب محدودية استقلابه الكبدي؛ لكن راجع التهدئة مع الكحول ومثبطات الجهاز العصبي المركزي.","بروبينسيد قد يقلل طرح المستقلب الكلوي؛ الأهمية السريرية محدودة غالباً.","تجنب الإيقاف المفاجئ أو الجمع العشوائي مع أدوية تزيد النعاس."],"en":["Few metabolic interactions are expected because hepatic metabolism is limited; review additive sedation with alcohol and CNS depressants.","Probenecid may reduce renal clearance of the metabolite; clinical significance is usually limited.","Avoid abrupt withdrawal and review additive somnolence with other sedating medicines."]}
+,
+{
+ sitagliptin: {
+  ar: [
+   "لا توجد تداخلات استقلابية واسعة؛ مثبطات OAT-3 مثل السيكلوسبورين قد ترفع التعرض بدرجة محدودة.",
+   "الإنسولين والسلفونيل يوريا يزيدان خطر نقص السكر؛ قد يلزم خفض جرعتهما.",
+   "راقب سكر الدم عند إضافة أدوية خافضة أخرى."
+  ],
+  en: [
+   "Few clinically important metabolic interactions; OAT-3 inhibitors such as cyclosporine may modestly increase exposure.",
+   "Insulin and sulfonylureas increase hypoglycemia risk; their doses may need reduction.",
+   "Monitor glucose when other glucose-lowering agents are added."
+  ]
+ },
+ empagliflozin: {
+  ar: [
+   "الإنسولين والسلفونيل يوريا قد يزيدان نقص السكر؛ راجع جرعاتهما.",
+   "مدرات البول قد تزيد نقص الحجم وهبوط الضغط والتجفاف.",
+   "قد تتأثر مستويات الليثيوم؛ راقب عند المشاركة بحسب النشرة."
+  ],
+  en: [
+   "Insulin and sulfonylureas may increase hypoglycemia; review their doses.",
+   "Diuretics may increase volume depletion, hypotension and dehydration.",
+   "Lithium concentrations may be affected; monitor if coadministered as directed by labeling."
+  ]
+ },
+ carvedilol: {
+  ar: [
+   "ديلتيازيم أو فيراباميل أو أميودارون قد تزيد بطء القلب وحصار التوصيل.",
+   "الإنسولين والسلفونيل يوريا: قد يخفي أعراض نقص السكر مثل الخفقان والرعاش.",
+   "كلونيدين: يجب ترتيب إيقاف العلاجين بعناية لتجنب ارتفاع ضغط ارتدادي.",
+   "مثبطات CYP2D6 قد ترفع تركيز كارفيديلول."
+  ],
+  en: [
+   "Diltiazem, verapamil or amiodarone may increase bradycardia and conduction block.",
+   "Insulin and sulfonylureas: may mask hypoglycemia symptoms such as palpitations and tremor.",
+   "Clonidine withdrawal requires careful sequencing to avoid rebound hypertension.",
+   "CYP2D6 inhibitors may increase carvedilol exposure."
+  ]
+ },
+ diltiazem: {
+  ar: [
+   "حاصرات بيتا والديجوكسين وأميودارون قد تزيد بطء القلب أو حصار AV أو هبوط التقلص.",
+   "مثبط CYP3A4؛ قد يرفع تركيز سيمفاستاتين وبعض الستاتينات والأدوية الركيزة الأخرى.",
+   "مثبطات CYP3A4 القوية قد ترفع تركيز ديلتيازيم؛ راجع النشرة.",
+   "تجنب المشاركة مع أدوية تسبب بطء قلب شديد دون مراقبة مناسبة."
+  ],
+  en: [
+   "Beta-blockers, digoxin and amiodarone may increase bradycardia, AV block or negative inotropy.",
+   "CYP3A4 inhibitor; may increase exposure to simvastatin and other CYP3A4 substrates.",
+   "Strong CYP3A4 inhibitors may increase diltiazem exposure; consult product labeling.",
+   "Avoid combinations causing marked bradycardia without appropriate monitoring."
+  ]
+ },
+ ondansetron: {
+  ar: [
+   "أبومورفين: مشاركة مضادة للاستطباب بسبب هبوط ضغط عميق وفقد الوعي.",
+   "الأدوية المطيلة لـQT قد تزيد خطر اضطراب النظم؛ راجع التخطيط والشوارد.",
+   "أدوية سيروتونينية قد تزيد خطر متلازمة السيروتونين، وإن كان نادراً.",
+   "قد يخفي الاستجابة الإقيائية لبعض الأدوية السامة للأمعاء؛ راقب الحالة السريرية."
+  ],
+  en: [
+   "Apomorphine: contraindicated because of profound hypotension and loss of consciousness.",
+   "QT-prolonging medicines may increase arrhythmia risk; review ECG and electrolytes.",
+   "Serotonergic medicines may increase serotonin-syndrome risk, although it is uncommon.",
+   "May mask emesis response to some toxic treatments; monitor clinical status."
+  ]
+ }
+}
 };
