@@ -5,7 +5,7 @@ import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
 test('clinical drug guide contains the forty-one current reference profiles',()=>{
  assert.equal(CLINICAL_DRUG_PROFILES.length,41);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide']);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
