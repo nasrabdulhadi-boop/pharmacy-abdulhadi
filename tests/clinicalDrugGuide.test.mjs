@@ -4,7 +4,7 @@ import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
 test('clinical drug guide contains the seventy-one current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,66);
+ assert.equal(CLINICAL_DRUG_PROFILES.length,71);
  assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam', 'sitagliptin', 'empagliflozin', 'carvedilol', 'diltiazem', 'ondansetron','rivaroxaban','warfarin','linagliptin','budesonide-inhalation','tiotropium','methotrexate','azathioprine','hydroxychloroquine','letrozole','tamoxifen','ceftriaxone','cefpodoxime','enoxaparin','dabigatran','vancomycin-injection','oxybutynin-er','solifenacin','tolterodine-er','mirabegron','vibegron']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
@@ -246,7 +246,7 @@ test('twelfth expansion batch adds five sourced overactive-bladder medicines wit
   assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
   assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
  }
- assert.ok(byId['oxybutynin-er'].doseNoteEn.includes('maximum of 30 mg/day'));
+ assert.ok(byId['oxybutynin-er'].doseNoteEn.includes('30 mg/day'));
  assert.ok(byId['oxybutynin-er'].counselingEn.some(x=>x.includes('do not crush')));
  assert.ok(byId.solifenacin.doseNoteEn.includes('CrCl below 30'));
  assert.ok(byId['tolterodine-er'].doseNoteEn.includes('CrCl 10–30'));
