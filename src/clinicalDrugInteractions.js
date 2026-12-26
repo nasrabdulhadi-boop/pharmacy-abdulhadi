@@ -122,5 +122,6 @@ export const CLINICAL_DRUG_INTERACTIONS = {
    "May mask emesis response to some toxic treatments; monitor clinical status."
   ]
  }
-}
+},
+ metformin:{ar:["الكحول قد يزيد خطر الحماض اللبني، خاصة مع التجفاف أو القصور الكلوي/الكبدي.","مواد التباين اليودية: قد يلزم إيقاف الميتفورمين مؤقتاً بحسب eGFR والإجراء ثم إعادة تقييم الوظيفة الكلوية.","مثبطات الأنهيدراز الكربوني مثل توبيراميت قد تزيد خطر الحماض اللبني؛ راقب عوامل الخطورة.","الإنسولين والسلفونيل يوريا قد يزيدان نقص السكر عند المشاركة."],en:["Alcohol may increase lactic-acidosis risk, particularly with dehydration or renal/hepatic impairment.","Iodinated contrast: temporary withholding may be required depending on eGFR and the procedure, followed by renal reassessment.","Carbonic anhydrase inhibitors such as topiramate may increase lactic-acidosis risk; review risk factors.","Insulin and sulfonylureas may increase hypoglycemia when coadministered."]}
 };
