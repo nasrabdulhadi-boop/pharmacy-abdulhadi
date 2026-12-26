@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the forty-one current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,41);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine']);
+test('clinical drug guide contains the forty-six current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,46);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -133,4 +133,20 @@ test('sixth expansion batch adds five sourced urologic, cardiovascular and neuro
  assert.equal(byId.carbamazepine.category,'neurologic');
  assert.ok(byId.finasteride.counselingAr.some(x=>x.includes('PSA')));
  assert.ok(byId.carbamazepine.counselingEn.some(x=>x.includes('Do not stop abruptly')));
+});
+
+test('seventh expansion batch adds five sourced profiles with bilingual interaction guidance',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].review,'2026-12-26');
+  assert.ok(byId[id].sources.length>0);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+ }
+ assert.equal(byId['insulin-glargine'].category,'metabolic');
+ assert.equal(byId.lamotrigine.category,'neurologic');
+ assert.ok(byId.lamotrigine.counselingEn.some(x=>x.includes('new rash')));
+ assert.ok(byId.allopurinol.counselingEn.some(x=>x.includes('azathioprine')));
+ assert.ok(byId['insulin-glargine'].doseNoteEn.includes('U-100'));
 });
