@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the forty-six current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,46);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam']);
+test('clinical drug guide contains the fifty-one current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,51);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam', 'sitagliptin', 'empagliflozin', 'carvedilol', 'diltiazem', 'ondansetron']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -149,4 +149,26 @@ test('seventh expansion batch adds five sourced profiles with bilingual interact
  assert.ok(byId.lamotrigine.counselingEn.some(x=>x.includes('new rash')));
  assert.ok(byId.allopurinol.counselingEn.some(x=>x.includes('azathioprine')));
  assert.ok(byId['insulin-glargine'].doseNoteEn.includes('U-100'));
+});
+
+test('eighth expansion batch adds five sourced cardiometabolic and antiemetic profiles',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['sitagliptin','empagliflozin','carvedilol','diltiazem','ondansetron']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].review,'2026-12-26');
+  assert.ok(byId[id].sources.length>=1);
+  assert.ok(byId[id].doseNoteAr && byId[id].doseNoteEn);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+ }
+ assert.equal(byId.sitagliptin.category,'metabolic');
+ assert.equal(byId.empagliflozin.category,'metabolic');
+ assert.equal(byId.carvedilol.category,'cardiovascular');
+ assert.equal(byId.diltiazem.category,'cardiovascular');
+ assert.equal(byId.ondansetron.category,'gastrointestinal');
+ assert.ok(byId.sitagliptin.doseNoteEn.includes('eGFR'));
+ assert.ok(byId.empagliflozin.counselingEn.some(x=>x.includes('ketoacidosis')));
+ assert.ok(byId.carvedilol.counselingEn.some(x=>x.includes('food')));
+ assert.ok(byId.diltiazem.counselingEn.some(x=>x.includes('extended-release')));
+ assert.ok(byId.ondansetron.contraindicationsEn.some(x=>x.includes('apomorphine')));
 });

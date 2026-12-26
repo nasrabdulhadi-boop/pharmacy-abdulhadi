@@ -53,4 +53,186 @@ export const CLINICAL_DRUG_CLASSES = [
  {"id":"basal-insulin-analogues","category":"metabolic","nameAr":"نظائر الإنسولين القاعدي طويلة المفعول","nameEn":"Long-acting basal insulin analogues","familyAr":"الإنسولينات","familyEn":"Insulins","mechanismAr":"تنشط مستقبل الإنسولين وتوفر تغطية قاعدية ممتدة لتقليل إنتاج الغلوكوز الكبدي وضبط سكر الصيام. تختلف المستحضرات في التركيز ومدة التأثير والخصائص الحركية ولا تتبادل وحداتها تلقائياً.","mechanismEn":"Activate insulin receptors and provide prolonged basal coverage to reduce hepatic glucose output and control fasting glucose. Products differ in concentration, duration and pharmacokinetics; units are not automatically interchangeable.","subgroupsAr":["إنسولين غلارجين U-100: مستحضرات مثل Lantus وBasaglar وفق تسجيل البلد.","إنسولين غلارجين U-300: تركيز أعلى وخصائص حركية مختلفة؛ لا تحول الأقلام دون تعليمات المنتج.","إنسولين ديتيمير وديغلوديك: نظائر قاعدية أخرى تختلف في المدة والتوقيت."],"subgroupsEn":["Insulin glargine U-100: products such as Lantus and Basaglar where locally approved.","Insulin glargine U-300: higher concentration with different pharmacokinetics; do not convert pens without product instructions.","Insulin detemir and degludec are other basal analogues with different duration and timing."],"generationsAr":"لا يوجد تصنيف أجيال موحد؛ الأفضل التصنيف بحسب الجزيء والتركيز ومدة التأثير.","generationsEn":"No universal generation scheme; classify by molecule, concentration and duration of action.","examplesAr":["إنسولين غلارجين: تغطية قاعدية طويلة؛ لا يستخدم لعلاج الحماض الكيتوني أو نقص السكر الحاد."],"examplesEn":["Insulin glargine: long basal coverage; not for diabetic ketoacidosis or acute hypoglycemia."],"indicationsAr":["السكري من النمط الأول مع إنسولين وجبات مناسب.","السكري من النمط الثاني عندما تستدعي السيطرة إضافة إنسولين قاعدي."],"indicationsEn":["Type 1 diabetes with appropriate mealtime insulin.","Type 2 diabetes when basal insulin is required for glycemic control."],"contraAr":["نقص سكر الدم الحالي أو تحسس شديد.","عدم التحقق من التركيز والقلم قد يؤدي إلى أخطاء جرعات خطيرة."],"contraEn":["Current hypoglycemia or serious hypersensitivity.","Failure to verify concentration and pen may cause serious dosing errors."],"adverseAr":["نقص سكر الدم وزيادة الوزن وتفاعلات موضع الحقن.","نقص بوتاسيوم الدم والحثل الشحمي."],"adverseEn":["Hypoglycemia, weight gain and injection-site reactions.","Hypokalemia and lipodystrophy."],"interactionsAr":["حاصرات بيتا قد تخفي أعراض نقص السكر.","الكورتيكوستيرويدات والثيازيدات قد ترفع السكر.","الكحول وأدوية خفض السكر الأخرى قد تزيد نقص السكر."],"interactionsEn":["Beta-blockers may mask hypoglycemia symptoms.","Corticosteroids and thiazides may raise glucose.","Alcohol and other glucose-lowering agents may increase hypoglycemia."],"doseAr":"لا توجد جرعة فئوية؛ الجرعة فردية بحسب نوع السكري والوزن والإنسولين السابق وسكر الدم. تحقق من التركيز والمنتج ولا تحول U-100 إلى U-300 تلقائياً.","doseEn":"No class-wide dose; individualize by diabetes type, weight, prior insulin and glucose. Verify product concentration and never automatically convert U-100 to U-300.","precautionsAr":["تثقيف المريض حول نقص السكر وخطة أيام المرض.","تدوير مواضع الحقن وعدم مشاركة الأقلام.","مراجعة الخطة عند تغير الغذاء أو النشاط أو وظيفة الكلى."],"precautionsEn":["Educate on hypoglycemia and sick-day plans.","Rotate injection sites and never share pens.","Review regimen when diet, activity or renal function changes."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"DailyMed – Basaglar (insulin glargine) prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae"}],"review":"2026-12-26"},
  {"id":"xanthine-oxidase-inhibitors","category":"musculoskeletal","nameAr":"مثبطات أوكسيداز الزانثين","nameEn":"Xanthine oxidase inhibitors","familyAr":"خافضات اليورات","familyEn":"Urate-lowering medicines","mechanismAr":"تثبط إنزيم أوكسيداز الزانثين فتقلل تصنيع حمض البول. تستخدم للخفض المزمن لليورات وليست مسكنات فورية لنوبة النقرس.","mechanismEn":"Inhibit xanthine oxidase to reduce uric acid production. They are used for chronic urate lowering, not immediate analgesia for an acute gout flare.","subgroupsAr":["ألوبورينول: خيار شائع يبدأ بجرعة منخفضة ويعاير حتى هدف حمض البول.","فيبوكسوستات: بديل مثبط لأوكسيداز الزانثين مع اعتبارات قلبية وعائية ونشرة خاصة."],"subgroupsEn":["Allopurinol: common option started low and titrated to serum-urate target.","Febuxostat: alternative xanthine oxidase inhibitor with specific cardiovascular considerations and labeling."],"generationsAr":"لا يوجد تقسيم أجيال؛ التصنيف بحسب المادة الفعالة وملف السلامة.","generationsEn":"No generation system; classify by active agent and safety profile.","examplesAr":["ألوبورينول: النقرس المزمن وفرط اليورات المحدد الاستطباب."],"examplesEn":["Allopurinol: chronic gout and selected urate-related indications."],"indicationsAr":["النقرس المزمن عند تحقق استطباب خفض اليورات.","فرط حمض البول المرتبط بعلاج الأورام أو حالات محددة من الحصيات وفق النشرة."],"indicationsEn":["Chronic gout when urate-lowering therapy is indicated.","Tumor-therapy-associated hyperuricemia or selected stone disease according to labeling."],"contraAr":["تحسس شديد سابق للألوبورينول.","الحذر في القصور الكلوي والطفح وتاريخ فرط التحسس.","لا يعالج ألم نوبة النقرس فورياً."],"contraEn":["Prior serious allopurinol hypersensitivity.","Use caution with renal impairment, rash or hypersensitivity history.","Does not provide immediate relief of acute gout pain."],"adverseAr":["طفح جلدي وقد تحدث تفاعلات جلدية أو جهازية خطيرة.","اضطرابات كبدية أو دموية نادرة.","نوبات نقرس في بداية العلاج."],"adverseEn":["Rash, including rare severe cutaneous or systemic reactions.","Rare hepatic or hematologic abnormalities.","Gout flares when treatment is initiated."],"interactionsAr":["أزاثيوبرين وميركابتوبورين: تداخل خطير قد يسبب تثبيط نقي العظم.","أموكسيسيلين أو أمبيسيلين قد يزيد الطفح.","الثيازيدات مع القصور الكلوي قد تزيد خطر فرط التحسس."],"interactionsEn":["Azathioprine and mercaptopurine: serious interaction with bone-marrow suppression risk.","Amoxicillin or ampicillin may increase rash.","Thiazides in renal impairment may increase hypersensitivity risk."],"doseAr":"لا توجد جرعة فئوية؛ الألوبورينول يبدأ منخفضاً ويعاير بحسب حمض البول والكلية، بينما تختلف جرعات فيبوكسوستات ومخاطره.","doseEn":"No class-wide dose; allopurinol is started low and titrated to urate and renal function, while febuxostat has a different regimen and risk profile.","precautionsAr":["قياس حمض البول ووظائف الكلى والكبد قبل العلاج وخلاله.","النظر في HLA-B*58:01 وفق عوامل الخطورة والأصل.","الوقاية من نوبات البدء وفق الإرشادات."],"precautionsEn":["Measure serum urate and renal/hepatic function before and during treatment.","Consider HLA-B*58:01 according to risk factors and ancestry.","Use flare prophylaxis at initiation according to guidelines."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"DailyMed – Allopurinol tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a138b8-d225-03e6-f762-abe71560204b"}],"review":"2026-12-26"},
  {"id":"sv2a-antiseizure-medicines","category":"neurologic","nameAr":"مضادات الاختلاج المرتبطة ببروتين SV2A","nameEn":"SV2A-binding antiseizure medicines","familyAr":"مضادات الاختلاج","familyEn":"Antiseizure medicines","mechanismAr":"ترتبط ببروتين الحويصلات المشبكية SV2A وتعدل إطلاق النواقل العصبية؛ تختلف المواد في الطيف والاستقلاب والطرح الكلوي.","mechanismEn":"Bind synaptic vesicle protein SV2A and modulate neurotransmitter release; agents differ in spectrum, metabolism and renal elimination.","subgroupsAr":["ليفيتيراسيتام: طيف واسع نسبياً مع تداخلات استقلابية محدودة، لكنه قد يؤثر في المزاج والسلوك.","بريفيراسيتام: عامل آخر يرتبط بـSV2A وله ملف حرائك واستطبابات مختلف."],"subgroupsEn":["Levetiracetam: relatively broad spectrum with few metabolic interactions, but may affect mood and behavior.","Brivaracetam: another SV2A ligand with distinct pharmacokinetics and indications."],"generationsAr":"لا يوجد تصنيف أجيال موحد؛ التصنيف بحسب الارتباط بـSV2A والمادة والاستطباب.","generationsEn":"No standardized generation scheme; classify by SV2A binding, agent and indication.","examplesAr":["ليفيتيراسيتام: يحتاج تعديل الجرعة في القصور الكلوي ومراقبة السلوك والمزاج."],"examplesEn":["Levetiracetam: requires renal dose adjustment and monitoring of mood and behavior."],"indicationsAr":["أنواع محددة من النوبات الجزئية والمعممة والرمعية العضلية بحسب العمر والنشرة."],"indicationsEn":["Selected partial-onset, generalized tonic-clonic and myoclonic seizure types according to age and labeling."],"contraAr":["تحسس للمادة الفعالة.","القصور الكلوي يستلزم تعديل جرعة ليفيتيراسيتام.","الحذر مع اضطرابات المزاج أو السلوك."],"contraEn":["Hypersensitivity to the active agent.","Renal impairment requires levetiracetam dose adjustment.","Use caution with mood or behavioral disorders."],"adverseAr":["نعاس ودوخة ووهن واضطراب تناسق.","تغيرات مزاجية وسلوكية وعدوانية أو اكتئاب.","طفح أو فرط تحسس نادر."],"adverseEn":["Somnolence, dizziness, asthenia and coordination problems.","Mood and behavioral changes, aggression or depression.","Rare rash or hypersensitivity."],"interactionsAr":["تداخلات استقلابية أقل من كثير من مضادات الاختلاج؛ راجع المهدئات والكحول.","بروبينسيد قد يؤثر في طرح مستقلب ليفيتيراسيتام."],"interactionsEn":["Fewer metabolic interactions than many antiseizure drugs; review sedatives and alcohol.","Probenecid may affect clearance of a levetiracetam metabolite."],"doseAr":"لا توجد جرعة فئوية؛ ليفيتيراسيتام يحدد بحسب نوع النوبة والعمر والوزن والكلية والشكل الدوائي.","doseEn":"No class-wide dose; levetiracetam dosing depends on seizure type, age, weight, renal function and formulation.","precautionsAr":["لا توقف العلاج فجأة.","راقب تغير المزاج والسلوك والأفكار الانتحارية.","عدل الجرعة بحسب تصفية الكرياتينين."],"precautionsEn":["Do not stop treatment abruptly.","Monitor mood, behavior and suicidal ideation.","Adjust dose according to creatinine clearance."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"DailyMed – Levetiracetam tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e31c6830-4647-4481-b4f1-494a52c48b1b"}],"review":"2026-12-26"}
-];
+,
+ {
+  "id": "dpp4-inhibitors",
+  "category": "metabolic",
+  "nameAr": "مثبطات إنزيم ديبيبتيديل ببتيداز-4 (DPP-4)",
+  "nameEn": "Dipeptidyl peptidase-4 (DPP-4) inhibitors",
+  "familyAr": "أدوية خفض سكر الدم المعتمدة على الإنكريتين",
+  "familyEn": "Incretin-based glucose-lowering medicines",
+  "mechanismAr": "تثبط إنزيم DPP-4 المسؤول عن تعطيل هرموني GLP-1 وGIP، فتزيد إفراز الإنسولين المعتمد على الغلوكوز وتخفض الغلوكاغون. تأثيرها على الوزن وخطر نقص السكر محدود عند استخدامها منفردة.",
+  "mechanismEn": "Inhibit DPP-4, the enzyme that degrades GLP-1 and GIP, thereby increasing glucose-dependent insulin secretion and reducing glucagon. Weight effects and hypoglycemia risk are generally modest when used alone.",
+  "subgroupsAr": [
+   "سيتاغلبتين: يحتاج تعديل الجرعة بحسب eGFR.",
+   "ليناغلبتين: لا يحتاج عادة تعديل جرعة كلوية.",
+   "ساكساغلبتين وألوغلبتين: لهما اعتبارات قلبية/كلوية خاصة بحسب النشرة."
+  ],
+  "subgroupsEn": [
+   "Sitagliptin: dose adjustment is required according to eGFR.",
+   "Linagliptin: generally does not require renal dose adjustment.",
+   "Saxagliptin and alogliptin have agent-specific heart-failure and renal considerations."
+  ],
+  "generationsAr": "لا يوجد تصنيف أجيال معتمد؛ تصنف بحسب المادة والحرائك والطرح الكلوي.",
+  "generationsEn": "No standardized generations; classify by molecule, pharmacokinetics and renal elimination.",
+  "examplesAr": [
+   "سيتاغلبتين، ليناغلبتين، ساكساغلبتين، ألوغلبتين."
+  ],
+  "examplesEn": [
+   "Sitagliptin, linagliptin, saxagliptin and alogliptin."
+  ],
+  "indicationsAr": [
+   "السكري من النمط الثاني لدى البالغين كإضافة للحمية والنشاط البدني، منفردة أو مع أدوية أخرى وفق النشرة."
+  ],
+  "indicationsEn": [
+   "Type 2 diabetes in adults as an adjunct to diet and exercise, alone or with other agents according to labeling."
+  ],
+  "contraAr": [
+   "لا تستخدم لعلاج السكري من النمط الأول أو الحماض الكيتوني.",
+   "فرط التحسس للمادة؛ راجع تاريخ التهاب البنكرياس وأعراضه.",
+   "تختلف تحذيرات قصور القلب والجرعات الكلوية بحسب المادة."
+  ],
+  "contraEn": [
+   "Not for type 1 diabetes or diabetic ketoacidosis.",
+   "Hypersensitivity; review pancreatitis history and symptoms.",
+   "Heart-failure warnings and renal dosing differ by individual agent."
+  ],
+  "adverseAr": [
+   "التهاب أنف وبلعوم وصداع.",
+   "التهاب بنكرياس حاد نادر لكنه مهم.",
+   "ألم مفاصل شديد أو فقاع جلدي أو وذمة وعائية نادرة.",
+   "نقص سكر عند المشاركة مع الإنسولين أو السلفونيل يوريا."
+  ],
+  "adverseEn": [
+   "Nasopharyngitis and headache.",
+   "Rare but important acute pancreatitis.",
+   "Uncommon severe arthralgia, bullous pemphigoid or angioedema.",
+   "Hypoglycemia when combined with insulin or sulfonylureas."
+  ],
+  "interactionsAr": [
+   "الإنسولين والسلفونيل يوريا يزيدان نقص السكر؛ قد تحتاج جرعاتهما إلى خفض.",
+   "بعض المواد تتأثر بمثبطات أو محفزات ناقلات/إنزيمات محددة؛ راجع النشرة لكل دواء."
+  ],
+  "interactionsEn": [
+   "Insulin and sulfonylureas increase hypoglycemia risk; their doses may need reduction.",
+   "Some agents are affected by specific transporter/enzyme inhibitors or inducers; check each product label."
+  ],
+  "doseAr": "لا توجد جرعة فئوية؛ الجرعة وتعديلها الكلوي خاصان بكل مادة فعالة.",
+  "doseEn": "No class-wide dose; dosing and renal adjustment are molecule-specific.",
+  "precautionsAr": [
+   "راقب أعراض التهاب البنكرياس وأوقف الدواء عند الاشتباه حتى التقييم.",
+   "راجع eGFR والجرعة لكل مادة على حدة.",
+   "لا تجمع روتينياً DPP-4 inhibitor مع GLP-1 receptor agonist لغياب فائدة إضافية مثبتة عادة."
+  ],
+  "precautionsEn": [
+   "Assess for pancreatitis symptoms and withhold treatment if suspected pending evaluation.",
+   "Review eGFR and dosing for each molecule individually.",
+   "Do not routinely combine a DPP-4 inhibitor with a GLP-1 receptor agonist because additional benefit is generally not established."
+  ],
+  "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+  "resistanceEn": "Antimicrobial resistance does not apply.",
+  "sources": [
+   {
+    "title": "DailyMed – Sitagliptin prescribing information",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1fcc6005-bf54-4212-859c-8358c23e9358&type=display"
+   },
+   {
+    "title": "FDA – Drugs@FDA / Januvia label information",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021995"
+   }
+  ],
+  "review": "2026-12-26"
+ },
+ {
+  "id": "serotonin-5ht3-antagonists",
+  "category": "gastrointestinal",
+  "nameAr": "مضادات مستقبلات السيروتونين 5-HT3",
+  "nameEn": "Serotonin 5-HT3 receptor antagonists",
+  "familyAr": "مضادات الإقياء",
+  "familyEn": "Antiemetic medicines",
+  "mechanismAr": "تحصر مستقبلات 5-HT3 في النهايات المبهمية المحيطية والمسارات المركزية المرتبطة بمنعكس القيء، فتقلل الغثيان والإقياء الناجمين عن محفزات محددة.",
+  "mechanismEn": "Block 5-HT3 receptors on peripheral vagal afferents and central emetic pathways, reducing nausea and vomiting triggered by selected stimuli.",
+  "subgroupsAr": [
+   "أوندانسيترون: فموي ووريدي وأشكال أخرى بحسب البلد.",
+   "غرانيسيترون وبالونو سيترون: اختلافات في مدة التأثير والاستطبابات.",
+   "دولاسيترون: استعماله محدود في بعض البلدان بسبب اعتبارات قلبية."
+  ],
+  "subgroupsEn": [
+   "Ondansetron: oral, IV and other formulations depending on country.",
+   "Granisetron and palonosetron: differ in duration and approved indications.",
+   "Dolasetron: use is restricted in some countries because of cardiac considerations."
+  ],
+  "generationsAr": "لا يوجد تقسيم أجيال موحد؛ قارن نصف العمر والاستطباب والطريق وخطر QT.",
+  "generationsEn": "No standardized generation scheme; compare half-life, indication, route and QT risk.",
+  "examplesAr": [
+   "أوندانسيترون، غرانيسيترون، بالونوسيترون، دولاسيترون."
+  ],
+  "examplesEn": [
+   "Ondansetron, granisetron, palonosetron and dolasetron."
+  ],
+  "indicationsAr": [
+   "الوقاية من الغثيان والإقياء المرتبطين بالعلاج الكيميائي أو الشعاعي وفق مستوى الإحداث والنشرة.",
+   "استطبابات ما بعد الجراحة أو غيرها بحسب المادة والنشرة والبروتوكول."
+  ],
+  "indicationsEn": [
+   "Prevention of chemotherapy- or radiotherapy-associated nausea and vomiting according to emetogenic risk and labeling.",
+   "Postoperative and other uses depend on the molecule, label and protocol."
+  ],
+  "contraAr": [
+   "تحسس للمادة أو مضادات 5-HT3.",
+   "الأوندانسيترون مع أبومورفين مضاد للاستطباب.",
+   "الحذر في إطالة QT واضطرابات الشوارد وبطء القلب."
+  ],
+  "contraEn": [
+   "Hypersensitivity to the agent or 5-HT3 antagonists.",
+   "Ondansetron with apomorphine is contraindicated.",
+   "Use caution with QT prolongation, electrolyte abnormalities and bradycardia."
+  ],
+  "adverseAr": [
+   "صداع وإمساك ودوخة.",
+   "إطالة QT واضطراب نظم لدى المعرضين.",
+   "تفاعلات تحسسية أو ارتفاع إنزيمات كبدية.",
+   "احتمال متلازمة السيروتونين عند المشاركة مع أدوية سيروتونينية."
+  ],
+  "adverseEn": [
+   "Headache, constipation and dizziness.",
+   "QT prolongation and arrhythmia in susceptible patients.",
+   "Hypersensitivity or elevated liver enzymes.",
+   "Possible serotonin syndrome with concomitant serotonergic agents."
+  ],
+  "interactionsAr": [
+   "أبومورفين مع أوندانسيترون: يمنع الجمع بسبب هبوط ضغط عميق وفقد الوعي.",
+   "الأدوية المطيلة لـQT تزيد خطر اضطراب النظم.",
+   "الأدوية السيروتونينية قد تزيد خطر متلازمة السيروتونين."
+  ],
+  "interactionsEn": [
+   "Apomorphine with ondansetron: contraindicated because of profound hypotension and loss of consciousness.",
+   "QT-prolonging medicines increase arrhythmia risk.",
+   "Serotonergic medicines may increase serotonin-syndrome risk."
+  ],
+  "doseAr": "لا توجد جرعة فئوية؛ تختلف الجرعة بحسب المادة والاستطباب والطريق وشدة الإقياء والعمر.",
+  "doseEn": "No class-wide dose; dosing varies by agent, indication, route, emetogenic risk and age.",
+  "precautionsAr": [
+   "صحح نقص البوتاسيوم والمغنيسيوم وراجع QT لدى المرضى المعرضين.",
+   "لا تستخدم جرعة الوقاية من العلاج الكيميائي لاستطباب آخر دون مراجعة.",
+   "تحقق من الجرعة القصوى في القصور الكبدي بحسب المادة."
+  ],
+  "precautionsEn": [
+   "Correct hypokalemia and hypomagnesemia and review QT risk in susceptible patients.",
+   "Do not transfer chemotherapy prophylaxis regimens to other indications without verification.",
+   "Check molecule-specific maximum dosing in hepatic impairment."
+  ],
+  "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+  "resistanceEn": "Antimicrobial resistance does not apply.",
+  "sources": [
+   {
+    "title": "DailyMed – Ondansetron tablets prescribing information",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=416be720-82e8-4a6d-8531-c1a29869daae"
+   },
+   {
+    "title": "FDA – Ondansetron safety and labeling information",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020007"
+   }
+  ],
+  "review": "2026-12-26"
+ } ];

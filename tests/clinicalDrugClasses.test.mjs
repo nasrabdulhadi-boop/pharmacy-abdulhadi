@@ -167,3 +167,13 @@ test('seventh expansion batch adds sourced basal insulin, urate, SNRI and SV2A c
   assert.ok(g.doseEn.includes('No class-wide dose'));
  }
 });
+
+test('eighth expansion batch adds sourced DPP-4 and 5-HT3 class references with linked medicines',()=>{
+ for(const id of ['dpp4-inhibitors','serotonin-5ht3-antagonists']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
