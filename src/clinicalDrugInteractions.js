@@ -134,5 +134,66 @@ export const CLINICAL_DRUG_INTERACTIONS = {
 "hydroxychloroquine":{"ar":["الأدوية المطيلة لـQT مثل بعض مضادات اضطراب النظم والماكروليدات ومضادات الذهان: زيادة خطر اضطراب النظم.","digoxin: قد ترتفع مستوياته؛ راقب التركيز والسمية.","مضادات الحموضة المحتوية على الألمنيوم أو المغنيسيوم قد تقلل الامتصاص؛ افصل الجرعات وفق النشرة.","tamoxifen والقصور الكلوي يزيدان خطر اعتلال الشبكية؛ عزز المتابعة العينية."],"en":["QT-prolonging drugs, including selected antiarrhythmics, macrolides and antipsychotics, may increase arrhythmia risk.","Digoxin concentrations may increase; monitor levels and toxicity.","Aluminum- or magnesium-containing antacids may reduce absorption; separate administration according to labeling.","Tamoxifen and renal impairment increase retinopathy risk; intensify ophthalmic monitoring."]},
 "letrozole":{"ar":["tamoxifen أو الإستروجينات قد تعاكس استراتيجية خفض الإستروجين؛ لا تجمع أو تبدل دون بروتوكول اختصاصي.","راجع الأدوية المحرضة أو المثبطة للإنزيمات وفق النشرة.","الأدوية المؤثرة في كثافة العظم قد تزيد الحاجة إلى تقييم خطر الكسور وصحة العظام."],"en":["Tamoxifen or estrogen-containing products may counteract the estrogen-suppression strategy; do not combine or switch without an oncology protocol.","Review enzyme inducers or inhibitors against the current product label.","Medicines affecting bone health may increase the need for fracture-risk and bone-density assessment."]},
 "tamoxifen":{"ar":["مثبطات CYP2D6 القوية مثل paroxetine وfluoxetine وbupropion قد تخفض الإندوكسيفين والفعالية؛ اختر بديلاً أقل تثبيطاً عند الإمكان بالتنسيق مع الطبيب.","rifampin ومحفزات CYP3A قد تخفض مستويات التاموكسيفين؛ راجع النشرة والبدائل.","مضادات التخثر الكومارينية مثل warfarin قد تزيد خطر النزف وتتطلب مراقبة دقيقة؛ بعض الاستطبابات الوقائية لها موانع خاصة.","الأدوية المطيلة لـQT قد تزيد خطر اضطراب النظم."],"en":["Strong CYP2D6 inhibitors such as paroxetine, fluoxetine and bupropion may reduce endoxifen and efficacy; consider an alternative with little CYP2D6 inhibition in coordination with the prescriber.","Rifampin and CYP3A inducers may lower tamoxifen exposure; review labeling and alternatives.","Coumarin anticoagulants such as warfarin may increase bleeding risk and require close monitoring; specific prevention indications have additional contraindications.","QT-prolonging medicines may increase arrhythmia risk."]}
+,
+"ceftriaxone":{
+  "ar": [
+    "الوارفارين ومضادات التخثر: قد يتغير PT/INR أو يزداد النزف؛ راقب عند المشاركة.",
+    "محاليل الكالسيوم الوريدية: تفاعل ترسب خطير عند حديثي الولادة؛ لا تخلط أو تعطِ بالتزامن وفق النشرة.",
+    "الأمينوغليكوزيدات: لا تخلطها في نفس المحلول؛ قد يلزم إعطاؤها منفصلة مع مراقبة الكلى."
+  ],
+  "en": [
+    "Warfarin/anticoagulants: PT/INR or bleeding risk may change; monitor when coadministered.",
+    "IV calcium solutions: potentially serious precipitation risk in neonates; do not mix or co-administer contrary to labeling.",
+    "Aminoglycosides: do not mix in the same solution; administer separately and monitor renal risk when indicated."
+  ]
+},
+"cefpodoxime":{
+  "ar": [
+    "مضادات الحموضة بجرعات عالية وحاصرات H2 قد تقلل ذروة وتركيز امتصاص الدواء؛ راجع الفواصل.",
+    "probenecid قد يرفع التعرض للسيفبودوكسيم.",
+    "الأدوية السامة للكلية والمدرات القوية تستلزم مراجعة الوظيفة الكلوية."
+  ],
+  "en": [
+    "High-dose antacids and H2 blockers may reduce cefpodoxime absorption; review administration spacing.",
+    "Probenecid may increase cefpodoxime exposure.",
+    "Nephrotoxic medicines and potent diuretics warrant renal-function review."
+  ]
+},
+"enoxaparin":{
+  "ar": [
+    "NSAIDs والأسبرين ومضادات الصفيحات ومضادات التخثر الأخرى تزيد خطر النزف؛ تجنب المشاركة غير الضرورية وراقب بدقة.",
+    "التخدير النخاعي/فوق الجافية والبزل القطني مع القثاطر يزيد خطر الورم الدموي الشوكي؛ يجب تنسيق التوقيت.",
+    "الهيبارين أو LMWH آخر يزيد خطر النزف والتداخل؛ تجنب التكرار."
+  ],
+  "en": [
+    "NSAIDs, aspirin, antiplatelets and other anticoagulants increase bleeding risk; avoid unnecessary combinations and monitor closely.",
+    "Neuraxial anesthesia, epidural catheters and lumbar puncture increase spinal hematoma risk; coordinate timing carefully.",
+    "Other heparins or LMWH increase bleeding risk; avoid duplicate anticoagulation."
+  ]
+},
+"dabigatran":{
+  "ar": [
+    "مثبطات P-gp مثل dronedarone وsystemic ketoconazole قد ترفع التعرض؛ تعتمد التوصية على CrCl والاستطباب.",
+    "NSAIDs ومضادات الصفيحات ومضادات التخثر الأخرى تزيد خطر النزف؛ تجنب الجمع غير المبرر.",
+    "rifampin ومحفزات P-gp قد تخفض التعرض والفعالية؛ راجع بدائل العلاج."
+  ],
+  "en": [
+    "P-gp inhibitors such as dronedarone and systemic ketoconazole may increase exposure; recommendations depend on CrCl and indication.",
+    "NSAIDs, antiplatelets and other anticoagulants increase bleeding risk; avoid unjustified combinations.",
+    "Rifampin and P-gp inducers may reduce exposure and efficacy; review alternatives."
+  ]
+},
+"vancomycin-injection":{
+  "ar": [
+    "piperacillin/tazobactam: قد يزيد حدوث الأذية الكلوية الحادة؛ راقب الكرياتينين والتعرض.",
+    "الأمينوغليكوزيدات والأدوية السامة للكلية أو السمع تزيد خطر السمية الكلوية/السمعية؛ راقب أو تجنب عند الإمكان.",
+    "المخدرات الوريدية قد تزيد تفاعلات التسريب؛ أعطِ الفانكوميسين قبلها عندما يكون ذلك ممكناً."
+  ],
+  "en": [
+    "Piperacillin/tazobactam may increase acute kidney injury incidence; monitor creatinine and vancomycin exposure.",
+    "Aminoglycosides and other nephrotoxic/ototoxic medicines increase renal or auditory toxicity risk; monitor or avoid when possible.",
+    "IV anesthetic agents may increase infusion reactions; administer vancomycin before them when feasible."
+  ]
+}
 
 };
