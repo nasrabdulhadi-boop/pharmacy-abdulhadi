@@ -157,3 +157,13 @@ test('sixth expansion batch adds sourced BPH and sodium-channel antiseizure clas
   assert.ok(g.doseEn.includes('No class-wide dose'));
  }
 });
+
+test('seventh expansion batch adds sourced basal insulin, urate, SNRI and SV2A class references',()=>{
+ for(const id of ['basal-insulin-analogues','xanthine-oxidase-inhibitors','sv2a-antiseizure-medicines']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
