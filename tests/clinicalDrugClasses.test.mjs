@@ -147,3 +147,13 @@ test('new ACE inhibitor, MRA, gabapentinoid and sulfonylurea class profiles are 
   assert.ok(g.doseEn.includes('No class-wide dose'));
  }
 });
+
+test('sixth expansion batch adds sourced BPH and sodium-channel antiseizure class references',()=>{
+ for(const id of ['bph-pharmacotherapy','antiepileptic-sodium-channel-blockers']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
