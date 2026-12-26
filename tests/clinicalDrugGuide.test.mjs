@@ -253,3 +253,10 @@ test('twelfth expansion batch adds five sourced overactive-bladder medicines wit
  assert.ok(byId.mirabegron.doseNoteEn.includes('eGFR 15–29'));
  assert.ok(byId.vibegron.doseNoteEn.includes('75 mg'));
 });
+
+
+test('metformin interaction profile retains bilingual iodinated-contrast precautions',()=>{
+ const notes=CLINICAL_DRUG_INTERACTIONS.metformin;
+ assert.ok(notes.ar.some(x=>x.includes('مواد التباين اليودية')));
+ assert.ok(notes.en.some(x=>x.includes('Iodinated contrast')));
+});
