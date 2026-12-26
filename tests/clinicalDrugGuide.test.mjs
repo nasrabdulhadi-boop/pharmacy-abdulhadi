@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the sixty-six current reference profiles',()=>{
+test('clinical drug guide contains the seventy-one current reference profiles',()=>{
  assert.equal(CLINICAL_DRUG_PROFILES.length,66);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam', 'sitagliptin', 'empagliflozin', 'carvedilol', 'diltiazem', 'ondansetron','rivaroxaban','warfarin','linagliptin','budesonide-inhalation','tiotropium','methotrexate','azathioprine','hydroxychloroquine','letrozole','tamoxifen','ceftriaxone','cefpodoxime','enoxaparin','dabigatran','vancomycin-injection']);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam', 'sitagliptin', 'empagliflozin', 'carvedilol', 'diltiazem', 'ondansetron','rivaroxaban','warfarin','linagliptin','budesonide-inhalation','tiotropium','methotrexate','azathioprine','hydroxychloroquine','letrozole','tamoxifen','ceftriaxone','cefpodoxime','enoxaparin','dabigatran','vancomycin-injection','oxybutynin-er','solifenacin','tolterodine-er','mirabegron','vibegron']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -232,4 +232,24 @@ test('eleventh expansion batch adds five sourced antibacterial and anticoagulant
  assert.ok(byId.enoxaparin.doseNoteEn.includes('CrCl below 30'));
  assert.ok(byId.dabigatran.counselingEn.some(x=>x.includes('Swallow capsules whole')));
  assert.ok(byId['vancomycin-injection'].doseNoteEn.includes('at least 60 minutes'));
+});
+
+
+test('twelfth expansion batch adds five sourced overactive-bladder medicines with formulation and organ-function safeguards',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['oxybutynin-er','solifenacin','tolterodine-er','mirabegron','vibegron']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].category,'urologic');
+  assert.equal(byId[id].review,'2026-12-26');
+  assert.ok(byId[id].sources.length>=1);
+  assert.ok(byId[id].doseNoteAr && byId[id].doseNoteEn);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+ }
+ assert.ok(byId['oxybutynin-er'].doseNoteEn.includes('maximum of 30 mg/day'));
+ assert.ok(byId['oxybutynin-er'].counselingEn.some(x=>x.includes('do not crush')));
+ assert.ok(byId.solifenacin.doseNoteEn.includes('CrCl below 30'));
+ assert.ok(byId['tolterodine-er'].doseNoteEn.includes('CrCl 10–30'));
+ assert.ok(byId.mirabegron.doseNoteEn.includes('eGFR 15–29'));
+ assert.ok(byId.vibegron.doseNoteEn.includes('75 mg'));
 });
