@@ -235,4 +235,378 @@ export const CLINICAL_DRUG_CLASSES = [
    }
   ],
   "review": "2026-12-26"
- } ];
+ },
+
+  {
+    "id": "antimetabolite-dmards",
+    "category": "immunology",
+    "nameAr": "مضادات الاستقلاب المعدّلة للمناعة",
+    "nameEn": "Antimetabolite immunomodulators",
+    "familyAr": "الأدوية المعدّلة لسير المرض ومثبطات المناعة",
+    "familyEn": "Disease-modifying and immunosuppressive medicines",
+    "mechanismAr": "تؤثر في تصنيع النوكليوتيدات أو مسارات الفولات والبيورينات، فتقلل تكاثر الخلايا المناعية أو الورمية. يختلف الهدف والجرعة والمراقبة بين الأدوية.",
+    "mechanismEn": "Interfere with nucleotide synthesis or folate/purine pathways, reducing immune-cell or malignant-cell proliferation. Targets, doses and monitoring differ by agent.",
+    "subgroupsAr": [
+      "الميثوتركسات: مضاد فولات ومعدّل مناعي؛ في الأمراض الالتهابية يُعطى عادة أسبوعياً وليس يومياً.",
+      "تختلف أنظمة الاستعمال الورمي جذرياً عن الجرعات المناعية."
+    ],
+    "subgroupsEn": [
+      "Methotrexate: antifolate and immunomodulator; for inflammatory disease it is generally given weekly, not daily.",
+      "Oncology regimens differ substantially from immunologic dosing."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال؛ التصنيف حسب الهدف الجزيئي والاستطباب والجرعة.",
+    "generationsEn": "No standardized generations; classify by molecular target, indication and regimen.",
+    "examplesAr": [
+      "ميثوتركسات."
+    ],
+    "examplesEn": [
+      "Methotrexate."
+    ],
+    "indicationsAr": [
+      "التهاب المفاصل الروماتويدي والصدفية والتهاب المفاصل الشبابي وبعض الأورام ضمن بروتوكول اختصاصي."
+    ],
+    "indicationsEn": [
+      "Rheumatoid arthritis, psoriasis, juvenile idiopathic arthritis and selected malignancies under specialist protocols."
+    ],
+    "contraAr": [
+      "الحمل في الاستطبابات غير الورمية، واضطرابات الدم أو الكبد أو الكلى الشديدة بحسب النشرة.",
+      "خطأ إعطاء الميثوتركسات يومياً بدلاً من أسبوعياً قد يكون قاتلاً."
+    ],
+    "contraEn": [
+      "Pregnancy for non-malignant indications and severe hematologic, hepatic or renal disorders according to labeling.",
+      "Daily administration instead of weekly methotrexate dosing can be fatal."
+    ],
+    "adverseAr": [
+      "تثبيط نقي العظم وسمية كبدية وكلوية ورئوية ومخاطية وعدوى."
+    ],
+    "adverseEn": [
+      "Bone-marrow suppression, hepatic, renal, pulmonary and mucosal toxicity, and infection."
+    ],
+    "interactionsAr": [
+      "NSAIDs وtrimethoprim/co-trimoxazole وبعض المضادات الحيوية قد تزيد السمية أو تقلل الإطراح."
+    ],
+    "interactionsEn": [
+      "NSAIDs, trimethoprim/co-trimoxazole and selected antibiotics may increase toxicity or reduce clearance."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ جرعة الميثوتركسات أسبوعية في الاستطبابات الالتهابية وتختلف جذرياً في الأورام.",
+    "doseEn": "No class-wide dose; methotrexate is weekly for inflammatory indications and differs substantially in oncology.",
+    "precautionsAr": [
+      "اكتب يوم الجرعة الأسبوعية بوضوح وتحقق منه عند كل صرف.",
+      "تابع CBC ووظائف الكبد والكلى، وراجع التداخلات والحمل."
+    ],
+    "precautionsEn": [
+      "Clearly document the weekly dosing day and verify it at every dispensing.",
+      "Monitor CBC, liver and renal function; review interactions and pregnancy."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+    "resistanceEn": "Antimicrobial resistance does not apply.",
+    "sources": [
+      {
+        "title": "DailyMed – Methotrexate tablets prescribing information",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=757d6cef-6696-7a1c-8074-01258aaa8bdd"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "thiopurine-immunosuppressants",
+    "category": "immunology",
+    "nameAr": "مثبطات المناعة من زمرة الثيوبيورينات",
+    "nameEn": "Thiopurine immunosuppressants",
+    "familyAr": "مثبطات المناعة ومعدّلات الاستقلاب",
+    "familyEn": "Immunosuppressants and antimetabolites",
+    "mechanismAr": "تتحول إلى مستقلبات ثيوغوانين فعالة تعيق تصنيع البيورينات وتكاثر الخلايا اللمفاوية؛ تتأثر السمية بإنزيمي TPMT وNUDT15 وبمثبطات أوكسيداز الزانثين.",
+    "mechanismEn": "Converted to active thioguanine metabolites that disrupt purine synthesis and lymphocyte proliferation; toxicity is affected by TPMT, NUDT15 and xanthine-oxidase inhibitors.",
+    "subgroupsAr": [
+      "أزاثيوبرين: طليعة دوائية تتحول إلى 6-ميركابتوبورين.",
+      "6-ميركابتوبورين: ثيوبورين فعال لاستطبابات محددة."
+    ],
+    "subgroupsEn": [
+      "Azathioprine: prodrug converted to 6-mercaptopurine.",
+      "6-mercaptopurine: active thiopurine used in selected protocols."
+    ],
+    "generationsAr": "لا توجد أجيال معتمدة؛ تختلف المواد في الاستطباب والحرائك والتحمل.",
+    "generationsEn": "No accepted generations; agents differ by indication, pharmacokinetics and tolerability.",
+    "examplesAr": [
+      "أزاثيوبرين، 6-ميركابتوبورين."
+    ],
+    "examplesEn": [
+      "Azathioprine, 6-mercaptopurine."
+    ],
+    "indicationsAr": [
+      "زرع الأعضاء وبعض الأمراض المناعية والالتهابية المختارة."
+    ],
+    "indicationsEn": [
+      "Organ transplantation and selected autoimmune/inflammatory diseases."
+    ],
+    "contraAr": [
+      "تثبيط نقي شديد أو عدوى خطيرة أو تحسس للمادة.",
+      "نقص TPMT أو NUDT15 الشديد يتطلب علاجاً بديلاً أو خفضاً كبيراً للجرعة."
+    ],
+    "contraEn": [
+      "Severe marrow suppression, serious infection or hypersensitivity.",
+      "Severe TPMT or NUDT15 deficiency requires alternative therapy or major dose reduction."
+    ],
+    "adverseAr": [
+      "قلة الكريات والصفائح وعدوى خطيرة وسمية كبدية والتهاب بنكرياس.",
+      "ارتفاع خطر بعض الأورام مع التثبيط المناعي الطويل."
+    ],
+    "adverseEn": [
+      "Cytopenias, serious infection, hepatotoxicity and pancreatitis.",
+      "Increased risk of selected malignancies with prolonged immunosuppression."
+    ],
+    "interactionsAr": [
+      "allopurinol يتطلب خفضاً كبيراً لجرعة الأزاثيوبرين؛ febuxostat لا يُنصح بجمعه معه."
+    ],
+    "interactionsEn": [
+      "Allopurinol requires major azathioprine dose reduction; febuxostat coadministration is not recommended."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ الجرعة تعتمد على الاستطباب والوزن والتعداد الدموي وTPMT/NUDT15.",
+    "doseEn": "No class-wide dose; dosing depends on indication, weight, blood counts and TPMT/NUDT15 status.",
+    "precautionsAr": [
+      "اختبارات TPMT/NUDT15 لا تغني عن CBC المتكرر.",
+      "راقب وظائف الكبد والعدوى والتداخلات طوال العلاج."
+    ],
+    "precautionsEn": [
+      "TPMT/NUDT15 testing does not replace serial CBC monitoring.",
+      "Monitor liver function, infection and interactions throughout therapy."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+    "resistanceEn": "Antimicrobial resistance does not apply.",
+    "sources": [
+      {
+        "title": "DailyMed – Imuran (azathioprine) prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d62b6e4-a9d4-4818-e063-6394a90aa208"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "4-aminoquinoline-dmards",
+    "category": "immunology",
+    "nameAr": "مشتقات 4-أمينوكينولين المعدّلة للمناعة",
+    "nameEn": "4-aminoquinoline antimalarials and DMARDs",
+    "familyAr": "مضادات الملاريا والأدوية المعدّلة للمناعة",
+    "familyEn": "Antimalarial and disease-modifying medicines",
+    "mechanismAr": "تتراكم في الجسيمات الحالّة وتعدل معالجة المستضدات والإشارات المناعية، كما تؤثر في أطوار دموية من المتصورة الحساسة.",
+    "mechanismEn": "Accumulate in lysosomes and modulate antigen processing and immune signaling; they also affect erythrocytic stages of susceptible Plasmodium.",
+    "subgroupsAr": [
+      "هيدروكسي كلوروكين: استعمال مناعي طويل الأمد مع مراقبة شبكية وقلبية.",
+      "كلوروكين: مضاد ملاريا أقدم وله اعتبارات سمية مختلفة."
+    ],
+    "subgroupsEn": [
+      "Hydroxychloroquine: long-term immunomodulatory use requiring retinal and cardiac risk monitoring.",
+      "Chloroquine: older antimalarial with distinct toxicity considerations."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال؛ يجب التفريق بين المواد والاستطبابات.",
+    "generationsEn": "No standardized generations; distinguish individual agents and indications.",
+    "examplesAr": [
+      "هيدروكسي كلوروكين، كلوروكين."
+    ],
+    "examplesEn": [
+      "Hydroxychloroquine, chloroquine."
+    ],
+    "indicationsAr": [
+      "الذئبة والتهاب المفاصل الروماتويدي والملاريا الحساسة وفق النشرة والمقاومة المحلية."
+    ],
+    "indicationsEn": [
+      "Lupus, rheumatoid arthritis and susceptible malaria according to labeling and local resistance."
+    ],
+    "contraAr": [
+      "اعتلال شبكية أو تحسس لمشتقات 4-أمينوكينولين.",
+      "إطالة QT واضطرابات الشوارد أو اعتلال عضلة القلب تتطلب تجنباً أو تقييماً دقيقاً."
+    ],
+    "contraEn": [
+      "Retinal disease or hypersensitivity to 4-aminoquinolines.",
+      "QT prolongation, electrolyte abnormalities or cardiomyopathy require avoidance or careful assessment."
+    ],
+    "adverseAr": [
+      "اعتلال شبكية قد يكون غير عكوس واضطرابات نظم قلبية ونقص سكر.",
+      "اضطرابات هضمية وطفح وتغيرات جلدية أو عصبية عضلية."
+    ],
+    "adverseEn": [
+      "Potentially irreversible retinopathy, cardiac arrhythmias and hypoglycemia.",
+      "Gastrointestinal symptoms, rash, skin changes or neuromuscular effects."
+    ],
+    "interactionsAr": [
+      "الأدوية المطيلة لـQT تزيد خطر اضطراب النظم؛ digoxin قد ترتفع مستوياته؛ tamoxifen يزيد خطر سمية الشبكية."
+    ],
+    "interactionsEn": [
+      "QT-prolonging drugs increase arrhythmia risk; digoxin levels may rise; tamoxifen increases retinopathy risk."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ هيدروكسي كلوروكين المزمن لا يتجاوز عادة 5 ملغ/كغ/يوم من الوزن الفعلي لتقليل سمية الشبكية.",
+    "doseEn": "No class-wide dose; chronic hydroxychloroquine is generally limited to 5 mg/kg/day actual body weight to reduce retinal toxicity.",
+    "precautionsAr": [
+      "فحص عيني أساسي ودوري، مع تعزيز المتابعة عند القصور الكلوي أو مشاركة tamoxifen.",
+      "راجع ECG والشوارد وعوامل الخطورة القلبية عند الحاجة."
+    ],
+    "precautionsEn": [
+      "Baseline and periodic retinal screening; intensify monitoring with renal impairment or concomitant tamoxifen.",
+      "Review ECG, electrolytes and cardiac risk factors when indicated."
+    ],
+    "resistanceAr": "تنطبق مقاومة المتصورة على الاستعمال المضاد للملاريا، وتختلف حسب المنطقة.",
+    "resistanceEn": "Plasmodium resistance is relevant to antimalarial use and varies by region.",
+    "sources": [
+      {
+        "title": "DailyMed – Hydroxychloroquine sulfate prescribing information",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f613f3-bc73-45e9-8327-cabb54a40c0f"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "aromatase-inhibitors",
+    "category": "oncology",
+    "nameAr": "مثبطات الأروماتاز",
+    "nameEn": "Aromatase inhibitors",
+    "familyAr": "العلاج الهرموني لسرطان الثدي",
+    "familyEn": "Endocrine therapy for breast cancer",
+    "mechanismAr": "تثبط إنزيم الأروماتاز المسؤول عن تحويل الأندروجينات إلى إستروجينات، فتخفض الإستروجين المحيطي لدى النساء بعد سن اليأس.",
+    "mechanismEn": "Inhibit aromatase, which converts androgens to estrogens, reducing peripheral estrogen in postmenopausal women.",
+    "subgroupsAr": [
+      "ليتروزول وأناستروزول: مثبطات غير ستيروئيدية عكوسة.",
+      "إكسيميستان: مثبط ستيروئيدي غير عكوس."
+    ],
+    "subgroupsEn": [
+      "Letrozole and anastrozole: reversible nonsteroidal inhibitors.",
+      "Exemestane: irreversible steroidal inhibitor."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال موحد؛ قارن البنية وآلية التثبيط والاستطباب.",
+    "generationsEn": "No standardized generations; compare structure, inhibition mechanism and indication.",
+    "examplesAr": [
+      "ليتروزول، أناستروزول، إكسيميستان."
+    ],
+    "examplesEn": [
+      "Letrozole, anastrozole, exemestane."
+    ],
+    "indicationsAr": [
+      "العلاج المساعد أو الممتد والعلاج المتقدم لسرطان الثدي الإيجابي للمستقبلات الهرمونية لدى النساء بعد سن اليأس."
+    ],
+    "indicationsEn": [
+      "Adjuvant, extended adjuvant and advanced treatment of hormone-receptor-positive breast cancer in postmenopausal women."
+    ],
+    "contraAr": [
+      "الحمل والتحسس للمادة.",
+      "الاستخدام قبل سن اليأس دون كبح وظيفة المبيض غير مناسب عادة."
+    ],
+    "contraEn": [
+      "Pregnancy and hypersensitivity.",
+      "Use before menopause without ovarian suppression is generally inappropriate."
+    ],
+    "adverseAr": [
+      "ألم مفاصل وعضلات وهبات ساخنة وتعب.",
+      "نقص كثافة العظم وهشاشة وكسور وارتفاع الكوليسترول."
+    ],
+    "adverseEn": [
+      "Arthralgia, myalgia, hot flashes and fatigue.",
+      "Reduced bone density, osteoporosis, fractures and hypercholesterolemia."
+    ],
+    "interactionsAr": [
+      "الإستروجينات والتاموكسيفين قد تعاكس استراتيجية خفض الإستروجين؛ لا تجمع أو تبدل دون بروتوكول."
+    ],
+    "interactionsEn": [
+      "Estrogens and tamoxifen may counteract the estrogen-suppression strategy; do not combine or switch without protocol."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ جرعة ليتروزول المرجعية 2.5 ملغ يومياً، وتختلف المواد الأخرى.",
+    "doseEn": "No class-wide dose; the labeled letrozole dose is 2.5 mg daily, while other agents differ.",
+    "precautionsAr": [
+      "راقب كثافة العظم والكسور والكوليسترول.",
+      "تحقق من القصور الكبدي وتعديلات الجرعة الخاصة بكل مادة."
+    ],
+    "precautionsEn": [
+      "Monitor bone density, fractures and cholesterol.",
+      "Check hepatic impairment and agent-specific dose modifications."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية؛ قد تظهر مقاومة ورمية أو تقدم مرضي.",
+    "resistanceEn": "Antimicrobial resistance does not apply; tumor resistance or disease progression may occur.",
+    "sources": [
+      {
+        "title": "DailyMed – Letrozole tablets prescribing information",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63e54b62-a30d-4a56-9215-75e7a0b0bf02"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "selective-estrogen-receptor-modulators",
+    "category": "oncology",
+    "nameAr": "المعدّلات الانتقائية لمستقبلات الإستروجين",
+    "nameEn": "Selective estrogen receptor modulators (SERMs)",
+    "familyAr": "العلاج الهرموني للأورام",
+    "familyEn": "Endocrine oncology therapy",
+    "mechanismAr": "تعمل كناهض أو مضاد لمستقبلات الإستروجين بحسب النسيج؛ التاموكسيفين مضاد في نسيج الثدي وله تأثيرات جزئية ناهضة في أنسجة أخرى.",
+    "mechanismEn": "Act as estrogen-receptor agonists or antagonists depending on tissue; tamoxifen antagonizes breast tissue with partial agonist effects elsewhere.",
+    "subgroupsAr": [
+      "تاموكسيفين: لعلاج سرطان الثدي وتقليل خطره في فئات مختارة.",
+      "رالوكسيفين: لاستطبابات عظمية وخفض خطر سرطان الثدي في فئات محددة."
+    ],
+    "subgroupsEn": [
+      "Tamoxifen: treatment of breast cancer and risk reduction in selected populations.",
+      "Raloxifene: bone indications and breast-cancer risk reduction in selected populations."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال موحد؛ تختلف التأثيرات النسيجية والاستطبابات بين المواد.",
+    "generationsEn": "No standardized generations; tissue effects and indications differ among agents.",
+    "examplesAr": [
+      "تاموكسيفين، رالوكسيفين."
+    ],
+    "examplesEn": [
+      "Tamoxifen, raloxifene."
+    ],
+    "indicationsAr": [
+      "العلاج المساعد أو علاج سرطان الثدي المتقدم وتقليل خطره في فئات عالية الخطورة وفق النشرة."
+    ],
+    "indicationsEn": [
+      "Adjuvant or advanced breast-cancer treatment and risk reduction in selected high-risk populations according to labeling."
+    ],
+    "contraAr": [
+      "الحمل والرضاعة بحسب النشرة.",
+      "الخثار الوريدي السابق أو الصمة الرئوية موانع مهمة في بعض استطبابات الوقاية."
+    ],
+    "contraEn": [
+      "Pregnancy and breastfeeding according to labeling.",
+      "Prior venous thrombosis or pulmonary embolism is an important contraindication in some risk-reduction indications."
+    ],
+    "adverseAr": [
+      "هبات ساخنة وإفرازات مهبلية وتغيرات دورة.",
+      "خثار وريدي وصمة رئوية وسكتة نادرة.",
+      "تغيرات بطانة الرحم وساد واضطرابات بصرية."
+    ],
+    "adverseEn": [
+      "Hot flashes, vaginal discharge and menstrual changes.",
+      "Venous thrombosis, pulmonary embolism and rare stroke.",
+      "Endometrial changes, cataracts and visual disturbances."
+    ],
+    "interactionsAr": [
+      "مثبطات CYP2D6 القوية قد تخفض مستقلب التاموكسيفين الفعال؛ تجنب paroxetine وfluoxetine وbupropion إن أمكن.",
+      "warfarin قد يزيد خطر النزف أو يتطلب مراقبة لصيقة وفق الاستطباب."
+    ],
+    "interactionsEn": [
+      "Strong CYP2D6 inhibitors may reduce active tamoxifen metabolite; avoid paroxetine, fluoxetine and bupropion when possible.",
+      "Warfarin may increase bleeding risk or require close monitoring depending on indication."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ جرعة التاموكسيفين الشائعة في العلاج المساعد 20 ملغ يومياً، ويختلف النظام حسب المادة والاستطباب.",
+    "doseEn": "No class-wide dose; a common adjuvant tamoxifen regimen is 20 mg daily, with agent- and indication-specific differences.",
+    "precautionsAr": [
+      "قيّم خطر الخثار وبطانة الرحم، وراجع أي نزف رحمي غير معتاد.",
+      "تجنب مثبطات CYP2D6 القوية قدر الإمكان بالتنسيق مع الفريق المعالج."
+    ],
+    "precautionsEn": [
+      "Assess thromboembolic and endometrial risks; investigate unusual uterine bleeding.",
+      "Avoid strong CYP2D6 inhibitors where possible in coordination with the treating team."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية؛ قد يحدث تقدم أو مقاومة ورمية.",
+    "resistanceEn": "Antimicrobial resistance does not apply; tumor progression or endocrine resistance may occur.",
+    "sources": [
+      {
+        "title": "DailyMed – Tamoxifen citrate tablets prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c0eb763-420a-4106-ba56-526b53a7f72b"
+      },
+      {
+        "title": "eMC – Tamoxifen 20 mg SmPC",
+        "url": "https://www.medicines.org.uk/emc/product/30769/smpc"
+      }
+    ],
+    "review": "2026-12-26"
+  }
+
+ ];

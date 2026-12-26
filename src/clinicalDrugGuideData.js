@@ -437,4 +437,358 @@ export const CLINICAL_DRUG_PROFILES = [
  {id:"linagliptin",category:"metabolic",nameAr:"ليناغلبتين",nameEn:"Linagliptin",generic:"Linagliptin",aliases:["Trajenta","ترادجينتا"],ingredients:["Linagliptin"],classAr:"مثبط إنزيم DPP-4",classEn:"Dipeptidyl peptidase-4 (DPP-4) inhibitor",mechanismAr:"يثبط DPP-4 فيرفع مستويات الإنكريتينات الفعالة GLP-1 وGIP، ويعزز إفراز الإنسولين المعتمد على الغلوكوز ويخفض الغلوكاغون.",mechanismEn:"Inhibits DPP-4, increasing active GLP-1 and GIP, enhancing glucose-dependent insulin secretion and reducing glucagon.",indicationsAr:["تحسين ضبط سكر الدم لدى البالغين المصابين بالسكري من النمط الثاني كإضافة للحمية والنشاط البدني.","يمكن استخدامه منفرداً عند تعذر الميتفورمين أو بالمشاركة مع أدوية أخرى وفق التقييم."],indicationsEn:["Improves glycemic control in adults with type 2 diabetes as an adjunct to diet and exercise.","May be used alone when metformin is unsuitable or with other agents according to clinical assessment."],contraindicationsAr:["تحسس شديد سابق لليناغلبتين أو مكونات المستحضر.","ليس علاجاً للسكري من النمط الأول أو الحماض الكيتوني.","أوقفه وقيّم المريض عند الاشتباه بالتهاب البنكرياس أو تفاعل تحسسي شديد."],contraindicationsEn:["Serious hypersensitivity to linagliptin or product components.","Not a treatment for type 1 diabetes or diabetic ketoacidosis.","Discontinue and assess if pancreatitis or a serious hypersensitivity reaction is suspected."],adverseAr:["التهاب الأنف والبلعوم.","نقص سكر الدم خاصة عند المشاركة مع الإنسولين أو السلفونيل يوريا.","قد يحدث التهاب بنكرياس أو ألم مفصلي شديد أو فقاع جلدي مناعي نادراً."],adverseEn:["Nasopharyngitis.","Hypoglycemia, particularly with insulin or sulfonylureas.","Rare pancreatitis, severe arthralgia or bullous pemphigoid."],counselingAr:["الجرعة المرجعية للبالغين 5 ملغ مرة يومياً مع الطعام أو بدونه؛ لا تعممها على مستحضرات مركبة.","لا يحتاج عادة لتعديل الجرعة بسبب القصور الكلوي وفق النشرة، لكن راجع باقي مكونات العلاج.","راقب نقص السكر عند مشاركته مع الإنسولين أو السلفونيل يوريا وقد يلزم تعديل تلك الأدوية.","أبلغ عن ألم بطني شديد مستمر أو فقاعات جلدية أو تورم الوجه وصعوبة التنفس."],counselingEn:["The labeled adult dose is 5 mg once daily with or without food; do not generalize to fixed-dose combinations.","No renal dose adjustment is generally required per labeling, but review other components of the regimen.","Monitor for hypoglycemia with insulin or sulfonylureas; those medicines may need adjustment.","Report persistent severe abdominal pain, skin blisters, facial swelling or breathing difficulty."],doseNoteAr:"الجرعة المرجعية للبالغين 5 ملغ فموياً مرة يومياً. لا يحتاج عادة لتعديل كلوي؛ تحقق من النشرة المحلية ومن الجرعة عند استخدام تركيبات ثابتة أو حالات خاصة.",doseNoteEn:"The labeled adult dose is 5 mg orally once daily. Renal dose adjustment is generally not required; verify local labeling and fixed-dose combinations or special populations.",sources:[{title:"DailyMed – Tradjenta (linagliptin) prescribing information",url:"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dfe327e8-f6ab-41e5-bdef-d520118cd83a"}],review:"2026-12-26"},
  {id:"budesonide-inhalation",category:"respiratory",nameAr:"بوديزونيد للاستنشاق",nameEn:"Budesonide inhalation",generic:"Budesonide",aliases:["Pulmicort Respules","بولميكورت"],ingredients:["Budesonide"],classAr:"كورتيكوستيرويد مستنشق",classEn:"Inhaled corticosteroid",mechanismAr:"ينشط مستقبلات القشرانيات السكرية داخل الخلايا ويقلل الالتهاب والوذمة وفرط الاستجابة في الطرق الهوائية.",mechanismEn:"Activates intracellular glucocorticoid receptors, reducing airway inflammation, edema and hyperresponsiveness.",indicationsAr:["العلاج الوقائي والسيطرة طويلة الأمد على الربو باستخدام المعلق المخصص للنيبولايزر.","ليس علاجاً إسعافياً للتشنج القصبي الحاد ولا بديلاً عن موسع قصبي سريع المفعول عند النوبة."],indicationsEn:["Maintenance and preventive treatment of asthma using the nebulized suspension formulation.","Not a rescue treatment for acute bronchospasm and not a substitute for a rapid-acting bronchodilator during an attack."],contraindicationsAr:["تحسس معروف للبوديزونيد أو مكونات المستحضر.","لا يستخدم كعلاج أولي للحالة الربوية الحادة الشديدة أو نوبة الربو التي تتطلب تدخلاً إسعافياً.","الحذر عند وجود عدوى فطرية أو سل أو عدوى غير معالجة."],contraindicationsEn:["Known hypersensitivity to budesonide or product components.","Not for primary treatment of status asthmaticus or acute asthma episodes requiring intensive measures.","Use caution with active fungal infection, tuberculosis or untreated infection."],adverseAr:["سلاق فموي وبحة أو تهيج الحلق.","سعال أو تهيج بعد الاستنشاق.","مع الجرعات العالية أو الاستخدام الطويل قد يحدث تثبيط كظري أو آثار جهازية للقشرانيات."],adverseEn:["Oral candidiasis, hoarseness or throat irritation.","Cough or irritation after inhalation.","Adrenal suppression and systemic corticosteroid effects may occur with high doses or prolonged use."],counselingAr:["هذا الملف خاص بالمعلق المخصص للنيبولايزر؛ لا تستبدله تلقائياً بالبخاخات أو أجهزة المسحوق الجاف.","استخدم جهاز jet nebulizer المناسب حسب النشرة، وليس جهازاً فوق صوتيّاً إذا كانت النشرة تمنعه.","اغسل الفم بعد الجلسة ونظف الوجه عند استخدام القناع لتقليل السلاق والتهيج.","ليس دواء إسعاف للنوبة؛ استمر بخطة الإنقاذ الموصوفة واطلب تقييماً عند تدهور السيطرة."],counselingEn:["This profile refers to nebulized suspension; do not substitute inhalers or dry-powder devices interchangeably.","Use the specified jet nebulizer; the referenced label does not recommend ultrasonic devices.","Rinse the mouth after treatment and wash the face after mask use to reduce candidiasis and irritation.","Not a rescue medicine; follow the prescribed reliever plan and seek review if control worsens."],doseNoteAr:"تعتمد الجرعة على العمر والعلاج السابق وشدة الربو والاستجابة. النشرة المرجعية تعرض تراكيز 0.25 و0.5 و1 ملغ/2 مل وأنظمة بدء مختلفة؛ لا تنقل جرعات المعلق إلى أجهزة الاستنشاق الأخرى.",doseNoteEn:"Dose depends on age, prior therapy, asthma severity and response. The referenced label includes 0.25, 0.5 and 1 mg/2 mL strengths with different starting regimens; do not transfer nebulizer doses to other inhaler devices.",sources:[{title:"DailyMed – Budesonide inhalation suspension prescribing information (2026)",url:"https://dailymed-beta.nlm.nih.gov/dailymed/drugInfo.cfm?setid=dcb35488-23c5-4e7b-ab86-8406cf855748"}],review:"2026-12-26"},
  {id:"tiotropium",category:"respiratory",nameAr:"تيوتروبيوم",nameEn:"Tiotropium",generic:"Tiotropium bromide",aliases:["Spiriva Respimat","Spiriva HandiHaler","سبيريفا"],ingredients:["Tiotropium bromide"],classAr:"مضاد مسكاريني طويل المفعول مستنشق (LAMA)",classEn:"Long-acting muscarinic antagonist (LAMA)",mechanismAr:"يحصر مستقبلات المسكارين، وخصوصاً M3 في العضلات الملساء القصبية، فيقلل التقبض القصبي ويوفر توسعاً قصبياً طويل المفعول.",mechanismEn:"Blocks muscarinic receptors, particularly M3 in airway smooth muscle, reducing bronchoconstriction and providing prolonged bronchodilation.",indicationsAr:["العلاج الصياني طويل الأمد لمرض الانسداد الرئوي المزمن وتقليل التفاقمات.","العلاج الصياني للربو لدى الفئات العمرية المعتمدة على المستحضر، بما فيها Respimat من عمر 6 سنوات وفق النشرة الأمريكية.","ليس علاجاً إسعافياً للتشنج القصبي الحاد."],indicationsEn:["Long-term maintenance treatment of COPD and reduction of exacerbations.","Maintenance treatment of asthma in product-approved age groups; the referenced Respimat label includes patients aged 6 years and older.","Not indicated for relief of acute bronchospasm."],contraindicationsAr:["تحسس للتيوتروبيوم أو الإبراتروبيوم أو الأتروبين ومشتقاته أو مكونات المستحضر.","الحذر في الزرق ضيق الزاوية واحتباس البول وتضخم البروستاتا والقصور الكلوي.","لا تبتلع كبسولات HandiHaler؛ مخصصة للاستنشاق بالجهاز المحدد فقط."],contraindicationsEn:["Hypersensitivity to tiotropium, ipratropium, atropine derivatives or product components.","Use caution in narrow-angle glaucoma, urinary retention, prostatic enlargement and renal impairment.","Do not swallow HandiHaler capsules; they are for inhalation through the specified device only."],adverseAr:["جفاف الفم وسعال أو تهيج الحلق.","إمساك أو احتباس بولي.","قد يحدث تفاقم زرق ضيق الزاوية عند وصول الرذاذ للعين أو تفاعل تحسسي فوري نادراً."],adverseEn:["Dry mouth, cough or throat irritation.","Constipation or urinary retention.","Narrow-angle glaucoma may worsen if mist reaches the eyes; immediate hypersensitivity is rare."],counselingAr:["تحقق من الجهاز والشكل: Respimat رذاذ، وHandiHaler كبسولة مسحوق للاستنشاق وليست للبلع.","استخدمه مرة يومياً وفق عدد البخات الخاص بالمستحضر؛ لا تتجاوز الجرعة اليومية.","تجنب توجيه الرذاذ نحو العينين وراجع الطبيب عند ألم العين أو تشوش الرؤية أو صعوبة التبول.","ليس بخاخ إنقاذ؛ احتفظ بموسع قصبي سريع المفعول حسب الخطة."],counselingEn:["Verify the device and formulation: Respimat is a soft-mist inhaler; HandiHaler capsules contain powder for inhalation, not swallowing.","Use once daily with the product-specific number of inhalations; do not exceed the daily dose.","Avoid spraying into the eyes; seek review for eye pain, blurred vision or difficulty urinating.","Not a rescue inhaler; keep the prescribed rapid-acting reliever available."],doseNoteAr:"تختلف الجرعة باختلاف الجهاز والاستطباب: Respimat لمرض COPD يختلف عن الربو، وHandiHaler له كبسولة وجهاز خاصان. ملف النشرة المرجعية Respimat يوصي ببختين مرة يومياً؛ لا تعتبر العيارات قابلة للتبادل بين الأجهزة.",doseNoteEn:"Dose depends on device and indication: Respimat regimens differ for COPD and asthma, while HandiHaler uses a device-specific capsule. The referenced Respimat label uses two inhalations once daily; strengths are not interchangeable across devices.",sources:[{title:"DailyMed – Spiriva Respimat prescribing information, updated 2026",url:"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7b656b14-fcaa-2741-f6f0-e0be48971c02"},{title:"DailyMed – Spiriva HandiHaler administration information",url:"https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=c6343458-617b-41ed-8e96-763e91dc8e90&type=display"}],review:"2026-12-26"}
+,
+
+  {
+    "id": "methotrexate",
+    "category": "immunology",
+    "nameAr": "ميثوتركسات",
+    "nameEn": "Methotrexate",
+    "generic": "Methotrexate",
+    "aliases": [
+      "MTX",
+      "Trexall"
+    ],
+    "ingredients": [
+      "Methotrexate"
+    ],
+    "classAr": "مضاد استقلاب ومضاد روماتيزمي معدّل لسير المرض",
+    "classEn": "Antimetabolite and conventional synthetic DMARD",
+    "mechanismAr": "يثبط إنزيم ثنائي هيدروفولات ريدوكتاز بجرعات الأورام، ويؤثر بجرعات منخفضة على مسارات الأدينوزين والالتهاب؛ تختلف الجرعة جذرياً حسب الاستطباب.",
+    "mechanismEn": "Inhibits dihydrofolate reductase at oncology doses and modulates adenosine/inflammatory pathways at low weekly doses; regimens are indication-dependent.",
+    "indicationsAr": [
+      "التهاب المفاصل الروماتويدي وبعض الأمراض الالتهابية المناعية.",
+      "التهاب المفاصل الشبابي مجهول السبب متعدد المفاصل وفق البروتوكول.",
+      "الصدفية الشديدة وبعض الأورام ضمن بروتوكولات اختصاصية."
+    ],
+    "indicationsEn": [
+      "Rheumatoid arthritis and selected inflammatory autoimmune diseases.",
+      "Polyarticular juvenile idiopathic arthritis according to protocol.",
+      "Severe psoriasis and selected malignancies under specialist protocols."
+    ],
+    "contraindicationsAr": [
+      "الحمل في الاستطبابات غير الورمية، ومرض كبدي شديد أو اضطراب دموي مهم أو قصور كلوي شديد أو عدوى فعالة خطيرة.",
+      "لا يُستخدم يومياً لعلاج الروماتيزم أو الصدفية؛ الخطأ الأسبوعي قد يكون قاتلاً.",
+      "تجنب الجمع مع trimethoprim/sulfamethoxazole أو أدوية مثبطة للنقي دون تقييم اختصاصي."
+    ],
+    "contraindicationsEn": [
+      "Pregnancy for non-malignant indications; severe hepatic disease, significant blood dyscrasia, severe renal impairment or serious active infection.",
+      "Do not use daily for rheumatologic or psoriasis indications; dosing errors can be fatal.",
+      "Avoid unreviewed combination with trimethoprim/sulfamethoxazole or other marrow-suppressive agents."
+    ],
+    "adverseAr": [
+      "تقرحات الفم والتهاب المخاطية وغثيان وإسهال.",
+      "تثبيط نقي العظم وقلة الكريات والصفائح.",
+      "سمية كبدية أو رئوية أو كلوية وعدوى خطيرة؛ سمية جنينية وإجهاض."
+    ],
+    "adverseEn": [
+      "Stomatitis, mucositis, nausea and diarrhea.",
+      "Bone-marrow suppression and cytopenias.",
+      "Hepatic, pulmonary or renal toxicity and serious infection; embryo-fetal toxicity and miscarriage."
+    ],
+    "counselingAr": [
+      "أكد كتابةً أن جرعة الروماتيزم والصدفية مرة واحدة أسبوعياً في اليوم المحدد، وليس يومياً؛ تحقق من عدد الأقراص والتركيز.",
+      "استخدم حمض الفوليك حسب الوصفة، ولا تضاعف الجرعة المنسية.",
+      "تحتاج متابعة CBC ووظائف الكبد والكلى؛ قيّم الحمى والسعال وضيق النفس وتقرحات الفم.",
+      "راجع التداخلات قبل NSAIDs أو مضادات حيوية أو مثبطات مضخة البروتون."
+    ],
+    "counselingEn": [
+      "Explicitly confirm that rheumatology/psoriasis dosing is once weekly on the specified day, never daily; verify strength and tablet count.",
+      "Use folic acid as prescribed; do not double a missed dose.",
+      "Monitor CBC, liver and renal function; assess fever, cough, dyspnea and oral ulcers.",
+      "Review interactions before NSAIDs, antibiotics or proton-pump inhibitors."
+    ],
+    "doseNoteAr": "في التهاب المفاصل الروماتويدي يبدأ البالغون غالباً بـ7.5 ملغ فموياً مرة أسبوعياً ويُعاير؛ الصدفية 10–25 ملغ أسبوعياً وفق النشرة، والتهاب المفاصل الشبابي 10 ملغ/م² أسبوعياً. هذه أمثلة لاستطبابات محددة وليست جرعة موحدة. جرعات الأورام تختلف جذرياً بالطريق والبروتوكول ووظيفة الكلى. لا تحول الجرعة الأسبوعية إلى يومية.",
+    "doseNoteEn": "A labeled adult RA starting regimen is commonly 7.5 mg orally once weekly; psoriasis labeling uses 10–25 mg weekly, and pJIA labeling 10 mg/m² weekly. These are indication-specific examples, not a universal dose. Oncology regimens differ substantially by route, protocol and renal function. Never convert weekly dosing to daily.",
+    "sources": [
+      {
+        "title": "DailyMed – Methotrexate tablets prescribing information (2026)",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=757d6cef-6696-7a1c-8074-01258aaa8bdd"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "azathioprine",
+    "category": "immunology",
+    "nameAr": "أزاثيوبرين",
+    "nameEn": "Azathioprine",
+    "generic": "Azathioprine",
+    "aliases": [
+      "Imuran",
+      "إيموران"
+    ],
+    "ingredients": [
+      "Azathioprine"
+    ],
+    "classAr": "مثبط مناعة من زمرة الثيوبيورينات",
+    "classEn": "Thiopurine immunosuppressant",
+    "mechanismAr": "يتحول إلى 6-ميركابتوبورين ومستقلبات ثيوغوانين فعالة تثبط تصنيع البيورينات وتكاثر الخلايا اللمفاوية؛ تتأثر السمية بإنزيمي TPMT وNUDT15.",
+    "mechanismEn": "Converted to 6-mercaptopurine and active thioguanine metabolites that inhibit purine synthesis and lymphocyte proliferation; toxicity is influenced by TPMT and NUDT15.",
+    "indicationsAr": [
+      "الوقاية من رفض زرع الكلية بالمشاركة مع مثبطات مناعة أخرى.",
+      "التهاب المفاصل الروماتويدي الشديد عند عدم كفاية العلاجات الأخرى وفق النشرة.",
+      "أمراض مناعية والتهابية مختارة وفق البروتوكول المحلي."
+    ],
+    "indicationsEn": [
+      "Prevention of renal allograft rejection with other immunosuppressants.",
+      "Severe rheumatoid arthritis when other therapies are inadequate, according to labeling.",
+      "Selected autoimmune/inflammatory diseases according to local protocols."
+    ],
+    "contraindicationsAr": [
+      "تحسس شديد للأزاثيوبرين أو 6-ميركابتوبورين.",
+      "تثبيط نقي شديد أو عدوى فعالة خطيرة دون تقييم اختصاصي.",
+      "الجمع مع febuxostat غير موصى به؛ والجمع مع allopurinol يتطلب خفضاً كبيراً ومراقبة اختصاصية."
+    ],
+    "contraindicationsEn": [
+      "Serious hypersensitivity to azathioprine or 6-mercaptopurine.",
+      "Severe marrow suppression or serious active infection without specialist assessment.",
+      "Febuxostat coadministration is not recommended; allopurinol requires major dose reduction and specialist monitoring."
+    ],
+    "adverseAr": [
+      "تثبيط نقي العظم وقلة الكريات والصفائح وعدوى خطيرة.",
+      "سمية كبدية والتهاب بنكرياس وغثيان وإقياء.",
+      "زيادة خطر بعض الأورام مع التثبيط المناعي طويل الأمد."
+    ],
+    "adverseEn": [
+      "Bone-marrow suppression, cytopenias and serious infections.",
+      "Hepatotoxicity, pancreatitis, nausea and vomiting.",
+      "Increased risk of selected malignancies with long-term immunosuppression."
+    ],
+    "counselingAr": [
+      "راجع فحوص TPMT وNUDT15 عند البدء بحسب الإرشادات؛ لا تغني عن CBC المتكرر.",
+      "راقب CBC ووظائف الكبد، واطلب تقييماً عند الحمى أو التهاب الحلق أو الكدمات أو اليرقان.",
+      "allopurinol يتطلب خفض الأزاثيوبرين إلى نحو ثلث أو ربع الجرعة تحت إشراف اختصاصي؛ تجنب febuxostat.",
+      "تجنب اللقاحات الحية دون موافقة اختصاصي."
+    ],
+    "counselingEn": [
+      "Consider TPMT and NUDT15 testing before treatment; testing does not replace serial CBC monitoring.",
+      "Monitor CBC and liver tests; assess fever, sore throat, bruising or jaundice promptly.",
+      "Allopurinol may require azathioprine reduction to about one-third to one-quarter of usual dose under specialist supervision; avoid febuxostat.",
+      "Avoid live vaccines without specialist approval."
+    ],
+    "doseNoteAr": "الجرعة تختلف حسب زرع الأعضاء أو المرض المناعي والوزن والتعداد الدموي ووظيفة الكبد والنمط الجيني TPMT/NUDT15. لا توجد جرعة واحدة صالحة لكل الاستطبابات؛ يبدأ العلاج ويُعاير تحت إشراف اختصاصي مع CBC متكرر.",
+    "doseNoteEn": "Dosing varies by transplant or autoimmune indication, weight, blood counts, hepatic function and TPMT/NUDT15 status. There is no single dose for all indications; initiation and titration require specialist supervision and serial CBC monitoring.",
+    "sources": [
+      {
+        "title": "DailyMed – Imuran (azathioprine) prescribing information, revised 2026",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d62b6e4-a9d4-4818-e063-6394a90aa208"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "hydroxychloroquine",
+    "category": "immunology",
+    "nameAr": "هيدروكسي كلوروكين",
+    "nameEn": "Hydroxychloroquine",
+    "generic": "Hydroxychloroquine sulfate",
+    "aliases": [
+      "Plaquenil",
+      "بلاكوينيل"
+    ],
+    "ingredients": [
+      "Hydroxychloroquine sulfate"
+    ],
+    "classAr": "مضاد ملاريا ومعدّل للمناعة من مشتقات 4-أمينوكينولين",
+    "classEn": "4-aminoquinoline antimalarial and immunomodulatory DMARD",
+    "mechanismAr": "يتراكم في الجسيمات الحالّة ويعدل معالجة المستضدات والإشارات المناعية؛ كما يؤثر في أطوار دموية من بعض أنواع المتصورة الحساسة.",
+    "mechanismEn": "Accumulates in lysosomes and modulates antigen processing and immune signaling; it also acts on erythrocytic stages of susceptible Plasmodium species.",
+    "indicationsAr": [
+      "الذئبة الحمامية الجهازية والقرصية.",
+      "التهاب المفاصل الروماتويدي.",
+      "علاج أو وقاية بعض أنواع الملاريا الحساسة وفق مقاومة المنطقة والنشرة؛ لا يقضي على الأشكال الكبدية الكامنة لـP. vivax أو P. ovale."
+    ],
+    "indicationsEn": [
+      "Systemic and discoid lupus erythematosus.",
+      "Rheumatoid arthritis.",
+      "Treatment or prophylaxis of selected susceptible malaria species; it does not eradicate dormant liver forms of P. vivax or P. ovale."
+    ],
+    "contraindicationsAr": [
+      "تحسس لمشتقات 4-أمينوكينولين أو اعتلال شبكية سابق مرتبط بالدواء.",
+      "إطالة QT أو اضطراب نظم مهم أو نقص بوتاسيوم/مغنيسيوم غير مصحح؛ الحذر مع الأدوية المطيلة لـQT.",
+      "الحذر في القصور الكلوي أو الكبدي وفق النشرة."
+    ],
+    "contraindicationsEn": [
+      "Hypersensitivity to 4-aminoquinoline compounds or pre-existing drug-related retinal disease.",
+      "QT prolongation, significant arrhythmia or uncorrected hypokalemia/hypomagnesemia; caution with QT-prolonging medicines.",
+      "Use caution in renal or hepatic impairment according to labeling."
+    ],
+    "adverseAr": [
+      "اعتلال شبكية قد يكون غير عكوس ويرتبط بالجرعة التراكمية والمدة والقصور الكلوي والتاموكسيفين.",
+      "غثيان وألم بطني وطفح وحكة.",
+      "نقص سكر الدم واضطرابات عصبية عضلية نادرة؛ إطالة QT واعتلال عضلة القلب نادران وخطيران."
+    ],
+    "adverseEn": [
+      "Potentially irreversible retinopathy related to cumulative exposure, duration, renal impairment and concomitant tamoxifen.",
+      "Nausea, abdominal pain, rash and pruritus.",
+      "Hypoglycemia and rare neuromuscular effects; QT prolongation and cardiomyopathy are rare but serious."
+    ],
+    "counselingAr": [
+      "في الاستعمال المزمن للروماتيزم والذئبة، لا تتجاوز عادة 5 ملغ/كغ/يوم من وزن الجسم الفعلي لتقليل خطر اعتلال الشبكية.",
+      "يلزم فحص عيني أساسي ومتابعة دورية؛ تزداد الخطورة مع القصور الكلوي أو tamoxifen أو الجرعات العالية.",
+      "راجع الأدوية المطيلة لـQT وصحح الشوارد، وقيّم الأعراض القلبية عند وجود عوامل خطورة.",
+      "قد يتأخر التحسن أسابيع إلى أشهر."
+    ],
+    "counselingEn": [
+      "For chronic rheumatologic use, generally do not exceed 5 mg/kg/day of actual body weight to reduce retinopathy risk.",
+      "Obtain baseline and periodic retinal screening; risk rises with renal impairment, tamoxifen and higher doses.",
+      "Review QT-prolonging medicines, correct electrolytes and assess cardiac symptoms when risk factors are present.",
+      "Clinical benefit may take weeks to months."
+    ],
+    "doseNoteAr": "تختلف جرعات الملاريا عن الذئبة والروماتيزم. في الاستعمال المناعي المزمن يراعى حد 5 ملغ/كغ/يوم من الوزن الفعلي بسبب سمية الشبكية. جرعات الملاريا تعتمد على نوع المتصورة والوزن ومقاومة المنطقة؛ لا تستخدم نظاماً واحداً لكل الاستطبابات.",
+    "doseNoteEn": "Malaria regimens differ from lupus and rheumatoid arthritis. For chronic rheumatologic use, the 5 mg/kg/day actual-body-weight ceiling is used to limit retinal toxicity. Malaria dosing depends on species, weight and regional resistance; do not apply one regimen to all indications.",
+    "sources": [
+      {
+        "title": "DailyMed – Hydroxychloroquine sulfate prescribing information, updated 2026",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f613f3-bc73-45e9-8327-cabb54a40c0f"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "letrozole",
+    "category": "oncology",
+    "nameAr": "ليتروزول",
+    "nameEn": "Letrozole",
+    "generic": "Letrozole",
+    "aliases": [
+      "Femara",
+      "فيمارا"
+    ],
+    "ingredients": [
+      "Letrozole"
+    ],
+    "classAr": "مثبط غير ستيروئيدي لأروماتاز",
+    "classEn": "Nonsteroidal aromatase inhibitor",
+    "mechanismAr": "يثبط إنزيم الأروماتاز بشكل عكوس، فيقل تصنيع الإستروجين المحيطي لدى النساء بعد سن اليأس ويحد من تحفيز الأورام الحساسة للهرمونات.",
+    "mechanismEn": "Reversibly inhibits aromatase, reducing peripheral estrogen synthesis in postmenopausal women and limiting stimulation of hormone-sensitive tumors.",
+    "indicationsAr": [
+      "العلاج المساعد لسرطان الثدي المبكر الإيجابي لمستقبلات الهرمونات لدى النساء بعد سن اليأس.",
+      "العلاج المساعد الممتد بعد التاموكسيفين في حالات مختارة.",
+      "العلاج الأول أو اللاحق لسرطان الثدي المتقدم الإيجابي للمستقبلات الهرمونية بعد سن اليأس."
+    ],
+    "indicationsEn": [
+      "Adjuvant treatment of early hormone-receptor-positive breast cancer in postmenopausal women.",
+      "Extended adjuvant treatment after tamoxifen in selected patients.",
+      "First- or later-line treatment of advanced hormone-receptor-positive breast cancer in postmenopausal women."
+    ],
+    "contraindicationsAr": [
+      "الحمل؛ قد يسبب أذى جنينياً، ويجب التحقق من حالة الحمل عند من يمكن أن تحمل.",
+      "تحسس للمادة أو السواغات.",
+      "ليس علاجاً للنساء قبل سن اليأس إلا ضمن سياق اختصاصي لكبح وظيفة المبيض."
+    ],
+    "contraindicationsEn": [
+      "Pregnancy; may cause fetal harm, and pregnancy status must be assessed in patients of reproductive potential.",
+      "Hypersensitivity to letrozole or excipients.",
+      "Not for routine use in premenopausal women unless ovarian function is appropriately suppressed under specialist care."
+    ],
+    "adverseAr": [
+      "هبات ساخنة وتعرق وألم مفاصل وعضلات وتعب.",
+      "نقص كثافة العظم وهشاشة وكسور مع العلاج الطويل.",
+      "ارتفاع الكوليسترول ودوخة أو صداع وارتفاع إنزيمات كبدية."
+    ],
+    "adverseEn": [
+      "Hot flashes, sweating, arthralgia, myalgia and fatigue.",
+      "Reduced bone mineral density, osteoporosis and fractures with prolonged therapy.",
+      "Hypercholesterolemia, dizziness, headache and elevated liver enzymes."
+    ],
+    "counselingAr": [
+      "الجرعة المرجعية 2.5 ملغ مرة يومياً؛ يحدد اختصاصي الأورام مدة العلاج.",
+      "راقب كثافة العظم والكسور والكوليسترول.",
+      "في تشمع الكبد أو القصور الكبدي الشديد قد توصي النشرة بـ2.5 ملغ يوماً بعد يوم؛ لا تعدل الجرعة ذاتياً.",
+      "لا تجمعه مع التاموكسيفين دون بروتوكول اختصاصي."
+    ],
+    "counselingEn": [
+      "The labeled dose is 2.5 mg once daily; the oncology team determines treatment duration.",
+      "Monitor bone mineral density, fractures and cholesterol.",
+      "For cirrhosis or severe hepatic impairment, labeling may recommend 2.5 mg every other day; do not self-adjust.",
+      "Do not combine with tamoxifen without an oncology protocol."
+    ],
+    "doseNoteAr": "الجرعة المرجعية للبالغين بعد سن اليأس 2.5 ملغ فموياً مرة يومياً. في تشمع الكبد أو القصور الكبدي الشديد قد تُخفض إلى يوم بعد يوم وفق النشرة. مدة العلاج والاستطباب والتسلسل العلاجي يحددها اختصاصي الأورام.",
+    "doseNoteEn": "The labeled adult postmenopausal dose is 2.5 mg orally once daily. In cirrhosis or severe hepatic impairment, labeling may recommend every-other-day dosing. Duration, indication and treatment sequencing are determined by the oncology specialist.",
+    "sources": [
+      {
+        "title": "DailyMed – Letrozole tablets prescribing information, updated 2026",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63e54b62-a30d-4a56-9215-75e7a0b0bf02"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "tamoxifen",
+    "category": "oncology",
+    "nameAr": "تاموكسيفين",
+    "nameEn": "Tamoxifen",
+    "generic": "Tamoxifen citrate",
+    "aliases": [
+      "Nolvadex",
+      "نولفاديكس"
+    ],
+    "ingredients": [
+      "Tamoxifen citrate"
+    ],
+    "classAr": "معدّل انتقائي لمستقبلات الإستروجين",
+    "classEn": "Selective estrogen receptor modulator (SERM)",
+    "mechanismAr": "يعمل كمضاد للإستروجين في نسيج الثدي وله تأثيرات جزئية ناهضة في أنسجة أخرى؛ يستقلب عبر CYP2D6 وCYP3A إلى مستقلبات فعالة منها إندوكسيفين.",
+    "mechanismEn": "Acts as an estrogen antagonist in breast tissue with partial agonist effects elsewhere; CYP2D6 and CYP3A contribute to active metabolites including endoxifen.",
+    "indicationsAr": [
+      "العلاج المساعد لسرطان الثدي المبكر الإيجابي للمستقبلات الهرمونية.",
+      "علاج سرطان الثدي المتقدم في حالات مختارة.",
+      "تقليل خطر سرطان الثدي لدى فئات عالية الخطورة وفق تقييم متخصص."
+    ],
+    "indicationsEn": [
+      "Adjuvant treatment of early hormone-receptor-positive breast cancer.",
+      "Treatment of advanced breast cancer in selected patients.",
+      "Breast-cancer risk reduction in selected high-risk populations after specialist assessment."
+    ],
+    "contraindicationsAr": [
+      "الحمل والرضاعة وفق النشرة؛ يلزم منع حمل غير هرموني خلال العلاج وبعده للمدة المحددة.",
+      "تاريخ خثار وريدي أو صمة رئوية عند استخدامه لبعض استطبابات الوقاية من سرطان الثدي أو DCIS.",
+      "تحسس للمادة؛ يلزم تقييم خطر بطانة الرحم والخثار والسكتة."
+    ],
+    "contraindicationsEn": [
+      "Pregnancy and breastfeeding according to labeling; nonhormonal contraception is required during treatment and for the label-specified period afterward.",
+      "History of DVT or pulmonary embolism for selected breast-cancer risk-reduction or DCIS indications.",
+      "Hypersensitivity; assess endometrial, thromboembolic and stroke risks."
+    ],
+    "adverseAr": [
+      "هبات ساخنة وتعرق وإفرازات مهبلية واضطرابات دورة.",
+      "خثار وريدي عميق وصمة رئوية وسكتة نادراً.",
+      "زيادة خطر سرطان بطانة الرحم أو تغيراتها وفرط تنسجها.",
+      "اضطرابات بصرية أو ساد وارتفاع إنزيمات كبدية."
+    ],
+    "adverseEn": [
+      "Hot flashes, sweating, vaginal discharge and menstrual changes.",
+      "DVT, pulmonary embolism and rare stroke.",
+      "Increased risk of endometrial cancer or endometrial hyperplasia/changes.",
+      "Visual disturbances, cataracts and elevated liver enzymes."
+    ],
+    "counselingAr": [
+      "نظام شائع للعلاج المساعد 20 ملغ يومياً، لكن الجرعة والمدة يحددهما اختصاصي الأورام حسب الاستطباب.",
+      "تجنب مثبطات CYP2D6 القوية مثل paroxetine وfluoxetine وbupropion إن أمكن؛ قد تخفض الإندوكسيفين والفعالية.",
+      "اطلب تقييماً عاجلاً عند تورم ساق مفاجئ أو ضيق نفس أو ألم صدري أو نزف رحمي غير معتاد.",
+      "لا توقف أو تغير العلاج أو مانع الحمل دون مراجعة الفريق المعالج."
+    ],
+    "counselingEn": [
+      "A common adjuvant regimen is 20 mg daily, but dose and duration are determined by the oncology team and indication.",
+      "Avoid strong CYP2D6 inhibitors such as paroxetine, fluoxetine and bupropion when possible; they may reduce endoxifen exposure and efficacy.",
+      "Seek urgent assessment for unilateral leg swelling, sudden dyspnea, chest pain or unusual uterine bleeding.",
+      "Do not stop or change treatment or contraception without the treating team."
+    ],
+    "doseNoteAr": "تختلف الجرعة والمدة حسب سرطان الثدي المبكر أو المتقدم أو الوقاية. نظام شائع للعلاج المساعد 20 ملغ يومياً، لكن الأنظمة تختلف بحسب النشرة والبروتوكول؛ لا تعتمد جرعة موحدة أو مدة ثابتة دون قرار اختصاصي.",
+    "doseNoteEn": "Dose and duration vary for early or advanced breast cancer and risk reduction. A common adjuvant regimen is 20 mg daily, but regimens differ by label and protocol; do not apply a universal dose or duration without specialist direction.",
+    "sources": [
+      {
+        "title": "DailyMed – Tamoxifen citrate tablets prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c0eb763-420a-4106-ba56-526b53a7f72b"
+      },
+      {
+        "title": "eMC – Tamoxifen 20 mg SmPC, CYP2D6 interactions",
+        "url": "https://www.medicines.org.uk/emc/product/30769/smpc"
+      }
+    ],
+    "review": "2026-12-26"
+  }
+
  ];

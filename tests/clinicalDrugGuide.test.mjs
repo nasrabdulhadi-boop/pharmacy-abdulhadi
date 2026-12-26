@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the fifty-one current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,56);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam', 'sitagliptin', 'empagliflozin', 'carvedilol', 'diltiazem', 'ondansetron','rivaroxaban','warfarin','linagliptin','budesonide-inhalation','tiotropium']);
+test('clinical drug guide contains the sixty-one current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,61);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam', 'sitagliptin', 'empagliflozin', 'carvedilol', 'diltiazem', 'ondansetron','rivaroxaban','warfarin','linagliptin','budesonide-inhalation','tiotropium','methotrexate','azathioprine','hydroxychloroquine','letrozole','tamoxifen']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -194,4 +194,23 @@ test('ninth expansion batch adds sourced anticoagulant, DPP-4 and respiratory pr
  assert.ok(byId.linagliptin.doseNoteEn.includes('5 mg'));
  assert.ok(byId['budesonide-inhalation'].counselingEn.some(x=>x.includes('Not a rescue medicine')));
  assert.ok(byId.tiotropium.counselingEn.some(x=>x.includes('not swallowing')));
+});
+
+
+test('tenth expansion batch adds five sourced immunology and oncology profiles',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['methotrexate','azathioprine','hydroxychloroquine','letrozole','tamoxifen']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].review,'2026-12-26');
+  assert.ok(byId[id].sources.length>=1);
+  assert.ok(byId[id].doseNoteAr && byId[id].doseNoteEn);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+ }
+ assert.equal(byId.methotrexate.category,'immunology');
+ assert.ok(byId.methotrexate.doseNoteEn.includes('once weekly'));
+ assert.ok(byId.azathioprine.counselingEn.some(x=>x.includes('one-third to one-quarter')));
+ assert.ok(byId.hydroxychloroquine.doseNoteEn.includes('5 mg/kg/day'));
+ assert.equal(byId.letrozole.category,'oncology');
+ assert.ok(byId.tamoxifen.counselingEn.some(x=>x.includes('CYP2D6')));
 });
