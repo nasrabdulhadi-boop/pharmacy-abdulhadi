@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
-test('clinical drug guide contains the thirty-six current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,36);
+test('clinical drug guide contains the forty-one current reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,41);
  assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
@@ -117,4 +117,20 @@ test('fifth expansion batch adds five sourced profiles with bilingual interactio
  assert.equal(byId.gabapentin.category,'neurologic');
  assert.ok(byId.spironolactone.counselingAr.some(x=>x.includes('أسبوع')));
  assert.ok(byId.glipizide.doseNoteEn.includes('immediate-release'));
+});
+
+test('sixth expansion batch adds five sourced urologic, cardiovascular and neurologic profiles',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ for(const id of ['tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine']){
+  assert.ok(byId[id],id+' missing');
+  assert.equal(byId[id].review,'2026-12-26');
+  assert.ok(byId[id].sources.length>0);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2);
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2);
+ }
+ assert.equal(byId.tamsulosin.category,'urologic');
+ assert.equal(byId.finasteride.category,'urologic');
+ assert.equal(byId.carbamazepine.category,'neurologic');
+ assert.ok(byId.finasteride.counselingAr.some(x=>x.includes('PSA')));
+ assert.ok(byId.carbamazepine.counselingEn.some(x=>x.includes('Do not stop abruptly')));
 });
