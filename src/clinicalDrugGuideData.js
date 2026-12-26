@@ -790,5 +790,374 @@ export const CLINICAL_DRUG_PROFILES = [
     ],
     "review": "2026-12-26"
   }
+,
+{
+  "id": "ceftriaxone",
+  "category": "antibiotic",
+  "nameAr": "سيفترياكسون",
+  "nameEn": "Ceftriaxone",
+  "generic": "Ceftriaxone sodium",
+  "aliases": [
+    "Rocephin",
+    "روسيفين",
+    "سيفترياكسون"
+  ],
+  "ingredients": [
+    "Ceftriaxone"
+  ],
+  "classAr": "سيفالوسبورين من الجيل الثالث للحقن",
+  "classEn": "Third-generation injectable cephalosporin",
+  "mechanismAr": "يرتبط ببروتينات ربط البنسلين ويثبط تشابك الببتيدوغليكان في جدار الخلية الجرثومية؛ قاتل للجراثيم الحساسة.",
+  "mechanismEn": "Binds penicillin-binding proteins and inhibits peptidoglycan cross-linking in the bacterial cell wall; bactericidal against susceptible organisms.",
+  "indicationsAr": [
+    "التهابات جرثومية متوسطة أو شديدة حساسة تشمل ذات الرئة والتهابات الدم والسحايا وبعض التهابات الجلد والعظام والمسالك.",
+    "علاج السيلان غير المعقد وبعض الاستطبابات الوقائية الجراحية وفق النشرة والإرشادات المحلية.",
+    "يُختار بناءً على موقع العدوى والزرع والحساسية؛ لا يغطي الزائفة الزنجارية أو الجراثيم المنتجة لبعض ESBL بصورة موثوقة."
+  ],
+  "indicationsEn": [
+    "Moderate-to-severe susceptible bacterial infections including pneumonia, bacteremia, meningitis and selected skin, bone and urinary infections.",
+    "Uncomplicated gonorrhea and selected surgical prophylaxis indications according to current guidance and labeling.",
+    "Selection depends on infection site, culture and susceptibility; it is not reliable for Pseudomonas or many ESBL-producing organisms."
+  ],
+  "contraindicationsAr": [
+    "تحسس شديد للسيفترياكسون أو السيفالوسبورينات؛ قيّم نوع التفاعل السابق مع بيتالاكتام.",
+    "حديثو الولادة الخدج أو المصابون بفرط بيليروبين الدم لديهم موانع/قيود خاصة؛ راجع النشرة.",
+    "ممنوع لدى حديثي الولادة بعمر 28 يوماً أو أقل ممن يحتاجون أو يُتوقع أن يحتاجوا محاليل وريدية حاوية على الكالسيوم."
+  ],
+  "contraindicationsEn": [
+    "Serious hypersensitivity to ceftriaxone or cephalosporins; characterize prior beta-lactam reactions.",
+    "Premature or hyperbilirubinemic neonates have specific restrictions; consult the product label.",
+    "Contraindicated in neonates 28 days or younger who require or are expected to require calcium-containing IV solutions."
+  ],
+  "adverseAr": [
+    "إسهال وطفح جلدي أو تفاعلات تحسسية.",
+    "اضطرابات صفراوية أو ترسبات مرارية عكوسة وارتفاع إنزيمات الكبد.",
+    "نقص خلايا الدم أو فقر دم انحلالي مناعي نادر لكنه خطير؛ التهاب قولون مرتبط بالمطثية العسيرة."
+  ],
+  "adverseEn": [
+    "Diarrhea, rash and hypersensitivity reactions.",
+    "Biliary sludge/pseudolithiasis and liver enzyme elevations.",
+    "Cytopenias or rare serious immune hemolytic anemia; C. difficile-associated colitis."
+  ],
+  "counselingAr": [
+    "يُعطى وريدياً أو عضلياً بحسب المستحضر؛ تحقق من التوافق والمذيب وطريق الإعطاء.",
+    "لا تخلطه ولا تعطِه بالتزامن عبر نفس الخط مع محاليل وريدية حاوية على الكالسيوم؛ توجد استثناءات زمنية محددة لغير حديثي الولادة بعد غسل الخط وفق النشرة.",
+    "راقب الحساسية الشديدة والإسهال المستمر وعلامات فقر الدم أو اليرقان.",
+    "راجع الجرعة عند اجتماع قصور كلوي وكبدي شديدين، ولا تستخدمه دون استطباب جرثومي واضح."
+  ],
+  "counselingEn": [
+    "Administer IV or IM according to the specific product; verify diluent, compatibility and route.",
+    "Do not mix or simultaneously co-infuse through the same line with calcium-containing IV solutions; label-specific sequential administration rules apply only to non-neonates after line flushing.",
+    "Monitor for severe allergy, persistent diarrhea, anemia or jaundice.",
+    "Review dosing in combined severe renal and hepatic dysfunction and avoid unsupported antibacterial use."
+  ],
+  "doseNoteAr": "تختلف الجرعة حسب الاستطباب والعمر والوزن وشدة العدوى؛ جرعة البالغين الشائعة في كثير من الاستطبابات 1–2 غ يومياً مرة واحدة أو مقسمة، والحد الأقصى المعتاد 4 غ/اليوم وفق النشرة. السحايا وبعض العدوى الشديدة لها أنظمة مختلفة. جرعات الأطفال وحديثي الولادة تعتمد على الوزن والعمر بالساعات/الأيام والاستطباب؛ لا تُعمم جرعة البالغين. غالباً لا يلزم تعديل منفرد في القصور الكلوي أو الكبدي، لكن يلزم الحذر عند اجتماعهما.",
+  "doseNoteEn": "Dose depends on indication, age, weight and severity. A common adult label regimen for many indications is 1–2 g daily once or divided, with a usual maximum of 4 g/day; meningitis and selected severe infections use different regimens. Pediatric and neonatal dosing is weight-, age- and indication-specific. Do not extrapolate adult doses. Single-organ renal or hepatic impairment often needs no adjustment, but combined severe impairment requires caution.",
+  "sources": [
+    {
+      "title": "DailyMed – Ceftriaxone sodium injection prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=9c801096-ca61-4b29-a1e1-5f7e7813b191"
+    },
+    {
+      "title": "DailyMed – Ceftriaxone calcium and neonatal precautions",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5116231f-82d1-44be-b08e-560c9a50e5c5"
+    }
+  ],
+  "review": "2026-12-26"
+},
+{
+  "id": "cefpodoxime",
+  "category": "antibiotic",
+  "nameAr": "سيفبودوكسيم",
+  "nameEn": "Cefpodoxime",
+  "generic": "Cefpodoxime proxetil",
+  "aliases": [
+    "Vantin",
+    "سيفبودوكسيم بروكسيتيل"
+  ],
+  "ingredients": [
+    "Cefpodoxime proxetil"
+  ],
+  "classAr": "سيفالوسبورين فموي من الجيل الثالث",
+  "classEn": "Oral third-generation cephalosporin",
+  "mechanismAr": "يتحول طليعياً بعد الامتصاص إلى سيفبودوكسيم الفعال، الذي يثبط تصنيع جدار الخلية الجرثومية عبر الارتباط ببروتينات ربط البنسلين.",
+  "mechanismEn": "The oral prodrug is converted after absorption to active cefpodoxime, which inhibits bacterial cell-wall synthesis by binding penicillin-binding proteins.",
+  "indicationsAr": [
+    "التهاب البلعوم واللوزتين والجيوب الفكية الحاد الناجم عن جراثيم حساسة.",
+    "ذات الرئة المكتسبة من المجتمع وتفاقم التهاب القصبات الجرثومي الحاد لدى فئات مناسبة.",
+    "بعض التهابات الجلد والمسالك البولية غير المعقدة وفق الجراثيم والحساسية."
+  ],
+  "indicationsEn": [
+    "Pharyngitis/tonsillitis and acute maxillary sinusitis caused by susceptible organisms.",
+    "Community-acquired pneumonia and acute bacterial exacerbations of chronic bronchitis in appropriate patients.",
+    "Selected skin infections and uncomplicated urinary tract infections based on pathogen susceptibility."
+  ],
+  "contraindicationsAr": [
+    "تحسس شديد سابق للسيفبودوكسيم أو السيفالوسبورينات؛ قيّم حساسية بيتالاكتام.",
+    "لا يستخدم عند غياب عدوى جرثومية مثبتة أو مشتبه بها بقوة.",
+    "تحتاج الحساسية الفورية الشديدة للبنسلين إلى تقييم فردي قبل الصرف."
+  ],
+  "contraindicationsEn": [
+    "Serious hypersensitivity to cefpodoxime or cephalosporins; assess beta-lactam allergy history.",
+    "Do not use without a proven or strongly suspected bacterial infection.",
+    "A history of severe immediate penicillin allergy requires individualized assessment."
+  ],
+  "adverseAr": [
+    "إسهال وغثيان وألم بطني.",
+    "طفح أو شرى وتفاعلات تحسسية.",
+    "نادرًا: التهاب قولون مرتبط بالمطثية العسيرة أو اضطرابات دموية/كبدية."
+  ],
+  "adverseEn": [
+    "Diarrhea, nausea and abdominal discomfort.",
+    "Rash, urticaria and hypersensitivity reactions.",
+    "Rare C. difficile-associated colitis or hematologic/hepatic abnormalities."
+  ],
+  "counselingAr": [
+    "الأقراص تؤخذ مع الطعام لتحسين الامتصاص؛ لا تعمم ذلك على كل الأشكال دون مراجعة النشرة.",
+    "مضادات الحموضة بجرعات عالية وحاصرات H2 قد تقلل الامتصاص؛ راجع الفواصل والنشرة.",
+    "راجع الفاصل الجرعي عند CrCl أقل من 30 مل/دقيقة؛ في الغسيل الدموي تختلف مواعيد الجرعات.",
+    "معلق الأطفال له جرعات محسوبة بالوزن وتركيزات مختلفة؛ لا تستبدل جرعة القرص بجرعة المعلق."
+  ],
+  "counselingEn": [
+    "Film-coated tablets should be taken with food to enhance absorption; verify formulation-specific instructions.",
+    "High-dose antacids and H2 blockers may reduce absorption; follow label-specific spacing guidance.",
+    "Extend the dosing interval when CrCl is below 30 mL/min; hemodialysis requires a distinct schedule.",
+    "Pediatric suspension dosing is weight- and concentration-specific; do not substitute tablet regimens."
+  ],
+  "doseNoteAr": "جرعة البالغين تختلف حسب الاستطباب: من الأنظمة الواردة بالنشرة 100 ملغ كل 12 ساعة لبعض الاستطبابات مثل التهاب البلعوم أو التهاب البول، و200 ملغ كل 12 ساعة لالتهاب الجيوب أو ذات الرئة، وقد تختلف جرعات الجلد. تؤخذ الأقراص مع الطعام. عند CrCl أقل من 30 مل/دقيقة يُمدد الفاصل عادة إلى كل 24 ساعة؛ الغسيل الدموي له جدول خاص. جرعات الأطفال للمعلق تُحسب بالوزن والاستطباب.",
+  "doseNoteEn": "Adult regimens are indication-specific: labeling includes 100 mg every 12 hours for some indications such as pharyngitis or UTI, and 200 mg every 12 hours for sinusitis or pneumonia; skin regimens may differ. Tablets are taken with food. For CrCl below 30 mL/min, the interval is generally extended to every 24 hours; hemodialysis has a separate schedule. Pediatric suspension doses are weight- and indication-based.",
+  "sources": [
+    {
+      "title": "DailyMed – Cefpodoxime proxetil tablets prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8519a9d8-7106-4545-bc58-859ee9a6708e"
+    },
+    {
+      "title": "DailyMed – Cefpodoxime drug interaction and absorption information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8519a9d8-7106-4545-bc58-859ee9a6708e&type=display"
+    }
+  ],
+  "review": "2026-12-26"
+},
+{
+  "id": "enoxaparin",
+  "category": "hematologic",
+  "nameAr": "إنوكسابارين",
+  "nameEn": "Enoxaparin",
+  "generic": "Enoxaparin sodium",
+  "aliases": [
+    "Lovenox",
+    "Clexane",
+    "كليكسان",
+    "لوفينوكس"
+  ],
+  "ingredients": [
+    "Enoxaparin sodium"
+  ],
+  "classAr": "هيبارين منخفض الوزن الجزيئي",
+  "classEn": "Low-molecular-weight heparin (LMWH)",
+  "mechanismAr": "يعزز تثبيط العامل Xa عبر مضاد الثرومبين، مع تأثير أقل على الثرومبين IIa مقارنة بالهيبارين غير المجزأ.",
+  "mechanismEn": "Enhances antithrombin-mediated factor Xa inhibition, with less activity against thrombin (factor IIa) than unfractionated heparin.",
+  "indicationsAr": [
+    "الوقاية من الخثار الوريدي العميق بعد بعض العمليات الجراحية أو لدى المرضى قليلي الحركة أثناء المرض الحاد.",
+    "علاج الخثار الوريدي العميق مع أو دون صمة رئوية.",
+    "استطبابات قلبية إكليلية حادة محددة وفق بروتوكولات المستشفى."
+  ],
+  "indicationsEn": [
+    "DVT prophylaxis after selected surgeries or in acutely ill medical patients with restricted mobility.",
+    "Treatment of DVT with or without pulmonary embolism.",
+    "Selected acute coronary syndrome indications under hospital protocols."
+  ],
+  "contraindicationsAr": [
+    "نزف كبير فعال أو اضطراب نزفي شديد.",
+    "قلة صفيحات مناعية محرضة بالهيبارين حديثة أو أجسام مضادة HIT مع اعتبارات النشرة.",
+    "تحسس شديد للإنوكسابارين أو الهيبارين أو منتجات الخنزير وفق المستحضر."
+  ],
+  "contraindicationsEn": [
+    "Active major bleeding or severe bleeding disorder.",
+    "Recent immune-mediated heparin-induced thrombocytopenia or relevant HIT antibodies per labeling.",
+    "Serious hypersensitivity to enoxaparin, heparin or porcine products as applicable to the product."
+  ],
+  "adverseAr": [
+    "نزف وفقر دم أو كدمات وورم دموي موضع الحقن.",
+    "قلة صفيحات بما فيها HIT؛ راقب تعداد الصفيحات بحسب الخطورة.",
+    "ارتفاع إنزيمات الكبد وفرط بوتاسيوم الدم؛ ورم دموي شوكي/فوق الجافية نادر وخطير."
+  ],
+  "adverseEn": [
+    "Bleeding, anemia, bruising and injection-site hematoma.",
+    "Thrombocytopenia including HIT; monitor platelet counts according to risk.",
+    "Elevated liver enzymes, hyperkalemia and rare serious spinal/epidural hematoma."
+  ],
+  "counselingAr": [
+    "الجرعة وقائية أو علاجية بحسب الاستطباب والوزن ووظيفة الكلى؛ لا تستبدل الأنظمة بعضها ببعض.",
+    "راجع CrCl قبل البدء؛ القصور الشديد يتطلب خفض الجرعة أو تعديل النظام وفق الاستطباب.",
+    "تحذير مهم قبل التخدير النصفي/فوق الجافية أو البزل القطني: توقيت الجرعة والقثطرة يجب أن يحدده الفريق المعالج.",
+    "تجنب الجمع غير المراجع مع NSAIDs أو مضادات الصفيحات أو مضادات التخثر الأخرى؛ راقب النزف والصفائح."
+  ],
+  "counselingEn": [
+    "Prophylactic and therapeutic regimens differ by indication, body weight and renal function; they are not interchangeable.",
+    "Assess CrCl before initiation; severe renal impairment requires indication-specific dose reduction or regimen adjustment.",
+    "Important neuraxial/spinal warning: timing of doses and catheter placement/removal must be managed by the procedural team.",
+    "Avoid unreviewed combinations with NSAIDs, antiplatelets or other anticoagulants; monitor bleeding and platelets."
+  ],
+  "doseNoteAr": "لا توجد جرعة موحدة: الوقاية بعد الجراحة أو لدى المرضى الطبيين تختلف عن علاج DVT/PE ومتلازمات الشريان التاجي. الجرعات العلاجية غالباً محسوبة بالوزن، ويستلزم CrCl أقل من 30 مل/دقيقة تعديلاً خاصاً. توقيت البزل النخاعي/القثاطر يعتمد على الجرعة والكلية والإجراء؛ لا تستعمل أرقاماً عامة لتحديد التوقيت. راجع النشرة والبروتوكول المحلي.",
+  "doseNoteEn": "There is no single dose: postoperative/medical prophylaxis differs from DVT/PE treatment and acute coronary syndrome regimens. Therapeutic doses are commonly weight-based, and CrCl below 30 mL/min requires specific adjustment. Neuraxial catheter timing depends on dose, renal function and procedure; do not apply generic timing. Follow the current label and local protocol.",
+  "sources": [
+    {
+      "title": "DailyMed – Lovenox (enoxaparin sodium) prescribing information, updated 2026",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5017a927-2a24-4f27-89f9-27c805bf7d59"
+    },
+    {
+      "title": "DailyMed – Enoxaparin renal dose adjustment and neuraxial precautions",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=3d263380-4f44-4fd8-aa2a-e69702ab258f&type=display"
+    }
+  ],
+  "review": "2026-12-26"
+},
+{
+  "id": "dabigatran",
+  "category": "hematologic",
+  "nameAr": "دابيغاتران",
+  "nameEn": "Dabigatran",
+  "generic": "Dabigatran etexilate",
+  "aliases": [
+    "Pradaxa",
+    "براداكسا"
+  ],
+  "ingredients": [
+    "Dabigatran etexilate"
+  ],
+  "classAr": "مضاد تخثر فموي مباشر مثبط للثرومبين",
+  "classEn": "Direct oral thrombin inhibitor",
+  "mechanismAr": "يتحول إيتكسيلات دابيغاتران إلى دابيغاتران الفعال الذي يثبط الثرومبين الحر والمرتبط بالخثرة بشكل مباشر وعكوس.",
+  "mechanismEn": "Dabigatran etexilate is converted to active dabigatran, which directly and reversibly inhibits free and clot-bound thrombin.",
+  "indicationsAr": [
+    "خفض خطر السكتة والصمة الجهازية لدى بالغين مختارين مصابين برجفان أذيني غير صمامي.",
+    "علاج DVT والصمة الرئوية وتقليل خطر النكس بعد العلاج الأولي وفق النشرة.",
+    "الوقاية من الخثار بعد جراحة استبدال الورك في البلدان والاستطبابات التي تعتمد هذا الاستخدام."
+  ],
+  "indicationsEn": [
+    "Stroke and systemic embolism risk reduction in selected adults with nonvalvular atrial fibrillation.",
+    "Treatment of DVT/PE and reduction of recurrence risk after initial therapy according to labeling.",
+    "VTE prophylaxis after hip replacement in jurisdictions and indications where labeled."
+  ],
+  "contraindicationsAr": [
+    "نزف مرضي فعال أو تحسس شديد للمادة.",
+    "صمام قلبي ميكانيكي؛ لا يستبدل به الوارفارين في هذه الحالة.",
+    "قصور كلوي شديد في بعض الاستطبابات أو مشاركة مثبطات P-gp بحسب CrCl والنشرة."
+  ],
+  "contraindicationsEn": [
+    "Active pathological bleeding or serious hypersensitivity.",
+    "Mechanical prosthetic heart valve; dabigatran is not a warfarin substitute in this setting.",
+    "Severe renal impairment for specific indications or P-gp inhibitor combinations according to CrCl and labeling."
+  ],
+  "adverseAr": [
+    "نزف وكدمات؛ نزف هضمي قد يكون مهماً.",
+    "عسر هضم أو ألم بطني وغثيان.",
+    "قد يحدث خثار عند الإيقاف المبكر دون تغطية بديلة مناسبة."
+  ],
+  "adverseEn": [
+    "Bleeding and bruising; gastrointestinal bleeding may be significant.",
+    "Dyspepsia, abdominal pain and nausea.",
+    "Thrombotic events may occur after premature discontinuation without appropriate alternative anticoagulation."
+  ],
+  "counselingAr": [
+    "قيّم CrCl قبل البدء وراقب الوظيفة الكلوية دورياً؛ القصور الحاد يستلزم إيقافه وتقييم بديل.",
+    "ابتلع الكبسولة كاملة؛ لا تفتحها أو تسحقها أو تمضغها لأن التعرض قد يرتفع.",
+    "احفظ الكبسولات في العبوة الأصلية وأغلقها بإحكام؛ اتبع مدة الصلاحية بعد الفتح في النشرة المحلية.",
+    "لا تستخدم INR لمعايرة تأثيره؛ عند الحاجة قد تستخدم اختبارات aPTT أو ECT وفق السياق."
+  ],
+  "counselingEn": [
+    "Assess CrCl before treatment and periodically; acute renal failure requires discontinuation and consideration of an alternative.",
+    "Swallow capsules whole; do not open, crush or chew because exposure may increase.",
+    "Keep capsules in the original tightly closed packaging and follow the product-specific in-use expiry.",
+    "INR is not used to monitor dabigatran; aPTT or ECT may be used when assessment is necessary."
+  ],
+  "doseNoteAr": "الجرعة تختلف حسب الاستطباب والعمر ووظيفة الكلى والتداخلات مع مثبطات P-gp. في الرجفان الأذيني غير الصمامي توجد أنظمة مختلفة بحسب CrCl، بينما علاج DVT/PE يتطلب مرحلة علاج أولية بمضاد تخثر حقني قبل الدابيغاتران. لا توجد جرعة موحدة لكل الاستطبابات، ولا تعطى توصية عند القصور الكلوي الشديد دون مراجعة النشرة المحلية. لا تستخدم INR.",
+  "doseNoteEn": "Dose varies by indication, age, renal function and P-gp interactions. Nonvalvular AF regimens differ by CrCl, while DVT/PE treatment requires an initial course of parenteral anticoagulation before dabigatran. There is no universal regimen; severe renal impairment requires label-specific review. INR is not used.",
+  "sources": [
+    {
+      "title": "DailyMed – Dabigatran etexilate capsules prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c0379093-3e19-45ae-a616-0f24a1d255f4"
+    },
+    {
+      "title": "DailyMed – Dabigatran indication-specific dosing and P-gp adjustments",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e7eff2fc-3fac-4ad5-985b-2b8cc28eb84a"
+    }
+  ],
+  "review": "2026-12-26"
+},
+{
+  "id": "vancomycin-injection",
+  "category": "antibiotic",
+  "nameAr": "فانكوميسين (حقن)",
+  "nameEn": "Vancomycin injection",
+  "generic": "Vancomycin hydrochloride",
+  "aliases": [
+    "Vancocin IV",
+    "فانكوسين"
+  ],
+  "ingredients": [
+    "Vancomycin hydrochloride"
+  ],
+  "classAr": "مضاد حيوي من زمرة الغليكوببتيدات",
+  "classEn": "Glycopeptide antibacterial",
+  "mechanismAr": "يرتبط بنهاية D-Ala-D-Ala لطلائع الببتيدوغليكان ويثبط تصنيع جدار الخلية الجرثومية؛ فعال ضد جراثيم إيجابية الغرام الحساسة بما فيها MRSA.",
+  "mechanismEn": "Binds the D-Ala-D-Ala terminus of peptidoglycan precursors and inhibits cell-wall synthesis; active against susceptible Gram-positive organisms including MRSA.",
+  "indicationsAr": [
+    "التهابات جهازية خطيرة ناجمة عن جراثيم إيجابية الغرام حساسة، بما فيها بعض أخماج MRSA.",
+    "تجرثم الدم والتهاب الشغاف والعظام والجلد والأنسجة الرخوة وبعض التهابات الجهاز التنفسي وفق الزرع والحساسية.",
+    "هذا الملف خاص بالشكل الوريدي؛ فانكوميسين الفموي له استعمالات معوية مختلفة ولا يعالج العدوى الجهازية."
+  ],
+  "indicationsEn": [
+    "Serious systemic infections caused by susceptible Gram-positive organisms, including selected MRSA infections.",
+    "Bacteremia, endocarditis, bone, skin/soft-tissue and selected respiratory infections according to cultures and susceptibility.",
+    "This profile is for IV formulation; oral vancomycin has distinct intestinal indications and does not treat systemic infection."
+  ],
+  "contraindicationsAr": [
+    "تحسس شديد معروف للفانكوميسين.",
+    "لا يُعطى وريدياً كحقن سريع أو bolus؛ يجب التخفيف والتسريب.",
+    "لا تستخدم الشكل الوريدي لعلاج التهاب القولون بالمطثية العسيرة بدلاً من الشكل الفموي المخصص."
+  ],
+  "contraindicationsEn": [
+    "Known serious hypersensitivity to vancomycin.",
+    "Do not administer as a rapid IV push or bolus; dilute and infuse.",
+    "Do not use the IV formulation as a substitute for oral vancomycin in C. difficile colitis."
+  ],
+  "adverseAr": [
+    "تفاعل التسريب: احمرار وحكة وألم صدري أو هبوط ضغط، خاصة مع التسريب السريع.",
+    "أذية كلوية حادة؛ يزداد الخطر مع التعرض المرتفع أو أدوية سامة للكلية.",
+    "سمية سمعية وقلة عدلات والتهاب وريدي وتفاعلات جلدية شديدة نادرة."
+  ],
+  "adverseEn": [
+    "Infusion reaction with flushing, pruritus, chest/back discomfort or hypotension, especially with rapid infusion.",
+    "Acute kidney injury; risk rises with high exposure and concomitant nephrotoxins.",
+    "Ototoxicity, neutropenia, phlebitis and rare severe cutaneous reactions."
+  ],
+  "counselingAr": [
+    "يُعطى وريدياً بالتسريب المخفف لمدة لا تقل عن 60 دقيقة؛ وقد يلزم وقت أطول بحسب الجرعة ومعدل التسريب.",
+    "راقب وظائف الكلى وتراكيز/تعرض الفانكوميسين وفق بروتوكول المنشأة، خصوصاً عند تغير الوظيفة الكلوية.",
+    "تجنب المشاركة غير المراجعة مع أدوية سامة للكلية أو السمع، وراقب مع piperacillin/tazobactam.",
+    "ميّز بين الشكل الوريدي والفموي؛ لا تخلط بين استطباباتهما."
+  ],
+  "counselingEn": [
+    "Administer as a diluted IV infusion over at least 60 minutes; larger doses or infusion-rate limits may require longer.",
+    "Monitor renal function and vancomycin exposure/concentrations according to institutional protocol, especially when renal function changes.",
+    "Review concomitant nephrotoxic or ototoxic medicines; monitor closely with piperacillin/tazobactam.",
+    "Distinguish IV from oral formulations; their indications are not interchangeable."
+  ],
+  "doseNoteAr": "الجرعة تعتمد على الوزن ووظيفة الكلى وشدة العدوى والهدف العلاجي ومراقبة التعرض؛ لا تعتمد جرعة ثابتة أو trough منفرداً لكل المرضى. النشرة تذكر أنظمة مرجعية للبالغين ذوي الوظيفة الكلوية الطبيعية، لكن العلاج الخطير يتطلب ضبطاً ومراقبة حسب بروتوكول المؤسسة. التسريب لا يقل عن 60 دقيقة، وقد يلزم أطول. هذا الملف خاص بالحقن الوريدي فقط.",
+  "doseNoteEn": "Dosing depends on body weight, renal function, infection severity, therapeutic target and exposure monitoring; do not apply one fixed dose or trough target to every patient. The label provides reference regimens for adults with normal renal function, but serious infections require individualized dosing and monitoring under institutional protocols. Infuse over at least 60 minutes, often longer. This profile is IV injection only.",
+  "sources": [
+    {
+      "title": "DailyMed – Vancomycin hydrochloride injection prescribing information, 2026",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c757e65b-ca6f-4c00-afe2-025962b43d31"
+    },
+    {
+      "title": "DailyMed – Vancomycin infusion reaction and nephrotoxicity precautions",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4239165c-4c15-b78e-e063-6294a90ae6af"
+    }
+  ],
+  "review": "2026-12-26"
+}
 
  ];
