@@ -55,7 +55,6 @@ export const CLINICAL_DRUG_INTERACTIONS = {
  "duloxetine":{"ar":["MAOIs واللينيزوليد والميثيلين الأزرق الوريدي: خطر متلازمة السيروتونين؛ المشاركة مضادة للاستطباب في حالات النشرة.","مضادات التخثر ومضادات الصفيحات وNSAIDs قد تزيد خطر النزف.","مثبطات CYP1A2 القوية قد ترفع التعرض؛ تجنب المشاركة وفق النشرة.","أدوية سيروتونينية أخرى مثل ترامادول أو تريبتانات أو SSRI/SNRI تزيد خطر متلازمة السيروتونين."],"en":["MAOIs, linezolid and intravenous methylene blue: serotonin-syndrome risk; combinations are contraindicated as specified by labeling.","Anticoagulants, antiplatelets and NSAIDs may increase bleeding risk.","Strong CYP1A2 inhibitors may increase exposure; avoid the combination according to labeling.","Other serotonergic agents such as tramadol, triptans or SSRIs/SNRIs increase serotonin-syndrome risk."]},
  "levetiracetam":{"ar":["لا توجد تداخلات استقلابية واسعة بسبب محدودية استقلابه الكبدي؛ لكن راجع التهدئة مع الكحول ومثبطات الجهاز العصبي المركزي.","بروبينسيد قد يقلل طرح المستقلب الكلوي؛ الأهمية السريرية محدودة غالباً.","تجنب الإيقاف المفاجئ أو الجمع العشوائي مع أدوية تزيد النعاس."],"en":["Few metabolic interactions are expected because hepatic metabolism is limited; review additive sedation with alcohol and CNS depressants.","Probenecid may reduce renal clearance of the metabolite; clinical significance is usually limited.","Avoid abrupt withdrawal and review additive somnolence with other sedating medicines."]}
 ,
-{
  sitagliptin: {
   ar: [
    "لا توجد تداخلات استقلابية واسعة؛ مثبطات OAT-3 مثل السيكلوسبورين قد ترفع التعرض بدرجة محدودة.",
