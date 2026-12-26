@@ -61,4 +61,376 @@ export const CLINICAL_DRUG_PROFILES = [
  {"id":"allopurinol","category":"musculoskeletal","nameAr":"ألوبورينول","nameEn":"Allopurinol","generic":"Allopurinol","aliases":["Zyloprim","Zyloric","ألوبيورينول"],"ingredients":["Allopurinol"],"classAr":"مثبط أوكسيداز الزانثين وخافض لتكوين حمض البول","classEn":"Xanthine oxidase inhibitor and urate-lowering therapy","mechanismAr":"يثبط أوكسيداز الزانثين فيقلل تصنيع حمض البول، ويخفض اليورات في الدم والبول عند المعايرة المناسبة.","mechanismEn":"Inhibits xanthine oxidase, reducing uric acid production and lowering serum and urinary urate with appropriate titration.","indicationsAr":["علاج النقرس المزمن وفرط حمض البول العرضي لدى البالغين وفق معايير بدء العلاج.","الوقاية من فرط حمض البول المرتبط ببعض علاجات الأورام.","حالات مختارة من حصيات أوكسالات الكالسيوم مع فرط طرح حمض البول وفق النشرة."],"indicationsEn":["Chronic gout and symptomatic hyperuricemia in adults when urate-lowering therapy is indicated.","Prevention of treatment-related hyperuricemia in selected malignancies.","Selected recurrent calcium oxalate stones with hyperuricosuria according to labeling."],"contraindicationsAr":["تحسس سابق للألوبورينول أو تفاعل جلدي شديد مرتبط به.","لا يبدأ لعلاج نوبة النقرس الحادة كمسكن؛ قرار الاستمرار أو البدء أثناء النوبة يتبع الإرشادات السريرية.","تعديل البدء والمعايرة ضروريان في القصور الكلوي؛ راقب الطفح وأعراض فرط التحسس."],"contraindicationsEn":["Prior serious hypersensitivity or severe cutaneous reaction to allopurinol.","It is not an analgesic for an acute gout flare; decisions about initiation or continuation during a flare should follow clinical guidance.","Starting dose and titration require adjustment in renal impairment; monitor for rash and hypersensitivity."],"adverseAr":["طفح جلدي؛ قد يحدث نادراً تفاعل فرط تحسس شديد أو DRESS أو SJS/TEN.","اضطرابات كبدية أو دموية نادرة.","قد تحدث نوبات نقرس في بداية خفض اليورات؛ توصى وقاية مضادة للالتهاب عند البدء وفق التقييم."],"adverseEn":["Rash; rare severe hypersensitivity including DRESS or SJS/TEN.","Rare hepatic or hematologic abnormalities.","Gout flares may occur when urate lowering begins; anti-inflammatory prophylaxis is recommended when appropriate."],"counselingAr":["ابدأ بجرعة منخفضة وارفع تدريجياً حتى هدف حمض البول مع مراعاة وظائف الكلى؛ لا تستخدم جرعة ثابتة للجميع.","أوقف الدواء واطلب تقييماً عاجلاً عند طفح أو تقرحات مخاطية أو حمى أو تورم الوجه.","قد يلزم فحص HLA-B*58:01 قبل البدء لدى مجموعات ذات خطر وراثي مرتفع بحسب الأصل والإرشادات المحلية.","تداخل خطير مع أزاثيوبرين وميركابتوبورين؛ يحتاج خفضاً كبيراً أو تجنباً ومراقبة اختصاصية.","لا يُستخدم لعلاج الألم الفوري في نوبة النقرس؛ الالتزام طويل الأمد مهم."],"counselingEn":["Start low and titrate toward the serum-urate target with renal function considered; one fixed dose is not suitable for everyone.","Stop and seek urgent review for rash, mucosal lesions, fever or facial swelling.","HLA-B*58:01 testing may be appropriate before initiation in genetically higher-risk populations according to ancestry and local guidance.","Major interaction with azathioprine and mercaptopurine; substantial dose reduction or avoidance and specialist monitoring are required.","It does not provide immediate pain relief for an acute gout flare; long-term adherence matters."],"doseNoteAr":"للنقرس مع وظيفة كلوية طبيعية، تبدأ النشرة غالباً بـ100 mg يومياً ثم ترفع بمقدار 100 mg أسبوعياً للوصول إلى حمض بول ≤6 mg/dL؛ البداية أقل في القصور الكلوي. الجرعة القصوى والتدرج يعتمدان على النشرة والاستطباب والمراقبة. ليست جرعة نوبة حادة.","doseNoteEn":"For gout with normal renal function, labeling commonly starts at 100 mg daily and increases by 100 mg weekly toward serum urate ≤6 mg/dL; lower starting doses are used in renal impairment. Maximum dose and titration depend on indication, label and monitoring. This is not an acute-flare dose.","sources":[{"title":"DailyMed – Allopurinol tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a138b8-d225-03e6-f762-abe71560204b"}],"review":"2026-12-26"},
  {"id":"duloxetine","category":"psychiatric","nameAr":"دولوكسيتين","nameEn":"Duloxetine","generic":"Duloxetine","aliases":["Cymbalta","Duzela","سيمبالتا"],"ingredients":["Duloxetine hydrochloride"],"classAr":"مثبط استرداد السيروتونين والنورأدرينالين","classEn":"Serotonin-norepinephrine reuptake inhibitor (SNRI)","mechanismAr":"يثبط ناقلات استرداد السيروتونين والنورأدرينالين مركزياً، فيزيد النقل العصبي المرتبط بالمزاج ومسارات تثبيط الألم النازلة.","mechanismEn":"Inhibits central serotonin and norepinephrine reuptake transporters, enhancing neurotransmission involved in mood and descending pain modulation.","indicationsAr":["الاكتئاب الشديد لدى البالغين.","اضطراب القلق المعمم لدى البالغين والأطفال من عمر 7 سنوات وفق النشرة.","ألم الاعتلال العصبي المحيطي السكري لدى البالغين.","الألم العضلي الليفي لدى البالغين وبعض المراهقين، والألم العضلي الهيكلي المزمن لدى البالغين وفق النشرة."],"indicationsEn":["Major depressive disorder in adults.","Generalized anxiety disorder in adults and children aged 7 years and older according to labeling.","Diabetic peripheral neuropathic pain in adults.","Fibromyalgia in adults and selected adolescents, and chronic musculoskeletal pain in adults according to labeling."],"contraindicationsAr":["مشاركة مثبطات MAO أو البدء خلال 14 يوماً من إيقافها؛ وانتظر 5 أيام على الأقل بعد إيقاف دولوكسيتين قبل بدء MAOI.","تجنب في مرض كبدي مزمن أو تناول كحول كثيف، والقصور الكلوي الشديد وفق النشرة.","الحذر عند ارتفاع الضغط أو اضطراب ثنائي القطب أو الزرق ضيق الزاوية أو الاختلاجات."],"contraindicationsEn":["Concomitant MAOI use or initiation within 14 days of stopping an MAOI; allow at least 5 days after stopping duloxetine before starting an MAOI.","Avoid in chronic liver disease or substantial alcohol use and in severe renal impairment according to labeling.","Use caution with hypertension, bipolar disorder, narrow-angle glaucoma or seizure disorders."],"adverseAr":["غثيان وجفاف فم وإمساك وتعرق ونعاس أو أرق.","ارتفاع ضغط الدم أو هبوط وضعي وسقوط.","قد يسبب متلازمة السيروتونين أو نزفاً أو نقص صوديوم أو أذية كبدية نادرة.","قد تظهر أعراض انسحاب عند الإيقاف المفاجئ."],"adverseEn":["Nausea, dry mouth, constipation, sweating, somnolence or insomnia.","Blood-pressure elevation or orthostatic hypotension and falls.","Serotonin syndrome, bleeding, hyponatremia and rare hepatic injury may occur.","Discontinuation symptoms may occur after abrupt withdrawal."],"counselingAr":["تُبلع الكبسولة ممتدة التحرر كاملة؛ لا تسحق أو تمضغ أو تفتح.","راقب الضغط قبل العلاج وخلاله، وراجع فوراً اليرقان أو البول الداكن أو ألم أعلى البطن.","تجنب الجمع العشوائي مع أدوية سيروتونينية أو الترامادول أو MAOI؛ راجع خطر متلازمة السيروتونين.","قد يزيد خطر النزف مع مضادات التخثر أو الصفيحات ومضادات الالتهاب غير الستيرويدية.","لا توقفه فجأة؛ خفّض الجرعة تدريجياً وفق الخطة الطبية."],"counselingEn":["Swallow delayed-release capsules whole; do not crush, chew or open.","Monitor blood pressure before and during treatment; promptly assess jaundice, dark urine or upper abdominal pain.","Avoid unsupervised combinations with serotonergic agents, tramadol or MAOIs; review serotonin-syndrome risk.","Bleeding risk may increase with anticoagulants, antiplatelets and NSAIDs.","Do not stop abruptly; taper under the prescriber's plan."],"doseNoteAr":"الجرعة مرتبطة بالاستطباب: الاكتئاب والقلق قد يبدآن بـ30–60 mg/day، بينما ألم الاعتلال العصبي السكري غالباً 60 mg/day. الحد الأقصى يختلف حسب الاستطباب، ولا تعني زيادة الجرعة فائدة إضافية دائماً. لا تستخدم جدولاً واحداً لكل الحالات.","doseNoteEn":"Dosing is indication-specific: depression/anxiety may start at 30–60 mg/day, while diabetic neuropathic pain is commonly 60 mg/day. Maximum doses differ by indication and higher doses do not always add benefit. Do not apply one regimen to every condition.","sources":[{"title":"DailyMed – Duloxetine delayed-release capsules prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=fb37745f-fb40-4f7f-8143-ea1874c38e1b"}],"review":"2026-12-26"},
  {"id":"levetiracetam","category":"neurologic","nameAr":"ليفيتيراسيتام","nameEn":"Levetiracetam","generic":"Levetiracetam","aliases":["Keppra","Elepsia","كيبرا"],"ingredients":["Levetiracetam"],"classAr":"مضاد اختلاج يرتبط ببروتين الحويصلات المشبكية SV2A","classEn":"SV2A-binding antiseizure medicine","mechanismAr":"يرتبط ببروتين الحويصلات المشبكية SV2A، ويعدل تحرير النواقل العصبية؛ آلية تأثيره المضاد للاختلاج ليست مفهومة بالكامل.","mechanismEn":"Binds synaptic vesicle protein SV2A and modulates neurotransmitter release; its antiseizure mechanism is not fully understood.","indicationsAr":["النوبات الجزئية لدى الرضع من عمر شهر فما فوق والبالغين وفق النشرة.","علاج مساعد للنوبات الرمعية العضلية لدى عمر 12 سنة فما فوق في الصرع الرمعي العضلي اليفعي.","علاج مساعد للنوبات التوترية الرمعية المعممة لدى الأطفال من عمر 6 سنوات فما فوق والبالغين وفق النشرة."],"indicationsEn":["Partial-onset seizures in patients from 1 month of age and adults according to labeling.","Adjunctive treatment of myoclonic seizures from age 12 years in juvenile myoclonic epilepsy.","Adjunctive treatment of primary generalized tonic-clonic seizures from age 6 years and adults according to labeling."],"contraindicationsAr":["تحسس معروف لليفيتيراسيتام أو مكونات المستحضر.","تعديل الجرعة ضروري في القصور الكلوي.","الحذر عند وجود اضطرابات مزاجية أو سلوك عدواني أو أفكار انتحارية سابقة."],"contraindicationsEn":["Known hypersensitivity to levetiracetam or product components.","Dose adjustment is required in renal impairment.","Use caution with prior mood disorders, aggression or suicidal ideation."],"adverseAr":["نعاس ووهن ودوخة واضطراب التناسق.","تهيج أو عدوانية أو اكتئاب أو تغيرات سلوكية ونفسية، ونادراً أفكار انتحارية.","طفح جلدي أو فرط تحسس متعدد الأعضاء نادر وخطير."],"adverseEn":["Somnolence, asthenia, dizziness and coordination difficulties.","Irritability, aggression, depression or behavioral/psychiatric changes, rarely suicidal ideation.","Rare serious rash or multiorgan hypersensitivity."],"counselingAr":["لا توقف الدواء فجأة؛ يجب سحبه تدريجياً لتجنب الاختلاجات الانسحابية.","راقب تغير المزاج أو العدوانية أو الأفكار الانتحارية، خصوصاً عند البدء أو تعديل الجرعة.","تُعدّل الجرعة وفق تصفية الكرياتينين؛ راجع وظائف الكلى.","استخدم محلولاً فموياً وأداة قياس معايرة للأطفال الصغار حسب الوزن، وليس ملعقة منزلية.","تجنب القيادة حتى تعرف تأثير النعاس والدوخة."],"counselingEn":["Do not stop abruptly; withdraw gradually to reduce risk of withdrawal seizures.","Monitor mood changes, aggression or suicidal thoughts, especially after initiation or dose changes.","Adjust dosing according to creatinine clearance; review renal function.","Use oral solution and a calibrated measuring device for young children when weight-based dosing is required, not a household spoon.","Avoid driving until the effects of somnolence and dizziness are known."],"doseNoteAr":"الجرعة تختلف حسب نوع الاختلاج والعمر والوزن والشكل ووظيفة الكلى. للبالغين في النوبات الجزئية، تبدأ النشرة الشائعة بـ500 mg مرتين يومياً ثم تعاير تدريجياً؛ جرعات الأطفال محسوبة بالوزن وتختلف حسب العمر والنوع. لا تنقل جرعات الأقراص إلى المحلول دون حساب التركيز.","doseNoteEn":"Dosing varies by seizure type, age, weight, formulation and renal function. A common adult partial-onset starting regimen is 500 mg twice daily with gradual titration; pediatric regimens are weight- and age-specific. Do not transfer tablet doses to solution without concentration-based calculation.","sources":[{"title":"DailyMed – Levetiracetam tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e31c6830-4647-4481-b4f1-494a52c48b1b"}],"review":"2026-12-26"}
+,
+[
+ {
+  "id": "sitagliptin",
+  "category": "metabolic",
+  "nameAr": "سيتاغلبتين",
+  "nameEn": "Sitagliptin",
+  "generic": "Sitagliptin",
+  "aliases": [
+   "Januvia",
+   "جانوفيا"
+  ],
+  "ingredients": [
+   "Sitagliptin phosphate"
+  ],
+  "classAr": "مثبط إنزيم ديبيبتيديل ببتيداز-4 (DPP-4)",
+  "classEn": "Dipeptidyl peptidase-4 (DPP-4) inhibitor",
+  "mechanismAr": "يثبط إنزيم DPP-4، فيطيل فعالية الإنكريتينات GLP-1 وGIP المعتمدة على الغلوكوز، ويزيد إفراز الإنسولين ويخفض الغلوكاغون عند ارتفاع السكر.",
+  "mechanismEn": "Inhibits DPP-4, prolonging glucose-dependent incretin activity (GLP-1 and GIP), increasing insulin release and reducing glucagon when glucose is elevated.",
+  "indicationsAr": [
+   "تحسين ضبط سكر الدم لدى البالغين المصابين بالسكري من النمط الثاني كإضافة إلى الحمية والنشاط البدني، منفرداً أو مع أدوية أخرى."
+  ],
+  "indicationsEn": [
+   "Improves glycemic control in adults with type 2 diabetes as an adjunct to diet and exercise, alone or with other agents."
+  ],
+  "contraindicationsAr": [
+   "تحسس شديد سابق للسيتاغلبتين، بما في ذلك التأق أو الوذمة الوعائية.",
+   "لا يستخدم لعلاج السكري من النمط الأول أو الحماض الكيتوني.",
+   "تاريخ التهاب البنكرياس يستلزم تقييماً فردياً؛ لم تثبت سلامة الاستخدام في هذه الفئة."
+  ],
+  "contraindicationsEn": [
+   "History of serious hypersensitivity to sitagliptin, including anaphylaxis or angioedema.",
+   "Not for type 1 diabetes or diabetic ketoacidosis.",
+   "A history of pancreatitis requires individualized assessment; safety in this population is not established."
+  ],
+  "adverseAr": [
+   "التهاب البلعوم الأنفي وعدوى الطرق التنفسية العلوية والصداع.",
+   "قد يحدث التهاب بنكرياس حاد، بما فيه أشكال نزفية أو ناخرة نادرة.",
+   "ألم مفاصل شديد، فقاع جلدي، وفرط تحسس شديد نادر.",
+   "نقص سكر الدم يزداد عند المشاركة مع الإنسولين أو السلفونيل يوريا."
+  ],
+  "adverseEn": [
+   "Nasopharyngitis, upper respiratory tract infection and headache.",
+   "Acute pancreatitis may occur, including rare hemorrhagic or necrotizing forms.",
+   "Severe arthralgia, bullous pemphigoid and serious hypersensitivity are uncommon but important.",
+   "Hypoglycemia risk increases when combined with insulin or sulfonylureas."
+  ],
+  "counselingAr": [
+   "قيّم eGFR قبل البدء وبشكل دوري؛ يلزم تعديل الجرعة عند انخفاضه.",
+   "راجع فوراً ألم البطن الشديد المستمر، خاصة إذا امتد إلى الظهر أو ترافق مع قيء.",
+   "أوقفه واطلب تقييماً عند تورم الوجه أو صعوبة التنفس أو فقاعات جلدية.",
+   "راقب السكر عند مشاركته مع الإنسولين أو السلفونيل يوريا."
+  ],
+  "counselingEn": [
+   "Assess eGFR before treatment and periodically; dose reduction is required with renal impairment.",
+   "Promptly assess persistent severe abdominal pain, especially radiating to the back or associated with vomiting.",
+   "Stop and seek urgent assessment for facial swelling, breathing difficulty or blistering skin lesions.",
+   "Monitor glucose when combined with insulin or a sulfonylurea."
+  ],
+  "doseNoteAr": "الجرعة المعتادة للبالغين 100 mg مرة يومياً. عند eGFR من 30 إلى أقل من 45 mL/min/1.73 m²: 50 mg يومياً؛ وعند eGFR أقل من 30 أو الغسيل: 25 mg يومياً. تحقق من النشرة المحلية ووظيفة الكلى.",
+  "doseNoteEn": "Usual adult dose is 100 mg once daily. Reduce to 50 mg daily at eGFR 30 to <45 mL/min/1.73 m², and 25 mg daily at eGFR <30 or dialysis. Verify current local labeling and renal function.",
+  "sources": [
+   {
+    "title": "DailyMed – Sitagliptin tablets prescribing information (revised 2026)",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1fcc6005-bf54-4212-859c-8358c23e9358&type=display"
+   },
+   {
+    "title": "DailyMed – Sitagliptin tablets label",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=983e9e14-e9bd-3136-e573-98b4dc67860b"
+   }
+  ],
+  "review": "2026-12-26"
+ },
+ {
+  "id": "empagliflozin",
+  "category": "metabolic",
+  "nameAr": "إمباغليفلوزين",
+  "nameEn": "Empagliflozin",
+  "generic": "Empagliflozin",
+  "aliases": [
+   "Jardiance",
+   "جارديانس"
+  ],
+  "ingredients": [
+   "Empagliflozin"
+  ],
+  "classAr": "مثبط ناقل الصوديوم والغلوكوز المشترك 2 (SGLT2)",
+  "classEn": "Sodium-glucose cotransporter 2 (SGLT2) inhibitor",
+  "mechanismAr": "يثبط ناقل SGLT2 في النبيب القريب، فيزيد طرح الغلوكوز والصوديوم في البول، ويؤثر إيجابياً في نتائج قصور القلب والمرض الكلوي المزمن لدى فئات محددة.",
+  "mechanismEn": "Inhibits SGLT2 in the proximal renal tubule, increasing urinary glucose and sodium excretion, with cardiorenal outcome benefits in selected heart-failure and chronic-kidney-disease populations.",
+  "indicationsAr": [
+   "تحسين ضبط سكر الدم لدى البالغين والأطفال من عمر 10 سنوات فأكثر المصابين بالسكري من النمط الثاني وفق النشرة.",
+   "تقليل خطر الوفاة القلبية الوعائية لدى بالغين مصابين بالسكري من النمط الثاني ومرض قلبي وعائي مثبت.",
+   "تقليل مخاطر الوفاة القلبية الوعائية والاستشفاء بسبب قصور القلب لدى البالغين.",
+   "تقليل مخاطر تدهور المرض الكلوي المزمن لدى بالغين مختارين وفق معايير النشرة."
+  ],
+  "indicationsEn": [
+   "Glycemic control in adults and children aged 10 years and older with type 2 diabetes, according to labeling.",
+   "Reduces cardiovascular death in adults with type 2 diabetes and established cardiovascular disease.",
+   "Reduces cardiovascular death and heart-failure hospitalization in adults with heart failure.",
+   "Reduces progression-related outcomes in eligible adults with chronic kidney disease."
+  ],
+  "contraindicationsAr": [
+   "تحسس شديد للمادة أو مكونات المستحضر.",
+   "لا يوصى به لتحسين سكر الدم في السكري من النمط الأول بسبب خطر الحماض الكيتوني.",
+   "قيّم حجم السوائل ووظيفة الكلى قبل البدء؛ حدود eGFR تختلف بحسب الاستطباب.",
+   "لا يستخدم لعلاج الحماض الكيتوني السكري."
+  ],
+  "contraindicationsEn": [
+   "Serious hypersensitivity to empagliflozin or product components.",
+   "Not recommended for glycemic control in type 1 diabetes because of ketoacidosis risk.",
+   "Assess volume status and renal function before initiation; eGFR thresholds vary by indication.",
+   "Not a treatment for diabetic ketoacidosis."
+  ],
+  "adverseAr": [
+   "التهابات فطرية تناسلية والتهابات بولية.",
+   "نقص حجم وتجفاف وهبوط ضغط، خاصة مع المسنين أو المدرات.",
+   "حماض كيتوني قد يحدث حتى دون ارتفاع شديد للسكر، خاصة أثناء المرض أو الصيام أو الجراحة.",
+   "نقص سكر عند المشاركة مع الإنسولين أو السلفونيل يوريا؛ ونادراً التهاب حويضة وكلية أو غرغرينا فورنييه."
+  ],
+  "adverseEn": [
+   "Genital mycotic infections and urinary tract infections.",
+   "Volume depletion, dehydration and hypotension, particularly in older adults or those taking diuretics.",
+   "Ketoacidosis can occur without marked hyperglycemia, especially during illness, fasting or surgery.",
+   "Hypoglycemia with insulin or sulfonylureas; rare pyelonephritis or Fournier gangrene."
+  ],
+  "counselingAr": [
+   "صحح نقص الحجم قبل البدء وراقب الضغط ووظيفة الكلى.",
+   "علّم المريض علامات الحماض الكيتوني: غثيان، قيء، ألم بطني، تعب أو ضيق نفس، حتى لو لم يكن السكر مرتفعاً جداً.",
+   "أوقفه مؤقتاً قبل الجراحة أو عند مرض حاد مع قلة تناول الطعام وفق النشرة وخطة الطبيب.",
+   "راقب الالتهابات التناسلية والبولية، واطلب تقييماً عاجلاً عند ألم/تورم عجاني أو حمى شديدة.",
+   "قد يلزم خفض الإنسولين أو السلفونيل يوريا لتقليل نقص السكر."
+  ],
+  "counselingEn": [
+   "Correct volume depletion before initiation and monitor blood pressure and renal function.",
+   "Teach ketoacidosis symptoms: nausea, vomiting, abdominal pain, fatigue or dyspnea, even without markedly elevated glucose.",
+   "Withhold before surgery or during acute illness with reduced intake according to labeling and the prescriber's sick-day plan.",
+   "Monitor genital and urinary infections; urgent assessment is required for perineal pain/swelling or severe systemic illness.",
+   "Insulin or sulfonylurea doses may need review to reduce hypoglycemia."
+  ],
+  "doseNoteAr": "جرعة البدء/المعتادة للبالغين في استطبابات القلب والكلية والسكري 10 mg مرة صباحاً. قد ترفع إلى 25 mg يومياً لتحسين ضبط السكر لدى من يتحمل 10 mg؛ لا تعمم الزيادة على استطبابات القلب والكلية. الاستخدام السكري لدى الأطفال من عمر 10 سنوات له جرعة 10 mg وقد ترفع إلى 25 mg وفق النشرة.",
+  "doseNoteEn": "The usual adult dose for heart-failure, CKD and type 2 diabetes indications is 10 mg once each morning. It may be increased to 25 mg for additional glycemic control in patients tolerating 10 mg; do not generalize this escalation to cardiorenal indications. Pediatric type 2 diabetes use from age 10 starts at 10 mg and may increase to 25 mg per labeling.",
+  "sources": [
+   {
+    "title": "DailyMed – Jardiance (empagliflozin) prescribing information (revised 2026)",
+    "url": "https://dailymed.awsprod.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=942a82a4-cbbd-4e44-9965-8d03f767912b&type=display"
+   }
+  ],
+  "review": "2026-12-26"
+ },
+ {
+  "id": "carvedilol",
+  "category": "cardiovascular",
+  "nameAr": "كارفيديلول",
+  "nameEn": "Carvedilol",
+  "generic": "Carvedilol",
+  "aliases": [
+   "Dilatrend",
+   "Coreg",
+   "ديلا تريند",
+   "كوريغ"
+  ],
+  "ingredients": [
+   "Carvedilol"
+  ],
+  "classAr": "حاصر مستقبلات ألفا-1 وبيتا الأدرينرجية",
+  "classEn": "Non-selective beta- and alpha-1 adrenergic blocker",
+  "mechanismAr": "يحصر مستقبلات بيتا-1 وبيتا-2 وألفا-1، فيخفض النبض وقوة التقلص والمقاومة الوعائية، ويقلل الحمل القلبي.",
+  "mechanismEn": "Blocks beta-1, beta-2 and alpha-1 adrenergic receptors, reducing heart rate, contractility and systemic vascular resistance.",
+  "indicationsAr": [
+   "قصور القلب المزمن الخفيف إلى الشديد لدى المرضى المستقرين.",
+   "خلل وظيفة البطين الأيسر بعد احتشاء عضلة القلب لدى مرضى مستقرين سريرياً.",
+   "ارتفاع ضغط الدم وفق النشرة المحلية."
+  ],
+  "indicationsEn": [
+   "Mild to severe chronic heart failure in clinically stable patients.",
+   "Left ventricular dysfunction following myocardial infarction in clinically stable patients.",
+   "Hypertension according to local labeling."
+  ],
+  "contraindicationsAr": [
+   "ربو قصبي أو حالات تشنج قصبي شديدة.",
+   "حصار أذيني بطيني من الدرجة الثانية أو الثالثة أو بطء قلب شديد دون ناظمة.",
+   "صدمة قلبية أو قصور قلب غير معاوض يحتاج علاجاً وريدياً.",
+   "مرض كبدي شديد؛ والحذر مع انخفاض الضغط والسكري وأمراض الأوعية المحيطية."
+  ],
+  "contraindicationsEn": [
+   "Bronchial asthma or severe bronchospastic conditions.",
+   "Second- or third-degree AV block or severe bradycardia without a pacemaker.",
+   "Cardiogenic shock or decompensated heart failure requiring intravenous therapy.",
+   "Severe hepatic impairment; use caution with hypotension, diabetes and peripheral vascular disease."
+  ],
+  "adverseAr": [
+   "دوخة وهبوط ضغط وضعي وبطء قلب.",
+   "تعب وإسهال وزيادة وزن أو وذمة.",
+   "قد يفاقم قصور القلب أثناء المعايرة السريعة أو غير المناسبة.",
+   "قد يخفي أعراض نقص السكر ويزيد خطر التشنج القصبي."
+  ],
+  "adverseEn": [
+   "Dizziness, postural hypotension and bradycardia.",
+   "Fatigue, diarrhea, weight gain or edema.",
+   "Heart failure may worsen with overly rapid or inappropriate titration.",
+   "May mask hypoglycemia symptoms and increase bronchospasm risk."
+  ],
+  "counselingAr": [
+   "يؤخذ مع الطعام لتقليل هبوط الضغط الوضعي وإبطاء الامتصاص.",
+   "لا تبدأ أو ترفع الجرعة أثناء قصور القلب غير المستقر؛ عاير ببطء وفق الخطة الطبية.",
+   "لا توقفه فجأة؛ قد يلزم خفض تدريجي.",
+   "راقب النبض والضغط والوزن والوذمة وضيق النفس، وراجع أعراض نقص السكر لدى مريض السكري."
+  ],
+  "counselingEn": [
+   "Take with food to reduce orthostatic effects and slow absorption.",
+   "Do not initiate or up-titrate during unstable decompensated heart failure; titrate gradually under the treatment plan.",
+   "Do not stop abruptly; gradual withdrawal may be required.",
+   "Monitor pulse, blood pressure, weight, edema and dyspnea; review hypoglycemia awareness in diabetes."
+  ],
+  "doseNoteAr": "في قصور القلب يبدأ عادة بجرعة منخفضة 3.125 mg مرتين يومياً ثم ترفع كل أسبوعين أو أكثر حسب التحمل حتى الجرعة المستهدفة المرتبطة بالوزن. ارتفاع الضغط وخلل البطين بعد الاحتشاء لهما أنظمة مختلفة؛ لا تنقل جرعة استطباب إلى آخر.",
+  "doseNoteEn": "For heart failure, a common starting dose is 3.125 mg twice daily, titrated no faster than every two weeks as tolerated toward a weight-related target. Hypertension and post-MI LV dysfunction use different regimens; do not transfer one indication's dose to another.",
+  "sources": [
+   {
+    "title": "DailyMed – Carvedilol tablets prescribing information (updated 2026)",
+    "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=ee848543-12fb-446c-86db-bf2322ec986f"
+   }
+  ],
+  "review": "2026-12-26"
+ },
+ {
+  "id": "diltiazem",
+  "category": "cardiovascular",
+  "nameAr": "ديلتيازيم",
+  "nameEn": "Diltiazem",
+  "generic": "Diltiazem hydrochloride",
+  "aliases": [
+   "Tildiem",
+   "Cardizem",
+   "تيلديم",
+   "كارديزيم"
+  ],
+  "ingredients": [
+   "Diltiazem hydrochloride"
+  ],
+  "classAr": "حاصر قنوات الكالسيوم غير ثنائي الهيدروبيريدين",
+  "classEn": "Non-dihydropyridine calcium-channel blocker",
+  "mechanismAr": "يثبط دخول الكالسيوم عبر قنوات L في عضلة القلب والعضلات الملساء الوعائية، فيوسع الشرايين ويبطئ التوصيل عبر العقدة الأذينية البطينية.",
+  "mechanismEn": "Inhibits L-type calcium influx in cardiac and vascular smooth muscle, producing vasodilation and slowing atrioventricular nodal conduction.",
+  "indicationsAr": [
+   "ارتفاع ضغط الدم وفق المستحضر.",
+   "تحسين تحمل الجهد لدى مرضى الذبحة الصدرية المزمنة المستقرة.",
+   "تستخدم بعض المستحضرات سريعة أو ممتدة التحرر لضبط سرعة القلب في اضطرابات نظم مختارة وفق النشرة والبروتوكول."
+  ],
+  "indicationsEn": [
+   "Hypertension according to the specific product label.",
+   "Improves exercise tolerance in chronic stable angina.",
+   "Selected immediate- or extended-release products are used for rate control in certain arrhythmias according to labeling and protocol."
+  ],
+  "contraindicationsAr": [
+   "متلازمة العقدة الجيبية المريضة أو حصار AV من الدرجة الثانية/الثالثة دون ناظمة فعالة.",
+   "هبوط ضغط شديد أو صدمة قلبية.",
+   "احتشاء قلبي حاد مترافق مع احتقان رئوي وفق موانع النشرة.",
+   "الحذر في قصور القلب مع انخفاض الكسر القذفي وبطء القلب ومع حاصرات بيتا أو الديجوكسين."
+  ],
+  "contraindicationsEn": [
+   "Sick sinus syndrome or second-/third-degree AV block without a functioning pacemaker.",
+   "Severe hypotension or cardiogenic shock.",
+   "Acute myocardial infarction with pulmonary congestion as specified by labeling.",
+   "Use caution in reduced-ejection-fraction heart failure, bradycardia and with beta-blockers or digoxin."
+  ],
+  "adverseAr": [
+   "وذمة محيطية وصداع ودوخة واحمرار.",
+   "بطء قلب وحصار AV وهبوط ضغط.",
+   "قد يفاقم قصور القلب بسبب التأثير السلبي على التقلص.",
+   "ارتفاع إنزيمات الكبد أو أذية كبدية نادرة."
+  ],
+  "adverseEn": [
+   "Peripheral edema, headache, dizziness and flushing.",
+   "Bradycardia, AV block and hypotension.",
+   "May worsen heart failure through negative inotropic effects.",
+   "Elevated liver enzymes or rare hepatic injury."
+  ],
+  "counselingAr": [
+   "تحقق من نوع التحرر؛ الأقراص ممتدة التحرر تُبلع كاملة ولا تسحق أو تمضغ.",
+   "راقب النبض والضغط والوذمة وضيق النفس.",
+   "راجع التداخل مع حاصرات بيتا والديجوكسين والستاتينات وأدوية CYP3A4.",
+   "لا تستبدل المستحضرات ممتدة التحرر بعضها ببعض دون مطابقة الجرعة اليومية والنشرة."
+  ],
+  "counselingEn": [
+   "Verify the release formulation; swallow extended-release tablets whole and do not crush or chew.",
+   "Monitor pulse, blood pressure, edema and dyspnea.",
+   "Review interactions with beta-blockers, digoxin, statins and CYP3A4 substrates.",
+   "Do not substitute extended-release products without matching the total daily dose and product labeling."
+  ],
+  "doseNoteAr": "تختلف الجرعات باختلاف الشكل والاستطباب. في إحدى نشرات الأقراص ممتدة التحرر مرة يومياً يبدأ علاج الضغط عادة 180–240 mg/day، والذبحة 180 mg/day، مع المعايرة حسب الاستجابة وحدود المنتج. لا تنقل جرعة مستحضر إلى مستحضر آخر.",
+  "doseNoteEn": "Dosing varies by formulation and indication. One once-daily extended-release label starts hypertension at 180–240 mg/day and angina at 180 mg/day, titrated to response and product limits. Do not transfer a regimen between formulations.",
+  "sources": [
+   {
+    "title": "DailyMed – Diltiazem hydrochloride extended-release tablets (revised 2026)",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=bce61158-201d-458e-be0c-9bdd2d3a0bec"
+   }
+  ],
+  "review": "2026-12-26"
+ },
+ {
+  "id": "ondansetron",
+  "category": "gastrointestinal",
+  "nameAr": "أوندانسيترون",
+  "nameEn": "Ondansetron",
+  "generic": "Ondansetron",
+  "aliases": [
+   "Zofran",
+   "زوفران"
+  ],
+  "ingredients": [
+   "Ondansetron hydrochloride"
+  ],
+  "classAr": "مضاد غثيان من مضادات مستقبلات السيروتونين 5-HT3",
+  "classEn": "Selective serotonin 5-HT3 receptor antagonist antiemetic",
+  "mechanismAr": "يحصر مستقبلات 5-HT3 المحيطية على النهايات المبهمية والمركزية في مناطق تحفيز القيء، فيثبط منعكس الغثيان والإقياء.",
+  "mechanismEn": "Blocks peripheral 5-HT3 receptors on vagal afferents and central receptors in emetic pathways, suppressing nausea and vomiting.",
+  "indicationsAr": [
+   "الوقاية من الغثيان والإقياء المرتبطين بالعلاج الكيميائي عالي أو متوسط الإحداث للقيء.",
+   "الوقاية من الغثيان والإقياء المرتبطين بأنماط محددة من العلاج الشعاعي.",
+   "استطبابات ما بعد الجراحة أو الغثيان الحاد تختلف حسب المستحضر والبروتوكول المحلي؛ لا تفترض أن كل استعمال مدرج في كل نشرة."
+  ],
+  "indicationsEn": [
+   "Prevention of nausea and vomiting associated with highly or moderately emetogenic chemotherapy.",
+   "Prevention of nausea and vomiting associated with specified radiotherapy regimens.",
+   "Postoperative or acute nausea uses vary by product label and local protocol; do not assume every use is included in every label."
+  ],
+  "contraindicationsAr": [
+   "مشاركة أبومورفين بسبب خطر هبوط ضغط عميق وفقد الوعي.",
+   "تحسس معروف للأوندانسيترون أو مضادات 5-HT3.",
+   "الحذر في إطالة QT الخلقية أو اضطراب الشوارد أو بطء القلب أو مشاركة أدوية تطيل QT."
+  ],
+  "contraindicationsEn": [
+   "Concomitant apomorphine because of risk of profound hypotension and loss of consciousness.",
+   "Known hypersensitivity to ondansetron or other 5-HT3 antagonists.",
+   "Use caution with congenital long-QT syndrome, electrolyte abnormalities, bradyarrhythmia or other QT-prolonging medicines."
+  ],
+  "adverseAr": [
+   "صداع وإمساك وإحساس بالتعب أو الدوخة.",
+   "إطالة QT واضطراب نظم خطير نادر، خاصة مع عوامل الخطورة.",
+   "قد يحدث ارتفاع إنزيمات الكبد أو تفاعل تحسسي.",
+   "متلازمة السيروتونين نادرة عند المشاركة مع أدوية سيروتونينية."
+  ],
+  "adverseEn": [
+   "Headache, constipation, fatigue or dizziness.",
+   "QT prolongation and rare serious arrhythmia, particularly with risk factors.",
+   "Elevated liver enzymes or hypersensitivity may occur.",
+   "Serotonin syndrome is rare with concomitant serotonergic medicines."
+  ],
+  "counselingAr": [
+   "راجع تخطيط القلب والشوارد والأدوية المطيلة لـQT لدى المرضى المعرضين.",
+   "صحح نقص البوتاسيوم والمغنيسيوم قبل الإعطاء عند الحاجة.",
+   "لا تشارك مع أبومورفين.",
+   "تحقق من الاستطباب؛ جرعات العلاج الكيميائي تختلف عن الوقاية بعد الجراحة أو الاستخدامات الأخرى."
+  ],
+  "counselingEn": [
+   "Review ECG, electrolytes and QT-prolonging medicines in at-risk patients.",
+   "Correct hypokalemia and hypomagnesemia before administration when indicated.",
+   "Do not combine with apomorphine.",
+   "Verify the indication; chemotherapy regimens differ from postoperative prophylaxis and other uses."
+  ],
+  "doseNoteAr": "الجرعة تختلف بشدة حسب الاستطباب والطريق. في الوقاية من الإقياء الكيميائي تُستخدم أنظمة فموية أو وريدية خاصة بحسب شدة النظام؛ لا تنقل جرعات الوقاية الكيميائية إلى الغثيان الحاد أو الأطفال. اتبع النشرة والبروتوكول.",
+  "doseNoteEn": "Dosing is highly indication- and route-specific. Chemotherapy prophylaxis uses distinct oral or IV regimens according to emetogenic risk; do not transfer those regimens to acute nausea or pediatric use. Follow the product label and protocol.",
+  "sources": [
+   {
+    "title": "DailyMed – Ondansetron tablets prescribing information (updated 2026)",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=416be720-82e8-4a6d-8531-c1a29869daae"
+   }
+  ],
+  "review": "2026-12-26"
+ }
+]
 ];
