@@ -108,11 +108,13 @@ export default function ClinicalDoseCalculator(){
      <div><small>{t('المجموع اليومي المحسوب')}</small><strong>{fmt(result.dailyMinMg)}–{fmt(result.dailyMaxMg)} mg</strong></div>
      {result.volumeMinMl!==null&&<div><small>{t('حجم الجرعة الواحدة')}</small><strong>{fmt(result.volumeMinMl)}–{fmt(result.volumeMaxMl)} mL</strong></div>}
      {result.volumeMaxMl!==null&&<div><small>{t('المجموع اليومي من الشراب')}</small><strong>{fmt(result.volumeMinMl*result.dosesPerDay)}–{fmt(result.volumeMaxMl*result.dosesPerDay)} mL</strong></div>}
+     {result.maxDailyDoseMg!==null&&<div><small>{t('الحد الأقصى المسموح خلال 24 ساعة')}</small><strong>≤ {fmt(result.maxDailyDoseMg)} mg</strong></div>}
      <div><small>{t('الوزن المستخدم في الحساب')}</small><strong>{fmt(result.weightKg)} kg · {useEstimatedWeight?t('تقديري'):t('مدخل')}</strong></div>
      {result.clavulanateDoseMaxMg!==null&&<div><small>{t('الكلافولانات في الجرعة الواحدة')}</small><strong>{fmt(result.clavulanateDoseMinMg)}–{fmt(result.clavulanateDoseMaxMg)} mg</strong></div>}
      {result.tabletsMin!==null&&<div><small>{t('عدد الأقراص لكل جرعة')}</small><strong>{fmt(result.tabletsMin)}–{fmt(result.tabletsMax)}</strong></div>}
      {result.durationDays&&<div><small>{t('مدة النظام المرجعي')}</small><strong>{result.durationDays} {t('أيام')}</strong></div>}
     </div>
+    {result.dailyLimitApplied&&<p className="doseClinicalNote"><AlertTriangle size={16}/>{t('تم تقييد الجرعة بالحد الأقصى اليومي الموثق؛ لا تتجاوزه خلال أي فترة 24 ساعة.')}</p>}
     {result.phases?.length>0&&<div className="dosePhases"><b>{t('جدول مراحل الجرعة')}</b>{result.phases.map((p,i)=><div key={i}><span>{t('الأيام')} {p.days}</span><strong>{fmt(p.doseMg)} mg {p.volumeMl!==null?' · '+fmt(p.volumeMl)+' mL':p.tablets!==null?' · '+fmt(p.tablets)+' '+t('قرص'):' · '+t('مرة يومياً')}</strong></div>)}</div>}
     <p className="doseClinicalNote"><Info size={16}/>{t(result.noteAr)}</p>
     <div className="doseSource"><span>{t('المصدر العلمي')}</span><a href={result.source.url} target="_blank" rel="noreferrer">{result.source.title}<ExternalLink size={13}/></a><small>{t('تاريخ الاطلاع على المصدر')}: {result.source.accessed}</small><small>{t('المراجعة العلمية المحلية مطلوبة قبل اعتماد القاعدة للصرف.')}</small>{result.rule.secondarySource&&<a href={result.rule.secondarySource.url} target="_blank" rel="noreferrer">{result.rule.secondarySource.title}<ExternalLink size={13}/></a>}</div>
