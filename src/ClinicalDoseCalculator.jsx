@@ -5,6 +5,7 @@ import {clinicalText} from './clinicalCenterI18n.js';
 import {CLINICAL_DRUGS,CLINICAL_DOSE_RULES} from './clinicalDoseRules.js';
 import {calculateClinicalDose} from './clinicalDoseEngine.js';
 import {formatClinicalDoseRange} from './clinicalDosePresentation.js';
+import {searchClinicalIngredients} from './clinicalIngredientSearch.js';
 import './CLINICAL_DOSE.css';
 
 const RISK_FIELDS=[
@@ -38,12 +39,14 @@ export default function ClinicalDoseCalculator(){
  const lang=getSystemLanguage(),t=x=>clinicalText(x,lang);
  const [category,setCategory]=useState('antibiotic');
  const [drugId,setDrugId]=useState('amoxicillin');
+ const [ingredientSearch,setIngredientSearch]=useState('');
  const [ageYears,setAgeYears]=useState('3'),[ageMonths,setAgeMonths]=useState('0'),[weight,setWeight]=useState('15');
  const [indicationId,setIndicationId]=useState('acute-otitis-media');
  const [ruleId,setRuleId]=useState('amoxicillin-aom-ped-bid');
  const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState(''),[clavulanateConcentration,setClavulanateConcentration]=useState(''),[tabletStrength,setTabletStrength]=useState(''),[clavulanateTabletStrength,setClavulanateTabletStrength]=useState('');
  const [risks,setRisks]=useState({}),[result,setResult]=useState(null);
  const drugs=useMemo(()=>CLINICAL_DRUGS.filter(d=>d.category===category),[category]);
+ const ingredientMatches=useMemo(()=>searchClinicalIngredients(ingredientSearch,drugs),[ingredientSearch,drugs]);
  const ageTotal=Math.max(0,Number(ageYears||0)*12+Number(ageMonths||0));
  const patientWeight=Number(weight);
  const population=ageTotal>=216||(drugId==="amoxicillin-clavulanate"&&patientWeight>=40)||(drugId==="cefixime"&&(ageTotal>144||patientWeight>45))?"adult":"pediatric";
@@ -68,6 +71,8 @@ export default function ClinicalDoseCalculator(){
   <div className="doseSafetyTop"><ShieldCheck size={18}/><span>{t('هذه أداة مساعدة للصيدلي وليست وصفة تلقائية. لا تُظهر جرعة عند نقص البيانات أو وجود عامل خطر معلن.')}</span></div>
   <div className="doseFormGrid">
    <label>{t('الفئة الدوائية')}<select value={category} onChange={e=>handleCategory(e.target.value)}><option value="antibiotic">{t('مضادات حيوية')}</option><option value="antipyretic">{t('خافضات حرارة ومسكنات')}</option></select></label>
+   <label className="doseWide">{t('ابحث عن المادة الفعالة')}<input type="search" value={ingredientSearch} onChange={e=>setIngredientSearch(e.target.value)} placeholder={t('اكتب الاسم العلمي بالعربية أو الإنجليزية')}/></label>
+   {ingredientSearch.trim()&&<div className="doseWide doseIngredientMatches">{ingredientMatches.length?ingredientMatches.map(d=><button type="button" key={d.id} onClick={()=>{handleDrug(d.id);setIngredientSearch(lang==='ar'?d.nameAr:d.nameEn);}}>{lang==='ar'?d.nameAr:d.nameEn}<small>{d.nameEn}</small></button>):<span>{t('لا توجد مادة مطابقة ضمن قواعد هذه النسخة.')}</span>}</div>}
    <label>{t('اختر الدواء')}<select value={drugId} onChange={e=>handleDrug(e.target.value)}>{drugs.map(d=><option key={d.id} value={d.id}>{lang==='ar'?d.nameAr:d.nameEn}</option>)}</select></label>
    <label>{t('العمر – سنوات')}<input type="number" min="0" max="120" step="1" value={ageYears} onChange={e=>{setAgeYears(e.target.value);setResult(null);}}/></label>
    <label>{t('الأشهر الإضافية')}<input type="number" min="0" max="11" step="1" value={ageMonths} onChange={e=>{setAgeMonths(e.target.value);setResult(null);}}/></label>
