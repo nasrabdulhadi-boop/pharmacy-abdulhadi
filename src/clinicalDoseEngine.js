@@ -65,7 +65,7 @@ export function calculateClinicalDose(input){
   const phaseDaily=phaseDose*phaseFrequency;
   return {days:p.days,doseMg:phaseDose,dailyMg:phaseDaily,volumeMl:input.formulation==="liquid"&&concentration>0?phaseDose*5/concentration:null,tablets:input.formulation==="tablet"&&tabletStrength>0?phaseDose/tabletStrength:null};
  });
- return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
+ return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,maxDailyDoseMg:Number.isFinite(maxDailyDose)?maxDailyDose:null,dailyLimitApplied:dailyMaxMg>=maxDailyDose-0.01,
   dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,intervalMaxHours:rule.intervalMaxHours??null,intervalMinimumOnly:!!rule.intervalMinimumOnly,durationDays:rule.durationDays??null,phases,
   volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,clavulanateDoseMinMg,clavulanateDoseMaxMg,clavulanateDailyMaxMg,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
 }
