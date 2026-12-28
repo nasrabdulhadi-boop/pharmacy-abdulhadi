@@ -65,8 +65,8 @@ export default function ClinicalDoseCalculator(){
    setRuleId(chosenRules[0].id);setResult(null);
   }
  },[rules,indicationId,chosenRules,ruleId]);
-  const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setResult(null);};
- const handleDrug=v=>{setDrugId(v);setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
+  const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setConcentration('');setClavulanateConcentration('');setResult(null);};
+ const handleDrug=v=>{setDrugId(v);setConcentration('');setClavulanateConcentration('');setTabletStrength('');setClavulanateTabletStrength('');setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
  const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:patientWeight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,clavulanateConcentrationMgPer5ml:clavulanateConcentration,tabletStrengthMg:tabletStrength,clavulanateTabletStrengthMg:clavulanateTabletStrength,...risks}));
  const doseRange=formatClinicalDoseRange(result);
