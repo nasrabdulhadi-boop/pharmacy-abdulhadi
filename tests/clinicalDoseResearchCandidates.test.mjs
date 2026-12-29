@@ -4,9 +4,9 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all antibiotic research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,16);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,19);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
-  assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil'].includes(candidate.ingredientInn));
+  assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
   assert.equal(candidate.calculatorEnabled,false);
   assert.ok(candidate.source.url.startsWith('https://'));
@@ -16,10 +16,14 @@ test('all antibiotic research candidates are source-linked and non-executable',(
  }
 });
 
-test('each candidate has explicit dose, interval, cap and duration boundaries',()=>{
+test('each candidate has explicit dose and interval boundaries with explicit duration only when sourced',()=>{
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
   assert.ok(['mg/kg/dose','mg/kg/day'].includes(candidate.dosageMode));
   assert.ok(candidate.dosageMode==='mg/kg/day' ? candidate.doseMgPerKgDay>0 : candidate.doseMgPerKg>0);
+  if(candidate.doseMgPerKgMax!==undefined) assert.ok(candidate.doseMgPerKgMax>=candidate.doseMgPerKg);
+  if(candidate.maxDoseMg!==undefined) assert.ok(candidate.maxDoseMg>0);
+  if(candidate.durationDaysMin===null || candidate.durationDaysMax===null) assert.equal(candidate.durationDaysMin,candidate.durationDaysMax);
+  else { assert.ok(candidate.durationDaysMin>0); assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin); }
   assert.ok(candidate.frequencyPerDay>0);
   assert.ok(candidate.intervalHours>0);
   assert.ok(candidate.maxDoseMg>0);
@@ -115,4 +119,21 @@ test('cefuroxime axetil label candidates are suspension-specific and daily-dose 
  assert.deepEqual([sinusitis.doseMgPerKgDay,sinusitis.maxDailyDoseMg,sinusitis.durationDaysMin],[30,1000,10]);
  assert.ok(sinusitis.exclusions.includes('bacterial-diagnosis-required'));
  assert.match(sinusitis.notes,/with food/i);
+});
+
+test('term-neonate paracetamol is separated from the one-month-plus rule',()=>{
+ const candidate=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='paracetamol-term-neonate-mild-pain-fever');
+ assert.ok(candidate);
+ assert.deepEqual([candidate.doseMgPerKg,candidate.doseMgPerKgMax,candidate.frequencyPerDay,candidate.maxDailyDoseMgPerKg],[10,15,3,45]);
+ assert.deepEqual([candidate.ageMinimumMonths,candidate.ageMaximumMonths,candidate.ageMaximumInclusive],[0,1,false]);
+ assert.ok(candidate.exclusions.includes('premature-neonate-not-covered'));
+ assert.ok(candidate.exclusions.includes('liquid-excipient-suitability-required'));
+});
+test('ibuprofen pediatric candidate has strict age and weight eligibility and safety cautions',()=>{
+ const candidate=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='ibuprofen-pediatric-pain-fever-over-3m-over-5kg');
+ assert.ok(candidate);
+ assert.deepEqual([candidate.ageMinimumMonths,candidate.ageMinimumInclusive,candidate.weightMinimumKg,candidate.weightMinimumInclusive],[3,false,5,false]);
+ assert.deepEqual([candidate.doseMgPerKgMin,candidate.doseMgPerKg,candidate.frequencyPerDay,candidate.maxDailyDoseMgPerKg],[5,10,3,30]);
+ assert.ok(candidate.exclusions.includes('dehydration-or-inadequate-hydration'));
+ assert.ok(candidate.exclusions.includes('renal-impairment'));
 });
