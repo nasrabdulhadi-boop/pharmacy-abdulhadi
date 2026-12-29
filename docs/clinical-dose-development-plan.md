@@ -11,7 +11,7 @@
 | 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; no clinical records seeded |
 | 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 15 source-linked cefalexin/amoxicillin/azithromycin/cefuroxime-axetil candidates added; candidate tests and QA Preview build passed |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
-| 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | NOT STARTED |
+| 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | PREPARATION — first cefuroxime catalogue audit documented; package verification and database seeding not started |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
 | 8 | Full QA and regression | Unit, integration, RLS, admin UI, all clinical tabs and existing system regression pass | NOT STARTED |
 | 9 | Final handoff | Evidence-backed report, preview link, unresolved items and release recommendation | NOT STARTED |
@@ -75,6 +75,10 @@ Important scope limits:
 - Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
 - All fifteen candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false`; none is imported into `CLINICAL_DOSE_RULES` or the database dose-rule table.
 - `tests/clinicalDoseResearchCandidates.test.mjs` now covers all fifteen candidates, including the cefuroxime daily-dose and formulation constraints. Vercel Preview completed successfully on commit `f496b131601d59cc6c89a7a876dd90e81dceb354`; the build log shows 31 passing test events and no failed tests. The build has zero duplicate translation-key warnings. Non-blocking warnings remain for a large JavaScript chunk (>500 kB) and missing React list keys in the pre-existing `SupplierDebts` component; neither caused the build to fail. No separate GitHub Actions run was returned.
+
+## Stage 6 — Syrian formulation catalogue preparation
+
+A read-only QA catalogue review was documented in [clinical-formulation-audit-cefuroxime.md](./clinical-formulation-audit-cefuroxime.md). It identifies candidate tablet, dry-syrup/suspension and vial strengths, but deliberately marks all as unverified. One catalogue entry explicitly states cefuroxime 250 mg/5 mL; this still requires package/leaflet verification. No formulations were inserted into `clinical_formulations`, and no product records were modified.
 
 ## Non-negotiable release controls
 
