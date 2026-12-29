@@ -1,10 +1,8 @@
-// Conservative age-based estimate for ages 2–10 years only.
-// This is an estimate, never a substitute for a measured weight.
-export function estimatePediatricWeightKg(ageMonths){
- const months=Number(ageMonths);
- if(!Number.isFinite(months)||months<24||months>120)return null;
- const years=months/12;
- return Math.round((2*years+8)*10)/10;
+// Age alone is not sufficient for a safe dose calculation.
+// Keep this compatibility helper fail-closed until age-band-specific estimates
+// are supported by an approved, locally applicable reference.
+export function estimatePediatricWeightKg(_ageMonths){
+ return null;
 }
 
 // Concentrations reported by the pharmacy owner for local stock checking.
