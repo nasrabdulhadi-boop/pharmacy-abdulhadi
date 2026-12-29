@@ -72,7 +72,7 @@ Important scope limits:
 - Each candidate records indication, population, route, dose basis, frequency, maximum dose, duration, exclusions and exact source section.
 - Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
 - All twelve candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false`; none is imported into `CLINICAL_DOSE_RULES` or the database dose-rule table.
-- `tests/clinicalDoseResearchCandidates.test.mjs` was updated to cover the seven candidates and their non-executable status. No GitHub Actions run was returned for the latest push commit, so these tests are authored but not verified as passing. The latest Vercel Preview deployment was queued at the last status check.
+- `tests/clinicalDoseResearchCandidates.test.mjs` was updated to cover the seven candidates and their non-executable status. Vercel Preview ran the repository test suite on commit `948ed0515b9e5ad56797c60ee6c6456bc46efdbb`; the candidate-specific tests and the broader application tests shown in the build log passed. The same build exposed duplicate translation keys in `src/clinicalCenterI18n.js`; duplicate keys were removed from the locale dictionaries in follow-up commits and a fresh Preview build is being checked. No separate GitHub Actions run was returned.
 
 ## Non-negotiable release controls
 
