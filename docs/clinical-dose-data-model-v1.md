@@ -110,21 +110,24 @@ Every approved rule must have:
 - Views over protected tables must use `security_invoker = true`.
 - Never expose service-role credentials in the client.
 
-### Existing QA blocker — approval required
+### QA candidate-table remediation — applied and verified
 
-The current QA table `public.clinical_ingredient_master` has RLS disabled. Direct privilege checks show:
-- anon: no SELECT or INSERT privilege;
-- authenticated: SELECT, INSERT, UPDATE and DELETE privileges are present;
-- the table currently contains 150 candidate rows.
+On the isolated QA project `vpjxdsprfcpqclnhbeoh` only, migration `secure_clinical_ingredient_master_read_only` was applied after owner approval.
 
-The current migration revokes grants from `anon` and `public`, then grants SELECT to `authenticated`, but it does not explicitly revoke pre-existing authenticated write grants. The Supabase security advisor flags this table as an ERROR.
+Post-change verification:
+- RLS is enabled on `public.clinical_ingredient_master`.
+- Exactly one policy exists for `SELECT` to `authenticated`, with `USING (true)`.
+- The only direct table privilege reported for `authenticated` is `SELECT`.
+- No direct table privilege is reported for `anon`.
+- The table still contains 150 rows.
+- All 150 candidates remain unapproved and calculator-disabled.
 
-Do not run an automatic RLS remediation. Before any database write, the owner must approve the intended policy. Recommended least-privilege target: authenticated users may SELECT the candidate catalogue; no client role may write to it. Clinical data authoring should use a separate audited admin path.
+This protects the candidate table itself. It does not by itself prove the full application’s authenticated admin workflow or all other public tables are secure; those require separate verification.
 
 ## Migration and rollout sequence
 
-1. Confirm QA project identity and branch-specific Preview connection.
-2. Agree and apply least-privilege RLS remediation to the existing candidate table.
+1. Confirm QA project identity and branch-specific Preview connection. **Complete.**
+2. Agree and apply least-privilege RLS remediation to the existing candidate table. **Complete in QA.**
 3. Create normalized tables with RLS and constraints in QA only.
 4. Backfill ingredient identities as provisional records; do not auto-approve.
 5. Import research dose rules with source sections and approval status.
