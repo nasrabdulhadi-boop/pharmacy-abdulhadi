@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
-| 3 | Normalized clinical data model | Schema, source provenance, approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke test verified; no clinical records seeded |
+| 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; no clinical records seeded |
 | 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 7 source-linked cefalexin/amoxicillin candidates added; tests authored but not yet executed |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | NOT STARTED |
@@ -28,17 +28,18 @@
 ## Stage 2 — completed findings
 
 - QA product table contains 18,242 rows; 14,854 have a non-empty active ingredient; these contain 2,563 distinct raw ingredient strings.
-- The ingredient master has 150 provisional candidates; zero are approved and zero are calculator-enabled.
+- The ingredient master has 150 candidate terms, all provisional, unapproved and calculator-disabled.
 - The calculator currently has 31 hard-coded rules for 6 drug IDs, with pediatric and adult populations.
 - Before Stage 3, clinical database objects consisted of the candidate master table and a read-only ingredient catalogue view; there was no normalized relational dose-rule schema.
 - The catalogue view has `security_invoker = true`.
 
 ## Stage 3 — completed in isolated QA
 
-Two migrations were applied only to Supabase project `vpjxdsprfcpqclnhbeoh` and committed to the feature branch:
+Three migrations were applied only to Supabase project `vpjxdsprfcpqclnhbeoh` and committed to the feature branch:
 
 - `20261229151756_secure_clinical_ingredient_master_read_only.sql`
 - `20261229151923_clinical_dose_normalized_schema_v1.sql`
+- `20261229152139_clinical_dose_publish_identity_gate_v1.sql`
 
 The normalized layer contains nine tables:
 `clinical_ingredients`, `clinical_indications`, `clinical_ingredient_synonyms`, `clinical_ingredient_components`, `clinical_dose_rules`, `clinical_dose_rule_phases`, `clinical_dose_rule_sources`, `clinical_formulations`, and `clinical_rule_safety_conditions`.
@@ -47,7 +48,8 @@ Verification performed:
 - All nine new tables have RLS enabled and one authenticated SELECT policy each.
 - No direct anon grants and no authenticated non-SELECT grants exist on the new tables.
 - All nine tables are empty; no existing product, sales, stock, purchase, debtor or cashbox data was migrated or changed.
-- A transaction-based schema smoke test verified that a rule cannot be enabled without approval and a current reviewed source, and that inserting a current reviewed source updates the rule's source count. The test transaction was rolled back; no test records remain.
+- Transaction-based QA smoke tests verified that a rule cannot be enabled without approval, a current reviewed source, a verified ingredient identity and a verified indication identity.
+- The current-reviewed-source trigger updates the rule's source count. Identity-status changes synchronize the rule's identity gates. Test transactions were rolled back; no test records remain.
 - The candidate master remains 150 rows, all provisional, unapproved and calculator-disabled. Its RLS is enabled and authenticated access is SELECT-only.
 - Project-wide security warnings concerning pre-existing SECURITY DEFINER functions and leaked-password protection remain outside this scoped change.
 
