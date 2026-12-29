@@ -162,3 +162,19 @@ test('antihistamine candidates preserve age and weight-specific label bands',()=
  assert.deepEqual([loratadineHigh.doseFixedMg,loratadineHigh.weightMinimumKg,loratadineHigh.weightMinimumInclusive],[10,30,false]);
  assert.equal(loratadineHigh.ageMaximumInclusive,true);
 });
+
+test('antihistamine dose candidates are restricted to scored 10 mg tablets',()=>{
+ const antihistamines=CLINICAL_DOSE_RESEARCH_CANDIDATES.filter(x=>x.therapeuticClass==='antihistamine');
+ assert.equal(antihistamines.length,6);
+ for(const candidate of antihistamines) assert.equal(candidate.dosageFormScope,'scored-10mg-tablet-only');
+});
+test('cetirizine and loratadine age bands do not silently overlap',()=>{
+ const cetirizineChild=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cetirizine-pediatric-6-to-under-12-oral');
+ const cetirizineAdolescent=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cetirizine-adolescent-12-to-under-18-oral');
+ const loratadineChild=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-pediatric-2-to-12-weight-under-30kg');
+ const loratadineOlder=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-over-12-oral');
+ assert.equal(cetirizineChild.ageMaximumInclusive,true);
+ assert.equal(cetirizineAdolescent.ageMinimumInclusive,false);
+ assert.equal(loratadineChild.ageMaximumInclusive,true);
+ assert.equal(loratadineOlder.ageMinimumInclusive,false);
+});
