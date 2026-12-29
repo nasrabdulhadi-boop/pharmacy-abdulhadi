@@ -9,7 +9,7 @@
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
 | 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; no clinical records seeded |
-| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 15 source-linked candidates retained as non-executable; exact month-based age boundaries added for the under-6/6+ month and under-12/12+ month splits; normalized QA schema extended to store month bounds without day approximations. Latest build verification pending after the boundary/test update |
+| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 15 source-linked candidates retained as non-executable; exact month-based age boundaries added for the under-6/6+ month and under-12/12+ month splits; normalized QA schema extended to store month bounds without day approximations. latest QA Preview build READY; 153 tests passed, 0 failed |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | PREPARATION — first cefuroxime catalogue audit documented; package verification and database seeding not started |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
@@ -40,6 +40,8 @@ Three migrations were applied only to Supabase project `vpjxdsprfcpqclnhbeoh` an
 - `20261229151756_secure_clinical_ingredient_master_read_only.sql`
 - `20261229151923_clinical_dose_normalized_schema_v1.sql`
 - `20261229152139_clinical_dose_publish_identity_gate_v1.sql`
+- `20261229180000_clinical_dose_age_month_bounds_v1.sql`
+- `20261229180100_clinical_dose_age_bounds_consistency_v1.sql`
 
 The normalized layer contains nine tables. `clinical_dose_rules` now also stores `age_min_months` and `age_max_months` alongside day-based bounds, with database checks enforcing non-negative values, ordered ranges and no mixing of day/month units in one rule:
 `clinical_ingredients`, `clinical_indications`, `clinical_ingredient_synonyms`, `clinical_ingredient_components`, `clinical_dose_rules`, `clinical_dose_rule_phases`, `clinical_dose_rule_sources`, `clinical_formulations`, and `clinical_rule_safety_conditions`.
@@ -55,7 +57,7 @@ Verification performed:
 
 ## Stage 4 — antibiotic evidence batch in progress
 
-A follow-up QA migration added exact integer month bounds to `clinical_dose_rules`. The initial candidate dataset's approximate day conversions (91/364/365 days) were replaced with month bounds for the 3-month UTI/pyelonephritis threshold and 12-month pyelonephritis split. Azithromycin pertussis candidates now explicitly encode 0–5 months and 6+ months. Cefuroxime candidates retain 3–144 months. The rule schema prohibits mixing day-based and month-based age units within one rule. The test suite was updated to assert these exact boundaries. The first deployment generated from the candidate-only commit failed because it ran against the previous test revision; the subsequent test-fix commit is queued for a fresh deployment and must be checked before declaring this step passed.
+A follow-up QA migration added exact integer month bounds to `clinical_dose_rules`. The initial candidate dataset's approximate day conversions (91/364/365 days) were replaced with month bounds for the 3-month UTI/pyelonephritis threshold and 12-month pyelonephritis split. Azithromycin pertussis candidates now explicitly encode 0–5 months and 6+ months. Cefuroxime candidates retain 3–144 months. The rule schema prohibits mixing day-based and month-based age units within one rule. The test suite was updated to assert these exact boundaries. The first deployment generated from the candidate-only commit failed because it ran against the previous test revision; the subsequent commit updated the age-boundary assertions. The resulting QA Preview deployment is READY and reports 153 tests passed, 0 failed. No candidate was activated.
 
 
 Added fifteen research-only candidates to `src/clinicalDoseResearchCandidates.js`:
