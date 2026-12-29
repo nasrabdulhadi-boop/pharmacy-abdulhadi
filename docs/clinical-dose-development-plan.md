@@ -10,8 +10,8 @@
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
 | 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; tables were empty at schema completion, before the controlled Stage 4 research seed |
 | 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 16 source-linked antibiotic candidates; exact month and inclusive/exclusive age boundaries; 16 rules seeded to QA as non-executable; source audit documented; latest code Preview READY with 153/153 tests passing |
-| 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
-| 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | PREPARATION — first cefuroxime catalogue audit documented; package verification and database seeding not started |
+| 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | IN PROGRESS — 3 paracetamol/ibuprofen research candidates added to normalized QA; term-neonate paracetamol separated; age/weight cutoffs explicit; 155 tests pass |
+| 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | PREPARATION — first cefuroxime catalogue audit documented; package verification and formulation database seeding not started |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
 | 8 | Full QA and regression | Unit, integration, RLS, admin UI, all clinical tabs and existing system regression pass | NOT STARTED |
 | 9 | Final handoff | Evidence-backed report, preview link, unresolved items and release recommendation | NOT STARTED |
@@ -60,7 +60,7 @@ Verification performed:
 
 QA migrations added exact month bounds and explicit inclusive/exclusive flags to `clinical_dose_rules`. The initial approximate day conversions were removed. The UTI and under-12-month pyelonephritis candidates use a strict lower boundary above 3 months; under-12-month pyelonephritis is strictly below 12 months; pertussis is birth to strictly under 6 months versus 6 months and over; cefuroxime label candidates use 3–144 months inclusive. Day and month units cannot be mixed in one rule, and exclusive flags require a bound.
 
-The normalized QA seed now contains 4 provisional ingredients, 14 provisional indications, 16 research-candidate rules, 16 unreviewed sources, 2 azithromycin phases and 46 safety/exclusion conditions. A direct attempt to enable an unapproved candidate was rejected; enabled rules remain zero. The latest code Preview deployment for commit `6af4484f5388538f309e9e68cd091219eb7491c4` is READY and reports 153 tests passed, 0 failed. No candidate was activated.
+The normalized QA data now contains 6 provisional ingredients, 15 provisional indications, 19 research-candidate rules, 22 unreviewed sources, 2 azithromycin phases and 60 safety/exclusion conditions. All 19 rules remain gated and calculator-disabled. A direct attempt to enable an unapproved candidate was rejected; enabled rules remain zero. The antibiotic-only code Preview deployment for commit `6af4484f5388538f309e9e68cd091219eb7491c4` was READY and reported 153 tests passed, 0 failed. No candidate was activated.
 
 
 Added sixteen research-only candidates to `src/clinicalDoseResearchCandidates.js`:
@@ -85,6 +85,14 @@ Important scope limits:
 - Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
 - All sixteen candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false` in JavaScript. Their normalized QA rows are `RESEARCH_CANDIDATE`, have `calculator_enabled=false`, and have unreviewed sources and provisional identities; none is imported into `CLINICAL_DOSE_RULES`.
 - `tests/clinicalDoseResearchCandidates.test.mjs` covers all sixteen candidates, including exact age inclusivity, cefuroxime daily-dose and formulation constraints, and the fourth label indication. Vercel Preview completed successfully on commit `6af4484f5388538f309e9e68cd091219eb7491c4`; the build log reports 153 tests passed and 0 failed. The build has zero duplicate translation-key warnings. Non-blocking warnings remain for a large JavaScript chunk (>500 kB) and missing React list keys in the pre-existing `SupplierDebts` component; neither caused the build to fail. No separate GitHub Actions run was returned.
+
+## Stage 5 — analgesic and antipyretic evidence batch in progress
+
+Added three research-only candidates covering paracetamol for mild pain/fever from 1 month to under 18 years, term-neonate paracetamol (birth to under 1 month; max 45 mg/kg/day and no more than 3 doses/day), and ibuprofen for children strictly over 3 months and strictly over 5 kg. The neonatal paracetamol candidate excludes premature neonates and requires verification of liquid excipients before any mL conversion. Ibuprofen records explicit age and weight cutoffs plus dehydration, renal, GI bleeding, anticoagulant, NSAID allergy and chickenpox cautions.
+
+Evidence audit: `docs/analgesic-antipyretic-evidence-audit-batch-01.md`. All three rules are research-only and unreviewed. They have not been added to the legacy calculator rules. Latest code Preview for commit `3d0b8bfe6baa399947cf2a6082faffc645bfbd91` is READY and reports 155 tests passed, 0 failed.
+
+A post-seed permissions audit also found the pre-existing `clinical_ingredient_catalog` view had broad write grants. The view is `security_invoker=true`; QA migration `20261229180400_secure_clinical_ingredient_catalog_read_only_v1.sql` revoked those grants and restored authenticated SELECT-only access. Verification found zero authenticated non-SELECT grants and zero anon grants on that view.
 
 ## Stage 6 — Syrian formulation catalogue preparation
 
