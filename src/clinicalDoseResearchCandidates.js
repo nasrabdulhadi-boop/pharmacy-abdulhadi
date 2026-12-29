@@ -839,7 +839,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   calculatorEnabled:false
  },
  {
-  id:"loratadine-12-plus-oral",
+  id:"loratadine-over-12-oral",
   therapeuticClass:"antihistamine",
   ingredient:"loratadine",
   ingredientInn:"loratadine",
@@ -857,11 +857,11 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:10,
   maxDailyDoseMg:10,
   ageMinimumMonths:144,
-  ageMinimumInclusive:true,
+  ageMinimumInclusive:false,
   durationDaysMin:1,
   durationDaysMax:14,
   exclusions:["severe-hepatic-impairment-dose-review","pregnancy-or-breastfeeding-review","stop-before-allergy-testing"],
-  notes:"Loratadine SmPC regimen for adults and children over 12 years: 10 mg once daily. Severe hepatic impairment requires a lower initial frequency (10 mg every other day) under the referenced SmPC; review before use.",
+  notes:"Loratadine product-label regimen for adults and children over 12 years: 10 mg once daily. Severe hepatic impairment requires a lower initial frequency (10 mg every other day) under the referenced SmPC; review before use.",
   source:{
    title:"Loratadine 10 mg – Summary of Product Characteristics",
    url:"https://db.cbg-meb.nl/smpc/h24785_smpc_en.pdf",
