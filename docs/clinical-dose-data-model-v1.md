@@ -40,7 +40,7 @@ QA migration `clinical_dose_age_month_bounds_v1` added `age_min_months` and `age
 
 ## QA research seed snapshot
 
-The normalized QA layer has been populated with 4 provisional ingredient identities, 13 provisional indications, 15 research-candidate dose rules, 15 unreviewed source records, 2 azithromycin phases and 42 safety/exclusion conditions. All 15 rules remain disabled, unapproved and without verified current sources; ingredient and indication identities remain provisional. These records are for research and review only and cannot be consumed as approved calculator regimens. A database smoke test attempted to enable an unapproved rule and was rejected by the publish constraint; enabled rule count remained zero.
+The normalized QA layer has been populated with 4 provisional ingredient identities, 14 provisional indications, 16 research-candidate dose rules, 16 unreviewed source records, 2 azithromycin phases and 46 safety/exclusion conditions. All 16 rules remain disabled, unapproved and without verified current sources; ingredient and indication identities remain provisional. These records are for research and review only and cannot be consumed as approved calculator regimens. The evidence summary and exact source sections are documented in `docs/clinical-antibiotic-evidence-audit-batch-01.md`. A database smoke test attempted to enable an unapproved rule and was rejected by the publish constraint; enabled rule count remained zero.
 
 ## Approval, identity and source gates
 
@@ -82,7 +82,7 @@ This database gate is necessary but not sufficient for clinical approval: human 
 - `supabase/migrations/20261229180100_clinical_dose_age_bounds_consistency_v1.sql`
 - `supabase/migrations/20261229180200_clinical_dose_age_bound_inclusivity_v1.sql`
 
-All three were applied only to the isolated QA Supabase project. Production was not changed.
+All six schema migrations listed above were applied only to the isolated QA Supabase project. The research seed was added through a controlled QA-only data operation. Production was not changed.
 
 ## Remaining rollout sequence
 
