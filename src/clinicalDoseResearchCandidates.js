@@ -692,6 +692,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMaximumMonths:144,
   ageMinimumInclusive:true,
   ageMaximumInclusive:true,
+  durationNotSpecifiedBySource:true,
   exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
   notes:"Cetirizine tablet SmPC regimen for children 6 to 12 years inclusive: 5 mg twice daily, maximum 10 mg/day. Renal impairment requires individualized adjustment; end-stage renal disease is contraindicated in the referenced SmPC. Contraindicated in hypersensitivity to hydroxyzine/piperazine derivatives; caution with urinary retention, seizures, pregnancy/lactation and lactose intolerance. Stop 3 days before skin allergy testing. May cause drowsiness.",
   source:{
