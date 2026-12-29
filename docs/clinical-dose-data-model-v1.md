@@ -32,7 +32,7 @@ The following nine tables were created in QA by migration `20261229151923_clinic
 8. **clinical_formulations** — market-specific formulation, route, concentration numerator/denominator, optional product metadata and label/regulatory verification provenance.
 9. **clinical_rule_safety_conditions** — contraindications, cautions, allergies, duplicate-ingredient checks, organ-function flags, interactions and monitoring with explicit engine behavior.
 
-All nine tables are empty after migration. No product rows or existing clinical rules were copied into them.
+All nine tables were empty immediately after the schema migrations. A subsequent controlled QA-only seed added provisional research data to the ingredient, indication, dose-rule, source, phase and safety-condition tables. No product rows or existing operational data were copied into them.
 
 ## Exact age-boundary representation
 
@@ -40,7 +40,7 @@ QA migration `clinical_dose_age_month_bounds_v1` added `age_min_months` and `age
 
 ## QA research seed snapshot
 
-The normalized QA layer has been populated with 4 provisional ingredient identities, 13 provisional indications, 15 research-candidate dose rules, 15 unreviewed source records, 2 azithromycin phases and 42 safety/exclusion conditions. All 15 rules remain disabled, unapproved and without verified current sources; ingredient and indication identities remain provisional. These records are for research and review only and cannot be consumed as approved calculator regimens.
+The normalized QA layer has been populated with 4 provisional ingredient identities, 13 provisional indications, 15 research-candidate dose rules, 15 unreviewed source records, 2 azithromycin phases and 42 safety/exclusion conditions. All 15 rules remain disabled, unapproved and without verified current sources; ingredient and indication identities remain provisional. These records are for research and review only and cannot be consumed as approved calculator regimens. A database smoke test attempted to enable an unapproved rule and was rejected by the publish constraint; enabled rule count remained zero.
 
 ## Approval, identity and source gates
 
