@@ -23,3 +23,9 @@
 
 .doseWeightEstimate{display:grid;grid-template-columns:1fr;gap:8px;padding:12px;border:1px solid #e6d9bb;border-radius:11px;background:#fffaf0;color:#66522d}.doseWeightEstimate>div{display:grid;gap:4px}.doseWeightEstimate b{font-size:11px}.doseWeightEstimate strong{font-size:17px;direction:ltr;text-align:start}.doseWeightEstimate small{font-size:10px;line-height:1.7}.doseWeightEstimate>label{display:flex;align-items:center;gap:8px;font-size:11px}.doseWeightEstimate>label input{accent-color:#176348}.doseWeightEstimate p{margin:0;padding:8px;border-radius:8px;background:#fff0d9;color:#79521e;font-size:10px;line-height:1.7}.doseWeightEstimate .doseEstimateWarning{background:#fff0f0;color:#963b3b}.doseWeightEstimate select{width:100%}.doseWeightEstimate label small{font-weight:500}
 .adminDark .doseWeightEstimate,.abdulhadiNight .doseWeightEstimate{background:#302d24;border-color:#66563a;color:#f0dfb8}.adminDark .doseWeightEstimate p,.abdulhadiNight .doseWeightEstimate p{background:#44382a;color:#f4d9a8}
+
+.doseCatalogBlocked{display:grid;gap:5px;padding:12px 14px;border:1px solid #e3c2c2;border-radius:11px;background:#fff6f6;color:#843c3c;font-size:11px;line-height:1.8}
+.doseCatalogBlocked b{font-size:12px;font-weight:950}
+.doseCatalogBlocked span{color:#7b4b4b}
+.adminDark .doseCatalogBlocked,.abdulhadiNight .doseCatalogBlocked{background:#38282c;border-color:#69444a;color:#f0c8cc}
+.adminDark .doseCatalogBlocked span,.abdulhadiNight .doseCatalogBlocked span{color:#e4b7bd}
