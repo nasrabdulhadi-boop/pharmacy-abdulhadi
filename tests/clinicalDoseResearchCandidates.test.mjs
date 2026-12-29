@@ -4,7 +4,7 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,19);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,21);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
   assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
@@ -18,8 +18,10 @@ test('all research candidates are source-linked and non-executable',()=>{
 
 test('each candidate has explicit dose and interval boundaries with explicit duration only when sourced',()=>{
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
-  assert.ok(['mg/kg/dose','mg/kg/day'].includes(candidate.dosageMode));
-  assert.ok(candidate.dosageMode==='mg/kg/day' ? candidate.doseMgPerKgDay>0 : candidate.doseMgPerKg>0);
+  assert.ok(['mg/kg/dose','mg/kg/day','fixed'].includes(candidate.dosageMode));
+  if(candidate.dosageMode==='mg/kg/day') assert.ok(candidate.doseMgPerKgDay>0);
+  else if(candidate.dosageMode==='mg/kg/dose') assert.ok(candidate.doseMgPerKg>0);
+  else assert.ok(candidate.doseFixedMg>0 && candidate.doseFixedMgMax>=candidate.doseFixedMg);
   if(candidate.doseMgPerKgMax!==undefined) assert.ok(candidate.doseMgPerKgMax>=candidate.doseMgPerKg);
   if(candidate.maxDoseMg!==undefined) assert.ok(candidate.maxDoseMg>0);
   if(candidate.durationDaysMin===null || candidate.durationDaysMax===null) assert.equal(candidate.durationDaysMin,candidate.durationDaysMax);
@@ -137,4 +139,13 @@ test('ibuprofen pediatric candidate has strict age and weight eligibility and sa
  assert.deepEqual([candidate.doseMgPerKgMin,candidate.doseMgPerKg,candidate.frequencyPerDay,candidate.maxDailyDoseMgPerKg],[5,10,3,30]);
  assert.ok(candidate.exclusions.includes('dehydration-or-inadequate-hydration'));
  assert.ok(candidate.exclusions.includes('renal-impairment'));
+});
+
+test('adult fixed-dose candidates have explicit per-dose and daily caps',()=>{
+ const paracetamol=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='paracetamol-adult-oral-18-plus');
+ const ibuprofen=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='ibuprofen-adult-oral-18-plus');
+ assert.ok(paracetamol && ibuprofen);
+ assert.deepEqual([paracetamol.doseFixedMg,paracetamol.doseFixedMgMax,paracetamol.maxDailyDoseMg,paracetamol.weightMinimumKg],[500,1000,4000,50]);
+ assert.deepEqual([ibuprofen.doseFixedMg,ibuprofen.doseFixedMgMax,ibuprofen.maxDailyDoseMg,ibuprofen.frequencyPerDay],[200,400,1200,3]);
+ assert.ok(ibuprofen.exclusions.includes('third-trimester-pregnancy'));
 });
