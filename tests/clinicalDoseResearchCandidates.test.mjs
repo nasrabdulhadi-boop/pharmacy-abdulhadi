@@ -4,9 +4,9 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all antibiotic research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,12);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,15);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
-  assert.ok(['cefalexin','amoxicillin','azithromycin'].includes(candidate.ingredientInn));
+  assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
   assert.equal(candidate.calculatorEnabled,false);
   assert.ok(candidate.source.url.startsWith('https://'));
@@ -18,8 +18,8 @@ test('all antibiotic research candidates are source-linked and non-executable',(
 
 test('each candidate has explicit dose, interval, cap and duration boundaries',()=>{
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
-  assert.equal(candidate.dosageMode,'mg/kg/dose');
-  assert.ok(candidate.doseMgPerKg>0);
+  assert.ok(['mg/kg/dose','mg/kg/day'].includes(candidate.dosageMode));
+  assert.ok(candidate.dosageMode==='mg/kg/day' ? candidate.doseMgPerKgDay>0 : candidate.doseMgPerKg>0);
   assert.ok(candidate.frequencyPerDay>0);
   assert.ok(candidate.intervalHours>0);
   assert.ok(candidate.maxDoseMg>0);
@@ -85,4 +85,22 @@ test('azithromycin pertussis candidates preserve the age split and loading/maint
  assert.deepEqual(from6.dosePhases.map(x=>x.days),[1,4]);
  assert.deepEqual(from6.dosePhases.map(x=>x.maxDoseMg),[500,250]);
  assert.equal(from6.frequencyPerDay,1);
+});
+
+test('cefuroxime axetil label candidates are suspension-specific and daily-dose based',()=>{
+ const pharyngitis=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefuroxime-axetil-pharyngitis-tonsillitis-suspension-label');
+ const otitis=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefuroxime-axetil-acute-otitis-media-suspension-label');
+ const impetigo=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefuroxime-axetil-impetigo-suspension-label');
+ assert.ok(pharyngitis && otitis && impetigo);
+ for(const candidate of [pharyngitis,otitis,impetigo]){
+  assert.equal(candidate.dosageFormScope,'oral-suspension-only');
+  assert.equal(candidate.dosageMode,'mg/kg/day');
+  assert.equal(candidate.frequencyPerDay,2);
+  assert.deepEqual([candidate.ageMinimumMonths,candidate.ageMaximumMonths],[3,144]);
+  assert.ok(candidate.exclusions.includes('tablet-suspension-not-interchangeable'));
+  assert.ok(candidate.exclusions.includes('renal-failure-no-established-pediatric-regimen'));
+ }
+ assert.deepEqual([pharyngitis.doseMgPerKgDay,pharyngitis.maxDailyDoseMg,pharyngitis.durationDaysMin],[20,500,10]);
+ assert.deepEqual([otitis.doseMgPerKgDay,otitis.maxDailyDoseMg,otitis.durationDaysMin],[30,1000,10]);
+ assert.deepEqual([impetigo.doseMgPerKgDay,impetigo.maxDailyDoseMg,impetigo.durationDaysMin],[30,1000,10]);
 });
