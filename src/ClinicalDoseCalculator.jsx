@@ -5,7 +5,7 @@ import {clinicalText} from './clinicalCenterI18n.js';
 import {CLINICAL_DRUGS,CLINICAL_DOSE_RULES} from './clinicalDoseRules.js';
 import {calculateClinicalDose} from './clinicalDoseEngine.js';
 import {formatClinicalDoseRange} from './clinicalDosePresentation.js';
-import {searchClinicalIngredients} from './clinicalIngredientSearch.js';
+import {searchClinicalIngredients,normalizeIngredientQuery} from './clinicalIngredientSearch.js';
 import {estimatePediatricWeightKg,PARACETAMOL_LIQUID_PRESETS} from './clinicalDoseInputHelpers.js';
 import './CLINICAL_DOSE.css';
 
@@ -65,8 +65,8 @@ export default function ClinicalDoseCalculator({supabase}){
   })();
   return()=>{cancelled=true;};
  },[supabase]);
- const normalizedQuery=String(ingredientSearch||'').trim().toLocaleLowerCase();
- const catalogMatches=useMemo(()=>!normalizedQuery?[]:catalogIngredients.filter(x=>String(x.ingredient_display||'').toLocaleLowerCase().includes(normalizedQuery)||String(x.ingredient_key||'').includes(normalizedQuery)).slice(0,20),[catalogIngredients,normalizedQuery]);
+ const normalizedQuery=normalizeIngredientQuery(ingredientSearch);
+ const catalogMatches=useMemo(()=>!normalizedQuery?[]:catalogIngredients.filter(x=>normalizeIngredientQuery(x.ingredient_display).includes(normalizedQuery)||normalizeIngredientQuery(x.ingredient_key).includes(normalizedQuery)).slice(0,20),[catalogIngredients,normalizedQuery]);
  const selectCatalogIngredient=row=>{
   const known=searchClinicalIngredients(row.ingredient_display,CLINICAL_DRUGS)[0];
   setIngredientSearch(row.ingredient_display);setResult(null);
@@ -101,7 +101,7 @@ export default function ClinicalDoseCalculator({supabase}){
   <div className="doseFormGrid">
    <label>{t('الفئة الدوائية')}<select value={category} onChange={e=>handleCategory(e.target.value)}><option value="antibiotic">{t('مضادات حيوية')}</option><option value="antipyretic">{t('خافضات حرارة ومسكنات')}</option></select></label>
    <label className="doseWide">{t('ابحث عن المادة الفعالة')}<input type="search" value={ingredientSearch} onChange={e=>setIngredientSearch(e.target.value)} placeholder={t('اكتب الاسم العلمي بالعربية أو الإنجليزية')}/></label>
-   {ingredientSearch.trim()&&<div className="doseWide doseIngredientMatches">{catalogMatches.length?catalogMatches.map((row,i)=><button type="button" key={row.ingredient_key+'-'+i} onClick={()=>selectCatalogIngredient(row)}>{row.ingredient_display}<small>{row.product_count} {t('منتج مرتبط')} · {t('فهرس منتجات غير معتمد سريرياً')}</small></button>):<span>{catalogState==='loading'?t('جارٍ تحميل فهرس المواد الفعالة...'):t('لا توجد مادة مطابقة في فهرس منتجات النسخة التجريبية.')}</span>}{catalogState==='error'&&<span>{t('تعذر تحميل فهرس المواد؛ تحقق من اتصال قاعدة QA.')}</span>}</div>}
+   {ingredientSearch.trim()&&<div className="doseWide doseIngredientMatches">{catalogMatches.length?catalogMatches.map((row,i)=><button type="button" key={row.ingredient_key+'-'+i} onClick={()=>selectCatalogIngredient(row)}>{row.ingredient_display}<small>{row.product_count} {t('منتج مرتبط')} · {row.identity_status==='PROVISIONAL_UNREVIEWED'?t('مادة مرشحة غير معتمدة'):t('اسم من كتالوج المنتجات غير محقق')}</small></button>):<span>{catalogState==='loading'?t('جارٍ تحميل فهرس المواد الفعالة...'):t('لا توجد مادة مطابقة في فهرس منتجات النسخة التجريبية.')}</span>}{catalogState==='error'&&<span>{t('تعذر تحميل فهرس المواد؛ تحقق من اتصال قاعدة QA.')}</span>}</div>}
    {selectedCatalogIngredient&&<div className="doseWide doseCatalogBlocked"><b>{selectedCatalogIngredient.ingredient_display}</b><span>{t('هذه المادة موجودة في فهرس المنتجات، لكن لم تُربط بعد بقاعدة جرعة معتمدة لهذا الاستطباب والعمر. لذلك الحساب محجوب ولا يتم تخمين الجرعة.')}</span></div>}
    <label>{t('اختر الدواء')}<select value={drugId} onChange={e=>handleDrug(e.target.value)}><option value="" disabled>{t('اختر مادة فعالة مدعومة بقواعد الجرعات')}</option>{drugs.map(d=><option key={d.id} value={d.id}>{lang==='ar'?d.nameAr:d.nameEn}</option>)}</select></label>
    <label>{t('العمر – سنوات')}<input type="number" min="0" max="120" step="1" value={ageYears} onChange={e=>{setAgeYears(e.target.value);setResult(null);}}/></label>
