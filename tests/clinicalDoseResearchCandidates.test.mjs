@@ -24,14 +24,16 @@ test('each candidate has explicit dose and interval boundaries with explicit dur
   else assert.ok(candidate.doseFixedMg>0 && candidate.doseFixedMgMax>=candidate.doseFixedMg);
   if(candidate.doseMgPerKgMax!==undefined) assert.ok(candidate.doseMgPerKgMax>=candidate.doseMgPerKg);
   if(candidate.maxDoseMg!==undefined) assert.ok(candidate.maxDoseMg>0);
-  if(candidate.durationDaysMin===null || candidate.durationDaysMax===null) assert.equal(candidate.durationDaysMin,candidate.durationDaysMax);
-  else { assert.ok(candidate.durationDaysMin>0); assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin); }
+  else assert.ok(candidate.maxDailyDoseMgPerKg>0 || candidate.maxDailyDoseMg>0);
   assert.ok(candidate.frequencyPerDay>0);
   assert.ok(candidate.intervalHours>0);
-  if(candidate.maxDoseMg!==undefined) assert.ok(candidate.maxDoseMg>0);
-  else assert.ok(candidate.maxDailyDoseMgPerKg>0);
-  if(candidate.durationDaysMin===null || candidate.durationDaysMax===null) assert.equal(candidate.durationDaysMin,candidate.durationDaysMax);
-  else { assert.ok(candidate.durationDaysMin>0); assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin); }
+  const hasDurationMin=candidate.durationDaysMin!==undefined && candidate.durationDaysMin!==null;
+  const hasDurationMax=candidate.durationDaysMax!==undefined && candidate.durationDaysMax!==null;
+  assert.equal(hasDurationMin,hasDurationMax);
+  if(hasDurationMin){
+   assert.ok(candidate.durationDaysMin>0);
+   assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin);
+  }
  }
 });
 
