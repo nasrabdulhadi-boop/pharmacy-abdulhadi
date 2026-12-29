@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
-| 3 | Normalized clinical data model | Approved schema and constraints; source and approval lifecycle; RLS policy agreed | IN PROGRESS — design documented; database security approval is a gate |
+| 3 | Normalized clinical data model | Approved schema and constraints; source and approval lifecycle; RLS policy agreed and applied in QA | IN PROGRESS — normalized model documented; candidate-table RLS remediation applied and verified in QA |
 | 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | NOT STARTED |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | NOT STARTED |
@@ -20,7 +20,6 @@
 
 - The PR branch is `feature/pediatric-dose-finalization-preview-20261228`.
 - PR #107 remains open and draft; it has not been merged.
-- The latest branch deployment was READY for commit `68583f83cac0f2832a8aa459121d1b2454cf1705`.
 - The Vercel Preview environment variable `VITE_SUPABASE_URL` is branch-specific and points to `https://vpjxdsprfcpqclnhbeoh.supabase.co`.
 - The matching Supabase project is `pharmacy-clinical-qa-isolated`, ref `vpjxdsprfcpqclnhbeoh`. The separate project `eewjjzgwoaxhojnjvzgq` is not used by this branch-specific Preview URL.
 - No Production database migration was run and no Production environment variable was changed.
@@ -34,15 +33,22 @@
 - Clinical database objects currently consist of the candidate master table and a read-only ingredient catalogue view; there is no normalized relational dose-rule schema yet.
 - The catalogue view has `security_invoker = true`.
 
-### Security gate requiring owner decision
+## Stage 3 — normalized model and QA security
 
-The QA table `public.clinical_ingredient_master` has RLS disabled. Direct checks found no anon SELECT/INSERT privileges, but the `authenticated` role currently has SELECT, INSERT, UPDATE and DELETE privileges. Supabase Security Advisor reports this as an ERROR.
+- The normalized model is documented in [clinical-dose-data-model-v1.md](./clinical-dose-data-model-v1.md).
+- On the isolated QA project only, migration `secure_clinical_ingredient_master_read_only` was applied.
+- Verified post-change state: RLS enabled; one SELECT policy for `authenticated`; authenticated table privilege is SELECT only; no direct anon grant; row count remains 150.
+- The previous RLS-disabled finding for `clinical_ingredient_master` no longer appears in the current security issues output.
+- Other project-wide security warnings remain, including SECURITY DEFINER function exposure and leaked-password protection. They were not changed because they are outside this table-specific remediation and may affect existing application behavior.
+- The 150 candidates remain provisional, unapproved and calculator-disabled. No dose data was approved or activated.
 
-Recommended policy: authenticated clients may read the provisional catalogue; no client role may write to it. Do not execute remediation until the owner approves this policy. The proposed SQL and policy rationale must be presented before execution.
+## Remaining Stage 3 work
 
-## Stage 3 — design artifact
-
-See [clinical-dose-data-model-v1.md](./clinical-dose-data-model-v1.md) for the normalized entities, source provenance, approval lifecycle, safety constraints, RLS requirements and rollout order.
+- Translate the normalized model into a migration-ready schema with RLS enabled on every new public table.
+- Define constraints for dose-rule approval, source provenance, component-specific fixed combinations, and population/route boundaries.
+- Keep clinical authoring behind a dedicated audited server-side path; do not restore client write grants.
+- Verify that the existing ingredient search view remains readable under the new RLS policy from an authenticated client context.
+- Do not claim authenticated admin UI parity until an authenticated browser session has been tested.
 
 ## Non-negotiable release controls
 
