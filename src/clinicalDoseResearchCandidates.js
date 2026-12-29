@@ -441,4 +441,36 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
   calculatorEnabled:false
  }
+,
+ {
+  id:"cefuroxime-axetil-acute-bacterial-maxillary-sinusitis-suspension-label",
+  ingredient:"cefuroxime axetil",
+  ingredientInn:"cefuroxime axetil",
+  population:"pediatric",
+  indicationId:"acute-bacterial-maxillary-sinusitis",
+  indicationAr:"التهاب الجيوب الفكية الجرثومي الحاد",
+  indicationEn:"Acute bacterial maxillary sinusitis",
+  route:"oral",
+  dosageFormScope:"oral-suspension-only",
+  dosageMode:"mg/kg/day",
+  doseMgPerKgDay:30,
+  frequencyPerDay:2,
+  intervalHours:12,
+  maxDoseMg:500,
+  maxDailyDoseMg:1000,
+  durationDaysMin:10,
+  durationDaysMax:10,
+  ageMinimumMonths:3,
+  ageMaximumMonths:144,
+  exclusions:["cephalosporin-allergy","renal-failure-no-established-pediatric-regimen","tablet-suspension-not-interchangeable","bacterial-diagnosis-required"],
+  notes:"US DailyMed oral-suspension label regimen only: 30 mg/kg/day divided twice daily, maximum 1,000 mg/day, for 10 days, for acute bacterial maxillary sinusitis caused by susceptible organisms. Administer with food and shake the reconstituted suspension well before each dose. Do not use for viral or unconfirmed sinus symptoms. Suspension and tablets are not interchangeable mg-for-mg.",
+  source:{
+   title:"DailyMed – Cefuroxime Axetil for Oral Suspension, USP",
+   url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=135e2dfc-eb47-4d04-a903-a081d36c267e",
+   section:"Indications and Usage; Dosage and Administration, Table 4 – Acute Bacterial Maxillary Sinusitis",
+   accessed:"2026-12-29"
+  },
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
+ }
 ];
