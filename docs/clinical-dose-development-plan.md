@@ -130,3 +130,12 @@ Evidence audit: docs/croup-corticosteroid-evidence-audit-batch-01.md. Sources: R
 ### Stage 7 build verification note
 
 The first preview build for the croup batch failed due to a missing comma between candidate objects; this was corrected in commit 81cd957612a680823ce5a0225035635b4aefda34. A new Vercel build could not be triggered because Vercel returned HTTP 402: daily deployment API limit exceeded, retry after 24 hours. The corrected branch's test result is therefore pending and must not be reported as passing until a fresh Preview build completes.
+
+
+### Final CI verification — 2026-12-29
+
+- Updated `.github/workflows/verify-build.yml` to include `tests/clinicalDoseResearchCandidates.test.mjs`; this test file had previously been omitted from the explicit CI test list.
+- The first expanded run exposed missing explicit source-unspecified duration markers in several older antihistamine and neonatal paracetamol candidates. These metadata gaps were corrected without changing dose amounts, frequencies, routes or indications.
+- Latest PR workflow run #327 for head commit `f24893da36003d2b96d8155189c71d4d54e9ab63` completed successfully: 103 tests passed, 0 failed; Vite transformed 1,755 modules and built successfully in 2.75 seconds.
+- Non-blocking warnings remain: one critical-severity npm dependency audit finding and large JavaScript chunks above 500 kB. These were not automatically remediated because dependency upgrades and code splitting are separate changes requiring their own compatibility review.
+- This confirms GitHub Actions CI test/build success for the PR merge commit. It does not create a new Vercel Preview deployment; Vercel's deployment API previously returned HTTP 402 due to the daily deployment limit. No production deployment was requested or performed.
