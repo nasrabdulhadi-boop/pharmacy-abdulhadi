@@ -40,7 +40,7 @@ QA migration `clinical_dose_age_month_bounds_v1` added `age_min_months` and `age
 
 ## QA research seed snapshot
 
-The normalized QA layer has been populated with 8 provisional ingredient identities, 16 provisional indications, 27 research-candidate dose rules, 31 unreviewed source records, 2 azithromycin phases and 108 safety/exclusion conditions. All 27 rules remain disabled, unapproved and without verified current sources; ingredient and indication identities remain provisional. These records are for research and review only and cannot be consumed as approved calculator regimens. The evidence summaries and exact source sections are documented in `docs/clinical-antibiotic-evidence-audit-batch-01.md` and `docs/analgesic-antipyretic-evidence-audit-batch-01.md` (five candidates: pediatric and adult paracetamol/ibuprofen, including a separate term-neonate paracetamol regimen) and `docs/antihistamine-evidence-audit-batch-01.md` (six tablet-only cetirizine/loratadine candidates). A database smoke test attempted to enable an unapproved rule and was rejected by the publish constraint; enabled rule count remained zero.
+The normalized QA layer has been populated with 8 provisional ingredient identities, 18 provisional indications, 32 research-candidate dose rules, 36 unreviewed source records, 2 azithromycin phases and 138 safety/exclusion conditions. All 32 rules remain disabled, unapproved and without verified current sources; ingredient and indication identities remain provisional. These records are for research and review only and cannot be consumed as approved calculator regimens. The evidence summaries and exact source sections are documented in `docs/clinical-antibiotic-evidence-audit-batch-01.md` and `docs/analgesic-antipyretic-evidence-audit-batch-01.md` (five candidates: pediatric and adult paracetamol/ibuprofen, including a separate term-neonate paracetamol regimen) and `docs/antihistamine-evidence-audit-batch-01.md` (six tablet-only cetirizine/loratadine candidates), plus `docs/adult-antibiotic-evidence-audit-batch-01.md` (four adult cefuroxime tablet regimens and one adult azithromycin sinusitis label regimen). A database smoke test attempted to enable an unapproved rule and was rejected by the publish constraint; enabled rule count remained zero.
 
 ## Approval, identity and source gates
 
@@ -72,7 +72,7 @@ This database gate is necessary but not sufficient for clinical approval: human 
 - The existing `clinical_ingredient_master` candidate table also has RLS enabled and authenticated SELECT-only access after migration `20261229151756_secure_clinical_ingredient_master_read_only.sql`.
 - Its 150 candidate rows remain unchanged, provisional, unapproved and calculator-disabled.
 - The existing `clinical_ingredient_catalog` view remains `security_invoker=true`; its grants were tightened in QA so `authenticated` has SELECT only and `anon` has no grants.
-- This does not certify every existing public table or existing RPC. Separate project-wide security warnings remain and are tracked outside this scoped schema change.
+- This does not certify every existing public table or existing RPC. The latest QA security advisor scan reported no findings against the clinical objects; unrelated project-wide warnings remain and are tracked outside this scoped schema change.
 
 ## Migration files
 
