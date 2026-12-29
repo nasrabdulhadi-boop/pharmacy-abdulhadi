@@ -60,6 +60,34 @@ Sources:
 - RCH Kids Info — Pain-relief medicine for children: https://www.rch.org.au/kidsinfo/fact_sheets/Pain_relief_for_children/
   - Exact section: home care and advice to seek review if pain relief is needed for more than 48 hours.
 
+
+## 4. Paracetamol oral — adults (18 years and over)
+
+- Dose: 500–1,000 mg per dose.
+- Minimum interval: 4 hours.
+- Maximum: 4 doses and 4,000 mg in 24 hours.
+- People weighing under 50 kg may require a lower dose; the candidate therefore requires at least 50 kg and routes lower-weight adults to individual review.
+- Do not use longer than 3 days without medical advice.
+- Avoid duplicate paracetamol-containing products. Review liver disease, malnutrition, dehydration, and relevant interactions such as prolonged regular use with warfarin or concomitant flucloxacillin in at-risk patients.
+
+Source:
+- NHS — Paracetamol for adults: https://www.nhs.uk/medicines/paracetamol-for-adults/
+- Exact section: How to take and use common types of paracetamol — 500 mg or 1 g tablets/capsules; Important.
+
+## 5. Ibuprofen oral — adults (18 years and over)
+
+- Dose: 200–400 mg per dose.
+- Frequency: up to 3 times daily, with at least 4 hours between doses.
+- Maximum: 400 mg per dose and 1,200 mg in 24 hours for the OTC tablet/capsule regimen.
+- Use the lowest effective dose for the shortest duration; NHS advises not to use tablets/capsules for more than 10 days unless advised by a doctor.
+- Avoid or review in NSAID hypersensitivity, active/recurrent peptic ulcer or GI bleeding, severe renal/hepatic/cardiac failure, pregnancy (especially third trimester), anticoagulant use, corticosteroids, SSRIs, antihypertensives and concurrent NSAIDs.
+
+Sources:
+- NHS — Ibuprofen for adults: https://www.nhs.uk/medicines/ibuprofen-for-adults/
+  - Exact section: How to take common types of ibuprofen — 200 mg and 400 mg tablets/capsules; Important; pregnancy and interactions.
+- electronic Medicines Compendium — Ibuprofen 200 mg Tablets SmPC: https://www.medicines.org.uk/emc/product/101385/smpc
+  - Exact sections: 4.2 Posology and method of administration; 4.3 Contraindications.
+
 ## Data and approval controls
 
 - These candidates are for symptomatic relief only; they do not treat the underlying cause of fever or pain.
