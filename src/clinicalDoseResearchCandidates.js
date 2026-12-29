@@ -302,6 +302,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   durationDaysMin:5,
   durationDaysMax:5,
   ageMinimumMonths:0,
+  ageMinimumInclusive:true,
   ageMaximumMonths:6,
   ageMaximumInclusive:false,
   exclusions:["specialist-review-for-young-infants","neonates-require-age-specific-assessment","immunocompromised"],
