@@ -1037,4 +1037,160 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
   calculatorEnabled:false
  }
+
+ // Systemic corticosteroid research candidates for croup. Routes and severity
+ // are kept separate; source-unspecified repeat frequency is deliberately null.
+ {
+  id:"dexamethasone-croup-mild-moderate-oral-rch-aci",
+  therapeuticClass:"systemic-corticosteroid",
+  ingredient:"dexamethasone",
+  ingredientInn:"dexamethasone",
+  population:"child",
+  indicationId:"croup-mild-moderate",
+  indicationAr:"الخانوق الخفيف إلى المتوسط",
+  indicationEn:"Mild-to-moderate croup when corticosteroid treatment is indicated",
+  route:"oral",
+  dosageMode:"mg/kg/dose",
+  doseMgPerKg:0.15,
+  frequencyPerDay:1,
+  intervalHours:24,
+  maxDoseMg:12,
+  durationDaysMin:1,
+  durationDaysMax:1,
+  exclusions:["barking-cough-without-stridor-no-steroid-indicated","under-6-months-paediatric-team-review","alternative-diagnosis-must-be-considered","corticosteroid-hypersensitivity"],
+  notes:"Single oral dose only when stridor is present or relevant risk factors exist; barking cough alone without stridor does not require steroids. Maximum 12 mg is taken from the NSW ACI ECAT single-dose protocol. This is a research candidate, not a self-treatment instruction; assess severity and escalation needs.",
+  source:{
+   title:"Royal Children's Hospital Melbourne – Croup (Laryngotracheobronchitis)",
+   url:"https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+   section:"Medication – Mild and Moderate croup",
+   accessed:"2026-12-29"
+  },
+  supportingSources:[{
+   title:"NSW Agency for Clinical Innovation – Croup-like illness, Paediatric ECAT protocol",
+   url:"https://aci.health.nsw.gov.au/ecat/paediatric/croup-like-illness",
+   section:"Specific treatment – Mild–moderate croup (single dose; maximum 12 mg)",
+   accessed:"2026-12-29"
+  }],
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
+ },
+ {
+  id:"prednisolone-croup-mild-moderate-oral-rch-aci",
+  therapeuticClass:"systemic-corticosteroid",
+  ingredient:"prednisolone",
+  ingredientInn:"prednisolone",
+  population:"child",
+  indicationId:"croup-mild-moderate",
+  indicationAr:"الخانوق الخفيف إلى المتوسط",
+  indicationEn:"Mild-to-moderate croup when corticosteroid treatment is indicated",
+  route:"oral",
+  dosageMode:"mg/kg/dose",
+  doseMgPerKg:1,
+  frequencyPerDay:1,
+  intervalHours:24,
+  maxDoseMg:50,
+  durationDaysMin:1,
+  durationDaysMax:1,
+  exclusions:["barking-cough-without-stridor-no-steroid-indicated","under-6-months-paediatric-team-review","alternative-diagnosis-must-be-considered","corticosteroid-hypersensitivity","do-not-combine-with-dexamethasone-alternative"],
+  notes:"Single oral dose is an alternative to dexamethasone, not an additional corticosteroid. Use only when stridor or relevant risk factors justify steroid treatment; barking cough alone without stridor does not require steroids. Maximum 50 mg is from the NSW ACI ECAT single-dose protocol.",
+  source:{
+   title:"Royal Children's Hospital Melbourne – Croup (Laryngotracheobronchitis)",
+   url:"https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+   section:"Medication – Mild and Moderate croup",
+   accessed:"2026-12-29"
+  },
+  supportingSources:[{
+   title:"NSW Agency for Clinical Innovation – Croup-like illness, Paediatric ECAT protocol",
+   url:"https://aci.health.nsw.gov.au/ecat/paediatric/croup-like-illness",
+   section:"Specific treatment – Mild–moderate croup (single dose; maximum 50 mg)",
+   accessed:"2026-12-29"
+  }],
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
+ },
+ {
+  id:"dexamethasone-croup-severe-oral-rch",
+  therapeuticClass:"systemic-corticosteroid",
+  ingredient:"dexamethasone",
+  ingredientInn:"dexamethasone",
+  population:"child",
+  indicationId:"croup-severe-life-threatening",
+  indicationAr:"الخانوق الشديد أو المهدد للحياة",
+  indicationEn:"Severe or life-threatening croup",
+  route:"oral",
+  dosageMode:"mg/kg/dose",
+  doseMgPerKg:0.6,
+  frequencyPerDay:null,
+  intervalHours:null,
+  frequencyNotSpecifiedBySource:true,
+  maxDoseMg:12,
+  durationNotSpecifiedBySource:true,
+  exclusions:["senior-clinician-and-high-acuity-care-required","nebulised-adrenaline-and-airway-escalation-assessment","not-for-outpatient-self-treatment","under-6-months-paediatric-team-review","alternative-diagnosis-must-be-considered","corticosteroid-hypersensitivity"],
+  notes:"RCH severe-croup dose: 0.6 mg/kg PO, maximum 12 mg. This is an emergency/high-acuity pathway with senior clinician review and nebulised adrenaline; the source does not specify a repeat interval or course duration, so neither is inferred.",
+  source:{
+   title:"Royal Children's Hospital Melbourne – Croup (Laryngotracheobronchitis)",
+   url:"https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+   section:"Medication – Severe croup",
+   accessed:"2026-12-29"
+  },
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
+ },
+ {
+  id:"dexamethasone-croup-severe-im-rch",
+  therapeuticClass:"systemic-corticosteroid",
+  ingredient:"dexamethasone",
+  ingredientInn:"dexamethasone",
+  population:"child",
+  indicationId:"croup-severe-life-threatening",
+  indicationAr:"الخانوق الشديد أو المهدد للحياة",
+  indicationEn:"Severe or life-threatening croup",
+  route:"im",
+  dosageMode:"mg/kg/dose",
+  doseMgPerKg:0.6,
+  frequencyPerDay:null,
+  intervalHours:null,
+  frequencyNotSpecifiedBySource:true,
+  maxDoseMg:12,
+  durationNotSpecifiedBySource:true,
+  exclusions:["senior-clinician-and-high-acuity-care-required","nebulised-adrenaline-and-airway-escalation-assessment","not-for-outpatient-self-treatment","under-6-months-paediatric-team-review","alternative-diagnosis-must-be-considered","corticosteroid-hypersensitivity"],
+  notes:"RCH severe-croup dose: 0.6 mg/kg IM, maximum 12 mg. For life-threatening croup, the guideline specifies IM/IV dexamethasone. This is an emergency/high-acuity pathway; the source does not specify a repeat interval or course duration.",
+  source:{
+   title:"Royal Children's Hospital Melbourne – Croup (Laryngotracheobronchitis)",
+   url:"https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+   section:"Medication – Severe and Life-threatening croup",
+   accessed:"2026-12-29"
+  },
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
+ },
+ {
+  id:"dexamethasone-croup-severe-iv-rch",
+  therapeuticClass:"systemic-corticosteroid",
+  ingredient:"dexamethasone",
+  ingredientInn:"dexamethasone",
+  population:"child",
+  indicationId:"croup-severe-life-threatening",
+  indicationAr:"الخانوق الشديد أو المهدد للحياة",
+  indicationEn:"Severe or life-threatening croup",
+  route:"iv",
+  dosageMode:"mg/kg/dose",
+  doseMgPerKg:0.6,
+  frequencyPerDay:null,
+  intervalHours:null,
+  frequencyNotSpecifiedBySource:true,
+  maxDoseMg:12,
+  durationNotSpecifiedBySource:true,
+  exclusions:["senior-clinician-and-high-acuity-care-required","nebulised-adrenaline-and-airway-escalation-assessment","not-for-outpatient-self-treatment","under-6-months-paediatric-team-review","alternative-diagnosis-must-be-considered","corticosteroid-hypersensitivity"],
+  notes:"RCH severe-croup dose: 0.6 mg/kg IV, maximum 12 mg. For life-threatening croup, the guideline specifies IM/IV dexamethasone. This is an emergency/high-acuity pathway; the source does not specify a repeat interval or course duration.",
+  source:{
+   title:"Royal Children's Hospital Melbourne – Croup (Laryngotracheobronchitis)",
+   url:"https://www.rch.org.au/clinicalguide/guideline_index/Croup_Laryngotracheobronchitis/",
+   section:"Medication – Severe and Life-threatening croup",
+   accessed:"2026-12-29"
+  },
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
+ }
+
 ];
