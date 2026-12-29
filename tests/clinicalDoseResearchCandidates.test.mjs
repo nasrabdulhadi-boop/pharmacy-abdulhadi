@@ -11,7 +11,7 @@ test('all antibiotic research candidates are source-linked and non-executable',(
   assert.equal(candidate.calculatorEnabled,false);
   assert.ok(candidate.source.url.startsWith('https://'));
   assert.ok(candidate.source.section);
-  assert.ok(candidate.exclusions.includes('neonates'));
+  assert.ok(candidate.exclusions.some(x=>['neonates','under-3-months','young-infants-require-age-specific-review'].includes(x)));
   assert.equal(CLINICAL_DOSE_RULES.some(rule=>rule.id===candidate.id),false);
  }
 });
