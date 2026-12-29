@@ -33,6 +33,7 @@ test('cefalexin uncomplicated UTI candidate is limited to well children over 3 m
  assert.ok(candidate);
  assert.equal(candidate.ageMinimumMonths,3);
  assert.equal(candidate.ageMinimumInclusive,false);
+ assert.match(candidate.indicationEn,/Cystitis/);
  assert.ok(candidate.exclusions.includes('under-3-months'));
  assert.ok(candidate.exclusions.includes('systemically-unwell'));
  assert.ok(candidate.exclusions.includes('acute-pyelonephritis'));
