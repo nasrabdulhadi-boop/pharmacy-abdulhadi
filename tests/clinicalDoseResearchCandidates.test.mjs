@@ -4,9 +4,9 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all antibiotic research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,10);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,12);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
-  assert.ok(['cefalexin','amoxicillin'].includes(candidate.ingredientInn));
+  assert.ok(['cefalexin','amoxicillin','azithromycin'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
   assert.equal(candidate.calculatorEnabled,false);
   assert.ok(candidate.source.url.startsWith('https://'));
@@ -72,4 +72,17 @@ test('amoxicillin candidates distinguish otitis media and pneumonia regimens',()
  assert.equal(moderate.frequencyPerDay,3);
  assert.equal(moderate.durationDaysMin,5);
  assert.equal(moderate.durationDaysMax,5);
+});
+
+test('azithromycin pertussis candidates preserve the age split and loading/maintenance phases',()=>{
+ const under6=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='azithromycin-pertussis-under-6m-rch');
+ const from6=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='azithromycin-pertussis-6m-plus-rch');
+ assert.ok(under6 && from6);
+ assert.equal(under6.doseMgPerKg,10);
+ assert.equal(under6.durationDaysMin,5);
+ assert.equal(from6.dosePhases.length,2);
+ assert.deepEqual(from6.dosePhases.map(x=>x.doseMgPerKg),[10,5]);
+ assert.deepEqual(from6.dosePhases.map(x=>x.days),[1,4]);
+ assert.deepEqual(from6.dosePhases.map(x=>x.maxDoseMg),[500,250]);
+ assert.equal(from6.frequencyPerDay,1);
 });
