@@ -34,16 +34,24 @@ The following nine tables were created in QA by migration `20261229151923_clinic
 
 All nine tables are empty after migration. No product rows or existing clinical rules were copied into them.
 
-## Approval and source gate
+## Approval, identity and source gates
 
 Rule lifecycle:
 `RESEARCH_CANDIDATE → IDENTITY_VERIFIED → CLINICAL_REVIEW → APPROVED`
 
-A dose rule defaults to `RESEARCH_CANDIDATE` and `calculator_enabled = false`. A database check prevents enabling it unless it is APPROVED, has a review timestamp, and has at least one current reviewed source. A source trigger maintains the current-reviewed-source count. A transaction-based QA smoke test confirmed:
-- an attempt to enable an approved rule with no current reviewed source is rejected;
-- adding a current reviewed source updates the rule's source count;
-- enabling the sourced, reviewed rule succeeds in the test transaction;
-- the test transaction was rolled back and left no records.
+A dose rule defaults to `RESEARCH_CANDIDATE` and `calculator_enabled = false`. Database constraints prevent enabling it unless:
+- approval status is `APPROVED`;
+- the rule has a review timestamp;
+- at least one current reviewed source exists;
+- its canonical ingredient identity is verified;
+- its indication identity is verified.
+
+Triggers maintain the current-reviewed-source count and synchronize ingredient/indication verification flags when their parent records change. Transaction-based QA smoke tests confirmed:
+- enabling without a current reviewed source is rejected;
+- enabling with an unverified ingredient or indication is rejected;
+- the source trigger updates the source count;
+- once ingredient and indication identities are verified and a current reviewed source is attached, the rule can be enabled in the test transaction;
+- all test transactions were rolled back and left no records.
 
 This database gate is necessary but not sufficient for clinical approval: human clinical review and evidence verification remain mandatory.
 
@@ -61,8 +69,9 @@ This database gate is necessary but not sufficient for clinical approval: human 
 
 - `supabase/migrations/20261229151756_secure_clinical_ingredient_master_read_only.sql`
 - `supabase/migrations/20261229151923_clinical_dose_normalized_schema_v1.sql`
+- `supabase/migrations/20261229152139_clinical_dose_publish_identity_gate_v1.sql`
 
-Both were applied only to the isolated QA Supabase project. Production was not changed.
+All three were applied only to the isolated QA Supabase project. Production was not changed.
 
 ## Remaining rollout sequence
 
