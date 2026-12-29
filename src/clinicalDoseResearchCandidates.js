@@ -1036,7 +1036,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   },
   approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
   calculatorEnabled:false
- }
+ },
 
  // Systemic corticosteroid research candidates for croup. Routes and severity
  // are kept separate; source-unspecified repeat frequency is deliberately null.
