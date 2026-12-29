@@ -8,8 +8,8 @@
 |---|---|---|---|
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
-| 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; no clinical records seeded |
-| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 15 source-linked candidates retained as non-executable; exact month-based age boundaries added for the under-6/6+ month and under-12/12+ month splits; normalized QA schema extended to store month bounds without day approximations. latest verified QA Preview build READY; 153 tests passed, 0 failed before the latest inclusive-boundary refinement; latest QA Preview build READY on commit `916997ec824306b4ebc30683207c21db0bf0c327`; 153 tests passed, 0 failed |
+| 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; tables were empty at schema completion, before the controlled Stage 4 research seed |
+| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 16 source-linked antibiotic candidates; exact month and inclusive/exclusive age boundaries; 16 rules seeded to QA as non-executable; source audit documented; latest code Preview READY with 153/153 tests passing |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | PREPARATION — first cefuroxime catalogue audit documented; package verification and database seeding not started |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
@@ -58,15 +58,19 @@ Verification performed:
 
 ## Stage 4 — antibiotic evidence batch in progress
 
-A follow-up QA migration added exact integer month bounds to `clinical_dose_rules`. The initial candidate dataset's approximate day conversions (91/364/365 days) were replaced with month bounds for the 3-month UTI/pyelonephritis threshold and 12-month pyelonephritis split. Azithromycin pertussis candidates now explicitly encode 0–5 months and 6+ months. Cefuroxime candidates retain 3–144 months. The rule schema prohibits mixing day-based and month-based age units within one rule. The test suite was updated to assert these exact boundaries. The first deployment generated from the candidate-only commit failed because it ran against the previous test revision; the subsequent commit updated the age-boundary assertions. The resulting QA Preview deployment is READY and reports 153 tests passed, 0 failed. No candidate was activated.
+QA migrations added exact month bounds and explicit inclusive/exclusive flags to `clinical_dose_rules`. The initial approximate day conversions were removed. The UTI and under-12-month pyelonephritis candidates use a strict lower boundary above 3 months; under-12-month pyelonephritis is strictly below 12 months; pertussis is birth to strictly under 6 months versus 6 months and over; cefuroxime label candidates use 3–144 months inclusive. Day and month units cannot be mixed in one rule, and exclusive flags require a bound.
+
+The normalized QA seed now contains 4 provisional ingredients, 14 provisional indications, 16 research-candidate rules, 16 unreviewed sources, 2 azithromycin phases and 46 safety/exclusion conditions. A direct attempt to enable an unapproved candidate was rejected; enabled rules remain zero. The latest code Preview deployment for commit `6af4484f5388538f309e9e68cd091219eb7491c4` is READY and reports 153 tests passed, 0 failed. No candidate was activated.
 
 
-Added fifteen research-only candidates to `src/clinicalDoseResearchCandidates.js`:
+Added sixteen research-only candidates to `src/clinicalDoseResearchCandidates.js`:
 
-- Cefalexin: mild/moderate cellulitis, impetigo when systemic therapy is indicated, mild cervical lymphadenitis, uncomplicated UTI in a well child over 3 months, pyelonephritis with separate age bands (<12 months and ≥12 months), and oral step-down for uncomplicated osteomyelitis after clinical response.
+- Cefalexin: mild/moderate cellulitis, impetigo when systemic therapy is indicated, mild cervical lymphadenitis, cystitis/lower UTI in a well child over 3 months, pyelonephritis with separate age bands (<12 months and ≥12 months), and oral step-down for uncomplicated osteomyelitis after clinical response.
 - Amoxicillin: acute otitis media when antibiotics are indicated, mild outpatient pneumonia, and moderate inpatient pneumonia.
 - Azithromycin: pertussis in infants under 6 months and children 6 months and over, with separate loading/maintenance phases for the latter.
-- Cefuroxime axetil: pediatric oral-suspension label candidates for pharyngitis/tonsillitis, acute otitis media and impetigo; kept separate from tablet regimens.
+- Cefuroxime axetil: pediatric oral-suspension label candidates for pharyngitis/tonsillitis, acute otitis media, acute bacterial maxillary sinusitis and impetigo; kept separate from tablet regimens.
+
+Evidence audit: `docs/clinical-antibiotic-evidence-audit-batch-01.md`.
 
 Evidence references:
 - RCH Cellulitis and other bacterial skin infections: https://www.rch.org.au/clinicalguide/guideline_index/cellulitis_and_skin_infections/
@@ -79,8 +83,8 @@ Important scope limits:
 - These are Australian RCH empirical recommendations, not Syrian national protocols. The source itself advises checking local antimicrobial susceptibility patterns.
 - Each candidate records indication, population, route, dose basis, frequency, maximum dose, duration, exclusions and exact source section.
 - Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
-- All fifteen candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false`; none is imported into `CLINICAL_DOSE_RULES` or the database dose-rule table.
-- `tests/clinicalDoseResearchCandidates.test.mjs` now covers all fifteen candidates, including the cefuroxime daily-dose and formulation constraints. Vercel Preview completed successfully on commit `f496b131601d59cc6c89a7a876dd90e81dceb354`; the build log shows 31 passing test events and no failed tests. The build has zero duplicate translation-key warnings. Non-blocking warnings remain for a large JavaScript chunk (>500 kB) and missing React list keys in the pre-existing `SupplierDebts` component; neither caused the build to fail. No separate GitHub Actions run was returned.
+- All sixteen candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false` in JavaScript. Their normalized QA rows are `RESEARCH_CANDIDATE`, have `calculator_enabled=false`, and have unreviewed sources and provisional identities; none is imported into `CLINICAL_DOSE_RULES`.
+- `tests/clinicalDoseResearchCandidates.test.mjs` covers all sixteen candidates, including exact age inclusivity, cefuroxime daily-dose and formulation constraints, and the fourth label indication. Vercel Preview completed successfully on commit `6af4484f5388538f309e9e68cd091219eb7491c4`; the build log reports 153 tests passed and 0 failed. The build has zero duplicate translation-key warnings. Non-blocking warnings remain for a large JavaScript chunk (>500 kB) and missing React list keys in the pre-existing `SupplierDebts` component; neither caused the build to fail. No separate GitHub Actions run was returned.
 
 ## Stage 6 — Syrian formulation catalogue preparation
 
