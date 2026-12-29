@@ -9,8 +9,8 @@
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
 | 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; tables were empty at schema completion, before the controlled Stage 4 research seed |
-| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 16 source-linked antibiotic candidates; exact month and inclusive/exclusive age boundaries; 16 rules seeded to QA as non-executable; source audit documented; latest code Preview READY with 153/153 tests passing |
-| 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | IN PROGRESS — 11 analgesic/antipyretic and antihistamine candidates; 27 normalized rules total; latest QA Preview READY; 159 tests passed, 0 failed |
+| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 21 source-linked antibiotic candidates (16 pediatric research candidates + 5 adult/adolescent label candidates); 21 normalized rules seeded to QA as non-executable; exact source audits; latest shared code Preview passes 161/161 tests |
+| 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | IN PROGRESS — 11 analgesic/antipyretic and antihistamine candidates; 32 normalized rules total across all classes; latest QA Preview READY; 161 tests passed, 0 failed |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | PREPARATION — first cefuroxime catalogue audit documented; package verification and formulation database seeding not started |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
 | 8 | Full QA and regression | Unit, integration, RLS, admin UI, all clinical tabs and existing system regression pass | NOT STARTED |
@@ -43,6 +43,8 @@ Three migrations were applied only to Supabase project `vpjxdsprfcpqclnhbeoh` an
 - `20261229180000_clinical_dose_age_month_bounds_v1.sql`
 - `20261229180100_clinical_dose_age_bounds_consistency_v1.sql`
 - `20261229180200_clinical_dose_age_bound_inclusivity_v1.sql`
+- `20261229180300_clinical_dose_weight_bound_inclusivity_v1.sql`
+- `20261229180400_secure_clinical_ingredient_catalog_read_only_v1.sql`
 
 The normalized layer contains nine tables. `clinical_dose_rules` now also stores `age_min_months` and `age_max_months` alongside day-based bounds, with database checks enforcing non-negative values, ordered ranges and no mixing of day/month units in one rule:
 `clinical_ingredients`, `clinical_indications`, `clinical_ingredient_synonyms`, `clinical_ingredient_components`, `clinical_dose_rules`, `clinical_dose_rule_phases`, `clinical_dose_rule_sources`, `clinical_formulations`, and `clinical_rule_safety_conditions`.
@@ -60,17 +62,18 @@ Verification performed:
 
 QA migrations added exact month bounds and explicit inclusive/exclusive flags to `clinical_dose_rules`. The initial approximate day conversions were removed. The UTI and under-12-month pyelonephritis candidates use a strict lower boundary above 3 months; under-12-month pyelonephritis is strictly below 12 months; pertussis is birth to strictly under 6 months versus 6 months and over; cefuroxime label candidates use 3–144 months inclusive. Day and month units cannot be mixed in one rule, and exclusive flags require a bound.
 
-The normalized QA data now contains 8 provisional ingredients, 16 provisional indications, 27 research-candidate rules, 31 unreviewed sources, 2 azithromycin phases and 108 safety/exclusion conditions. All 27 rules remain gated and calculator-disabled. A direct attempt to enable an unapproved candidate was rejected; enabled rules remain zero. The antibiotic-only code Preview deployment for commit `6af4484f5388538f309e9e68cd091219eb7491c4` was READY and reported 153 tests passed, 0 failed. No candidate was activated.
+The normalized QA data now contains 8 provisional ingredients, 18 provisional indications, 32 research-candidate rules, 36 unreviewed source records, 2 azithromycin phases and 138 safety/exclusion conditions. All 32 rules remain gated and calculator-disabled. Attempts to enable unapproved candidates from the latest adult antibiotic batch were rejected by the publish constraint; enabled rules remain zero. The latest code Preview for commit `01c06ccdb7aef6cdae07e49856c115db262b482f` is READY and reports 161 tests passed, 0 failed. No candidate was activated.
 
 
-Added sixteen research-only candidates to `src/clinicalDoseResearchCandidates.js`:
+Added twenty-one antibiotic research candidates to `src/clinicalDoseResearchCandidates.js`:
 
 - Cefalexin: mild/moderate cellulitis, impetigo when systemic therapy is indicated, mild cervical lymphadenitis, cystitis/lower UTI in a well child over 3 months, pyelonephritis with separate age bands (<12 months and ≥12 months), and oral step-down for uncomplicated osteomyelitis after clinical response.
 - Amoxicillin: acute otitis media when antibiotics are indicated, mild outpatient pneumonia, and moderate inpatient pneumonia.
 - Azithromycin: pertussis in infants under 6 months and children 6 months and over, with separate loading/maintenance phases for the latter.
-- Cefuroxime axetil: pediatric oral-suspension label candidates for pharyngitis/tonsillitis, acute otitis media, acute bacterial maxillary sinusitis and impetigo; kept separate from tablet regimens.
+- Cefuroxime axetil: pediatric oral-suspension label candidates for pharyngitis/tonsillitis, acute otitis media, acute bacterial maxillary sinusitis and impetigo; kept separate from tablet regimens. Added adult/adolescent tablet-label candidates for susceptible pharyngitis/tonsillitis, acute bacterial maxillary sinusitis, uncomplicated skin/skin-structure infection and uncomplicated UTI.
+- Azithromycin: added an adult acute bacterial sinusitis label candidate (500 mg daily for 3 days) with strict macrolide resistance, QT, electrolyte, hepatic and interaction review gates.
 
-Evidence audit: `docs/clinical-antibiotic-evidence-audit-batch-01.md`.
+Evidence audits: `docs/clinical-antibiotic-evidence-audit-batch-01.md` and `docs/adult-antibiotic-evidence-audit-batch-01.md`.
 
 Evidence references:
 - RCH Cellulitis and other bacterial skin infections: https://www.rch.org.au/clinicalguide/guideline_index/cellulitis_and_skin_infections/
@@ -83,8 +86,8 @@ Important scope limits:
 - These are Australian RCH empirical recommendations, not Syrian national protocols. The source itself advises checking local antimicrobial susceptibility patterns.
 - Each candidate records indication, population, route, dose basis, frequency, maximum dose, duration, exclusions and exact source section.
 - Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
-- All sixteen candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false` in JavaScript. Their normalized QA rows are `RESEARCH_CANDIDATE`, have `calculator_enabled=false`, and have unreviewed sources and provisional identities; none is imported into `CLINICAL_DOSE_RULES`.
-- `tests/clinicalDoseResearchCandidates.test.mjs` covers all sixteen candidates, including exact age inclusivity, cefuroxime daily-dose and formulation constraints, and the fourth label indication. Vercel Preview completed successfully on commit `6af4484f5388538f309e9e68cd091219eb7491c4`; the build log reports 153 tests passed and 0 failed. The build has zero duplicate translation-key warnings. Non-blocking warnings remain for a large JavaScript chunk (>500 kB) and missing React list keys in the pre-existing `SupplierDebts` component; neither caused the build to fail. No separate GitHub Actions run was returned.
+- All twenty-one antibiotic candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false` in JavaScript. Their normalized QA rows are `RESEARCH_CANDIDATE`, have `calculator_enabled=false`, and have unreviewed sources and provisional identities; none is imported into `CLINICAL_DOSE_RULES`.
+- `tests/clinicalDoseResearchCandidates.test.mjs` covers all thirty-two research candidates, including exact age inclusivity, pediatric cefuroxime daily-dose and formulation constraints, adult cefuroxime tablet-only indications, renal interval gates, and azithromycin QT/resistance gates. Vercel Preview completed successfully on commit `01c06ccdb7aef6cdae07e49856c115db262b482f`; the build log reports 161 tests passed and 0 failed. The build has zero duplicate translation-key warnings. Non-blocking warnings remain for a large JavaScript chunk (>500 kB) and missing React list keys in the pre-existing `SupplierDebts` component; neither caused the build to fail. No separate GitHub Actions run was returned.
 
 ## Stage 5 — analgesic and antipyretic evidence batch in progress
 
@@ -92,7 +95,7 @@ Added five analgesic/antipyretic research candidates covering pediatric paraceta
 
 Added six antihistamine research candidates: three cetirizine scored-tablet age bands and three loratadine scored-tablet age/weight bands. Cetirizine renal adjustment is a hard review gate; end-stage renal disease is blocked. Loratadine leaves exactly 30 kg unassigned because the cited leaflet defines less than 30 kg and more than 30 kg; the candidate does not guess. Tablet rules are not applied to syrups. The neonatal paracetamol candidate excludes premature neonates and requires verification of liquid excipients before any mL conversion. Ibuprofen records explicit age and weight cutoffs plus dehydration, renal, GI bleeding, anticoagulant, NSAID allergy and chickenpox cautions.
 
-Evidence audits: `docs/analgesic-antipyretic-evidence-audit-batch-01.md` and `docs/antihistamine-evidence-audit-batch-01.md`. All eleven rules are research-only and unreviewed. They have not been added to the legacy calculator rules. Latest code Preview for commit `14b8e1820e96223d62ff623a4c5e5d09e5d96db0` is READY and reports 159 tests passed, 0 failed.
+Evidence audits: `docs/analgesic-antipyretic-evidence-audit-batch-01.md` and `docs/antihistamine-evidence-audit-batch-01.md`. All eleven rules are research-only and unreviewed. They have not been added to the legacy calculator rules. The latest shared Preview now includes the adult antibiotic batch and reports 161 tests passed, 0 failed.
 
 A post-seed permissions audit also found the pre-existing `clinical_ingredient_catalog` view had broad write grants. The view is `security_invoker=true`; QA migration `20261229180400_secure_clinical_ingredient_catalog_read_only_v1.sql` revoked those grants and restored authenticated SELECT-only access. Verification found zero authenticated non-SELECT grants and zero anon grants on that view.
 
@@ -109,3 +112,9 @@ A read-only QA catalogue review was documented in [clinical-formulation-audit-ce
 5. The Syrian market is used to verify commercial formulation and pack strength, not to invent clinical regimens.
 6. Existing sales, stock, purchase, debtor, cashbox and reporting data are outside the clinical schema migration scope.
 7. No Production migration or merge without explicit owner approval.
+
+## Stage 4/5 — adult antibiotic batch extension
+
+Added four cefuroxime axetil tablet-label candidates for adults/adolescents aged 13 years and over (susceptible pharyngitis/tonsillitis, mild-to-moderate acute bacterial maxillary sinusitis, uncomplicated skin/skin-structure infection, uncomplicated UTI) and one adult azithromycin acute bacterial sinusitis label candidate. These are label regimens only, not Syrian empiric recommendations. Cefuroxime candidates hard-gate renal impairment because the label requires changing the dosing interval below CrCl 30 mL/min; tablet candidates cannot be used for suspensions or injectable cefuroxime. Azithromycin includes QT/arrhythmia, electrolyte, hepatic, warfarin and local macrolide resistance review conditions.
+
+Evidence audit: `docs/adult-antibiotic-evidence-audit-batch-01.md`. All five new rules were seeded into isolated QA with five unreviewed source records and 30 safety conditions. Publish-gate smoke tests attempted to activate each of the five rules and all were rejected. Final QA snapshot: 8 provisional ingredients, 18 provisional indications, 32 candidate rules, 36 unreviewed sources, 138 safety conditions, 0 enabled rules. QA product count remains 18,242. Security audit found no clinical-table findings; authenticated non-SELECT grants and anon grants remain zero on clinical objects. Existing unrelated project-wide advisor findings remain outside this clinical batch.
