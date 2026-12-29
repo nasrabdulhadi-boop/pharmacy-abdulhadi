@@ -28,3 +28,10 @@ The severe-croup RCH source specifies 0.6 mg/kg (maximum 12 mg) by PO/IM/IV. It 
 - The source does not provide repeat interval/course duration for the severe dose; these remain null and explicitly source-unspecified.
 - All five candidates remain PROVISIONAL_REVIEW_REQUIRED and calculatorEnabled=false. They are not imported into the executable legacy dose rules.
 - No Syrian product concentration or formulation is inferred. No formulation record is created from these clinical dose sources.
+
+
+## Isolated QA seeding and verification
+
+The five candidates were seeded into the normalized clinical tables in isolated QA only. The QA snapshot after seeding is 10 provisional ingredients, 20 provisional indications, 37 research-candidate rules, 43 unreviewed source records and 162 safety conditions. The croup batch contributes 2 provisional ingredient identities, 2 provisional indication identities, 5 rules, 7 unreviewed source records and 24 safety conditions. All five croup rules remain RESEARCH_CANDIDATE, calculator_enabled=false, with both identity gates false and zero verified-current-source count. A transaction-based publish-gate check rejected attempts to enable all five rules. All five clinical tables retain RLS enabled, authenticated SELECT-only grants, no anon SELECT and no authenticated write grants. The products table remains at 18,242 rows. No formulation, sales, stock, purchase, debtor or cashbox data was changed.
+
+The source/tests are committed to the feature branch. The intermediate preview build for commit f5a1556 failed on a missing comma between array entries; this was corrected in commit 81cd957. A final build could not be run because Vercel returned HTTP 402 with the daily deployment API limit exceeded (retry after 24 hours). Therefore the corrected branch's automated test result remains unverified; do not describe the croup code as build-passing until a fresh preview build completes.
