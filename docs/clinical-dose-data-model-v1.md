@@ -26,13 +26,17 @@ The following nine tables were created in QA by migration `20261229151923_clinic
 2. **clinical_indications** — stable indication code, bilingual labels, clinical scope and optional terminology codes.
 3. **clinical_ingredient_synonyms** — language-aware aliases and spelling variants linked to a canonical ingredient, with verification status.
 4. **clinical_ingredient_components** — fixed-combination component mapping, component order and optional component strength/ratio.
-5. **clinical_dose_rules** — one indication-, population- and route-specific regimen, including age/weight bounds, dosing basis, dose range, frequency/interval, maximums, duration, review flags and approval state.
+5. **clinical_dose_rules** — one indication-, population- and route-specific regimen, including day-based or exact month-based age bounds (the two units cannot be mixed in one rule), weight bounds, dosing basis, dose range, frequency/interval, maximums, duration, review flags and approval state.
 6. **clinical_dose_rule_phases** — ordered loading/maintenance/taper phases with their own dose, interval, duration and maximums.
 7. **clinical_dose_rule_sources** — source publisher/title/URL/exact section, source type, jurisdiction, dates, version and review state.
 8. **clinical_formulations** — market-specific formulation, route, concentration numerator/denominator, optional product metadata and label/regulatory verification provenance.
 9. **clinical_rule_safety_conditions** — contraindications, cautions, allergies, duplicate-ingredient checks, organ-function flags, interactions and monitoring with explicit engine behavior.
 
 All nine tables are empty after migration. No product rows or existing clinical rules were copied into them.
+
+## Exact age-boundary representation
+
+QA migration `clinical_dose_age_month_bounds_v1` added `age_min_months` and `age_max_months` to `clinical_dose_rules`. Migration `clinical_dose_age_bounds_consistency_v1` added non-negative and ordered-range checks and prevents mixing day and month bounds within a single rule. This avoids approximating calendar-month thresholds such as 3, 6 or 12 months as fixed day counts. Existing day fields remain available for source regimens explicitly expressed in days.
 
 ## Approval, identity and source gates
 
