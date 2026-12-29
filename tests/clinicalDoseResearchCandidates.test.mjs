@@ -4,7 +4,7 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all antibiotic research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,15);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,16);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
   assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
@@ -98,8 +98,9 @@ test('cefuroxime axetil label candidates are suspension-specific and daily-dose 
  const pharyngitis=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefuroxime-axetil-pharyngitis-tonsillitis-suspension-label');
  const otitis=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefuroxime-axetil-acute-otitis-media-suspension-label');
  const impetigo=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefuroxime-axetil-impetigo-suspension-label');
- assert.ok(pharyngitis && otitis && impetigo);
- for(const candidate of [pharyngitis,otitis,impetigo]){
+ const sinusitis=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefuroxime-axetil-acute-bacterial-maxillary-sinusitis-suspension-label');
+ assert.ok(pharyngitis && otitis && impetigo && sinusitis);
+ for(const candidate of [pharyngitis,otitis,impetigo,sinusitis]){
   assert.equal(candidate.dosageFormScope,'oral-suspension-only');
   assert.equal(candidate.dosageMode,'mg/kg/day');
   assert.equal(candidate.frequencyPerDay,2);
@@ -110,4 +111,7 @@ test('cefuroxime axetil label candidates are suspension-specific and daily-dose 
  assert.deepEqual([pharyngitis.doseMgPerKgDay,pharyngitis.maxDailyDoseMg,pharyngitis.durationDaysMin],[20,500,10]);
  assert.deepEqual([otitis.doseMgPerKgDay,otitis.maxDailyDoseMg,otitis.durationDaysMin],[30,1000,10]);
  assert.deepEqual([impetigo.doseMgPerKgDay,impetigo.maxDailyDoseMg,impetigo.durationDaysMin],[30,1000,10]);
+ assert.deepEqual([sinusitis.doseMgPerKgDay,sinusitis.maxDailyDoseMg,sinusitis.durationDaysMin],[30,1000,10]);
+ assert.ok(sinusitis.exclusions.includes('bacterial-diagnosis-required'));
+ assert.match(sinusitis.notes,/with food/i);
 });
