@@ -9,7 +9,7 @@
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
 | 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; no clinical records seeded |
-| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 12 source-linked cefalexin/amoxicillin/azithromycin candidates added; tests authored but not yet executed |
+| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 15 source-linked cefalexin/amoxicillin/azithromycin/cefuroxime-axetil candidates added; tests authored but not yet executed |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | NOT STARTED |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
@@ -55,24 +55,26 @@ Verification performed:
 
 ## Stage 4 — antibiotic evidence batch in progress
 
-Added twelve research-only candidates to `src/clinicalDoseResearchCandidates.js`:
+Added fifteen research-only candidates to `src/clinicalDoseResearchCandidates.js`:
 
 - Cefalexin: mild/moderate cellulitis, impetigo when systemic therapy is indicated, mild cervical lymphadenitis, uncomplicated UTI in a well child over 3 months, pyelonephritis with separate age bands (<12 months and ≥12 months), and oral step-down for uncomplicated osteomyelitis after clinical response.
 - Amoxicillin: acute otitis media when antibiotics are indicated, mild outpatient pneumonia, and moderate inpatient pneumonia.
 - Azithromycin: pertussis in infants under 6 months and children 6 months and over, with separate loading/maintenance phases for the latter.
+- Cefuroxime axetil: pediatric oral-suspension label candidates for pharyngitis/tonsillitis, acute otitis media and impetigo; kept separate from tablet regimens.
 
 Evidence references:
 - RCH Cellulitis and other bacterial skin infections: https://www.rch.org.au/clinicalguide/guideline_index/cellulitis_and_skin_infections/
 - RCH Antimicrobial guidelines: https://www.rch.org.au/clinicalguide/guideline_index/antibiotics/
 - RCH Urinary tract infection: https://www.rch.org.au/clinicalguide/guideline_index/Urinary_tract_infection/
 - RCH Antimicrobial guidelines (pertussis): https://www.rch.org.au/clinicalguide/guideline_index/antibiotics/
+- DailyMed cefuroxime axetil oral suspension label: https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=consumer&setid=135e2dfc-eb47-4d04-a903-a081d36c267e
 
 Important scope limits:
 - These are Australian RCH empirical recommendations, not Syrian national protocols. The source itself advises checking local antimicrobial susceptibility patterns.
 - Each candidate records indication, population, route, dose basis, frequency, maximum dose, duration, exclusions and exact source section.
 - Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
-- All twelve candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false`; none is imported into `CLINICAL_DOSE_RULES` or the database dose-rule table.
-- `tests/clinicalDoseResearchCandidates.test.mjs` was updated to cover the seven candidates and their non-executable status. Vercel Preview completed successfully on commit `31c1c11e0c4a3b58ac0f570332d9c4ee1834bfa5`. The build log shows 31 passing test events and no failed tests; the latest build has zero duplicate-key warnings after cleanup of `src/clinicalCenterI18n.js`. A non-blocking bundle-size warning remains for chunks larger than 500 kB. No separate GitHub Actions run was returned.
+- All fifteen candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false`; none is imported into `CLINICAL_DOSE_RULES` or the database dose-rule table.
+- `tests/clinicalDoseResearchCandidates.test.mjs` was updated to cover the seven candidates and their non-executable status. Vercel Preview completed successfully on commit `31c1c11e0c4a3b58ac0f570332d9c4ee1834bfa5`. The build log for the translation cleanup shows 31 passing test events and no failed tests; it also has zero duplicate-key warnings after cleanup of `src/clinicalCenterI18n.js`. A non-blocking bundle-size warning remains for chunks larger than 500 kB. New cefuroxime candidate tests are now being added and will be validated by the next Preview build. No separate GitHub Actions run was returned.
 
 ## Non-negotiable release controls
 
