@@ -171,13 +171,13 @@ const dictionaries={
  },
  fr:{
  "المركز الصيدلاني":"Centre clinique","مرجع دوائي وحسابات سريرية وتداخلات وسلامة دوائية في مكان واحد.":"Référentiel médicamenteux, calculs cliniques, interactions et sécurité au même endroit.","المرجع الصيدلاني":"Référence pharmaceutique","حاسبة الجرعات":"Calculateur de doses","حساب جرعات الأطفال والبالغين وفق قواعد موثقة":"Calcul des doses pédiatriques et adultes selon des règles vérifiées","دليل الأدوية":"Guide des médicaments","مرجع علمي قابل للبحث بالاسم التجاري أو العلمي":"Référence consultable par nom commercial ou générique","التداخلات الدوائية":"Interactions médicamenteuses","كشف التداخلات وتقييم شدتها والتدبير الصيدلاني":"Détection des interactions et évaluation de leur gravité","المجموعات الدوائية":"Classes thérapeutiques","تصنيف الأدوية ودراسة خصائص كل مجموعة":"Classification des médicaments et profils de chaque classe","التحذيرات والسلامة":"Alertes et sécurité","احتياطات الاستخدام والسمية والأخطاء الدوائية":"Précautions d’emploi, toxicité et erreurs médicamenteuses","المراجع والتحديثات":"Sources et mises à jour","توثيق المصادر والإصدارات والمراجعات العلمية":"Documentation des sources et revues scientifiques","ابحث داخل أقسام المركز...":"Rechercher dans le centre...","مسح البحث":"Effacer la recherche","تبويبات المركز":"Onglets du centre","القسم المحدد":"Section sélectionnée","المرحلة صفر":"Étape zéro","مكونات القسم":"Composants de la section","وحدة مستقلة":"Module indépendant","لا توجد أقسام مطابقة لعبارة البحث.":"Aucune section ne correspond à la recherche.","الهيكل جاهز للتطوير التدريجي. المحتوى والحسابات السريرية لن تُفعّل قبل إدخال قواعد موثقة واختبارها واعتمادها.":"La structure est prête pour un développement progressif. Le contenu clinique restera inactif jusqu’à validation des règles.","المعلومات السريرية للاستخدام المهني بعد التحقق من المصدر.":"Informations cliniques destinées à un usage professionnel après vérification des sources.",
- "حساب جرعات الأطفال والبالغين وفق قواعد موثقة":"Calcul des doses pédiatriques et adultes selon des règles vérifiées",
+ 
  "نبدأ بمضادات حيوية الأطفال، ثم خافضات الحرارة، ثم بقية الفئات.":"Commencer par les antibiotiques pédiatriques, puis les antipyrétiques et les autres classes.",
  "حساب الجرعة بالمليغرام":"Calcul de la dose en milligrammes",
  "تحويل الجرعة إلى mL حسب تركيز المستحضر":"Conversion en mL selon la concentration",
  "عدد الجرعات والفاصل الزمني":"Fréquence et intervalle des prises",
  "الحد الأعلى والتنبيهات":"Dose maximale et alertes",
- "مرجع علمي قابل للبحث بالاسم التجاري أو العلمي":"Référence consultable par nom commercial ou générique",
+ 
  "ملف مستقل لكل دواء، مع محتوى عربي وإنجليزي ومراجع موثقة.":"Une fiche par médicament, en arabe et en anglais, avec des références citées.",
  "الاسم التجاري والعلمي والمواد الفعالة":"Nom commercial, générique et substances actives",
  "الاستطبابات وآلية العمل":"Indications et mécanisme d’action",
@@ -353,25 +353,25 @@ const dictionaries={
  "الاستطبابات وآلية العمل":"Endikasyonlar ve etki mekanizması",
  "الجرعات وموانع الاستعمال":"Dozlar ve kontrendikasyonlar",
  "الآثار الجانبية والتحذيرات":"Yan etkiler ve uyarılar",
- "كشف التداخلات وتقييم شدتها والتدبير الصيدلاني":"Etkileşimleri belirleme, şiddetini değerlendirme ve eczacılık yaklaşımı",
+ 
  "قاعدة تداخلات تربط الدواءين بالتأثير السريري والإجراء المطلوب.":"İki ilacı klinik etkiler ve önerilen yaklaşımla ilişkilendiren veri tabanı.",
  "تصنيف شدة التداخل":"Etkileşim şiddeti sınıflandırması",
  "الآلية والتأثير المتوقع":"Mekanizma ve beklenen etki",
  "التوصية: تجنب أو تعديل أو مراقبة":"Öneri: kaçın, doz ayarla veya izle",
  "مصدر المعلومة وتاريخ مراجعتها":"Bilgi kaynağı ve inceleme tarihi",
- "تصنيف الأدوية ودراسة خصائص كل مجموعة":"İlaç sınıflandırması ve grup özellikleri",
+ 
  "ربط الأدوية بمجموعاتها وتصنيفاتها العلمية دون تكرار بياناتها.":"İlaçları verileri yinelemeden sınıflarıyla ilişkilendirme.",
  "التصنيف والاسم العلمي":"Sınıflandırma ve jenerik ad",
  "آلية العمل والاستطبابات":"Etki mekanizması ve endikasyonlar",
  "موانع الاستعمال والآثار الجانبية":"Kontrendikasyonlar ve yan etkiler",
  "الجرعات والأدوية التابعة للمجموعة":"Dozlar ve sınıftaki ilaçlar",
- "احتياطات الاستخدام والسمية والأخطاء الدوائية":"Kullanım önlemleri, toksisite ve ilaç hataları",
+ 
  "إبراز المخاطر المهمة قبل اتخاذ قرار الصرف أو الإرشاد.":"İlaç verme veya danışmanlık öncesinde önemli riskleri vurgulama.",
  "الأدوية عالية الخطورة":"Yüksek riskli ilaçlar",
  "الحساسية وموانع الاستعمال":"Alerjiler ve kontrendikasyonlar",
  "الجرعة الزائدة والسمية":"Doz aşımı ve toksisite",
  "الحمل والإرضاع والقصور الكلوي والكبدي":"Gebelik, emzirme, böbrek ve karaciğer yetmezliği",
- "توثيق المصادر والإصدارات والمراجعات العلمية":"Kaynakların, sürümlerin ve bilimsel incelemelerin kaydı",
+ 
  "لا تُعتمد معلومة سريرية قبل ربطها بمصدر وتاريخ مراجعة.":"Kaynak ve inceleme tarihi olmadan klinik bilgi onaylanmaz.",
  "المصدر العلمي ورابطه":"Bilimsel kaynak ve bağlantı",
  "تاريخ النشر والإصدار":"Yayın ve sürüm tarihi",
@@ -681,7 +681,7 @@ const dictionaries={
  },
  ru:{
  "المركز الصيدلاني":"Клинический центр","مرجع دوائي وحسابات سريرية وتداخلات وسلامة دوائية في مكان واحد.":"Справочник лекарств, клинические расчёты, взаимодействия и безопасность лекарств в одном месте.","المرجع الصيدلاني":"Фармацевтический справочник","حاسبة الجرعات":"Калькулятор доз","حساب جرعات الأطفال والبالغين وفق قواعد موثقة":"Расчёт детских и взрослых доз по проверенным правилам","دليل الأدوية":"Справочник лекарств","التداخلات الدوائية":"Лекарственные взаимодействия","المجموعات الدوائية":"Фармакологические группы","التحذيرات والسلامة":"Предупреждения и безопасность","المراجع والتحديثات":"Источники и обновления","ابحث داخل أقسام المركز...":"Поиск по разделам центра...","مسح البحث":"Очистить поиск","تبويبات المركز":"Вкладки центра","القسم المحدد":"Выбранный раздел","المرحلة صفر":"Этап ноль","مكونات القسم":"Состав раздела","وحدة مستقلة":"Отдельный модуль","لا توجد أقسام مطابقة لعبارة البحث.":"По запросу разделы не найдены.","الهيكل جاهز للتطوير التدريجي. المحتوى والحسابات السريرية لن تُفعّل قبل إدخال قواعد موثقة واختبارها واعتمادها.":"Структура готова к поэтапной разработке. Клинический контент и расчёты не будут включены до проверки и утверждения правил.","المعلومات السريرية للاستخدام المهني بعد التحقق من المصدر.":"Клиническая информация предназначена для профессионального использования после проверки источника.",
- "حساب جرعات الأطفال والبالغين وفق قواعد موثقة":"Расчёт детских и взрослых доз по проверенным правилам",
+ 
  "نبدأ بمضادات حيوية الأطفال، ثم خافضات الحرارة، ثم بقية الفئات.":"Начинаем с детских антибиотиков, затем жаропонижающих и других групп.",
  "حساب الجرعة بالمليغرام":"Расчёт дозы в миллиграммах",
  "تحويل الجرعة إلى mL حسب تركيز المستحضر":"Пересчёт дозы в мл по концентрации препарата",
