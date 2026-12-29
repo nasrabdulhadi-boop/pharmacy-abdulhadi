@@ -102,6 +102,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   durationDaysMin:5,
   durationDaysMax:5,
   ageMinimumMonths:3,
+  ageMinimumInclusive:false,
   exclusions:["under-3-months","systemically-unwell","acute-pyelonephritis"],
   notes:"RCH recommendation is specifically for children over 3 months who are not sick. Younger infants, unwell children and pyelonephritis follow a different pathway; do not extrapolate this regimen to them.",
   source:{
@@ -214,7 +215,9 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   durationDaysMin:7,
   durationDaysMax:10,
   ageMinimumMonths:3,
-  ageMaximumMonths:11,
+  ageMaximumMonths:12,
+  ageMinimumInclusive:false,
+  ageMaximumInclusive:false,
   exclusions:["under-3-months","seriously-unwell-requires-initial-iv","specialist-consultation-under-6-months","renal-function-review"],
   notes:"RCH UTI guideline lists oral treatment for pyelonephritis in selected children; seriously unwell children and infants under 3 months require initial IV treatment. Seek paediatric advice under 6 months. Duration 7–10 days is the total treatment course, not an oral-only duration.",
   source:{
@@ -299,7 +302,8 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   durationDaysMin:5,
   durationDaysMax:5,
   ageMinimumMonths:0,
-  ageMaximumMonths:5,
+  ageMaximumMonths:6,
+  ageMaximumInclusive:false,
   exclusions:["specialist-review-for-young-infants","neonates-require-age-specific-assessment","immunocompromised"],
   notes:"RCH pertussis regimen for birth to under 6 months: 10 mg/kg orally once daily for 5 days. Infants, especially neonates, require prompt clinician assessment; do not use as a self-directed regimen.",
   source:{
