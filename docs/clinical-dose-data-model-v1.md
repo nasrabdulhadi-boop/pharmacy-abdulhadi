@@ -26,7 +26,7 @@ The following nine tables were created in QA by migration `20261229151923_clinic
 2. **clinical_indications** — stable indication code, bilingual labels, clinical scope and optional terminology codes.
 3. **clinical_ingredient_synonyms** — language-aware aliases and spelling variants linked to a canonical ingredient, with verification status.
 4. **clinical_ingredient_components** — fixed-combination component mapping, component order and optional component strength/ratio.
-5. **clinical_dose_rules** — one indication-, population- and route-specific regimen, including day-based or exact month-based age bounds (the two units cannot be mixed in one rule), weight bounds, dosing basis, dose range, frequency/interval, maximums, duration, review flags and approval state.
+5. **clinical_dose_rules** — one indication-, population- and route-specific regimen, including day-based or exact month-based age bounds with explicit inclusive/exclusive boundary flags (the two units cannot be mixed in one rule), weight bounds, dosing basis, dose range, frequency/interval, maximums, duration, review flags and approval state.
 6. **clinical_dose_rule_phases** — ordered loading/maintenance/taper phases with their own dose, interval, duration and maximums.
 7. **clinical_dose_rule_sources** — source publisher/title/URL/exact section, source type, jurisdiction, dates, version and review state.
 8. **clinical_formulations** — market-specific formulation, route, concentration numerator/denominator, optional product metadata and label/regulatory verification provenance.
@@ -36,7 +36,11 @@ All nine tables are empty after migration. No product rows or existing clinical 
 
 ## Exact age-boundary representation
 
-QA migration `clinical_dose_age_month_bounds_v1` added `age_min_months` and `age_max_months` to `clinical_dose_rules`. Migration `clinical_dose_age_bounds_consistency_v1` added non-negative and ordered-range checks and prevents mixing day and month bounds within a single rule. This avoids approximating calendar-month thresholds such as 3, 6 or 12 months as fixed day counts. Existing day fields remain available for source regimens explicitly expressed in days.
+QA migration `clinical_dose_age_month_bounds_v1` added `age_min_months` and `age_max_months` to `clinical_dose_rules`. Migration `clinical_dose_age_bounds_consistency_v1` added non-negative and ordered-range checks and prevents mixing day and month bounds within a single rule. Migration `clinical_dose_age_bound_inclusivity_v1` added `age_min_inclusive` and `age_max_inclusive`; an exclusive boundary cannot exist without its corresponding age value. This avoids approximating calendar-month thresholds such as 3, 6 or 12 months as fixed day counts and preserves distinctions such as `over 3 months` versus `3 months and over`. Existing day fields remain available for source regimens explicitly expressed in days.
+
+## QA research seed snapshot
+
+The normalized QA layer has been populated with 4 provisional ingredient identities, 13 provisional indications, 15 research-candidate dose rules, 15 unreviewed source records, 2 azithromycin phases and 42 safety/exclusion conditions. All 15 rules remain disabled, unapproved and without verified current sources; ingredient and indication identities remain provisional. These records are for research and review only and cannot be consumed as approved calculator regimens.
 
 ## Approval, identity and source gates
 
@@ -76,6 +80,7 @@ This database gate is necessary but not sufficient for clinical approval: human 
 - `supabase/migrations/20261229152139_clinical_dose_publish_identity_gate_v1.sql`
 - `supabase/migrations/20261229180000_clinical_dose_age_month_bounds_v1.sql`
 - `supabase/migrations/20261229180100_clinical_dose_age_bounds_consistency_v1.sql`
+- `supabase/migrations/20261229180200_clinical_dose_age_bound_inclusivity_v1.sql`
 
 All three were applied only to the isolated QA Supabase project. Production was not changed.
 
