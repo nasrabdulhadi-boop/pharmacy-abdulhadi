@@ -17,7 +17,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:750,
   durationDaysMin:5,
   durationDaysMax:10,
-  ageMinimumDays:28,
+  ageMinimumDays:null,
   exclusions:["neonates","immunocompromised"],
   notes:"Australian RCH empiric guidance. Choice must be checked against local susceptibility patterns, allergy history and clinical severity. Not a Syrian national protocol.",
   source:{
@@ -45,7 +45,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:750,
   durationDaysMin:5,
   durationDaysMax:5,
-  ageMinimumDays:28,
+  ageMinimumDays:null,
   exclusions:["neonates","immunocompromised"],
   notes:"RCH lists topical mupirocin for localized disease; oral cefalexin is not the default for every impetigo case. Confirm extent and local guidance.",
   source:{
@@ -73,7 +73,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:750,
   durationDaysMin:7,
   durationDaysMax:7,
-  ageMinimumDays:28,
+  ageMinimumDays:null,
   exclusions:["neonates","immunocompromised"],
   notes:"RCH empiric recommendation; reassess for severe disease, abscess, progression or failure to improve. Local resistance patterns may change antibiotic choice.",
   source:{
