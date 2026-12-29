@@ -7,7 +7,7 @@ The branch-specific Vercel Preview variable `VITE_SUPABASE_URL` was verified to 
 
 Do not apply this design to the production Supabase project.
 
-## Current baseline observed
+## Existing baseline before normalized schema
 
 - QA product catalogue: 18,242 product rows.
 - 14,854 products have a non-empty active-ingredient text field.
@@ -15,127 +15,64 @@ Do not apply this design to the production Supabase project.
 - `clinical_ingredient_master`: 150 candidate terms, all provisional, unapproved and calculator-disabled.
 - `clinical_ingredient_catalog`: a read-only search view over product ingredient strings and the candidate list.
 - Current calculator rules are hard-coded in JavaScript: 31 rules across 6 supported drug IDs and pediatric/adult populations.
-- The current calculator engine reads `CLINICAL_DOSE_RULES`; no normalized relational dose-rule schema currently exists.
-- The drug guide and dose rules are separate JS datasets.
+- The current calculator engine reads `CLINICAL_DOSE_RULES`; the normalized relational schema is an independent QA data layer and is not yet connected to the engine.
+- The drug guide and dose rules remain separate JS datasets.
 
-## Target entities
+## Implemented normalized tables
 
-### 1. clinical_ingredients
-One canonical row per verified active ingredient or fixed combination identity.
+The following nine tables were created in QA by migration `20261229151923_clinical_dose_normalized_schema_v1.sql`:
 
-Suggested fields:
-- `ingredient_id` (stable text key or UUID primary key)
-- `inn_name`, `preferred_name_ar`, `preferred_name_en`
-- `identity_status`: provisional / verified / rejected
-- `entity_type`: single_ingredient / fixed_combination / biologic / electrolyte / fluid / other
-- `atc_code` (nullable)
-- `created_at`, `updated_at`, `reviewed_at`, `reviewed_by`
+1. **clinical_ingredients** — canonical INN identity, Arabic/English preferred labels, identity status, entity type and ATC code. Brand names are not canonical identities.
+2. **clinical_indications** — stable indication code, bilingual labels, clinical scope and optional terminology codes.
+3. **clinical_ingredient_synonyms** — language-aware aliases and spelling variants linked to a canonical ingredient, with verification status.
+4. **clinical_ingredient_components** — fixed-combination component mapping, component order and optional component strength/ratio.
+5. **clinical_dose_rules** — one indication-, population- and route-specific regimen, including age/weight bounds, dosing basis, dose range, frequency/interval, maximums, duration, review flags and approval state.
+6. **clinical_dose_rule_phases** — ordered loading/maintenance/taper phases with their own dose, interval, duration and maximums.
+7. **clinical_dose_rule_sources** — source publisher/title/URL/exact section, source type, jurisdiction, dates, version and review state.
+8. **clinical_formulations** — market-specific formulation, route, concentration numerator/denominator, optional product metadata and label/regulatory verification provenance.
+9. **clinical_rule_safety_conditions** — contraindications, cautions, allergies, duplicate-ingredient checks, organ-function flags, interactions and monitoring with explicit engine behavior.
 
-### 2. clinical_ingredient_synonyms
-Search aliases and spelling variants, kept separate from INN identity.
+All nine tables are empty after migration. No product rows or existing clinical rules were copied into them.
 
-Fields: `id`, `ingredient_id`, `synonym`, `language`, `synonym_type`, `source_id`, `verification_status`.
+## Approval and source gate
 
-Brand names must not become canonical ingredient identities.
-
-### 3. clinical_ingredient_components
-For fixed combinations, one row per component with `ingredient_id`, `component_ingredient_id`, `component_order`, and `ratio_or_strength`. This prevents combination products from being treated as one simple mg/kg substance.
-
-### 4. clinical_indications
-Controlled indication identifiers with Arabic and English display labels, clinical scope, and optional ICD/standard terminology codes.
-
-### 5. clinical_dose_rules
-One row per indication-specific regimen and patient population. Required concepts:
-- ingredient + indication + population
-- route and dosage form scope
-- age minimum/maximum and weight minimum/maximum
-- dosing basis: mg/kg/dose, mg/kg/day, fixed dose, or other explicitly defined basis
-- dose minimum/maximum and unit
-- doses per day, interval, maximum interval, maximum single dose
-- maximum mg/kg/day and absolute maximum daily dose
-- duration minimum/maximum and duration unit
-- renal/hepatic adjustment reference and required review flags
-- formulation constraints, combination-component exposure constraints
-- approval status, calculator-enabled flag, version and review metadata
-
-A rule must not be calculator-enabled unless it is approved and has at least one current, attributable source. Database constraints should enforce this invariant.
-
-### 6. clinical_dose_rule_phases
-Normalized loading/maintenance/taper phases with phase order, duration, dose basis, dose range, frequency, interval and phase-specific maximums. Avoid encoding phase logic in opaque free text.
-
-### 7. clinical_dose_rule_sources
-One or more sources per rule:
-- publisher, title, URL, exact section/page/table
-- source type and jurisdiction
-- publication/update date, access date, version
-- source-specific notes and review status
-
-The source belongs to the rule, not just the drug profile.
-
-### 8. clinical_formulations
-Verified formulations separate from clinical dose rules:
-- ingredient or component mapping
-- country/market (Syria where locally confirmed)
-- dosage form, route, concentration numerator and denominator
-- unit/pack information and product link
-- verification status and label/source provenance
-
-A product's commercial name is optional and must not be required for a rule to work.
-
-### 9. clinical_rule_safety_conditions
-Structured contraindications, cautions, allergies, duplicate-ingredient checks, renal/hepatic flags, monitoring and interaction requirements. Each condition should have a severity and an explicit engine behavior (block, warn, require-review).
-
-## Approval lifecycle
-
+Rule lifecycle:
 `RESEARCH_CANDIDATE → IDENTITY_VERIFIED → CLINICAL_REVIEW → APPROVED`
 
-Only `APPROVED` rules may set `calculator_enabled = true`. Candidate terms and research findings stay searchable but cannot generate a dose.
+A dose rule defaults to `RESEARCH_CANDIDATE` and `calculator_enabled = false`. A database check prevents enabling it unless it is APPROVED, has a review timestamp, and has at least one current reviewed source. A source trigger maintains the current-reviewed-source count. A transaction-based QA smoke test confirmed:
+- an attempt to enable an approved rule with no current reviewed source is rejected;
+- adding a current reviewed source updates the rule's source count;
+- enabling the sourced, reviewed rule succeeds in the test transaction;
+- the test transaction was rolled back and left no records.
 
-Every approved rule must have:
-1. exact indication and population;
-2. route and dosage basis;
-3. dose range, frequency, interval and maximums;
-4. duration or explicit reason duration is not specified;
-5. neonatal handling separated from older infants/children;
-6. renal/hepatic and major contraindication handling;
-7. a traceable source section and review date;
-8. tests for lower/upper boundaries and conversion.
+This database gate is necessary but not sufficient for clinical approval: human clinical review and evidence verification remain mandatory.
 
-## Security requirements
+## Security model
 
-- All tables in the exposed `public` schema must have RLS enabled.
-- Clinical reference data is read-only to ordinary authenticated clients.
-- No INSERT/UPDATE/DELETE policy should exist for routine client roles.
-- Clinical authoring/review mutations should be restricted to a dedicated trusted administrative path (server-side, audited) and not exposed through broad table grants.
-- Views over protected tables must use `security_invoker = true`.
-- Never expose service-role credentials in the client.
+- RLS is enabled on all nine new public tables.
+- Each new table has a SELECT policy for `authenticated`.
+- `authenticated` has SELECT only; there are no direct anon grants.
+- The service role is the intended trusted server-side write path. Its secret must never be shipped to the browser.
+- The existing `clinical_ingredient_master` candidate table also has RLS enabled and authenticated SELECT-only access after migration `20261229151756_secure_clinical_ingredient_master_read_only.sql`.
+- Its 150 candidate rows remain unchanged, provisional, unapproved and calculator-disabled.
+- This does not certify every existing public table or existing RPC. Separate project-wide security warnings remain and are tracked outside this scoped schema change.
 
-### QA candidate-table remediation — applied and verified
+## Migration files
 
-On the isolated QA project `vpjxdsprfcpqclnhbeoh` only, migration `secure_clinical_ingredient_master_read_only` was applied after owner approval.
+- `supabase/migrations/20261229151756_secure_clinical_ingredient_master_read_only.sql`
+- `supabase/migrations/20261229151923_clinical_dose_normalized_schema_v1.sql`
 
-Post-change verification:
-- RLS is enabled on `public.clinical_ingredient_master`.
-- Exactly one policy exists for `SELECT` to `authenticated`, with `USING (true)`.
-- The only direct table privilege reported for `authenticated` is `SELECT`.
-- No direct table privilege is reported for `anon`.
-- The table still contains 150 rows.
-- All 150 candidates remain unapproved and calculator-disabled.
+Both were applied only to the isolated QA Supabase project. Production was not changed.
 
-This protects the candidate table itself. It does not by itself prove the full application’s authenticated admin workflow or all other public tables are secure; those require separate verification.
+## Remaining rollout sequence
 
-## Migration and rollout sequence
-
-1. Confirm QA project identity and branch-specific Preview connection. **Complete.**
-2. Agree and apply least-privilege RLS remediation to the existing candidate table. **Complete in QA.**
-3. Create normalized tables with RLS and constraints in QA only.
-4. Backfill ingredient identities as provisional records; do not auto-approve.
-5. Import research dose rules with source sections and approval status.
-6. Build a compatibility adapter from the new tables to the existing calculator engine.
-7. Test parity against existing supported rules before switching the engine.
-8. Add local Syrian product formulations after pack-label verification.
-9. Run regression, security, and UI tests.
-10. Keep Production untouched until a separate reviewed release approval.
+1. Populate canonical ingredient identities as provisional records; do not auto-approve.
+2. Research indication-specific regimens and attach exact source sections and review states.
+3. Build a compatibility adapter from the new tables to the existing calculator engine.
+4. Test parity against existing supported rules before switching the engine.
+5. Add Syrian commercial formulations only after package/label verification.
+6. Run regression, security, and UI tests.
+7. Keep Production untouched until a separate reviewed release approval.
 
 ## Acceptance criteria
 
