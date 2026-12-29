@@ -4,7 +4,7 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,27);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,32);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
   assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen','cetirizine','loratadine'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
@@ -177,4 +177,31 @@ test('cetirizine and loratadine age bands do not silently overlap',()=>{
  assert.equal(cetirizineAdolescent.ageMinimumInclusive,false);
  assert.equal(loratadineChild.ageMaximumInclusive,true);
  assert.equal(loratadineOlder.ageMinimumInclusive,false);
+});
+
+test('adult cefuroxime tablet candidates are indication-specific and renal-review gated',()=>{
+ const ids=[
+ 'cefuroxime-axetil-pharyngitis-tonsillitis-tablet-label-13plus',
+ 'cefuroxime-axetil-acute-maxillary-sinusitis-tablet-label-13plus',
+ 'cefuroxime-axetil-uncomplicated-skin-infection-tablet-label-13plus',
+ 'cefuroxime-axetil-uncomplicated-uti-tablet-label-13plus'
+ ];
+ for(const id of ids){
+  const candidate=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id===id);
+  assert.ok(candidate);
+  assert.equal(candidate.dosageFormScope,'tablet-only');
+  assert.equal(candidate.ageMinimumMonths,156);
+  assert.ok(candidate.exclusions.includes('renal-impairment-dose-interval-adjustment'));
+  assert.ok(candidate.exclusions.includes('beta-lactam-hypersensitivity'));
+ }
+ const uti=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id===ids[3]);
+ assert.deepEqual([uti.doseFixedMg,uti.frequencyPerDay,uti.durationDaysMin,uti.durationDaysMax],[250,2,7,10]);
+});
+test('adult azithromycin sinusitis label candidate contains QT and resistance gates',()=>{
+ const candidate=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='azithromycin-adult-acute-bacterial-sinusitis-label');
+ assert.ok(candidate);
+ assert.deepEqual([candidate.doseFixedMg,candidate.frequencyPerDay,candidate.durationDaysMin,candidate.durationDaysMax],[500,1,3,3]);
+ assert.ok(candidate.exclusions.includes('macrolide-resistance-local-guideline-required'));
+ assert.ok(candidate.exclusions.includes('QT-prolongation-or-arrhythmia-risk'));
+ assert.ok(candidate.exclusions.includes('concurrent-QT-prolonging-drugs'));
 });
