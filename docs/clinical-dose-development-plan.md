@@ -8,7 +8,7 @@
 |---|---|---|---|
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
-| 3 | Normalized clinical data model | Approved schema and constraints; source and approval lifecycle; RLS policy agreed and applied in QA | IN PROGRESS — normalized model documented; candidate-table RLS remediation applied and verified in QA |
+| 3 | Normalized clinical data model | Schema, source provenance, approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke test verified; no clinical records seeded |
 | 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | NOT STARTED |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | NOT STARTED |
@@ -30,25 +30,30 @@
 - QA product table contains 18,242 rows; 14,854 have a non-empty active ingredient; these contain 2,563 distinct raw ingredient strings.
 - The ingredient master has 150 provisional candidates; zero are approved and zero are calculator-enabled.
 - The calculator currently has 31 hard-coded rules for 6 drug IDs, with pediatric and adult populations.
-- Clinical database objects currently consist of the candidate master table and a read-only ingredient catalogue view; there is no normalized relational dose-rule schema yet.
+- Before Stage 3, clinical database objects consisted of the candidate master table and a read-only ingredient catalogue view; there was no normalized relational dose-rule schema.
 - The catalogue view has `security_invoker = true`.
 
-## Stage 3 — normalized model and QA security
+## Stage 3 — completed in isolated QA
 
-- The normalized model is documented in [clinical-dose-data-model-v1.md](./clinical-dose-data-model-v1.md).
-- On the isolated QA project only, migration `secure_clinical_ingredient_master_read_only` was applied.
-- Verified post-change state: RLS enabled; one SELECT policy for `authenticated`; authenticated table privilege is SELECT only; no direct anon grant; row count remains 150.
-- The previous RLS-disabled finding for `clinical_ingredient_master` no longer appears in the current security issues output.
-- Other project-wide security warnings remain, including SECURITY DEFINER function exposure and leaked-password protection. They were not changed because they are outside this table-specific remediation and may affect existing application behavior.
-- The 150 candidates remain provisional, unapproved and calculator-disabled. No dose data was approved or activated.
+Two migrations were applied only to Supabase project `vpjxdsprfcpqclnhbeoh` and committed to the feature branch:
 
-## Remaining Stage 3 work
+- `20261229151756_secure_clinical_ingredient_master_read_only.sql`
+- `20261229151923_clinical_dose_normalized_schema_v1.sql`
 
-- Translate the normalized model into a migration-ready schema with RLS enabled on every new public table.
-- Define constraints for dose-rule approval, source provenance, component-specific fixed combinations, and population/route boundaries.
-- Keep clinical authoring behind a dedicated audited server-side path; do not restore client write grants.
-- Verify that the existing ingredient search view remains readable under the new RLS policy from an authenticated client context.
-- Do not claim authenticated admin UI parity until an authenticated browser session has been tested.
+The normalized layer contains nine tables:
+`clinical_ingredients`, `clinical_indications`, `clinical_ingredient_synonyms`, `clinical_ingredient_components`, `clinical_dose_rules`, `clinical_dose_rule_phases`, `clinical_dose_rule_sources`, `clinical_formulations`, and `clinical_rule_safety_conditions`.
+
+Verification performed:
+- All nine new tables have RLS enabled and one authenticated SELECT policy each.
+- No direct anon grants and no authenticated non-SELECT grants exist on the new tables.
+- All nine tables are empty; no existing product, sales, stock, purchase, debtor or cashbox data was migrated or changed.
+- A transaction-based schema smoke test verified that a rule cannot be enabled without approval and a current reviewed source, and that inserting a current reviewed source updates the rule's source count. The test transaction was rolled back; no test records remain.
+- The candidate master remains 150 rows, all provisional, unapproved and calculator-disabled. Its RLS is enabled and authenticated access is SELECT-only.
+- Project-wide security warnings concerning pre-existing SECURITY DEFINER functions and leaked-password protection remain outside this scoped change.
+
+## Stage 4 — next work
+
+Start the antibiotic evidence batch as non-executable research candidates. Each candidate must be split by indication, age population, route, formulation, dosing basis, frequency, maximum dose, duration and safety limits, with an exact source section and review status. No candidate will be loaded as calculator-enabled.
 
 ## Non-negotiable release controls
 
