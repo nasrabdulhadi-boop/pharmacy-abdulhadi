@@ -35,7 +35,7 @@ const ERROR_KEYS={
  adultLowWeightReview:'وزن البالغ منخفض بالنسبة لهذه القاعدة؛ أوقف الحساب واطلب مراجعة جرعة خاصة بالوزن.',formulationNotSupported:'هذه القاعدة موثقة للمعلق الفموي المحدد فقط؛ لا تستخدم شكلًا دوائياً آخر.',concentrationPairRequired:'أدخل تركيز المادتين الفعالتين معاً بوحدة mg لكل 5 mL.',tabletStrengthPairRequired:'عيار الكلافولانات في القرص غير صالح أو مفقود.',tabletStrengthPairMismatch:'عيار القرص لا يطابق التركيبة الموثقة للمادتين؛ أوقف الحساب.',concentrationPairMismatch:'التركيز المدخل لا يطابق المعلق الموثق 600 mg/42.9 mg لكل 5 mL؛ أوقف الحساب.',clavulanateExposureExceeded:'تعرض الكلافولانات تجاوز الحد المرجعي لهذه القاعدة؛ أوقف الحساب وراجع التركيز.',concentrationRequired:'أدخل تركيز الشراب بوحدة mg لكل 5 mL.',tabletStrengthRequired:'أدخل عيار القرص أو الكبسولة بوحدة mg.',calculationError:'تعذر إجراء الحساب؛ راجع المدخلات وقاعدة الجرعة.'
 };
 const fmt=n=>Number.isInteger(n)?String(n):Number(n.toFixed(2)).toString();
-export default function ClinicalDoseCalculator(){
+export default function ClinicalDoseCalculator({supabase}){
  useSystemLanguage();
  const lang=getSystemLanguage(),t=x=>clinicalText(x,lang);
  const [category,setCategory]=useState('antibiotic');
@@ -45,9 +45,34 @@ export default function ClinicalDoseCalculator(){
  const [indicationId,setIndicationId]=useState('acute-otitis-media');
  const [ruleId,setRuleId]=useState('amoxicillin-aom-ped-bid');
  const [formulation,setFormulation]=useState('liquid'),[concentration,setConcentration]=useState(''),[clavulanateConcentration,setClavulanateConcentration]=useState(''),[tabletStrength,setTabletStrength]=useState(''),[clavulanateTabletStrength,setClavulanateTabletStrength]=useState('');
- const [risks,setRisks]=useState({}),[result,setResult]=useState(null);
+ const [risks,setRisks]=useState({}),[result,setResult]=useState(null),[catalogIngredients,setCatalogIngredients]=useState([]),[catalogState,setCatalogState]=useState('loading'),[selectedCatalogIngredient,setSelectedCatalogIngredient]=useState(null);
  const drugs=useMemo(()=>CLINICAL_DRUGS.filter(d=>d.category===category),[category]);
- const ingredientMatches=useMemo(()=>searchClinicalIngredients(ingredientSearch,drugs),[ingredientSearch,drugs]);
+ useEffect(()=>{
+  let cancelled=false;
+  if(!supabase){setCatalogState('unavailable');return()=>{cancelled=true;};}
+  (async()=>{
+   try{
+    const all=[];let from=0;
+    while(from<5000){
+     const {data,error}=await supabase.from('clinical_ingredient_catalog').select('ingredient_key,ingredient_display,product_count,identity_status,calculator_enabled').order('ingredient_display',{ascending:true}).range(from,from+999);
+     if(error)throw error;
+     all.push(...(data||[]));
+     if(!data||data.length<1000)break;
+     from+=1000;
+    }
+    if(!cancelled){setCatalogIngredients(all);setCatalogState('ready');}
+   }catch(error){if(!cancelled)setCatalogState('error');}
+  })();
+  return()=>{cancelled=true;};
+ },[supabase]);
+ const normalizedQuery=String(ingredientSearch||'').trim().toLocaleLowerCase();
+ const catalogMatches=useMemo(()=>!normalizedQuery?[]:catalogIngredients.filter(x=>String(x.ingredient_display||'').toLocaleLowerCase().includes(normalizedQuery)||String(x.ingredient_key||'').includes(normalizedQuery)).slice(0,20),[catalogIngredients,normalizedQuery]);
+ const selectCatalogIngredient=row=>{
+  const known=searchClinicalIngredients(row.ingredient_display,CLINICAL_DRUGS)[0];
+  setIngredientSearch(row.ingredient_display);setResult(null);
+  if(known){setSelectedCatalogIngredient(null);setCategory(known.category);handleDrug(known.id);}
+  else{setSelectedCatalogIngredient(row);setDrugId('');setIndicationId('');setRuleId('');setConcentration('');setClavulanateConcentration('');setTabletStrength('');setClavulanateTabletStrength('');setResult({ok:false,errors:['noVerifiedRule']});}
+ };
  const ageTotal=Math.max(0,Number(ageYears||0)*12+Number(ageMonths||0));
  const estimatedWeight=estimatePediatricWeightKg(ageTotal);
  const measuredWeight=Number(weight);
@@ -65,10 +90,10 @@ export default function ClinicalDoseCalculator(){
    setRuleId(chosenRules[0].id);setResult(null);
   }
  },[rules,indicationId,chosenRules,ruleId]);
-  const handleCategory=v=>{setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setConcentration('');setClavulanateConcentration('');setResult(null);};
- const handleDrug=v=>{setDrugId(v);setConcentration('');setClavulanateConcentration('');setTabletStrength('');setClavulanateTabletStrength('');setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
+  const handleCategory=v=>{setSelectedCatalogIngredient(null);setCategory(v);const first=CLINICAL_DRUGS.find(d=>d.category===v);setDrugId(first?.id||'');setConcentration('');setClavulanateConcentration('');setResult(null);};
+ const handleDrug=v=>{setSelectedCatalogIngredient(null);setDrugId(v);setConcentration('');setClavulanateConcentration('');setTabletStrength('');setClavulanateTabletStrength('');setResult(null);const first=CLINICAL_DOSE_RULES.find(r=>r.drugId===v&&r.population===population);setIndicationId(first?.indicationId||'');setRuleId(first?.id||'');};
  const handleIndication=v=>{setIndicationId(v);const first=rules.find(r=>r.indicationId===v);setRuleId(first?.id||'');setResult(null);};
- const handleCalculate=()=>setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:patientWeight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,clavulanateConcentrationMgPer5ml:clavulanateConcentration,tabletStrengthMg:tabletStrength,clavulanateTabletStrengthMg:clavulanateTabletStrength,...risks}));
+ const handleCalculate=()=>{if(selectedCatalogIngredient){setResult({ok:false,errors:['noVerifiedRule']});return;}setResult(Number(ageMonths)<0||Number(ageMonths)>11||!Number.isInteger(Number(ageMonths))?{ok:false,errors:['age']}:calculateClinicalDose({drugId,ageMonths:ageTotal,weightKg:patientWeight,indicationId,ruleId,formulation,concentrationMgPer5ml:concentration,clavulanateConcentrationMgPer5ml:clavulanateConcentration,tabletStrengthMg:tabletStrength,clavulanateTabletStrengthMg:clavulanateTabletStrength,...risks}));};
  const doseRange=formatClinicalDoseRange(result);
  return <section className="clinicalDose" dir={getSystemDirection()} lang={lang}>
   <header className="doseIntro"><span className="doseIntroIcon"><Calculator size={23}/></span><div><h3>{t('حاسبة الجرعات')}</h3><p>{t('حساب جرعات الأطفال والبالغين بناءً على العمر والوزن والاستطباب والتركيز.')}</p></div><span className="doseVersion">V2 · {t('قواعد مرتبطة بمصادر')}</span></header>
@@ -76,8 +101,9 @@ export default function ClinicalDoseCalculator(){
   <div className="doseFormGrid">
    <label>{t('الفئة الدوائية')}<select value={category} onChange={e=>handleCategory(e.target.value)}><option value="antibiotic">{t('مضادات حيوية')}</option><option value="antipyretic">{t('خافضات حرارة ومسكنات')}</option></select></label>
    <label className="doseWide">{t('ابحث عن المادة الفعالة')}<input type="search" value={ingredientSearch} onChange={e=>setIngredientSearch(e.target.value)} placeholder={t('اكتب الاسم العلمي بالعربية أو الإنجليزية')}/></label>
-   {ingredientSearch.trim()&&<div className="doseWide doseIngredientMatches">{ingredientMatches.length?ingredientMatches.map(d=><button type="button" key={d.id} onClick={()=>{handleDrug(d.id);setIngredientSearch(lang==='ar'?d.nameAr:d.nameEn);}}>{lang==='ar'?d.nameAr:d.nameEn}<small>{d.nameEn}</small></button>):<span>{t('لا توجد مادة مطابقة ضمن قواعد هذه النسخة.')}</span>}</div>}
-   <label>{t('اختر الدواء')}<select value={drugId} onChange={e=>handleDrug(e.target.value)}>{drugs.map(d=><option key={d.id} value={d.id}>{lang==='ar'?d.nameAr:d.nameEn}</option>)}</select></label>
+   {ingredientSearch.trim()&&<div className="doseWide doseIngredientMatches">{catalogMatches.length?catalogMatches.map((row,i)=><button type="button" key={row.ingredient_key+'-'+i} onClick={()=>selectCatalogIngredient(row)}>{row.ingredient_display}<small>{row.product_count} {t('منتج مرتبط')} · {t('فهرس منتجات غير معتمد سريرياً')}</small></button>):<span>{catalogState==='loading'?t('جارٍ تحميل فهرس المواد الفعالة...'):t('لا توجد مادة مطابقة في فهرس منتجات النسخة التجريبية.')}</span>}{catalogState==='error'&&<span>{t('تعذر تحميل فهرس المواد؛ تحقق من اتصال قاعدة QA.')}</span>}</div>}
+   {selectedCatalogIngredient&&<div className="doseWide doseCatalogBlocked"><b>{selectedCatalogIngredient.ingredient_display}</b><span>{t('هذه المادة موجودة في فهرس المنتجات، لكن لم تُربط بعد بقاعدة جرعة معتمدة لهذا الاستطباب والعمر. لذلك الحساب محجوب ولا يتم تخمين الجرعة.')}</span></div>}
+   <label>{t('اختر الدواء')}<select value={drugId} onChange={e=>handleDrug(e.target.value)}><option value="" disabled>{t('اختر مادة فعالة مدعومة بقواعد الجرعات')}</option>{drugs.map(d=><option key={d.id} value={d.id}>{lang==='ar'?d.nameAr:d.nameEn}</option>)}</select></label>
    <label>{t('العمر – سنوات')}<input type="number" min="0" max="120" step="1" value={ageYears} onChange={e=>{setAgeYears(e.target.value);setResult(null);}}/></label>
    <label>{t('الأشهر الإضافية')}<input type="number" min="0" max="11" step="1" value={ageMonths} onChange={e=>{setAgeMonths(e.target.value);setResult(null);}}/></label>
    <label>{t('الوزن المقاس بالكيلوغرام')}<input type="number" min="0.1" max="250" step="0.1" value={weight} onChange={e=>{setWeight(e.target.value);setUseEstimatedWeight(false);setResult(null);}}/></label>
