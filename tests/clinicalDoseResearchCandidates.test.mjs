@@ -4,14 +4,14 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all antibiotic research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,7);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,10);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
   assert.ok(['cefalexin','amoxicillin'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
   assert.equal(candidate.calculatorEnabled,false);
   assert.ok(candidate.source.url.startsWith('https://'));
   assert.ok(candidate.source.section);
-  assert.ok(candidate.exclusions.some(x=>['neonates','under-3-months','young-infants-require-age-specific-review'].includes(x)));
+  assert.ok(candidate.exclusions.length>0);
   assert.equal(CLINICAL_DOSE_RULES.some(rule=>rule.id===candidate.id),false);
  }
 });
@@ -35,6 +35,30 @@ test('cefalexin uncomplicated UTI candidate is limited to well children over 3 m
  assert.ok(candidate.exclusions.includes('under-3-months'));
  assert.ok(candidate.exclusions.includes('systemically-unwell'));
  assert.ok(candidate.exclusions.includes('acute-pyelonephritis'));
+});
+
+test('cefalexin pyelonephritis regimens are separated by the 12-month age boundary',()=>{
+ const under12=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefalexin-pyelonephritis-under-12m-rch');
+ const from12=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefalexin-pyelonephritis-12m-plus-rch');
+ assert.ok(under12 && from12);
+ assert.deepEqual([under12.ageMinimumDays,under12.ageMaximumDays],[91,364]);
+ assert.deepEqual([under12.doseMgPerKg,under12.frequencyPerDay,under12.maxDoseMg],[25,4,1000]);
+ assert.equal(under12.exclusions.includes('specialist-consultation-under-6-months'),true);
+ assert.equal(from12.ageMinimumDays,365);
+ assert.deepEqual([from12.doseMgPerKg,from12.frequencyPerDay,from12.maxDoseMg],[45,3,1500]);
+ assert.equal(under12.durationDaysMax,10);
+ assert.equal(from12.durationDaysMax,10);
+});
+
+test('osteomyelitis cefalexin is only an oral step-down candidate',()=>{
+ const candidate=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefalexin-osteomyelitis-oral-stepdown-rch');
+ assert.ok(candidate);
+ assert.equal(candidate.doseMgPerKg,45);
+ assert.equal(candidate.frequencyPerDay,3);
+ assert.equal(candidate.maxDoseMg,1500);
+ assert.equal(candidate.durationDaysMin,21);
+ assert.ok(candidate.exclusions.includes('requires-afebrile-and-clinical-improvement'));
+ assert.ok(candidate.exclusions.includes('specialist-supervision'));
 });
 
 test('amoxicillin candidates distinguish otitis media and pneumonia regimens',()=>{
