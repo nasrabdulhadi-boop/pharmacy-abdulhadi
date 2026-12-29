@@ -281,5 +281,65 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   },
   approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
   calculatorEnabled:false
+ },
+ {
+  id:"azithromycin-pertussis-under-6m-rch",
+  ingredient:"azithromycin",
+  ingredientInn:"azithromycin",
+  population:"pediatric",
+  indicationId:"pertussis",
+  indicationAr:"السعال الديكي",
+  indicationEn:"Pertussis",
+  route:"oral",
+  dosageMode:"mg/kg/dose",
+  doseMgPerKg:10,
+  frequencyPerDay:1,
+  intervalHours:24,
+  maxDoseMg:500,
+  durationDaysMin:5,
+  durationDaysMax:5,
+  ageBand:"birth-to-under-6-months",
+  exclusions:["specialist-review-for-young-infants","neonates-require-age-specific-assessment","immunocompromised"],
+  notes:"RCH pertussis regimen for birth to under 6 months: 10 mg/kg orally once daily for 5 days. Infants, especially neonates, require prompt clinician assessment; do not use as a self-directed regimen.",
+  source:{
+   title:"Royal Children's Hospital Melbourne – Antimicrobial guidelines",
+   url:"https://www.rch.org.au/clinicalguide/guideline_index/antibiotics/",
+   section:"Respiratory – Pertussis, birth to 6 months",
+   accessed:"2026-12-29"
+  },
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
+ },
+ {
+  id:"azithromycin-pertussis-6m-plus-rch",
+  ingredient:"azithromycin",
+  ingredientInn:"azithromycin",
+  population:"pediatric",
+  indicationId:"pertussis",
+  indicationAr:"السعال الديكي",
+  indicationEn:"Pertussis",
+  route:"oral",
+  dosageMode:"mg/kg/dose",
+  doseMgPerKg:10,
+  frequencyPerDay:1,
+  intervalHours:24,
+  maxDoseMg:500,
+  durationDaysMin:5,
+  durationDaysMax:5,
+  ageBand:"6-months-and-over",
+  dosePhases:[
+   {phase:"day-1",days:1,doseMgPerKg:10,maxDoseMg:500,frequencyPerDay:1,intervalHours:24},
+   {phase:"days-2-to-5",days:4,doseMgPerKg:5,maxDoseMg:250,frequencyPerDay:1,intervalHours:24}
+  ],
+  exclusions:["immunocompromised","specialist-review-if-severe-or-complicated"],
+  notes:"RCH pertussis regimen from 6 months: 10 mg/kg orally on day 1, then 5 mg/kg once daily on days 2–5. The maintenance phase has a 250 mg maximum per dose; verify patient-specific factors and local guidance.",
+  source:{
+   title:"Royal Children's Hospital Melbourne – Antimicrobial guidelines",
+   url:"https://www.rch.org.au/clinicalguide/guideline_index/antibiotics/",
+   section:"Respiratory – Pertussis, 6 months and over",
+   accessed:"2026-12-29"
+  },
+  approvalStatus:"PROVISIONAL_REVIEW_REQUIRED",
+  calculatorEnabled:false
  }
 ];
