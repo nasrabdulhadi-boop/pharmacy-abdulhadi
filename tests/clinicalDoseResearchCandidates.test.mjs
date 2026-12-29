@@ -32,6 +32,7 @@ test('cefalexin uncomplicated UTI candidate is limited to well children over 3 m
  const candidate=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefalexin-uti-well-child-over-3-months-rch');
  assert.ok(candidate);
  assert.equal(candidate.ageMinimumMonths,3);
+ assert.equal(candidate.ageMinimumInclusive,false);
  assert.ok(candidate.exclusions.includes('under-3-months'));
  assert.ok(candidate.exclusions.includes('systemically-unwell'));
  assert.ok(candidate.exclusions.includes('acute-pyelonephritis'));
@@ -41,7 +42,9 @@ test('cefalexin pyelonephritis regimens are separated by the 12-month age bounda
  const under12=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefalexin-pyelonephritis-under-12m-rch');
  const from12=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cefalexin-pyelonephritis-12m-plus-rch');
  assert.ok(under12 && from12);
- assert.deepEqual([under12.ageMinimumMonths,under12.ageMaximumMonths],[3,11]);
+ assert.deepEqual([under12.ageMinimumMonths,under12.ageMaximumMonths],[3,12]);
+ assert.equal(under12.ageMinimumInclusive,false);
+ assert.equal(under12.ageMaximumInclusive,false);
  assert.deepEqual([under12.doseMgPerKg,under12.frequencyPerDay,under12.maxDoseMg],[25,4,1000]);
  assert.equal(under12.exclusions.includes('specialist-consultation-under-6-months'),true);
  assert.equal(from12.ageMinimumMonths,12);
@@ -80,7 +83,9 @@ test('azithromycin pertussis candidates preserve the age split and loading/maint
  assert.ok(under6 && from6);
  assert.equal(under6.doseMgPerKg,10);
  assert.equal(under6.durationDaysMin,5);
- assert.deepEqual([under6.ageMinimumMonths,under6.ageMaximumMonths],[0,5]);
+ assert.deepEqual([under6.ageMinimumMonths,under6.ageMaximumMonths],[0,6]);
+ assert.equal(under6.ageMinimumInclusive,true);
+ assert.equal(under6.ageMaximumInclusive,false);
  assert.equal(from6.ageMinimumMonths,6);
  assert.equal(from6.dosePhases.length,2);
  assert.deepEqual(from6.dosePhases.map(x=>x.doseMgPerKg),[10,5]);
