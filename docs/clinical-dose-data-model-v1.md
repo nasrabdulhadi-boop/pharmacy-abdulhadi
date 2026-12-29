@@ -74,6 +74,8 @@ This database gate is necessary but not sufficient for clinical approval: human 
 - `supabase/migrations/20261229151756_secure_clinical_ingredient_master_read_only.sql`
 - `supabase/migrations/20261229151923_clinical_dose_normalized_schema_v1.sql`
 - `supabase/migrations/20261229152139_clinical_dose_publish_identity_gate_v1.sql`
+- `supabase/migrations/20261229180000_clinical_dose_age_month_bounds_v1.sql`
+- `supabase/migrations/20261229180100_clinical_dose_age_bounds_consistency_v1.sql`
 
 All three were applied only to the isolated QA Supabase project. Production was not changed.
 
