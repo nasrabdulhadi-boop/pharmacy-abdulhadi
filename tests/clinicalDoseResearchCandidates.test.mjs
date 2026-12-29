@@ -4,9 +4,9 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,21);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,27);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
-  assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen'].includes(candidate.ingredientInn));
+  assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen','cetirizine','loratadine'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
   assert.equal(candidate.calculatorEnabled,false);
   assert.ok(candidate.source.url.startsWith('https://'));
@@ -148,4 +148,13 @@ test('adult fixed-dose candidates have explicit per-dose and daily caps',()=>{
  assert.deepEqual([paracetamol.doseFixedMg,paracetamol.doseFixedMgMax,paracetamol.maxDailyDoseMg,paracetamol.weightMinimumKg],[500,1000,4000,50]);
  assert.deepEqual([ibuprofen.doseFixedMg,ibuprofen.doseFixedMgMax,ibuprofen.maxDailyDoseMg,ibuprofen.frequencyPerDay],[200,400,1200,3]);
  assert.ok(ibuprofen.exclusions.includes('third-trimester-pregnancy'));
+});
+
+test('antihistamine candidates preserve age and weight-specific label bands',()=>{
+ const cetirizineChild=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cetirizine-pediatric-6-to-under-12-oral');
+ const loratadineLow=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-pediatric-2-to-under-12-weight-up-to-30kg');
+ const loratadineHigh=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-pediatric-2-to-under-12-weight-over-30kg');
+ assert.deepEqual([cetirizineChild.doseFixedMg,cetirizineChild.frequencyPerDay,cetirizineChild.ageMinimumMonths,cetirizineChild.ageMaximumMonths],[5,2,72,144]);
+ assert.deepEqual([loratadineLow.doseFixedMg,loratadineLow.weightMaximumKg,loratadineLow.weightMaximumInclusive],[5,30,true]);
+ assert.deepEqual([loratadineHigh.doseFixedMg,loratadineHigh.weightMinimumKg,loratadineHigh.weightMinimumInclusive],[10,30,false]);
 });
