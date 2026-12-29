@@ -724,6 +724,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMaximumMonths:216,
   ageMinimumInclusive:false,
   ageMaximumInclusive:false,
+  durationNotSpecifiedBySource:true,
   exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
   notes:"Scored 10 mg tablet only. SmPC regimen for adolescents strictly over 12 years: 10 mg once daily. Renal impairment requires individualized adjustment; end-stage renal disease is contraindicated. Contraindicated in hypersensitivity to hydroxyzine/piperazine derivatives; caution with urinary retention, seizures, pregnancy/lactation and lactose intolerance. Stop 3 days before skin allergy testing; may cause drowsiness.",
   source:{
@@ -755,6 +756,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDailyDoseMg:10,
   ageMinimumMonths:216,
   ageMinimumInclusive:true,
+  durationNotSpecifiedBySource:true,
   exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
   notes:"Scored 10 mg tablet only. Adult regimen: 10 mg once daily with normal renal function. Renal impairment requires adjustment (eGFR 30–<60: 5 mg daily; 15–<30: 5 mg every 2 days); end-stage renal disease is contraindicated. Also review piperazine allergy, urinary retention, seizures, pregnancy/lactation, lactose intolerance and 3-day allergy-test washout; may cause drowsiness.",
   source:{
@@ -827,6 +829,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMaximumInclusive:true,
   weightMinimumKg:30,
   weightMinimumInclusive:false,
+  durationNotSpecifiedBySource:true,
   exclusions:["under-2-years-not-established","severe-hepatic-impairment-dose-review"],
   notes:"Dutch package leaflet weight band: children aged 2 to 12 years weighing more than 30 kg receive 10 mg once daily. Exactly 30 kg is not assigned by the leaflet’s less-than/greater-than bands and requires product-specific label verification.",
   source:{
