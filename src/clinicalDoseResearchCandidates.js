@@ -130,7 +130,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   durationDaysMin:5,
   durationDaysMax:5,
   ageMinimumDays:null,
-  exclusions:["neonates","young-infants-require-age-specific-review"],
+  exclusions:["neonates","young-infants-require-age-specific-review","immunocompromised"],
   notes:"RCH advises considering 48-hour observation without antibiotics in children over 6 months where appropriate. This candidate applies only after a clinician determines antibiotics are indicated. Age-specific assessment and local guidance remain necessary.",
   source:{
    title:"Royal Children's Hospital Melbourne – Antimicrobial guidelines",
