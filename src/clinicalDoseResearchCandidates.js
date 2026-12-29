@@ -538,6 +538,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMaximumMonths:1,
   ageMinimumInclusive:true,
   ageMaximumInclusive:false,
+  durationNotSpecifiedBySource:true,
   exclusions:["premature-neonate-not-covered","liquid-excipient-suitability-required","neonatal-clinician-review","duplicate-paracetamol-containing-products"],
   notes:"Term neonate only: Kinderformularium recommends 10–15 mg/kg/dose orally as needed, maximum 3 doses/day and 45 mg/kg/day. Premature neonates are not covered by this candidate. Some liquid formulations contain excipients unsuitable for neonates; do not convert to mL until the exact formulation and excipients are verified. Neonatal assessment and clinician oversight are required.",
   source:{
