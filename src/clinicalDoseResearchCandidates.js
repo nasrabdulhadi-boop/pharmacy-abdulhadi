@@ -101,7 +101,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:750,
   durationDaysMin:5,
   durationDaysMax:5,
-  ageMinimumDays:91,
+  ageMinimumMonths:3,
   exclusions:["under-3-months","systemically-unwell","acute-pyelonephritis"],
   notes:"RCH recommendation is specifically for children over 3 months who are not sick. Younger infants, unwell children and pyelonephritis follow a different pathway; do not extrapolate this regimen to them.",
   source:{
@@ -213,8 +213,8 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:1000,
   durationDaysMin:7,
   durationDaysMax:10,
-  ageMinimumDays:91,
-  ageMaximumDays:364,
+  ageMinimumMonths:3,
+  ageMaximumMonths:11,
   exclusions:["under-3-months","seriously-unwell-requires-initial-iv","specialist-consultation-under-6-months","renal-function-review"],
   notes:"RCH UTI guideline lists oral treatment for pyelonephritis in selected children; seriously unwell children and infants under 3 months require initial IV treatment. Seek paediatric advice under 6 months. Duration 7–10 days is the total treatment course, not an oral-only duration.",
   source:{
@@ -242,7 +242,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:1500,
   durationDaysMin:7,
   durationDaysMax:10,
-  ageMinimumDays:365,
+  ageMinimumMonths:12,
   exclusions:["seriously-unwell-requires-initial-iv","renal-function-review"],
   notes:"RCH UTI guideline lists oral treatment for selected children aged 12 months and over. Seriously unwell children require initial IV treatment. Duration 7–10 days is the total treatment course.",
   source:{
@@ -298,7 +298,8 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:500,
   durationDaysMin:5,
   durationDaysMax:5,
-  ageBand:"birth-to-under-6-months",
+  ageMinimumMonths:0,
+  ageMaximumMonths:5,
   exclusions:["specialist-review-for-young-infants","neonates-require-age-specific-assessment","immunocompromised"],
   notes:"RCH pertussis regimen for birth to under 6 months: 10 mg/kg orally once daily for 5 days. Infants, especially neonates, require prompt clinician assessment; do not use as a self-directed regimen.",
   source:{
@@ -326,7 +327,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDoseMg:500,
   durationDaysMin:5,
   durationDaysMax:5,
-  ageBand:"6-months-and-over",
+  ageMinimumMonths:6,
   dosePhases:[
    {phase:"day-1",days:1,doseMgPerKg:10,maxDoseMg:500,frequencyPerDay:1,intervalHours:24},
    {phase:"days-2-to-5",days:4,doseMgPerKg:5,maxDoseMg:250,frequencyPerDay:1,intervalHours:24}
