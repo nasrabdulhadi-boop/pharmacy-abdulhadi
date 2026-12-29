@@ -724,7 +724,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMaximumMonths:216,
   ageMinimumInclusive:false,
   ageMaximumInclusive:false,
-  exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution"],
+  exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
   notes:"Cetirizine tablet SmPC regimen for adolescents over 12 years: 10 mg once daily. Renal impairment requires individualized dose adjustment; end-stage renal disease is contraindicated in the referenced SmPC. May cause drowsiness.",
   source:{
    title:"Cetirizine hydrochloride 10 mg tablets – Summary of Product Characteristics",
@@ -755,7 +755,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   maxDailyDoseMg:10,
   ageMinimumMonths:216,
   ageMinimumInclusive:true,
-  exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution"],
+  exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
   notes:"Cetirizine tablet SmPC regimen for adults: 10 mg once daily with normal renal function. Dose adjustment is required in renal impairment and end-stage renal disease is contraindicated in the referenced SmPC. May cause drowsiness.",
   source:{
    title:"Cetirizine hydrochloride 10 mg tablets – Summary of Product Characteristics",
