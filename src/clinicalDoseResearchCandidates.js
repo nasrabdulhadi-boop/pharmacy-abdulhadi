@@ -692,7 +692,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMinimumInclusive:true,
   ageMaximumInclusive:true,
   exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
-  notes:"Cetirizine tablet SmPC regimen for children 6 to under 12 years: 5 mg twice daily, maximum 10 mg/day. Renal impairment requires individualized adjustment; end-stage renal disease is contraindicated in the referenced SmPC. Contraindicated in hypersensitivity to hydroxyzine/piperazine derivatives; caution with urinary retention, seizures, pregnancy/lactation and lactose intolerance. Stop 3 days before skin allergy testing. May cause drowsiness.",
+  notes:"Cetirizine tablet SmPC regimen for children 6 to 12 years inclusive: 5 mg twice daily, maximum 10 mg/day. Renal impairment requires individualized adjustment; end-stage renal disease is contraindicated in the referenced SmPC. Contraindicated in hypersensitivity to hydroxyzine/piperazine derivatives; caution with urinary retention, seizures, pregnancy/lactation and lactose intolerance. Stop 3 days before skin allergy testing. May cause drowsiness.",
   source:{
    title:"Cetirizine hydrochloride 10 mg tablets – Summary of Product Characteristics",
    url:"https://www.medicines.org.uk/emc/medicine/24890/spc",
@@ -725,7 +725,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMinimumInclusive:false,
   ageMaximumInclusive:false,
   exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
-  notes:"Cetirizine tablet SmPC regimen for adolescents over 12 years: 10 mg once daily. Renal impairment requires individualized dose adjustment; end-stage renal disease is contraindicated in the referenced SmPC. May cause drowsiness.",
+  notes:"Scored 10 mg tablet only. SmPC regimen for adolescents strictly over 12 years: 10 mg once daily. Renal impairment requires individualized adjustment; end-stage renal disease is contraindicated. Contraindicated in hypersensitivity to hydroxyzine/piperazine derivatives; caution with urinary retention, seizures, pregnancy/lactation and lactose intolerance. Stop 3 days before skin allergy testing; may cause drowsiness.",
   source:{
    title:"Cetirizine hydrochloride 10 mg tablets – Summary of Product Characteristics",
    url:"https://www.medicines.org.uk/emc/medicine/24890/spc",
@@ -756,7 +756,7 @@ export const CLINICAL_DOSE_RESEARCH_CANDIDATES = [
   ageMinimumMonths:216,
   ageMinimumInclusive:true,
   exclusions:["renal-impairment-dose-adjustment-required","end-stage-renal-disease-contraindication","seizure-disorder-review","drowsiness-and-driving-caution","piperazine-derivative-hypersensitivity","urinary-retention-risk","stop-before-allergy-testing-3-days","pregnancy-or-breastfeeding-caution","lactose-intolerance"],
-  notes:"Cetirizine tablet SmPC regimen for adults: 10 mg once daily with normal renal function. Dose adjustment is required in renal impairment and end-stage renal disease is contraindicated in the referenced SmPC. May cause drowsiness.",
+  notes:"Scored 10 mg tablet only. Adult regimen: 10 mg once daily with normal renal function. Renal impairment requires adjustment (eGFR 30–<60: 5 mg daily; 15–<30: 5 mg every 2 days); end-stage renal disease is contraindicated. Also review piperazine allergy, urinary retention, seizures, pregnancy/lactation, lactose intolerance and 3-day allergy-test washout; may cause drowsiness.",
   source:{
    title:"Cetirizine hydrochloride 10 mg tablets – Summary of Product Characteristics",
    url:"https://www.medicines.org.uk/emc/medicine/24890/spc",
