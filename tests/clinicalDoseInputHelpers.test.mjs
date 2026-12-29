@@ -2,12 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {estimatePediatricWeightKg,PARACETAMOL_LIQUID_PRESETS} from '../src/clinicalDoseInputHelpers.js';
 
-test('age-based estimate follows 2x age plus 8 only from 2 through 10 years',()=>{
- assert.equal(estimatePediatricWeightKg(36),14);
- assert.equal(estimatePediatricWeightKg(24),12);
- assert.equal(estimatePediatricWeightKg(120),28);
- assert.equal(estimatePediatricWeightKg(23),null);
- assert.equal(estimatePediatricWeightKg(121),null);
+test('age alone never supplies a dose-calculation weight without an approved reference',()=>{
+ for(const months of [0,1,5,11,12,24,36,72,120,121,240]) {
+  assert.equal(estimatePediatricWeightKg(months),null);
+ }
  assert.equal(estimatePediatricWeightKg(NaN),null);
 });
 
