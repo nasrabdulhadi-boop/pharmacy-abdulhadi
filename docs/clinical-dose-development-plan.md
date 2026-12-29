@@ -9,7 +9,7 @@
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
 | 3 | Normalized clinical data model | Schema, source provenance, approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke test verified; no clinical records seeded |
-| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | NOT STARTED |
+| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 7 source-linked cefalexin/amoxicillin candidates added; tests authored but not yet executed |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | NOT STARTED |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
@@ -51,9 +51,23 @@ Verification performed:
 - The candidate master remains 150 rows, all provisional, unapproved and calculator-disabled. Its RLS is enabled and authenticated access is SELECT-only.
 - Project-wide security warnings concerning pre-existing SECURITY DEFINER functions and leaked-password protection remain outside this scoped change.
 
-## Stage 4 — next work
+## Stage 4 — antibiotic evidence batch in progress
 
-Start the antibiotic evidence batch as non-executable research candidates. Each candidate must be split by indication, age population, route, formulation, dosing basis, frequency, maximum dose, duration and safety limits, with an exact source section and review status. No candidate will be loaded as calculator-enabled.
+Added seven research-only candidates to `src/clinicalDoseResearchCandidates.js`:
+
+- Cefalexin: mild/moderate cellulitis, impetigo when systemic therapy is indicated, mild cervical lymphadenitis, and uncomplicated UTI in a well child over 3 months.
+- Amoxicillin: acute otitis media when antibiotics are indicated, mild outpatient pneumonia, and moderate inpatient pneumonia.
+
+Evidence references:
+- RCH Cellulitis and other bacterial skin infections: https://www.rch.org.au/clinicalguide/guideline_index/cellulitis_and_skin_infections/
+- RCH Antimicrobial guidelines: https://www.rch.org.au/clinicalguide/guideline_index/antimicrobial_guidelines/
+
+Important scope limits:
+- These are Australian RCH empirical recommendations, not Syrian national protocols. The source itself advises checking local antimicrobial susceptibility patterns.
+- Each candidate records indication, population, route, dose basis, frequency, maximum dose, duration, exclusions and exact source section.
+- Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
+- All seven candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false`; none is imported into `CLINICAL_DOSE_RULES` or the database dose-rule table.
+- `tests/clinicalDoseResearchCandidates.test.mjs` was updated to cover the seven candidates and their non-executable status. No GitHub Actions run was returned for the latest push commit, so these tests are authored but not verified as passing.
 
 ## Non-negotiable release controls
 
