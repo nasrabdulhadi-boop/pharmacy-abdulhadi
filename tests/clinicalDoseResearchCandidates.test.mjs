@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
-test('all antibiotic research candidates are source-linked and non-executable',()=>{
+test('all research candidates are source-linked and non-executable',()=>{
  assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,19);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
   assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen'].includes(candidate.ingredientInn));
@@ -26,9 +26,10 @@ test('each candidate has explicit dose and interval boundaries with explicit dur
   else { assert.ok(candidate.durationDaysMin>0); assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin); }
   assert.ok(candidate.frequencyPerDay>0);
   assert.ok(candidate.intervalHours>0);
-  assert.ok(candidate.maxDoseMg>0);
-  assert.ok(candidate.durationDaysMin>0);
-  assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin);
+  if(candidate.maxDoseMg!==undefined) assert.ok(candidate.maxDoseMg>0);
+  else assert.ok(candidate.maxDailyDoseMgPerKg>0);
+  if(candidate.durationDaysMin===null || candidate.durationDaysMax===null) assert.equal(candidate.durationDaysMin,candidate.durationDaysMax);
+  else { assert.ok(candidate.durationDaysMin>0); assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin); }
  }
 });
 
