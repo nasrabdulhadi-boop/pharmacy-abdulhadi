@@ -152,9 +152,11 @@ test('adult fixed-dose candidates have explicit per-dose and daily caps',()=>{
 
 test('antihistamine candidates preserve age and weight-specific label bands',()=>{
  const cetirizineChild=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='cetirizine-pediatric-6-to-under-12-oral');
- const loratadineLow=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-pediatric-2-to-under-12-weight-up-to-30kg');
- const loratadineHigh=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-pediatric-2-to-under-12-weight-over-30kg');
- assert.deepEqual([cetirizineChild.doseFixedMg,cetirizineChild.frequencyPerDay,cetirizineChild.ageMinimumMonths,cetirizineChild.ageMaximumMonths],[5,2,72,144]);
- assert.deepEqual([loratadineLow.doseFixedMg,loratadineLow.weightMaximumKg,loratadineLow.weightMaximumInclusive],[5,30,true]);
+ const loratadineLow=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-pediatric-2-to-12-weight-under-30kg');
+ const loratadineHigh=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='loratadine-pediatric-2-to-12-weight-over-30kg');
+ assert.deepEqual([cetirizineChild.doseFixedMg,cetirizineChild.frequencyPerDay,cetirizineChild.ageMinimumMonths,cetirizineChild.ageMaximumMonths,cetirizineChild.ageMaximumInclusive],[5,2,72,144,true]);
+ assert.deepEqual([loratadineLow.doseFixedMg,loratadineLow.weightMaximumKg,loratadineLow.weightMaximumInclusive],[5,30,false]);
+ assert.equal(loratadineLow.ageMaximumInclusive,true);
  assert.deepEqual([loratadineHigh.doseFixedMg,loratadineHigh.weightMinimumKg,loratadineHigh.weightMinimumInclusive],[10,30,false]);
+ assert.equal(loratadineHigh.ageMaximumInclusive,true);
 });
