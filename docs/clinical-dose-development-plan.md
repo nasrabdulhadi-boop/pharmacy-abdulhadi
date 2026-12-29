@@ -11,7 +11,7 @@
 | 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; tables were empty at schema completion, before the controlled Stage 4 research seed |
 | 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 21 source-linked antibiotic candidates (16 pediatric research candidates + 5 adult/adolescent label candidates); 21 normalized rules seeded to QA as non-executable; exact source audits; latest shared code Preview passes 161/161 tests |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | IN PROGRESS — 11 analgesic/antipyretic and antihistamine candidates; 32 normalized rules total across all classes; latest QA Preview READY; 161 tests passed, 0 failed |
-| 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | PREPARATION — first cefuroxime catalogue audit documented; package verification and formulation database seeding not started |
+| 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | IN PROGRESS — two read-only catalogue audits; batch 02 mapped oral-liquid candidates for 7 INNs and documented missing denominators/malformed strings; 0 formulations seeded pending package evidence |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
 | 8 | Full QA and regression | Unit, integration, RLS, admin UI, all clinical tabs and existing system regression pass | NOT STARTED |
 | 9 | Final handoff | Evidence-backed report, preview link, unresolved items and release recommendation | NOT STARTED |
@@ -101,7 +101,7 @@ A post-seed permissions audit also found the pre-existing `clinical_ingredient_c
 
 ## Stage 6 — Syrian formulation catalogue preparation
 
-A read-only QA catalogue review was documented in [clinical-formulation-audit-cefuroxime.md](./clinical-formulation-audit-cefuroxime.md). It identifies candidate tablet, dry-syrup/suspension and vial strengths, but deliberately marks all as unverified. One catalogue entry explicitly states cefuroxime 250 mg/5 mL; this still requires package/leaflet verification. No formulations were inserted into `clinical_formulations`, and no product records were modified.
+A read-only QA catalogue review was documented in [clinical-formulation-audit-cefuroxime.md](./clinical-formulation-audit-cefuroxime.md). It identifies candidate tablet, dry-syrup/suspension and vial strengths, but deliberately marks all as unverified. One catalogue entry explicitly states cefuroxime 250 mg/5 mL; this still requires package/leaflet verification. A second read-only batch in [clinical-formulation-catalogue-audit-batch-02.md](./clinical-formulation-catalogue-audit-batch-02.md) mapped monocomponent catalogue leads for paracetamol, ibuprofen, cetirizine, loratadine, azithromycin, cefuroxime and cefalexin. Many catalogue strengths omit the denominator; ambiguous entries such as `200mg/30mg` were flagged, not normalized. No formulations were inserted into `clinical_formulations`, and no product records were modified. QA product count remained 18,242.
 
 ## Non-negotiable release controls
 
