@@ -15,7 +15,7 @@ const SECTIONS=[
  {id:'safety',label:'التحذيرات والسلامة',subtitle:'احتياطات الاستخدام والسمية والأخطاء الدوائية',icon:ShieldAlert,scope:'إبراز المخاطر المهمة قبل اتخاذ قرار الصرف أو الإرشاد.',items:['الأدوية عالية الخطورة','الحساسية وموانع الاستعمال','الجرعة الزائدة والسمية','الحمل والإرضاع والقصور الكلوي والكبدي']},
  {id:'sources',label:'المراجع والتحديثات',subtitle:'توثيق المصادر والإصدارات والمراجعات العلمية',icon:LibraryBig,scope:'لا تُعتمد معلومة سريرية قبل ربطها بمصدر وتاريخ مراجعة.',items:['المصدر العلمي ورابطه','تاريخ النشر والإصدار','تاريخ آخر مراجعة','حالة التحقق والمراجع العلمي']}
 ];
-export default function ClinicalCenter(){
+export default function ClinicalCenter({supabase}){
  useSystemLanguage();
  const language=getSystemLanguage();
  const t=value=>clinicalText(value,language);
@@ -37,7 +37,7 @@ export default function ClinicalCenter(){
   </nav>
   <div className="clinicalPanel" key={current.id}>
    <div className="clinicalPanelHead"><span className="clinicalPanelIcon"><Icon size={23}/></span><div><span className="clinicalPanelEyebrow">{t('القسم المحدد')}</span><h2>{t(current.label)}</h2><p>{t(current.subtitle)}</p></div><span className="clinicalStage">{current.id==='dose'?t('المرحلة الأولى'):current.id==='guide'?t('المرحلة الثانية'):current.id==='classes'?t('المرحلة الثالثة'):t('المرحلة صفر')}</span></div>
-   {current.id==='dose'?<div className="clinicalPanelBody clinicalDosePanel"><ClinicalDoseCalculator/></div>:current.id==='guide'?<div className="clinicalPanelBody clinicalGuidePanel"><ClinicalDrugGuide/></div>:current.id==='classes'?<div className="clinicalPanelBody clinicalGuidePanel"><ClinicalDrugClasses/></div>:<div className="clinicalPanelBody"><p className="clinicalScope">{t(current.scope)}</p><h3>{t('مكونات القسم')}</h3><div className="clinicalFeatureGrid">{current.items.map((item,index)=><div className="clinicalFeature" key={item}><span>{String(index+1).padStart(2,'0')}</span><b>{t(item)}</b></div>)}</div></div>}
+   {current.id==='dose'?<div className="clinicalPanelBody clinicalDosePanel"><ClinicalDoseCalculator supabase={supabase}/></div>:current.id==='guide'?<div className="clinicalPanelBody clinicalGuidePanel"><ClinicalDrugGuide/></div>:current.id==='classes'?<div className="clinicalPanelBody clinicalGuidePanel"><ClinicalDrugClasses/></div>:<div className="clinicalPanelBody"><p className="clinicalScope">{t(current.scope)}</p><h3>{t('مكونات القسم')}</h3><div className="clinicalFeatureGrid">{current.items.map((item,index)=><div className="clinicalFeature" key={item}><span>{String(index+1).padStart(2,'0')}</span><b>{t(item)}</b></div>)}</div></div>}
    <div className="clinicalNotice"><Activity size={17}/><span>{current.id==='dose'?t('قواعد الجرعات الأولية مرتبطة بمصادر علمية وتحتاج اعتماداً علمياً محلياً قبل استخدامها للصرف. بقية أقسام المركز ما زالت قيد التطوير.'):current.id==='guide'?t('الدليل يحتوي ملفات دوائية أولية موثقة، ويجب مطابقة كل مستحضر مع نشرته المحلية ومراجعة التحديثات قبل الصرف.'):current.id==='classes'?t('مرجع المجموعات قيد التوسع المرحلي؛ الجرعات العامة ليست وصفة ولا تُفعّل بالحاسبة دون قواعد مستقلة موثقة.'):t('الهيكل جاهز للتطوير التدريجي. المحتوى والحسابات السريرية لن تُفعّل قبل إدخال قواعد موثقة واختبارها واعتمادها.')}</span></div>
   </div>
   <footer className="clinicalFooter"><span>{t('المعلومات السريرية للاستخدام المهني بعد التحقق من المصدر.')}</span><b>ABDULHADI PHARMACY</b></footer>
