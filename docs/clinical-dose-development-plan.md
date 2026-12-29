@@ -9,7 +9,7 @@
 | 1 | Isolated QA environment and safety baseline | Preview branch uses the isolated QA Supabase project; PR is unmerged; no Production migration or environment change | COMPLETE — QA URL verified; admin-session parity still needs browser verification |
 | 2 | Existing code and schema audit | Document current rules, guide, database tables, source coverage and security gaps | COMPLETE — see data model document |
 | 3 | Normalized clinical data model | Schema, source provenance, identity/indication approval gate, fixed-combination structure and RLS implemented in QA | COMPLETE — 9 normalized tables created; RLS and publish-gate smoke tests verified; no clinical records seeded |
-| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 15 source-linked cefalexin/amoxicillin/azithromycin/cefuroxime-axetil candidates added; tests authored but not yet executed |
+| 4 | Antibiotic evidence batch | Research candidates per indication/age/route; exact citations; no activation without review | IN PROGRESS — 15 source-linked cefalexin/amoxicillin/azithromycin/cefuroxime-axetil candidates added; candidate tests and QA Preview build passed |
 | 5 | Other therapeutic classes | Same evidence and approval standard across the agreed class sequence | NOT STARTED |
 | 6 | Syrian formulation catalogue | Verified local product forms/strengths linked to ingredient identities | NOT STARTED |
 | 7 | Calculator and guide integration | Deterministic calculations, component-aware combinations, source display and safe fallback | NOT STARTED |
@@ -74,7 +74,7 @@ Important scope limits:
 - Each candidate records indication, population, route, dose basis, frequency, maximum dose, duration, exclusions and exact source section.
 - Neonates and young infants without a source-specific validated regimen remain excluded or flagged for age-specific review.
 - All fifteen candidates remain `PROVISIONAL_REVIEW_REQUIRED` and `calculatorEnabled: false`; none is imported into `CLINICAL_DOSE_RULES` or the database dose-rule table.
-- `tests/clinicalDoseResearchCandidates.test.mjs` was updated to cover the seven candidates and their non-executable status. Vercel Preview completed successfully on commit `31c1c11e0c4a3b58ac0f570332d9c4ee1834bfa5`. The build log for the translation cleanup shows 31 passing test events and no failed tests; it also has zero duplicate-key warnings after cleanup of `src/clinicalCenterI18n.js`. A non-blocking bundle-size warning remains for chunks larger than 500 kB. New cefuroxime candidate tests are now being added and will be validated by the next Preview build. No separate GitHub Actions run was returned.
+- `tests/clinicalDoseResearchCandidates.test.mjs` now covers all fifteen candidates, including the cefuroxime daily-dose and formulation constraints. Vercel Preview completed successfully on commit `f496b131601d59cc6c89a7a876dd90e81dceb354`; the build log shows 31 passing test events and no failed tests. The build has zero duplicate translation-key warnings. Non-blocking warnings remain for a large JavaScript chunk (>500 kB) and missing React list keys in the pre-existing `SupplierDebts` component; neither caused the build to fail. No separate GitHub Actions run was returned.
 
 ## Non-negotiable release controls
 
