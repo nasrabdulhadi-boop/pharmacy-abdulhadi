@@ -22,7 +22,7 @@ test('Arabic remains the source language',()=>{
 test('clinical ingredient catalog is read-only and unverified items cannot calculate',async()=>{
  const center=await readFile(new URL('../src/ClinicalCenter.jsx',import.meta.url),'utf8');
  const calculator=await readFile(new URL('../src/ClinicalDoseCalculator.jsx',import.meta.url),'utf8');
- assert.match(center,/<ClinicalDoseCalculator supabase=\{supabase\}\/>);
+ assert.ok(center.includes('<ClinicalDoseCalculator supabase={supabase}/>'));
  assert.doesNotMatch(center,/createClient|\.insert\(|\.update\(|\.delete\(|\.rpc\(/i);
  assert.match(calculator,/from\('clinical_ingredient_catalog'\)\.select/);
  assert.doesNotMatch(calculator,/\.insert\(|\.update\(|\.delete\(|\.rpc\(/i);
