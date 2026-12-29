@@ -4,9 +4,9 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_DOSE_RESEARCH_CANDIDATES} from '../src/clinicalDoseResearchCandidates.js';
 
 test('all research candidates are source-linked and non-executable',()=>{
- assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,32);
+ assert.equal(CLINICAL_DOSE_RESEARCH_CANDIDATES.length,37);
  for(const candidate of CLINICAL_DOSE_RESEARCH_CANDIDATES){
-  assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen','cetirizine','loratadine'].includes(candidate.ingredientInn));
+  assert.ok(['cefalexin','amoxicillin','azithromycin','cefuroxime axetil','paracetamol','ibuprofen','cetirizine','loratadine','dexamethasone','prednisolone'].includes(candidate.ingredientInn));
   assert.equal(candidate.approvalStatus,'PROVISIONAL_REVIEW_REQUIRED');
   assert.equal(candidate.calculatorEnabled,false);
   assert.ok(candidate.source.url.startsWith('https://'));
@@ -25,14 +25,21 @@ test('each candidate has explicit dose and interval boundaries with explicit dur
   if(candidate.doseMgPerKgMax!==undefined) assert.ok(candidate.doseMgPerKgMax>=candidate.doseMgPerKg);
   if(candidate.maxDoseMg!==undefined) assert.ok(candidate.maxDoseMg>0);
   else assert.ok(candidate.maxDailyDoseMgPerKg>0 || candidate.maxDailyDoseMg>0);
-  assert.ok(candidate.frequencyPerDay>0);
-  assert.ok(candidate.intervalHours>0);
+  if(candidate.frequencyNotSpecifiedBySource===true){
+   assert.equal(candidate.frequencyPerDay,null);
+   assert.equal(candidate.intervalHours,null);
+  } else {
+   assert.ok(candidate.frequencyPerDay>0);
+   assert.ok(candidate.intervalHours>0);
+  }
   const hasDurationMin=candidate.durationDaysMin!==undefined && candidate.durationDaysMin!==null;
   const hasDurationMax=candidate.durationDaysMax!==undefined && candidate.durationDaysMax!==null;
   assert.equal(hasDurationMin,hasDurationMax);
   if(hasDurationMin){
    assert.ok(candidate.durationDaysMin>0);
    assert.ok(candidate.durationDaysMax>=candidate.durationDaysMin);
+  } else {
+   assert.equal(candidate.durationNotSpecifiedBySource,true);
   }
  }
 });
@@ -204,4 +211,26 @@ test('adult azithromycin sinusitis label candidate contains QT and resistance ga
  assert.ok(candidate.exclusions.includes('macrolide-resistance-local-guideline-required'));
  assert.ok(candidate.exclusions.includes('QT-prolongation-or-arrhythmia-risk'));
  assert.ok(candidate.exclusions.includes('concurrent-QT-prolonging-drugs'));
+});
+
+test('croup corticosteroid candidates preserve severity, route and source boundaries',()=>{
+ const mildDex=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='dexamethasone-croup-mild-moderate-oral-rch-aci');
+ const mildPred=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='prednisolone-croup-mild-moderate-oral-rch-aci');
+ const severeOral=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='dexamethasone-croup-severe-oral-rch');
+ const severeIm=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='dexamethasone-croup-severe-im-rch');
+ const severeIv=CLINICAL_DOSE_RESEARCH_CANDIDATES.find(x=>x.id==='dexamethasone-croup-severe-iv-rch');
+ assert.ok(mildDex && mildPred && severeOral && severeIm && severeIv);
+ assert.deepEqual([mildDex.doseMgPerKg,mildDex.maxDoseMg,mildDex.frequencyPerDay,mildDex.durationDaysMax],[0.15,12,1,1]);
+ assert.deepEqual([mildPred.doseMgPerKg,mildPred.maxDoseMg,mildPred.frequencyPerDay,mildPred.durationDaysMax],[1,50,1,1]);
+ assert.ok(mildPred.exclusions.includes('do-not-combine-with-dexamethasone-alternative'));
+ for(const candidate of [severeOral,severeIm,severeIv]){
+  assert.equal(candidate.doseMgPerKg,0.6);
+  assert.equal(candidate.maxDoseMg,12);
+  assert.equal(candidate.frequencyNotSpecifiedBySource,true);
+  assert.equal(candidate.durationNotSpecifiedBySource,true);
+  assert.ok(candidate.exclusions.includes('senior-clinician-and-high-acuity-care-required'));
+  assert.ok(candidate.exclusions.includes('nebulised-adrenaline-and-airway-escalation-assessment'));
+ }
+ assert.deepEqual([severeOral.route,severeIm.route,severeIv.route],['oral','im','iv']);
+ assert.equal(CLINICAL_DOSE_RULES.some(x=>[mildDex.id,mildPred.id,severeOral.id,severeIm.id,severeIv.id].includes(x.id)),false);
 });
