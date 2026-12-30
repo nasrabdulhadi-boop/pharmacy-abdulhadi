@@ -1,22 +1,20 @@
 import {getClinicalSubgroups} from './clinicalDrugSubgroups.js';
 
-const DIRECT_CLASS_MEDICINES = {
- 'analgesic-antipyretic-paracetamol':['paracetamol'],
- 'nsaid-nonselective':['ibuprofen','naproxen','diclofenac','meloxicam','indomethacin'],
- 'nsaid-cox2-selective':['celecoxib'],
- 'ssri':['sertraline','fluoxetine','escitalopram','paroxetine'],
- 'snri':['venlafaxine','duloxetine']
-};
-
-const ANTIBIOTIC_SUBGROUP_ALIASES = {
- sulfonamides:'folate-antagonists'
+const CLASS_SUBGROUPS = {
+ sulfonamides:['folate-antagonists'],
+ tetracyclines:['tetracyclines','glycylcyclines'],
+ 'analgesic-antipyretic-paracetamol':['central-analgesic'],
+ 'nsaid-nonselective':['traditional-nsaid','cox2-selective']
 };
 
 export function getClinicalClassDrugIds(classId, category) {
  if (!classId) return [];
- if (category === 'antibiotic') {
-  const subgroupId = ANTIBIOTIC_SUBGROUP_ALIASES[classId] || classId;
-  return getClinicalSubgroups('antibiotic').find(group => group.id === subgroupId)?.drugIds || [];
+ const source = category === 'antibiotic' ? 'antibiotic' :
+  classId === 'analgesic-antipyretic-paracetamol' ? 'antipyretic' :
+  classId === 'nsaid-nonselective' ? 'antiinflammatory' : null;
+ if (source) {
+  const subgroupIds = CLASS_SUBGROUPS[classId] || [classId];
+  return [...new Set(subgroupIds.flatMap(id => getClinicalSubgroups(source).find(group => group.id === id)?.drugIds || []))];
  }
- return DIRECT_CLASS_MEDICINES[classId] || [];
+ return [];
 }

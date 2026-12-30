@@ -22,7 +22,7 @@ test('all currently populated antibiotic monographs are reachable through exactl
  assert.deepEqual([...reachable].sort(),[...antibiotics].sort());
 });
 
-test('non-antibiotic class links only expose existing medicine profiles',()=>{
+test('non-antibiotic analgesic and anti-inflammatory classes open their matching profiles',()=>{
  const ids=new Set(CLINICAL_DRUG_PROFILES.map(profile=>profile.id));
  for(const group of CLINICAL_DRUG_CLASSES.filter(item=>item.category!=='antibiotic')){
   for(const id of getClinicalClassDrugIds(group.id,group.category)) assert.ok(ids.has(id),group.id+' links missing profile '+id);
