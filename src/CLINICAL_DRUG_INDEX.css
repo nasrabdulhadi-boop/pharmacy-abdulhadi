@@ -68,3 +68,6 @@
 .adminDark .cdiDoseValue,.abdulhadiNight .cdiDoseValue{background:#3a3428;color:#f6ead0}
 .adminDark .cdiDoseHeading>span,.abdulhadiNight .cdiDoseHeading>span{background:#294637;color:#b8e3c9}
 @media(max-width:620px){.cdiDoseSection{padding:9px}.cdiDoseCard{padding:10px}.cdiDoseValue{font-size:11px}}
+
+.cdiLanguageNotice{margin:0 0 12px;border-color:#e7d8b8;background:#fbf6e9;color:#765a2c;line-height:1.65}
+.adminDark .cdiLanguageNotice,.abdulhadiNight .cdiLanguageNotice{background:#3a3428;border-color:#66563a;color:#f0d9a8}
