@@ -34,7 +34,7 @@ test('non-antibiotic analgesic, anti-inflammatory and antidepressant classes ope
  assert.ok(getClinicalClassDrugIds('analgesic-antipyretic-paracetamol','analgesic').includes('paracetamol'));
  assert.ok(getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory').includes('ibuprofen'));
  assert.ok(!getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory').includes('celecoxib'));
- assert.deepEqual(getClinicalClassDrugIds('cox2-selective','antiinflammatory'),['celecoxib']);
+ assert.deepEqual(getClinicalClassDrugIds('cox2-selective','antiinflammatory'),['celecoxib','etoricoxib','parecoxib']);
  assert.deepEqual(getClinicalClassDrugIds('ssri','antidepressant'),['sertraline','fluoxetine','escitalopram','paroxetine']);
  assert.deepEqual(getClinicalClassDrugIds('snri','antidepressant'),['venlafaxine','duloxetine']);
 });
@@ -103,4 +103,40 @@ test('lincomycin and spiramycin remain independently searchable by active ingred
  assert.equal(lincomycin.generic,'Lincomycin');
  assert.equal(spiramycin.generic,'Spiramycin');
  assert.ok(spiramycin.doseNoteAr.includes('لا توجد جرعة موحدة'));
+});
+
+test('expanded NSAID class navigation exposes each chemical subgroup without duplicate profiles',()=>{
+ const expected={
+  'propionic-acids':['ibuprofen','naproxen','ketoprofen','flurbiprofen'],
+  'acetic-acids':['diclofenac','indomethacin','ketorolac','sulindac'],
+  oxicams:['meloxicam','piroxicam','tenoxicam','lornoxicam'],
+  fenamates:['mefenamic-acid'],
+  salicylates:['aspirin'],
+  'other-traditional-nsaids':['etodolac','nabumetone','nimesulide']
+ };
+ for(const [subgroup,ids] of Object.entries(expected)){
+  assert.deepEqual(getClinicalClassDrugIds(subgroup,'antiinflammatory'),ids);
+ }
+ const traditional=getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory');
+ assert.equal(new Set(traditional).size,traditional.length);
+ assert.equal(traditional.length,17);
+ assert.ok(!traditional.includes('celecoxib'));
+ assert.deepEqual(getClinicalClassDrugIds('cox2-selective','antiinflammatory'),['celecoxib','etoricoxib','parecoxib']);
+});
+test('all supplemental NSAID profiles are reachable and include formulation-specific safety notes',()=>{
+ const ids=['ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib'];
+ const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>ids.includes(profile.id));
+ assert.equal(profiles.length,ids.length);
+ for(const profile of profiles){
+  assert.equal(profile.category,'antiinflammatory',profile.id);
+  assert.ok(profile.nameAr && profile.nameEn && profile.generic,profile.id+' missing bilingual identity');
+  assert.ok(profile.mechanismAr && profile.mechanismEn,profile.id+' missing mechanism');
+  assert.ok(profile.contraindicationsAr?.length && profile.contraindicationsEn?.length,profile.id+' missing contraindications');
+  assert.ok(profile.adverseAr?.length && profile.adverseEn?.length,profile.id+' missing adverse effects');
+  assert.ok(profile.doseNoteAr && profile.doseNoteEn,profile.id+' missing dose safety note');
+  assert.ok(profile.sources?.length,profile.id+' missing source');
+ }
+ assert.ok(profiles.find(profile=>profile.id==='ketorolac').counselingAr.some(note=>note.includes('5 أيام')));
+ assert.ok(profiles.find(profile=>profile.id==='nimesulide').counselingAr.some(note=>note.includes('الترخيص')));
+ assert.ok(profiles.find(profile=>profile.id==='parecoxib').counselingAr.some(note=>note.includes('حقني')));
 });
