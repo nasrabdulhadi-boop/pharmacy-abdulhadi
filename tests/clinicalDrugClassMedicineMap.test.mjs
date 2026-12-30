@@ -62,3 +62,19 @@ test('all antibiotic class cards have at least one linked monograph and unique c
  assert.equal(new Set(ids).size,ids.length,'duplicate antibiotic class identifier');
  for(const group of groups) assert.ok(getClinicalClassDrugIds(group.id,group.category).length>0,group.id+' has no linked subgroup medicines');
 });
+
+test('additional beta-lactam, macrolide and specialist antibiotic monographs are linked to their groups',()=>{
+ const checks=[
+  ['penicillins',['cloxacillin','nafcillin']],
+  ['cephalosporins',['cefdinir','ceftaroline','cefoxitin','cefotetan']],
+  ['carbapenems',['ertapenem']],
+  ['aminoglycosides',['tobramycin','streptomycin']],
+  ['macrolides',['roxithromycin']],
+  ['fluoroquinolones',['norfloxacin']],
+  ['rifamycins',['rifabutin']],
+  ['polymyxins',['polymyxin-b']],
+  ['nitroimidazoles',['tinidazole']],
+  ['oxazolidinones',['tedizolid']]
+ ];
+ for(const [group,ids] of checks) for(const id of ids) assert.ok(getClinicalClassDrugIds(group,'antibiotic').includes(id),group+' missing '+id);
+});
