@@ -38,3 +38,9 @@ test('non-antibiotic analgesic, anti-inflammatory and antidepressant classes ope
  assert.deepEqual(getClinicalClassDrugIds('ssri','antidepressant'),['sertraline','fluoxetine','escitalopram','paroxetine']);
  assert.deepEqual(getClinicalClassDrugIds('snri','antidepressant'),['venlafaxine','duloxetine']);
 });
+
+test('carbapenem, aminoglycoside and glycopeptide classes expose their new monographs',()=>{
+ assert.deepEqual(getClinicalClassDrugIds('carbapenems','antibiotic'),['meropenem','imipenem-cilastatin']);
+ assert.deepEqual(getClinicalClassDrugIds('aminoglycosides','antibiotic'),['gentamicin']);
+ assert.deepEqual(getClinicalClassDrugIds('glycopeptides','antibiotic'),['vancomycin']);
+});
