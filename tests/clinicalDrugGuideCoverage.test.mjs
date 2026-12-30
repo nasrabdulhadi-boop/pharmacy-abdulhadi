@@ -50,6 +50,5 @@ test('expanded antibiotic subgroup records resolve to all 31 profiles',async()=>
  for(const id of ['penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','flucloxacillin','benzylpenicillin','oxacillin']) assert.ok(getClinicalSubgroups('antibiotic').find(s=>s.id==='penicillins').drugIds.includes(id));
  for(const id of ['cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime']) assert.ok(getClinicalSubgroups('antibiotic').find(s=>s.id==='cephalosporins').drugIds.includes(id));
  for(const id of ['clarithromycin','erythromycin']) assert.ok(getClinicalSubgroups('antibiotic').find(s=>s.id==='macrolides').drugIds.includes(id));
- for(const id of ['minocycline','tetracycline']) assert.ok(getClinicalSubgroups('antibiotic').find(s=>s.id==='tetracyclines').drugIds.includes(id));
-  assert.ok(getClinicalSubgroups('antibiotic').find(s=>s.id==='glycylcyclines').drugIds.includes('tigecycline'));
+ for(const id of ['minocycline','tetracycline','tigecycline']) assert.ok(getClinicalSubgroups('antibiotic').find(s=>s.id==='tetracyclines').drugIds.includes(id));
 });

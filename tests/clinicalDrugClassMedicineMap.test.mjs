@@ -26,8 +26,11 @@ test('non-antibiotic analgesic and anti-inflammatory classes open their matching
  const ids=new Set(CLINICAL_DRUG_PROFILES.map(profile=>profile.id));
  const analgesic=CLINICAL_DRUG_CLASSES.find(group=>group.id==='analgesic-antipyretic-paracetamol');
  const antiinflammatory=CLINICAL_DRUG_CLASSES.find(group=>group.id==='nsaid-nonselective');
- assert.ok(analgesic);assert.ok(antiinflammatory);
- for(const group of [analgesic,antiinflammatory]) for(const id of getClinicalClassDrugIds(group.id,group.category)) assert.ok(ids.has(id),group.id+' links missing profile '+id);
+ const cox2=CLINICAL_DRUG_CLASSES.find(group=>group.id==='cox2-selective');
+ assert.ok(analgesic);assert.ok(antiinflammatory);assert.ok(cox2);
+ for(const group of [analgesic,antiinflammatory,cox2]) for(const id of getClinicalClassDrugIds(group.id,group.category)) assert.ok(ids.has(id),group.id+' links missing profile '+id);
  assert.ok(getClinicalClassDrugIds('analgesic-antipyretic-paracetamol','analgesic').includes('paracetamol'));
- assert.ok(getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory').includes('celecoxib'));
+ assert.ok(getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory').includes('ibuprofen'));
+ assert.ok(!getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory').includes('celecoxib'));
+ assert.deepEqual(getClinicalClassDrugIds('cox2-selective','antiinflammatory'),['celecoxib']);
 });

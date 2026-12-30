@@ -4,7 +4,8 @@ const CLASS_SUBGROUPS = {
  sulfonamides:['folate-antagonists'],
  tetracyclines:['tetracyclines','glycylcyclines'],
  'analgesic-antipyretic-paracetamol':['central-analgesic'],
- 'nsaid-nonselective':['traditional-nsaid','cox2-selective']
+ 'nsaid-nonselective':['traditional-nsaid'],
+ 'cox2-selective':['cox2-selective']
 };
 
 export function getClinicalClassDrugIds(classId, category) {
