@@ -56,6 +56,10 @@ test('all major antibiotic families expose their added individual medicine profi
  assert.ok(getClinicalClassDrugIds('aminoglycosides','antibiotic').includes('amikacin'));
  assert.ok(getClinicalClassDrugIds('glycopeptides','antibiotic').includes('teicoplanin'));
 });
+test('cephamycins are separately classified while remaining reachable from cephalosporins',()=>{
+ assert.deepEqual(getClinicalClassDrugIds('cephamycins','antibiotic'),['cefoxitin','cefotetan']);
+ assert.deepEqual(getClinicalClassDrugIds('cephalosporins','antibiotic'),['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','cefdinir','ceftaroline','cefoxitin','cefotetan']);
+});
 test('all antibiotic class cards have at least one linked monograph and unique class identifiers',()=>{
  const groups=CLINICAL_DRUG_CLASSES.filter(group=>group.category==='antibiotic');
  const ids=groups.map(group=>group.id);
@@ -66,7 +70,7 @@ test('all antibiotic class cards have at least one linked monograph and unique c
 test('additional beta-lactam, macrolide and specialist antibiotic monographs are linked to their groups',()=>{
  const checks=[
   ['penicillins',['cloxacillin','nafcillin']],
-  ['cephalosporins',['cefdinir','ceftaroline','cefoxitin','cefotetan']],
+  ['cephalosporins',['cefdinir','ceftaroline']],
   ['carbapenems',['ertapenem']],
   ['aminoglycosides',['tobramycin','streptomycin']],
   ['macrolides',['roxithromycin']],
