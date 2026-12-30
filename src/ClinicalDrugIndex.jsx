@@ -16,7 +16,7 @@ const GROUPS=[
 {id:'antiinflammatory',ar:'مضادات الالتهاب غير الستيرويدية',en:'Non-steroidal anti-inflammatory drugs',terms:['ibuprofen','naproxen','celecoxib','diclofenac','meloxicam','indomethacin']},
 {id:'antifungal',ar:'مضادات الفطريات',en:'Antifungals',terms:[]},
 {id:'antiviral',ar:'مضادات الفيروسات',en:'Antivirals',terms:[]},
-{id:'antidepressant',ar:'مضادات الاكتئاب',en:'Antidepressants',terms:['sertraline','fluoxetine','escitalopram']},
+{id:'antidepressant',ar:'مضادات الاكتئاب',en:'Antidepressants',terms:['sertraline','fluoxetine','escitalopram','paroxetine','venlafaxine','duloxetine']},
 {id:'antipsychotic',ar:'مضادات الذهان',en:'Antipsychotics',terms:[]},
 {id:'anxiolytic',ar:'مضادات القلق والمهدئات',en:'Anxiolytics and sedatives',terms:[]},
 {id:'antiepileptic',ar:'مضادات الصرع والاختلاجات',en:'Antiepileptics',terms:[]},
