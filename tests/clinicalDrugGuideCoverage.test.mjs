@@ -18,7 +18,7 @@ test('all added NSAID and antidepressant monographs are grouped and have sourced
  for(const id of ['ibuprofen','naproxen','celecoxib','diclofenac','sertraline','fluoxetine','escitalopram','linezolid','trimethoprim-sulfamethoxazole']){
   assert.ok(CLINICAL_DRUG_PROFILES.some(p=>p.id===id),id+' profile');
  }
- for(const id of ['naproxen','celecoxib','sertraline','fluoxetine','escitalopram']){
+ for(const id of ['naproxen','celecoxib','diclofenac','meloxicam','indomethacin','sertraline','fluoxetine','escitalopram']){
   assert.ok((CLINICAL_GUIDE_DOSE_REFERENCES[id]||[]).length>0,id+' sourced dose cards');
  }
 });
