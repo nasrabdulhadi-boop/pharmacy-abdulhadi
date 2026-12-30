@@ -49,7 +49,7 @@ CLINICAL_DRUG_PROFILES.push(
 
 CLINICAL_DRUG_PROFILES.push(...SUPPLEMENTAL_ANTIBIOTIC_PROFILES,...SUPPLEMENTAL_NSAID_PROFILES);
 for (const profile of CLINICAL_DRUG_PROFILES) {
- if (profile.category === 'antiinflammatory' && NSAID_CLINICAL_NOTES[profile.id]) {
+ if (NSAID_CLINICAL_NOTES[profile.id]) {
   profile.clinicalNotesAr = NSAID_CLINICAL_NOTES[profile.id].ar;
   profile.clinicalNotesEn = NSAID_CLINICAL_NOTES[profile.id].en;
  }
