@@ -3,7 +3,7 @@ import {Activity,BookOpen,Search,ShieldAlert,Layers3,ExternalLink,ChevronDown,Ch
 import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
 import {CLINICAL_DRUG_CLASSES} from './clinicalDrugClassesData.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
-import {getClinicalSubgroups} from './clinicalDrugSubgroups.js';
+import {getClinicalClassDrugIds} from './clinicalDrugClassMedicineMap.js';
 import './CLINICAL_DRUG_CLASSES_REF.css';
 
 const UI={
@@ -22,19 +22,8 @@ export default function ClinicalDrugClasses({onSelectDrug}){
  const filtered=useMemo(()=>CLINICAL_DRUG_CLASSES.filter(g=>!query.trim()||[g.nameAr,g.nameEn,g.familyAr,g.familyEn,g.mechanismAr,g.mechanismEn,...(g.subgroupsAr||[]),...(g.subgroupsEn||[]),...(g.examplesAr||[]),...(g.examplesEn||[]),...(g.generations||[]).flatMap(x=>[x.nameAr,x.nameEn,...x.drugs])].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query]);
  const active=filtered.find(g=>g.id===selected)||filtered[0]||null;
  const field=(d,key)=>ar?d[key+"Ar"]:d[key+"En"];
- const RELATED={
-  penicillins:['amoxicillin','amoxicillin-clavulanate','penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','flucloxacillin','benzylpenicillin','oxacillin'],
-  cephalosporins:['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime'],
-  macrolides:['azithromycin','clarithromycin','erythromycin'],
-  tetracyclines:['doxycycline','minocycline','tetracycline'],glycylcyclines:['tigecycline'],
-  lincosamides:['clindamycin'],nitrofurans:['nitrofurantoin'],nitroimidazoles:['metronidazole'],
-  oxazolidinones:['linezolid'],'folate-antagonists':['trimethoprim-sulfamethoxazole'],
-  'analgesic-antipyretic-paracetamol':['paracetamol'],
-  'nsaid-nonselective':['ibuprofen','naproxen','diclofenac','meloxicam','indomethacin'],
-  'nsaid-cox2-selective':['celecoxib']
- };
- const subgroupIds=active?.category==='antibiotic'?(getClinicalSubgroups('antibiotic').find(s=>s.id===active.id)?.drugIds||[]):(RELATED[active?.id]||[]);
- const related=subgroupIds.map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean);
+ const relatedIds=getClinicalClassDrugIds(active?.id,active?.category);
+ const related=relatedIds.map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean);
  return <section className="drugClasses" dir={getSystemDirection()} lang={lang}>
   <header className="drugClassesIntro"><span><Layers3 size={22}/></span><div><h3>{t.title}</h3><p>{t.sub}</p></div><b>{CLINICAL_DRUG_CLASSES.length} {t.count}</b></header>
   <div className="drugClassesScope"><BookOpen size={17}/><span>{t.scope}</span></div>
