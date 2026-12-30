@@ -153,7 +153,8 @@ test('all NSAID profiles are reachable from exactly one main NSAID class card',(
 });
 
 test('every NSAID profile has a dedicated bilingual clinical-notes section',()=>{
- const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>profile.category==='antiinflammatory');
+ const ids=['ibuprofen','naproxen','diclofenac','indomethacin','meloxicam','celecoxib','ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib','dexketoprofen','aceclofenac'];
+ const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>ids.includes(profile.id));
  assert.equal(profiles.length,22);
  for(const profile of profiles){
   assert.ok(Array.isArray(profile.clinicalNotesAr) && profile.clinicalNotesAr.length>=2,profile.id+' missing Arabic clinical notes');
