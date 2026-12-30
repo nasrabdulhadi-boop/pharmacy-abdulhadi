@@ -44,7 +44,7 @@ const GROUPS=[
 ];
 const norm=v=>String(v||'').toLocaleLowerCase().normalize('NFD').replace(/[\\u0300-\\u036f]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[^\\p{L}\\p{N}]+/gu,' ').trim();
 const list=(items,missing)=>(items?.length?<ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className="cdiMissing">{missing}</p>);
-export default function ClinicalDrugIndex(){
+export default function ClinicalDrugIndex({requestedDrugId}){
  useSystemLanguage();const lang=getSystemLanguage(),ar=lang==='ar';
  const t=(a,e)=>ar?a:clinicalDrugIndexText(e,lang);
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[subgroup,setSubgroup]=useState(null),[active,setActive]=useState(null),[advanced,setAdvanced]=useState(false),[availability,setAvailability]=useState('all'),[sort,setSort]=useState('az');
@@ -55,6 +55,7 @@ export default function ClinicalDrugIndex(){
  const groupSearch=useMemo(()=>GROUPS.filter(g=>group==='all'||g.id===group).filter(g=>!query||norm([g.ar,g.en,...g.terms].join(' ')).includes(norm(query))||CLINICAL_DRUG_PROFILES.some(d=>g.terms.includes(d.id)&&norm([d.nameAr,d.nameEn,d.generic,...(d.aliases||[]),...(d.ingredients||[])].join(' ')).includes(norm(query)))),[query,group]);
  const medicines=useMemo(()=>CLINICAL_DRUG_PROFILES.filter(d=>(group==='all'||GROUPS.find(g=>g.id===group)?.terms.includes(d.id)&&(!subgroup||getClinicalSubgroups(group).find(s=>s.id===subgroup)?.drugIds.includes(d.id)))&&(!query||norm([d.nameAr,d.nameEn,d.generic,...(d.aliases||[]),...(d.ingredients||[]),d.classAr,d.classEn,...(d.indicationsAr||[]),...(d.indicationsEn||[])].join(' ')).includes(norm(query)))&&(availability==='all'||(availability==='sources'?(d.sources||[]).length>0:!(d.sources||[]).length))).sort((a,b)=>sort==='az'?String(ar?a.nameAr:a.nameEn).localeCompare(String(ar?b.nameAr:b.nameEn),lang):String(b.id).localeCompare(String(a.id))),[query,group,subgroup,availability,sort,lang]);
  useEffect(()=>{if(!active)return;const onKey=e=>{if(e.key==='Escape')setActive(null);};window.addEventListener('keydown',onKey);return()=>window.removeEventListener('keydown',onKey);},[active]);
+ useEffect(()=>{if(!requestedDrugId)return;const drug=CLINICAL_DRUG_PROFILES.find(d=>d.id===requestedDrugId);if(drug)setActive(drug);},[requestedDrugId]);
  return <section className="clinicalDrugIndex" dir={getSystemDirection()} lang={lang}>
   <header className="cdiHeader"><span><BookOpen/></span><div><h3>{t('الفهرس الدوائي الشامل','Comprehensive drug index')}</h3><p>{t('تصفح المجموعات المستقلة وابحث عن المادة الفعالة وافتح ملفها العلمي.','Browse independent therapeutic classes, search active ingredients and open their monographs.')}</p></div><b>{CLINICAL_DRUG_PROFILES.length} {t('ملف دوائي حالي','current profiles')}</b></header>
   <div className="cdiNotice"><Info size={16}/>{t('المجموعات أدناه هي هيكل التصنيف الكامل المستهدف؛ ظهور عدد صفر يعني أن ملفات هذه المجموعة لم تُربط بعد، وليس أن المجموعة لا تحتوي أدوية.','The classes below are the target taxonomy. A zero count means individual profiles have not yet been linked, not that the class has no medicines.')}</div>

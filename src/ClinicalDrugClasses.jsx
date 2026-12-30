@@ -3,6 +3,7 @@ import {Activity,BookOpen,Search,ShieldAlert,Layers3,ExternalLink,ChevronDown,Ch
 import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
 import {CLINICAL_DRUG_CLASSES} from './clinicalDrugClassesData.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
+import {getClinicalSubgroups} from './clinicalDrugSubgroups.js';
 import './CLINICAL_DRUG_CLASSES_REF.css';
 
 const UI={
@@ -14,15 +15,26 @@ const UI={
  ru:{title:"Справочник фармакологических групп",sub:"Классификация, подгруппы, поколения, механизмы и клиническое применение",search:"Поиск группы, препарата или поколения...",all:"Все группы",count:"описанных групп",family:"Основное семейство",mechanism:"Механизм действия",subgroups:"Подгруппы",generations:"Поколения и классификация",examples:"Примеры препаратов",indications:"Показания",contra:"Противопоказания и меры предосторожности",adverse:"Побочные эффекты",interactions:"Важные взаимодействия",dose:"Принципы дозирования",precautions:"Практические заметки фармацевту",resistance:"Механизмы устойчивости",sources:"Научные источники",review:"Последняя проверка",noResults:"Группы не найдены.",related:"Препараты в справочнике",noRelated:"Связанные препараты пока отсутствуют.",notDose:"Примечания по дозированию общие и не являются готовым назначением. Проверяйте инструкцию и протокол для конкретного показания.",generationCaution:"Число поколений не стандартизировано для всех классов.",scope:"Эта версия также охватывает обезболивающие, жаропонижающие, противовоспалительные, кортикостероидные, опиоидные, антигистаминные, респираторные и сердечно-сосудистые группы, включая антиагреганты и антикоагулянты. Справочник расширяется поэтапно и не является назначением."}
 };
 const list=(items)=><ul>{(items||[]).map((x,i)=><li key={i}>{x}</li>)}</ul>;
-export default function ClinicalDrugClasses(){
+export default function ClinicalDrugClasses({onSelectDrug}){
  useSystemLanguage();
  const lang=getSystemLanguage(),ar=lang==="ar",t=UI[lang]||UI.en;
  const [query,setQuery]=useState(""),[selected,setSelected]=useState("cephalosporins");
  const filtered=useMemo(()=>CLINICAL_DRUG_CLASSES.filter(g=>!query.trim()||[g.nameAr,g.nameEn,g.familyAr,g.familyEn,g.mechanismAr,g.mechanismEn,...(g.subgroupsAr||[]),...(g.subgroupsEn||[]),...(g.examplesAr||[]),...(g.examplesEn||[]),...(g.generations||[]).flatMap(x=>[x.nameAr,x.nameEn,...x.drugs])].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query]);
  const active=filtered.find(g=>g.id===selected)||filtered[0]||null;
  const field=(d,key)=>ar?d[key+"Ar"]:d[key+"En"];
- const RELATED={penicillins:["amoxicillin","amoxicillin-clavulanate"],cephalosporins:["cephalexin","cefuroxime","cefixime"],macrolides:["azithromycin"],tetracyclines:["doxycycline"],nitroimidazoles:["metronidazole"],lincosamides:["clindamycin"],nitrofurans:["nitrofurantoin"]};
- const related=(RELATED[active?.id]||[]).map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean);
+ const RELATED={
+  penicillins:['amoxicillin','amoxicillin-clavulanate','penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','flucloxacillin','benzylpenicillin','oxacillin'],
+  cephalosporins:['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime'],
+  macrolides:['azithromycin','clarithromycin','erythromycin'],
+  tetracyclines:['doxycycline','minocycline','tetracycline'],glycylcyclines:['tigecycline'],
+  lincosamides:['clindamycin'],nitrofurans:['nitrofurantoin'],nitroimidazoles:['metronidazole'],
+  oxazolidinones:['linezolid'],'folate-antagonists':['trimethoprim-sulfamethoxazole'],
+  'analgesic-antipyretic-paracetamol':['paracetamol'],
+  'nsaid-nonselective':['ibuprofen','naproxen','diclofenac','meloxicam','indomethacin'],
+  'nsaid-cox2-selective':['celecoxib']
+ };
+ const subgroupIds=active?.category==='antibiotic'?(getClinicalSubgroups('antibiotic').find(s=>s.id===active.id)?.drugIds||[]):(RELATED[active?.id]||[]);
+ const related=subgroupIds.map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean);
  return <section className="drugClasses" dir={getSystemDirection()} lang={lang}>
   <header className="drugClassesIntro"><span><Layers3 size={22}/></span><div><h3>{t.title}</h3><p>{t.sub}</p></div><b>{CLINICAL_DRUG_CLASSES.length} {t.count}</b></header>
   <div className="drugClassesScope"><BookOpen size={17}/><span>{t.scope}</span></div>
@@ -43,7 +55,7 @@ export default function ClinicalDrugClasses(){
     <section className="classDose"><h4>{t.dose}</h4><p>{field(active,"dose")}</p></section>
     <section><h4>{t.precautions}</h4>{list(field(active,"precautions"))}</section>
     <section><h4>{t.resistance}</h4><p>{field(active,"resistance")}</p></section>
-    <section className="classRelated"><h4><Link2 size={16}/>{t.related}</h4>{related.length?<div>{related.map(d=><span key={d.id}>{ar?d.nameAr:d.nameEn}</span>)}</div>:<p>{t.noRelated}</p>}</section>
+    <section className="classRelated"><h4><Link2 size={16}/>{t.related}</h4>{related.length?<div>{related.map(d=><button type="button" className="classRelatedDrug" key={d.id} onClick={()=>onSelectDrug?.(d.id)}><b>{ar?d.nameAr:d.nameEn}</b><small>{d.generic}</small></button>)}</div>:<p>{t.noRelated}</p>}</section>
     <section className="classSources"><h4>{t.sources}</h4>{active.sources.map(s=><a href={s.url} target="_blank" rel="noreferrer" key={s.url}>{s.title}<ExternalLink size={14}/></a>)}</section>
    </article>:<div className="drugClassesEmpty">{t.noResults}</div>}
   </div>
