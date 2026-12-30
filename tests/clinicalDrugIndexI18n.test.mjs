@@ -4,7 +4,8 @@ import {clinicalDrugIndexText,clinicalDrugGroupName} from '../src/clinicalDrugIn
 
 const languages=['en','fr','ru','tr','de','ro'];
 test('clinical drug index has localized interface labels in every supported non-Arabic language',()=>{
- for(const lang of languages){
+ assert.equal(clinicalDrugIndexText('Advanced filters','en'),'Advanced filters');
+ for(const lang of languages.filter(x=>x!=='en')){
   assert.notEqual(clinicalDrugIndexText('Advanced filters',lang),'Advanced filters',lang+' advanced filters');
   assert.notEqual(clinicalDrugIndexText('Mechanism of action',lang),'Mechanism of action',lang+' mechanism');
   assert.notEqual(clinicalDrugIndexText('Scientific sources',lang),'Scientific sources',lang+' sources');
