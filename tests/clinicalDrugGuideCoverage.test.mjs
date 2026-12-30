@@ -11,7 +11,7 @@ test('all thirty-one antibiotic monographs have at least one sourced dose refere
  for(const p of antibiotics){
   const hasGuide=(CLINICAL_GUIDE_DOSE_REFERENCES[p.id]||[]).length>0;
   const hasRule=CLINICAL_DOSE_RULES.some(r=>r.drugId===p.id);
-  assert.ok(hasGuide||hasRule||Boolean(p.doseNoteAr&&p.doseNoteEn),p.id+' has no dosing guidance or safety note');
+  assert.ok(hasGuide||hasRule,p.id+' has no source-linked dose reference or calculator rule');
   if(['penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','clarithromycin','erythromycin','minocycline','tetracycline','tigecycline','flucloxacillin','benzylpenicillin','oxacillin'].includes(p.id)) assert.ok(p.ageNoteAr&&p.ageNoteEn,p.id+' missing age eligibility note');
  }
 });
