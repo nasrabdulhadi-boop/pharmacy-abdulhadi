@@ -5,7 +5,7 @@ const CLASS_SUBGROUPS = {
  sulfonamides:['folate-antagonists'],
  tetracyclines:['tetracyclines','glycylcyclines'],
  'analgesic-antipyretic-paracetamol':['central-analgesic'],
- 'nsaid-nonselective':['traditional-nsaid'],
+ 'nsaid-nonselective':['propionic-acids','acetic-acids','oxicams','fenamates','salicylates','other-traditional-nsaids'],
  'cox2-selective':['cox2-selective']
 };
 
