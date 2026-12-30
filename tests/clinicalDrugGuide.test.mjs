@@ -2,9 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 
-test('clinical drug guide contains forty-one reference profiles after antibiotic expansion',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,41);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','naproxen','celecoxib','diclofenac','sertraline','fluoxetine','escitalopram','linezolid','trimethoprim-sulfamethoxazole','meloxicam','indomethacin','paroxetine','venlafaxine','duloxetine','penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','clarithromycin','erythromycin','minocycline','tetracycline','tigecycline']);
+test('clinical drug guide contains forty-four reference profiles after antibiotic expansion',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,44);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','naproxen','celecoxib','diclofenac','sertraline','fluoxetine','escitalopram','linezolid','trimethoprim-sulfamethoxazole','meloxicam','indomethacin','paroxetine','venlafaxine','duloxetine','penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','clarithromycin','erythromycin','minocycline','tetracycline','tigecycline','flucloxacillin','benzylpenicillin','oxacillin']);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
