@@ -92,7 +92,10 @@ test('new Syrian-market antibiotic monographs are individually reachable and car
   assert.ok(profile.doseNoteAr && profile.doseNoteEn,profile.id+' missing dose safety note');
   assert.ok(Array.isArray(profile.sources) && profile.sources.length>0,profile.id+' missing source');
  }
- assert.ok(profiles.find(profile=>profile.id==='gatifloxacin').counselingAr.some(note=>note.includes('عينياً')));\n const ceftriaxoneCombo=profiles.find(profile=>profile.id==='ceftriaxone-sulbactam');\n assert.deepEqual(ceftriaxoneCombo.ingredients,['Ceftriaxone','Sulbactam']);\n assert.ok(ceftriaxoneCombo.doseNoteAr.includes('لا توجد جرعة موحدة'));
+ assert.ok(profiles.find(profile=>profile.id==='gatifloxacin').counselingAr.some(note=>note.includes('عينياً')));
+ const ceftriaxoneCombo=profiles.find(profile=>profile.id==='ceftriaxone-sulbactam');
+ assert.deepEqual(ceftriaxoneCombo.ingredients,['Ceftriaxone','Sulbactam']);
+ assert.ok(ceftriaxoneCombo.doseNoteAr.includes('لا توجد جرعة موحدة'));
 });
 
 test('lincomycin and spiramycin remain independently searchable by active ingredient',()=>{
