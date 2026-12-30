@@ -151,3 +151,20 @@ test('all NSAID profiles are reachable from exactly one main NSAID class card',(
  expected.push('ibuprofen');
  assert.deepEqual([...all].sort(),[...expected].sort());
 });
+
+test('every NSAID profile has a dedicated bilingual clinical-notes section',()=>{
+ const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>profile.category==='antiinflammatory');
+ assert.equal(profiles.length,22);
+ for(const profile of profiles){
+  assert.ok(Array.isArray(profile.clinicalNotesAr) && profile.clinicalNotesAr.length>=2,profile.id+' missing Arabic clinical notes');
+  assert.ok(Array.isArray(profile.clinicalNotesEn) && profile.clinicalNotesEn.length>=2,profile.id+' missing English clinical notes');
+  assert.ok(profile.clinicalNotesAr.every(note=>typeof note==='string' && note.trim()),profile.id+' has empty Arabic clinical note');
+  assert.ok(profile.clinicalNotesEn.every(note=>typeof note==='string' && note.trim()),profile.id+' has empty English clinical note');
+ }
+ const byId=Object.fromEntries(profiles.map(profile=>[profile.id,profile]));
+ assert.ok(byId.ketorolac.clinicalNotesAr.some(note=>note.includes('5 أيام')));
+ assert.ok(byId.aspirin.clinicalNotesAr.some(note=>note.includes('مضادة للصفيحات')));
+ assert.ok(byId.nimesulide.clinicalNotesAr.some(note=>note.includes('سمية كبدية')));
+ assert.ok(byId.parecoxib.clinicalNotesAr.some(note=>note.includes('حقني')));
+ assert.ok(byId.etoricoxib.clinicalNotesAr.some(note=>note.includes('COX-2')));
+});
