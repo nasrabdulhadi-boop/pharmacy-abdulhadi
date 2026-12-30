@@ -39,7 +39,8 @@ export default function ClinicalDrugGuide(){
     <section className="drugGuideSection"><h3><Info size={16}/>{tr.mechanism}</h3><p>{content(active,"mechanism")}</p></section>
     <section className="drugGuideSection"><h3><Activity size={16}/>{tr.indications}</h3>{list(content(active,"indications"))}</section>
     <section className="drugGuideSection warning"><h3><ShieldAlert size={16}/>{tr.contra}</h3>{list(content(active,"contraindications"))}</section>
-    <section className="drugGuideSection"><h3><Activity size={16}/>{tr.adverse}</h3>{list(content(active,"adverse"))}</section>\n    <section className="drugGuideSection"><h3><ShieldAlert size={16}/>{tr.interactions}</h3>{list((CLINICAL_DRUG_INTERACTIONS[active.id]||{})[ar?"ar":"en"])}</section>
+    <section className="drugGuideSection"><h3><Activity size={16}/>{tr.adverse}</h3>{list(content(active,"adverse"))}</section>
+    <section className="drugGuideSection"><h3><ShieldAlert size={16}/>{tr.interactions}</h3>{list((CLINICAL_DRUG_INTERACTIONS[active.id]||{})[ar?"ar":"en"])}</section>
     <section className="drugGuideSection"><h3><BookOpen size={16}/>{tr.counsel}</h3>{list(content(active,"counseling"))}</section>
     {active.clinicalNotesAr?.length>0&&<section className="drugGuideSection warning clinicalDrugNotes"><h3><ShieldAlert size={16}/>{ar?"ملاحظات سريرية خاصة":"Specific clinical notes"}</h3>{list(content(active,"clinicalNotes"))}</section>}
     <section className="drugGuideSection dose"><h3><Calculator size={16}/>{tr.dose}</h3><p>{content(active,"doseNote")}</p></section>
