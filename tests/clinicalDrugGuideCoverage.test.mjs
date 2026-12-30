@@ -5,9 +5,9 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_GUIDE_DOSE_REFERENCES,GUIDE_DOSE_SOURCE_STATUS} from '../src/clinicalGuideDoseReferences.js';
 import {clinicalDoseLabel} from '../src/clinicalDoseLabelsI18n.js';
 
-test('all ten current antibiotic monographs have at least one sourced dose reference or explicit calculator rule',()=>{
+test('all twelve current antibiotic monographs have at least one sourced dose reference or explicit calculator rule',()=>{
  const antibiotics=CLINICAL_DRUG_PROFILES.filter(p=>p.category==='antibiotic');
- assert.equal(antibiotics.length,10);
+ assert.equal(antibiotics.length,12);
  for(const p of antibiotics){
   const hasGuide=(CLINICAL_GUIDE_DOSE_REFERENCES[p.id]||[]).length>0;
   const hasRule=CLINICAL_DOSE_RULES.some(r=>r.drugId===p.id);
@@ -15,7 +15,7 @@ test('all ten current antibiotic monographs have at least one sourced dose refer
  }
 });
 test('all added NSAID and antidepressant monographs are grouped and have sourced dose references where available',()=>{
- for(const id of ['ibuprofen','naproxen','celecoxib','diclofenac','sertraline','fluoxetine','escitalopram']){
+ for(const id of ['ibuprofen','naproxen','celecoxib','diclofenac','sertraline','fluoxetine','escitalopram','linezolid','trimethoprim-sulfamethoxazole']){
   assert.ok(CLINICAL_DRUG_PROFILES.some(p=>p.id===id),id+' profile');
  }
  for(const id of ['naproxen','celecoxib','sertraline','fluoxetine','escitalopram']){
