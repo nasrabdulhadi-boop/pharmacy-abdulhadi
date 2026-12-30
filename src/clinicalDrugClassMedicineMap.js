@@ -13,8 +13,8 @@ export function getClinicalClassDrugIds(classId, category) {
  if (!classId) return [];
  const source = category === 'antibiotic' ? 'antibiotic' :
   category === 'antidepressant' ? 'antidepressant' :
-  classId === 'analgesic-antipyretic-paracetamol' ? 'antipyretic' :
-  classId === 'nsaid-nonselective' ? 'antiinflammatory' : null;
+  category === 'antiinflammatory' ? 'antiinflammatory' :
+  classId === 'analgesic-antipyretic-paracetamol' ? 'antipyretic' : null;
  if (source) {
   const subgroupIds = CLASS_SUBGROUPS[classId] || [classId];
   return [...new Set(subgroupIds.flatMap(id => getClinicalSubgroups(source).find(group => group.id === id)?.drugIds || []))];
