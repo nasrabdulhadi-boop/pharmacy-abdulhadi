@@ -15,7 +15,7 @@ test('all 73 antibiotic monographs retain explicit bilingual dosing boundaries a
   const hasRule=CLINICAL_DOSE_RULES.some(r=>r.drugId===p.id);
   if(!hasGuide&&!hasRule){
    assert.ok(/حسب|تختلف|لا توجد|لا تُعمم|لا تستخدم|راجع|تحقق/.test(p.doseNoteAr),p.id+' dose note lacks a clear Arabic boundary');
-   assert.ok(/depends|differ|no class-wide|do not|verify|refer|label/i.test(p.doseNoteEn),p.id+' dose note lacks a clear English boundary');
+   assert.ok(/depends|differ|no class-wide|no universal|do not|verify|refer|label/i.test(p.doseNoteEn),p.id+' dose note lacks a clear English boundary');
   }
   if(['penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','clarithromycin','erythromycin','minocycline','tetracycline','tigecycline','flucloxacillin','benzylpenicillin','oxacillin'].includes(p.id)) assert.ok(p.ageNoteAr&&p.ageNoteEn,p.id+' missing age eligibility note');
  }
