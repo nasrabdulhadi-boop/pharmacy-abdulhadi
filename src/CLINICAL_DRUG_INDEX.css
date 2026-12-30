@@ -71,3 +71,6 @@
 
 .cdiLanguageNotice{margin:0 0 12px;border-color:#e7d8b8;background:#fbf6e9;color:#765a2c;line-height:1.65}
 .adminDark .cdiLanguageNotice,.abdulhadiNight .cdiLanguageNotice{background:#3a3428;border-color:#66563a;color:#f0d9a8}
+
+/* Nested therapeutic-class navigation */
+.cdiSubgroupGrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px;margin:14px 0}.cdiSubgroupGrid .cdiGroupCard{min-height:96px;text-align:start;align-items:flex-start}.cdiSubgroupGrid .cdiGroupCopy small{white-space:normal;line-height:1.45;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.cdiSubgroupGrid .cdiGroupCard.active{border-color:var(--clinical-accent,#26956b);background:rgba(38,149,107,.08)}.cdiBackSubgroup{border:1px solid var(--clinical-border,#d9e3dd);border-radius:10px;background:transparent;padding:8px 12px;margin:2px 0 12px;cursor:pointer;color:inherit}@media(max-width:600px){.cdiSubgroupGrid{grid-template-columns:1fr}.cdiSubgroupGrid .cdiGroupCard{min-height:76px}}
