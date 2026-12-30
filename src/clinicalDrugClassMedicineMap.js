@@ -1,6 +1,7 @@
 import {getClinicalSubgroups} from './clinicalDrugSubgroups.js';
 
 const CLASS_SUBGROUPS = {
+ cephalosporins:['cephalosporins','cephamycins'],
  sulfonamides:['folate-antagonists'],
  tetracyclines:['tetracyclines','glycylcyclines'],
  'analgesic-antipyretic-paracetamol':['central-analgesic'],
