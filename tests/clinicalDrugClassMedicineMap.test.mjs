@@ -46,10 +46,10 @@ test('carbapenem, aminoglycoside and glycopeptide classes expose their new monog
 });
 
 test('all major antibiotic families expose their added individual medicine profiles',()=>{
- assert.deepEqual(getClinicalClassDrugIds('fluoroquinolones','antibiotic'),['ciprofloxacin','levofloxacin','moxifloxacin','ofloxacin']);
- assert.deepEqual(getClinicalClassDrugIds('rifamycins','antibiotic'),['rifampin','rifaximin']);
+ assert.deepEqual(getClinicalClassDrugIds('fluoroquinolones','antibiotic'),['ciprofloxacin','levofloxacin','moxifloxacin','ofloxacin','norfloxacin']);
+ assert.deepEqual(getClinicalClassDrugIds('rifamycins','antibiotic'),['rifampin','rifaximin','rifabutin']);
  assert.deepEqual(getClinicalClassDrugIds('monobactams','antibiotic'),['aztreonam']);
- assert.deepEqual(getClinicalClassDrugIds('polymyxins','antibiotic'),['colistin']);
+ assert.deepEqual(getClinicalClassDrugIds('polymyxins','antibiotic'),['colistin','polymyxin-b']);
  assert.deepEqual(getClinicalClassDrugIds('lipopeptides','antibiotic'),['daptomycin']);
  assert.deepEqual(getClinicalClassDrugIds('phosphonic-acids','antibiotic'),['fosfomycin']);
  assert.deepEqual(getClinicalClassDrugIds('amphenicols','antibiotic'),['chloramphenicol']);
