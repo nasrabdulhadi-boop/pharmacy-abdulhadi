@@ -43,7 +43,7 @@ test('dose reference labels are localized in all supported system languages',()=
  }
 });
 
-test('expanded antibiotic subgroup records resolve to all 28 profiles',async()=>{
+test('expanded antibiotic subgroup records resolve to all 31 profiles',async()=>{
  const {getClinicalSubgroups}=await import('../src/clinicalDrugSubgroups.js');
  const ids=new Set(CLINICAL_DRUG_PROFILES.map(p=>p.id));
  for(const subgroup of getClinicalSubgroups('antibiotic')) for(const id of subgroup.drugIds) assert.ok(ids.has(id),subgroup.id+': '+id);
