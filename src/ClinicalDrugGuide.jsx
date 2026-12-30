@@ -17,7 +17,8 @@ export default function ClinicalDrugGuide(){
  useSystemLanguage();
  const lang=getSystemLanguage(),ar=lang==="ar",tr=UI[lang]||UI.en;
  const [category,setCategory]=useState("all"),[query,setQuery]=useState(""),[selected,setSelected]=useState("amoxicillin");
- const filtered=useMemo(()=>CLINICAL_DRUG_PROFILES.filter(d=>(category==="all"||d.category===category)&&(!query.trim()||[d.nameAr,d.nameEn,d.generic,...d.aliases,...d.ingredients].join(" ").toLocaleLowerCase().includes(query.trim().toLocaleLowerCase()))),[category,query]);
+ const normalizeSearch=value=>String(value??"").normalize("NFKD").replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,"").replace(/[أإآٱ]/g,"ا").replace(/ى/g,"ي").replace(/ة/g,"ه").replace(/[ـ–—-]/g," ").replace(/\\s+/g," ").trim().toLocaleLowerCase();
+ const filtered=useMemo(()=>{const term=normalizeSearch(query);return CLINICAL_DRUG_PROFILES.filter(d=>{const categoryMatch=category==="all"||d.category===category;const searchable=[d.nameAr,d.nameEn,d.generic,d.classAr,d.classEn,...(d.aliases||[]),...(d.ingredients||[]),...(d.indicationsAr||[]),...(d.indicationsEn||[])].map(normalizeSearch).join(" ");return categoryMatch&&(!term||searchable.includes(term));});},[category,query]);
  const active=filtered.find(d=>d.id===selected)||filtered[0]||null;
  const content=(d,field)=>ar?d[field+"Ar"]:d[field+"En"];
  const list=(items)=><ul className="drugGuideList">{(items||[]).map((v,i)=><li key={i}>{v}</li>)}</ul>;
