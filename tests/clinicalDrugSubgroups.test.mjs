@@ -23,6 +23,8 @@ test('antibiotic groups separate beta-lactams from non-beta-lactam classes and i
  assert.ok(groups.some(x=>x.id==='macrolides'));
  assert.ok(groups.some(x=>x.id==='tetracyclines'));
  for(const id of ['penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','flucloxacillin','benzylpenicillin','oxacillin']) assert.ok(groups.find(x=>x.id==='penicillins').drugIds.includes(id));
+ assert.ok(groups.find(x=>x.id==='glycylcyclines').drugIds.includes('tigecycline'));
+ assert.ok(!groups.find(x=>x.id==='tetracyclines').drugIds.includes('tigecycline'));
 });
 
 test('subgroup titles are localized in every supported interface language',()=>{
