@@ -11,6 +11,7 @@ const CLASS_SUBGROUPS = {
 export function getClinicalClassDrugIds(classId, category) {
  if (!classId) return [];
  const source = category === 'antibiotic' ? 'antibiotic' :
+  category === 'antidepressant' ? 'antidepressant' :
   classId === 'analgesic-antipyretic-paracetamol' ? 'antipyretic' :
   classId === 'nsaid-nonselective' ? 'antiinflammatory' : null;
  if (source) {
