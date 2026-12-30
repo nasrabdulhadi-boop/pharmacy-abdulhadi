@@ -43,3 +43,28 @@
 .adminDark .cdiAdvanced select,.abdulhadiNight .cdiAdvanced select,.adminDark .cdiToolbar>button,.abdulhadiNight .cdiToolbar>button,.adminDark .cdiClassView>header>button,.abdulhadiNight .cdiClassView>header>button{background:#1b2c3d;border-color:#40536a;color:#e7eef6}
 @media(max-width:980px){.cdiGroupGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.cdiGroupGrid{grid-template-columns:1fr}.cdiGroupCard{min-height:65px}.cdiClassView>header{align-items:flex-start;flex-wrap:wrap}.cdiClassView>header>button{width:100%}.cdiOpen{font-size:8px}}
+
+/* Dose reference cards – clinical evidence hierarchy */
+.cdiDoseSection{border:1px solid #d8e7dd;border-radius:15px;padding:13px;background:linear-gradient(145deg,#f6faf7,#fff 68%)}
+.cdiDoseHeading{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
+.cdiDoseHeading h3{margin:0 0 4px;font-size:15px;font-weight:950;color:#1b4938}
+.cdiDoseHeading p{margin:0;font-size:10px;line-height:1.6;color:#687b70}
+.cdiDoseHeading>span{white-space:nowrap;padding:5px 8px;border-radius:8px;background:#e8f1eb;color:#2d6549;font-size:10px;font-weight:900}
+.cdiDoseCard{padding:12px;margin-top:9px;border:1px solid #e0e9e3;border-radius:12px;background:#fff;box-shadow:0 3px 12px rgba(27,65,46,.045)}
+.cdiDoseCardTop{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.cdiPopulation{padding:4px 8px;border-radius:7px;background:#eaf1f8;color:#355d7d;font-size:9px;font-weight:900}
+.cdiDoseStatus{padding:4px 8px;border-radius:7px;background:#edf5ee;color:#32694b;font-size:9px;font-weight:850}
+.cdiDoseStatus.reference{background:#fff5e3;color:#8a6422;border:1px solid #f0dfbb}
+.cdiDoseCard h4{margin:9px 0 7px;font-size:12px;font-weight:900;color:#213b30}
+.cdiDoseValue{padding:10px 11px;border-inline-start:4px solid #c5a15b;border-radius:8px;background:#f8f5ed;color:#263c31;font-size:12px;line-height:1.8;font-weight:900}
+.cdiDoseCard>p{margin:8px 0;color:#6b7c73;font-size:10px;line-height:1.7}
+.cdiDoseCard>a{display:inline-flex;align-items:center;gap:5px;color:#2d7655;font-size:10px;font-weight:850;text-decoration:none}
+.cdiDoseCard>a:hover{text-decoration:underline}
+.adminDark .cdiDoseSection,.abdulhadiNight .cdiDoseSection{background:linear-gradient(145deg,#1d342d,#172536);border-color:#3b5b4b}
+.adminDark .cdiDoseHeading h3,.abdulhadiNight .cdiDoseHeading h3{color:#c7e4d1}
+.adminDark .cdiDoseHeading p,.abdulhadiNight .cdiDoseHeading p,.adminDark .cdiDoseCard>p,.abdulhadiNight .cdiDoseCard>p{color:#b4c3bf}
+.adminDark .cdiDoseCard,.abdulhadiNight .cdiDoseCard{background:#1b2c3d;border-color:#3b5064}
+.adminDark .cdiDoseCard h4,.abdulhadiNight .cdiDoseCard h4{color:#e5edf5}
+.adminDark .cdiDoseValue,.abdulhadiNight .cdiDoseValue{background:#3a3428;color:#f6ead0}
+.adminDark .cdiDoseHeading>span,.abdulhadiNight .cdiDoseHeading>span{background:#294637;color:#b8e3c9}
+@media(max-width:620px){.cdiDoseSection{padding:9px}.cdiDoseCard{padding:10px}.cdiDoseValue{font-size:11px}}
