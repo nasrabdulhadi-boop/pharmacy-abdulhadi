@@ -4,6 +4,7 @@ import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLo
 import {CLINICAL_DRUG_CLASSES} from './clinicalDrugClassesData.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
 import {getClinicalClassDrugIds} from './clinicalDrugClassMedicineMap.js';
+import {clinicalClassListItems} from './clinicalDrugClassPresentation.js';
 import './CLINICAL_DRUG_CLASSES_REF.css';
 
 const UI={
@@ -14,7 +15,7 @@ const UI={
  ro:{title:"Referință pentru clase farmacologice",sub:"Clasificare, subclase, generații, mecanisme și utilizare clinică",search:"Caută clasă, medicament sau generație...",all:"Toate clasele",count:"clase documentate",family:"Familia principală",mechanism:"Mecanism de acțiune",subgroups:"Subclase",generations:"Generații și clasificare",examples:"Exemple de medicamente",indications:"Indicații",contra:"Contraindicații și precauții",adverse:"Reacții adverse",interactions:"Interacțiuni importante",dose:"Principii de dozare",precautions:"Note practice",resistance:"Mecanisme de rezistență",sources:"Referințe științifice",review:"Ultima revizuire",noResults:"Nu există clase potrivite.",related:"Medicamente din ghid",noRelated:"Nu există medicamente asociate.",notDose:"Notele de dozare sunt generale, nu reprezintă o doză pentru eliberare. Verificați prospectul și protocolul specific indicației.",generationCaution:"Numărul generațiilor nu este standardizat pentru toate clasele.",scope:"Această versiune include și clase analgezice, antipiretice, antiinflamatoare, corticosteroide, opioide, antihistaminice, respiratorii și cardiovasculare, inclusiv antiagregante plachetare și anticoagulante. Referința este extinsă etapizat și nu reprezintă prescripție."},
  ru:{title:"Справочник фармакологических групп",sub:"Классификация, подгруппы, поколения, механизмы и клиническое применение",search:"Поиск группы, препарата или поколения...",all:"Все группы",count:"описанных групп",family:"Основное семейство",mechanism:"Механизм действия",subgroups:"Подгруппы",generations:"Поколения и классификация",examples:"Примеры препаратов",indications:"Показания",contra:"Противопоказания и меры предосторожности",adverse:"Побочные эффекты",interactions:"Важные взаимодействия",dose:"Принципы дозирования",precautions:"Практические заметки фармацевту",resistance:"Механизмы устойчивости",sources:"Научные источники",review:"Последняя проверка",noResults:"Группы не найдены.",related:"Препараты в справочнике",noRelated:"Связанные препараты пока отсутствуют.",notDose:"Примечания по дозированию общие и не являются готовым назначением. Проверяйте инструкцию и протокол для конкретного показания.",generationCaution:"Число поколений не стандартизировано для всех классов.",scope:"Эта версия также охватывает обезболивающие, жаропонижающие, противовоспалительные, кортикостероидные, опиоидные, антигистаминные, респираторные и сердечно-сосудистые группы, включая антиагреганты и антикоагулянты. Справочник расширяется поэтапно и не является назначением."}
 };
-const list=(items)=><ul>{(items||[]).map((x,i)=><li key={i}>{x}</li>)}</ul>;
+const list=(items)=><ul>{clinicalClassListItems(items).map((x,i)=><li key={i}>{x}</li>)}</ul>;
 export default function ClinicalDrugClasses({onSelectDrug}){
  useSystemLanguage();
  const lang=getSystemLanguage(),ar=lang==="ar",t=UI[lang]||UI.en;
