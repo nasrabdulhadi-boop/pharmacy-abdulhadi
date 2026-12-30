@@ -20,7 +20,7 @@ test('brand aliases and active ingredients are searchable fields',()=>{
  for(const term of ['augmentin','panadol','brufen','suprax','amoxil','acetaminophen','clavulanic acid','keflex','zinnat','flagyl','vibramycin','dalacin c','macrobid'])assert.ok(all.includes(term.toLowerCase()),'missing '+term);
 });
 test('antibiotic and antipyretic categories remain distinct',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length,28);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length,31);
  assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antipyretic').length>=2);
 });
 
