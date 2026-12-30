@@ -44,3 +44,21 @@ test('carbapenem, aminoglycoside and glycopeptide classes expose their new monog
  assert.deepEqual(getClinicalClassDrugIds('aminoglycosides','antibiotic'),['gentamicin']);
  assert.deepEqual(getClinicalClassDrugIds('glycopeptides','antibiotic'),['vancomycin']);
 });
+
+test('all major antibiotic families expose their added individual medicine profiles',()=>{
+ assert.deepEqual(getClinicalClassDrugIds('fluoroquinolones','antibiotic'),['ciprofloxacin','levofloxacin','moxifloxacin','ofloxacin']);
+ assert.deepEqual(getClinicalClassDrugIds('rifamycins','antibiotic'),['rifampin','rifaximin']);
+ assert.deepEqual(getClinicalClassDrugIds('monobactams','antibiotic'),['aztreonam']);
+ assert.deepEqual(getClinicalClassDrugIds('polymyxins','antibiotic'),['colistin']);
+ assert.deepEqual(getClinicalClassDrugIds('lipopeptides','antibiotic'),['daptomycin']);
+ assert.deepEqual(getClinicalClassDrugIds('phosphonic-acids','antibiotic'),['fosfomycin']);
+ assert.deepEqual(getClinicalClassDrugIds('amphenicols','antibiotic'),['chloramphenicol']);
+ assert.ok(getClinicalClassDrugIds('aminoglycosides','antibiotic').includes('amikacin'));
+ assert.ok(getClinicalClassDrugIds('glycopeptides','antibiotic').includes('teicoplanin'));
+});
+test('all antibiotic class cards have at least one linked monograph and unique class identifiers',()=>{
+ const groups=CLINICAL_DRUG_CLASSES.filter(group=>group.category==='antibiotic');
+ const ids=groups.map(group=>group.id);
+ assert.equal(new Set(ids).size,ids.length,'duplicate antibiotic class identifier');
+ for(const group of groups) assert.ok(getClinicalClassDrugIds(group.id,group.category).length>0,group.id+' has no linked subgroup medicines');
+});
