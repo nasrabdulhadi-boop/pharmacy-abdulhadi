@@ -84,8 +84,8 @@ test('additional beta-lactam, macrolide and specialist antibiotic monographs are
 });
 
 test('new Syrian-market antibiotic monographs are individually reachable and carry source and formulation cautions',()=>{
- const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>['cefadroxil','cephradine','cefprozil','cefpirome','gatifloxacin','sparfloxacin','cefoperazone-sulbactam','ceftriaxone-sulbactam'].includes(profile.id));
- assert.equal(profiles.length,8);
+ const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>['cefadroxil','cephradine','cefprozil','cefpirome','gatifloxacin','sparfloxacin','cefoperazone-sulbactam','ceftriaxone-sulbactam','lincomycin','spiramycin'].includes(profile.id));
+ assert.equal(profiles.length,10);
  for(const profile of profiles){
   assert.ok(profile.nameAr && profile.nameEn,profile.id+' missing bilingual name');
   assert.ok(profile.generic,profile.id+' missing generic ingredient');
@@ -93,4 +93,14 @@ test('new Syrian-market antibiotic monographs are individually reachable and car
   assert.ok(Array.isArray(profile.sources) && profile.sources.length>0,profile.id+' missing source');
  }
  assert.ok(profiles.find(profile=>profile.id==='gatifloxacin').counselingAr.some(note=>note.includes('عينياً')));\n const ceftriaxoneCombo=profiles.find(profile=>profile.id==='ceftriaxone-sulbactam');\n assert.deepEqual(ceftriaxoneCombo.ingredients,['Ceftriaxone','Sulbactam']);\n assert.ok(ceftriaxoneCombo.doseNoteAr.includes('لا توجد جرعة موحدة'));
+});
+
+test('lincomycin and spiramycin remain independently searchable by active ingredient',()=>{
+ assert.ok(getClinicalClassDrugIds('lincosamides','antibiotic').includes('lincomycin'));
+ assert.ok(getClinicalClassDrugIds('macrolides','antibiotic').includes('spiramycin'));
+ const lincomycin=CLINICAL_DRUG_PROFILES.find(profile=>profile.id==='lincomycin');
+ const spiramycin=CLINICAL_DRUG_PROFILES.find(profile=>profile.id==='spiramycin');
+ assert.equal(lincomycin.generic,'Lincomycin');
+ assert.equal(spiramycin.generic,'Spiramycin');
+ assert.ok(spiramycin.doseNoteAr.includes('لا توجد جرعة موحدة'));
 });
