@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {CLINICAL_DRUG_SUBGROUPS,getClinicalSubgroups} from '../src/clinicalDrugSubgroups.js';
+import {CLINICAL_DRUG_SUBGROUPS,getClinicalSubgroups,clinicalSubgroupName} from '../src/clinicalDrugSubgroups.js';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 
 test('major populated therapeutic sections expose nested subgroups',()=>{
@@ -16,10 +16,15 @@ test('antidepressant classes are separated by pharmacologic mechanism',()=>{
  assert.deepEqual(groups.find(x=>x.id==='ssri').drugIds,['sertraline','fluoxetine','escitalopram','paroxetine']);
  assert.deepEqual(groups.find(x=>x.id==='snri').drugIds,['venlafaxine','duloxetine']);
 });
-test('antibiotic groups separate beta-lactams from non-beta-lactam classes',()=>{
+test('antibiotic groups separate beta-lactams from non-beta-lactam classes and include expanded penicillins',()=>{
  const groups=getClinicalSubgroups('antibiotic');
  assert.ok(groups.some(x=>x.id==='penicillins'));
  assert.ok(groups.some(x=>x.id==='cephalosporins'));
  assert.ok(groups.some(x=>x.id==='macrolides'));
  assert.ok(groups.some(x=>x.id==='tetracyclines'));
+ for(const id of ['penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','flucloxacillin','benzylpenicillin','oxacillin']) assert.ok(groups.find(x=>x.id==='penicillins').drugIds.includes(id));
+});
+
+test('subgroup titles are localized in every supported interface language',()=>{
+ for(const lang of ['ar','en','fr','ru','uk','tr','de','ro']) for(const groups of Object.values(CLINICAL_DRUG_SUBGROUPS)) for(const subgroup of groups) assert.ok(clinicalSubgroupName(subgroup,lang).length>1,lang+'/'+subgroup.id);
 });
