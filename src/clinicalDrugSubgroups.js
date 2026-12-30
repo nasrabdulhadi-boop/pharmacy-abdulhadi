@@ -27,3 +27,26 @@ export const CLINICAL_DRUG_SUBGROUPS = {
  ]
 };
 export function getClinicalSubgroups(groupId){return CLINICAL_DRUG_SUBGROUPS[groupId]||[];}
+
+const SUBGROUP_LABELS={
+ penicillins:{fr:'Pénicillines',ru:'Пенициллины',uk:'Пеніциліни',tr:'Penisilinler',de:'Penicilline',ro:'Peniciline'},
+ cephalosporins:{fr:'Céphalosporines',ru:'Цефалоспорины',uk:'Цефалоспорини',tr:'Sefalosporinler',de:'Cephalosporine',ro:'Cefalosporine'},
+ macrolides:{fr:'Macrolides',ru:'Макролиды',uk:'Макроліди',tr:'Makrolidler',de:'Makrolide',ro:'Macrolide'},
+ tetracyclines:{fr:'Tétracyclines',ru:'Тетрациклины',uk:'Тетрацикліни',tr:'Tetrasiklinler',de:'Tetracycline',ro:'Tetracicline'},
+ lincosamides:{fr:'Lincosamides',ru:'Линкозамиды',uk:'Лінкозаміди',tr:'Linkozamidler',de:'Lincosamide',ro:'Lincosamide'},
+ nitrofurans:{fr:'Nitrofuranes',ru:'Нитрофураны',uk:'Нітрофурани',tr:'Nitrofuranlar',de:'Nitrofurane',ro:'Nitrofurani'},
+ oxazolidinones:{fr:'Oxazolidinones',ru:'Оксазолидиноны',uk:'Оксазолідинони',tr:'Oksazolidinonlar',de:'Oxazolidinone',ro:'Oxazolidinone'},
+ 'folate-antagonists':{fr:'Antagonistes des folates',ru:'Антагонисты фолатов',uk:'Антагоністи фолатів',tr:'Folat antagonistleri',de:'Folatantagonisten',ro:'Antagoniști ai folatului'},
+ nitroimidazoles:{fr:'Nitroimidazolés',ru:'Нитроимидазолы',uk:'Нітроімідазоли',tr:'Nitroimidazoller',de:'Nitroimidazole',ro:'Nitroimidazoli'},
+ ssri:{fr:'ISRS',ru:'СИОЗС',uk:'СІЗЗС',tr:'SSRI',de:'SSRI',ro:'ISRS'},
+ snri:{fr:'IRSN',ru:'СИОЗСН',uk:'ІЗЗСН',tr:'SNRI',de:'SNRI',ro:'IRSN'},
+ tca:{fr:'Tricycliques (TCA)',ru:'Трициклические (ТЦА)',uk:'Трициклічні (ТЦА)',tr:'Trisiklikler (TCA)',de:'Trizyklika (TZA)',ro:'Triciclice (TCA)'},
+ maoi:{fr:'IMAO',ru:'ИМАО',uk:'ІМАО',tr:'MAO inhibitörleri',de:'MAO-Hemmer',ro:'IMAO'},
+ atypical:{fr:'Antidépresseurs atypiques',ru:'Атипичные антидепрессанты',uk:'Атипові антидепресанти',tr:'Atipik antidepresanlar',de:'Atypische Antidepressiva',ro:'Antidepresive atipice'},
+ 'traditional-nsaid':{fr:'AINS non sélectifs',ru:'Неселективные НПВП',uk:'Неселективні НПЗЗ',tr:'Seçici olmayan NSAİİ',de:'Nichtselektive NSAR',ro:'AINS neselective'},
+ 'cox2-selective':{fr:'Inhibiteurs sélectifs COX-2',ru:'Селективные ингибиторы ЦОГ-2',uk:'Селективні інгібітори ЦОГ-2',tr:'Seçici COX-2 inhibitörleri',de:'Selektive COX-2-Hemmer',ro:'Inhibitori selectivi COX-2'},
+ 'central-analgesic':{fr:'Antalgiques-antipyrétiques non AINS',ru:'Не-НПВП анальгетики-антипиретики',uk:'Не-НПЗЗ анальгетики-антипіретики',tr:'NSAİİ dışı analjezik-antipiretikler',de:'Nicht-NSAR-Analgetika/Antipyretika',ro:'Analgezice-antipiretice non-AINS'},
+ 'nsaid-antipyretic':{fr:'Antipyrétiques AINS',ru:'НПВП-антипиретики',uk:'НПЗЗ-антипіретики',tr:'NSAİİ antipiretikler',de:'NSAR-Antipyretika',ro:'Antipiretice AINS'}
+};
+export function clinicalSubgroupName(subgroup,lang='en'){return lang==='ar'?subgroup.ar:lang==='en'?subgroup.en:(SUBGROUP_LABELS[subgroup.id]?.[lang]||subgroup.en);}
+
