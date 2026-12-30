@@ -4,8 +4,10 @@
 - Added pharmacy brand mark to the clinical center header using the existing public logo asset.
 - Connected medicines listed inside pharmacological class profiles to their individual drug monographs.
 - Added class-to-medicine mapping for penicillins, cephalosporins, macrolides, tetracyclines (including glycylcyclines), sulfonamides/folate antagonists, nitroimidazoles, lincosamides, nitrofurans and oxazolidinones.
-- Added navigation links for the existing paracetamol and NSAID monographs.
-- Added regression tests for antibiotic profile coverage, duplicate mappings and non-antibiotic class links.
+- Added navigation links for the existing paracetamol and NSAID monographs, with selective COX-2 inhibitors separated from non-selective NSAIDs.
+- Added sourced class references for SSRIs, SNRIs, TCAs, MAOIs and atypical antidepressants; linked the existing SSRI/SNRI medicine profiles.
+- Added regression tests for antibiotic profile coverage, duplicate mappings, antidepressant links and class-list rendering when generation notes are plain text.
+- Corrected the tigecycline test classification: tigecycline is grouped under glycylcyclines, not conventional tetracyclines.
 
 ## Safety boundary
 - No dosing rules, clinical dose calculations, database tables, Supabase data or production settings were changed.
