@@ -26,7 +26,7 @@ test('groups without standardized generations explicitly say so',()=>{
   assert.ok(/no |لا توجد|لا تُقسم/i.test(g.generationsEn+' '+g.generationsAr),id);
  }
 });
-test('all twelve existing medicine profiles have interaction notes in Arabic and English',()=>{
+test('all current medicine profiles have interaction notes in Arabic and English',()=>{
  assert.equal(Object.keys(CLINICAL_DRUG_INTERACTIONS).length,CLINICAL_DRUG_PROFILES.length);
  for(const d of CLINICAL_DRUG_PROFILES){
   const item=CLINICAL_DRUG_INTERACTIONS[d.id];
