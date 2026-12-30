@@ -30,8 +30,13 @@ export const CLINICAL_DRUG_SUBGROUPS = {
   {id:'atypical',ar:'مضادات اكتئاب غير نمطية',en:'Atypical antidepressants',mechanismAr:'آليات متنوعة تشمل مستقبلات أو نواقل عصبية مختلفة.',mechanismEn:'Heterogeneous mechanisms involving distinct receptors and neurotransmitter transporters.',drugIds:[]}
  ],
  antiinflammatory: [
-  {id:'traditional-nsaid',ar:'مضادات الالتهاب غير الانتقائية (COX-1/COX-2)',en:'Traditional non-selective NSAIDs',mechanismAr:'تثبط إنزيمات COX بدرجات متفاوتة فتقلل تصنيع البروستاغلاندينات.',mechanismEn:'Inhibit COX enzymes to varying degrees and reduce prostaglandin synthesis.',drugIds:['ibuprofen','naproxen','diclofenac','meloxicam','indomethacin']},
-  {id:'cox2-selective',ar:'مثبطات COX-2 الانتقائية',en:'Selective COX-2 inhibitors',mechanismAr:'تثبط COX-2 بشكل انتقائي نسبياً؛ لا تلغي مخاطر القلب والكلى.',mechanismEn:'Relatively selectively inhibit COX-2; cardiovascular and renal risks remain.',drugIds:['celecoxib']}
+  {id:'propionic-acids',ar:'مشتقات حمض البروبيونيك',en:'Propionic acid derivatives',mechanismAr:'مضادات التهاب غير ستيروئيدية تثبط COX؛ تشمل الإيبوبروفين والنابروكسين والكيتوبروفين والفلوربيبروفين، وتختلف أشكالها ومخاطرها.',mechanismEn:'COX-inhibiting NSAIDs including ibuprofen, naproxen, ketoprofen and flurbiprofen; formulations and risks differ.',drugIds:['ibuprofen','naproxen','ketoprofen','flurbiprofen']},
+  {id:'acetic-acids',ar:'مشتقات حمض الأسيتيك',en:'Acetic acid derivatives',mechanismAr:'تثبط COX وتقلل البروستاغلاندينات؛ تضم أدوية تختلف كثيراً في الاستطباب والمدة ومخاطر النزف والكلية.',mechanismEn:'Inhibit COX and reduce prostaglandins; agents differ substantially in indication, duration and bleeding/renal risks.',drugIds:['diclofenac','indomethacin','ketorolac','sulindac']},
+  {id:'oxicams',ar:'الأوكسيكامات',en:'Oxicams',mechanismAr:'مضادات التهاب ذات أنصاف أعمار وخصائص حرائية مختلفة؛ ميلوكسيكام يميل نسبياً إلى COX-2 لكنه ليس coxib.',mechanismEn:'NSAIDs with differing half-lives and pharmacokinetics; meloxicam is relatively COX-2-preferring but is not a coxib.',drugIds:['meloxicam','piroxicam','tenoxicam','lornoxicam']},
+  {id:'fenamates',ar:'الفينامات',en:'Fenamates',mechanismAr:'مشتقات حمض الأنثرانيليك تثبط COX؛ يرتبط حمض الميفيناميك بمخاطر هضمية ويستخدم عادة لفترات قصيرة.',mechanismEn:'Anthranilic-acid derivatives that inhibit COX; mefenamic acid carries GI risks and is generally used short term.',drugIds:['mefenamic-acid']},
+  {id:'salicylates',ar:'الساليسيلات',en:'Salicylates',mechanismAr:'الأسبرين يثبط COX بشكل غير عكوس؛ تختلف جرعاته المضادة للصفيحات عن جرعات تسكين الألم والالتهاب.',mechanismEn:'Aspirin irreversibly inhibits COX; antiplatelet doses differ from analgesic/anti-inflammatory regimens.',drugIds:['aspirin']},
+  {id:'other-traditional-nsaids',ar:'مضادات التهاب تقليدية أخرى',en:'Other traditional NSAIDs',mechanismAr:'أدوية غير متجانسة تثبط COX، ولا يعني اختلاف بنيتها أنها خالية من مخاطر الفئة.',mechanismEn:'Heterogeneous COX-inhibiting agents; structural differences do not remove class risks.',drugIds:['etodolac','nabumetone','nimesulide']},
+  {id:'cox2-selective',ar:'مثبطات COX-2 الانتقائية',en:'Selective COX-2 inhibitors',mechanismAr:'تثبط COX-2 بشكل انتقائي نسبياً؛ لا تلغي مخاطر القلب والكلى أو النزف الهضمي.',mechanismEn:'Relatively selectively inhibit COX-2; cardiovascular, renal and GI bleeding risks remain.',drugIds:['celecoxib','etoricoxib','parecoxib']}
  ],
  antipyretic: [
   {id:'central-analgesic',ar:'مسكنات وخافضات حرارة غير NSAID',en:'Non-NSAID analgesic-antipyretics',mechanismAr:'يؤثر الباراسيتامول مركزياً في الألم وتنظيم الحرارة.',mechanismEn:'Paracetamol acts centrally on pain and temperature regulation.',drugIds:['paracetamol']},
@@ -57,6 +62,12 @@ const SUBGROUP_LABELS={
  tca:{fr:'Tricycliques (TCA)',ru:'Трициклические (ТЦА)',uk:'Трициклічні (ТЦА)',tr:'Trisiklikler (TCA)',de:'Trizyklika (TZA)',ro:'Triciclice (TCA)'},
  maoi:{fr:'IMAO',ru:'ИМАО',uk:'ІМАО',tr:'MAO inhibitörleri',de:'MAO-Hemmer',ro:'IMAO'},
  atypical:{fr:'Antidépresseurs atypiques',ru:'Атипичные антидепрессанты',uk:'Атипові антидепресанти',tr:'Atipik antidepresanlar',de:'Atypische Antidepressiva',ro:'Antidepresive atipice'},
+ 'propionic-acids':{fr:'Dérivés de l’acide propionique',ru:'Производные пропионовой кислоты',uk:'Похідні пропіонової кислоти',tr:'Propiyonik asit türevleri',de:'Propionsäurederivate',ro:'Derivați ai acidului propionic'},
+ 'acetic-acids':{fr:'Dérivés de l’acide acétique',ru:'Производные уксусной кислоты',uk:'Похідні оцтової кислоти',tr:'Asetik asit türevleri',de:'Essigsäurederivate',ro:'Derivați ai acidului acetic'},
+ oxicams:{fr:'Oxicams',ru:'Оксикамы',uk:'Оксиками',tr:'Oksikamlar',de:'Oxicame',ro:'Oxicami'},
+ fenamates:{fr:'Fénamates',ru:'Фенаматы',uk:'Фенамати',tr:'Fenamatlar',de:'Fenamate',ro:'Fenamați'},
+ salicylates:{fr:'Salicylates',ru:'Салицилаты',uk:'Саліцилати',tr:'Salisilatlar',de:'Salicylate',ro:'Salicilați'},
+ 'other-traditional-nsaids':{fr:'Autres AINS traditionnels',ru:'Другие традиционные НПВП',uk:'Інші традиційні НПЗЗ',tr:'Diğer geleneksel NSAİİ',de:'Andere traditionelle NSAR',ro:'Alte AINS tradiționale'},
  'traditional-nsaid':{fr:'AINS non sélectifs',ru:'Неселективные НПВП',uk:'Неселективні НПЗЗ',tr:'Seçici olmayan NSAİİ',de:'Nichtselektive NSAR',ro:'AINS neselective'},
  'cox2-selective':{fr:'Inhibiteurs sélectifs COX-2',ru:'Селективные ингибиторы ЦОГ-2',uk:'Селективні інгібітори ЦОГ-2',tr:'Seçici COX-2 inhibitörleri',de:'Selektive COX-2-Hemmer',ro:'Inhibitori selectivi COX-2'},
  'central-analgesic':{fr:'Antalgiques-antipyrétiques non AINS',ru:'Не-НПВП анальгетики-антипиретики',uk:'Не-НПЗЗ анальгетики-антипіретики',tr:'NSAİİ dışı analjezik-antipiretikler',de:'Nicht-NSAR-Analgetika/Antipyretika',ro:'Analgezice-antipiretice non-AINS'},
