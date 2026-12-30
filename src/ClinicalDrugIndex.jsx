@@ -4,16 +4,19 @@ import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLo
 import {clinicalDrugIndexText,clinicalDrugGroupName} from './clinicalDrugIndexI18n.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from './clinicalDrugInteractions.js';
+import {CLINICAL_DOSE_RULES} from './clinicalDoseRules.js';
+import {CLINICAL_GUIDE_DOSE_REFERENCES} from './clinicalGuideDoseReferences.js';
+import {clinicalDoseLabel} from './clinicalDoseLabelsI18n.js';
 import './CLINICAL_DRUG_INDEX.css';
 
 const GROUPS=[
 {id:'antibiotic',ar:'المضادات الحيوية',en:'Antibiotics',terms:['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin']},
 {id:'antipyretic',ar:'خافضات الحرارة',en:'Antipyretics',terms:['paracetamol','ibuprofen']},
 {id:'analgesic',ar:'مسكنات الألم',en:'Analgesics',terms:['paracetamol','ibuprofen']},
-{id:'antiinflammatory',ar:'مضادات الالتهاب غير الستيرويدية',en:'Non-steroidal anti-inflammatory drugs',terms:['ibuprofen']},
+{id:'antiinflammatory',ar:'مضادات الالتهاب غير الستيرويدية',en:'Non-steroidal anti-inflammatory drugs',terms:['ibuprofen','naproxen','celecoxib','diclofenac']},
 {id:'antifungal',ar:'مضادات الفطريات',en:'Antifungals',terms:[]},
 {id:'antiviral',ar:'مضادات الفيروسات',en:'Antivirals',terms:[]},
-{id:'antidepressant',ar:'مضادات الاكتئاب',en:'Antidepressants',terms:[]},
+{id:'antidepressant',ar:'مضادات الاكتئاب',en:'Antidepressants',terms:['sertraline','fluoxetine','escitalopram']},
 {id:'antipsychotic',ar:'مضادات الذهان',en:'Antipsychotics',terms:[]},
 {id:'anxiolytic',ar:'مضادات القلق والمهدئات',en:'Anxiolytics and sedatives',terms:[]},
 {id:'antiepileptic',ar:'مضادات الصرع والاختلاجات',en:'Antiepileptics',terms:[]},
@@ -45,6 +48,7 @@ export default function ClinicalDrugIndex(){
  const t=(a,e)=>ar?a:clinicalDrugIndexText(e,lang);
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[active,setActive]=useState(null),[advanced,setAdvanced]=useState(false),[availability,setAvailability]=useState('all'),[sort,setSort]=useState('az');
  const text=(d,key)=>ar?(d[key+'Ar']??d[key]??[]):(d[key+'En']??d[key]??[]);
+ const doseEntries=active?[...(CLINICAL_GUIDE_DOSE_REFERENCES[active.id]||[]),...CLINICAL_DOSE_RULES.filter(r=>r.drugId===active.id).map(r=>({id:r.id,population:r.population,indicationAr:r.indicationAr,indicationEn:r.indicationEn,doseAr:r.noteAr||`${r.doseMin}–${r.doseMax} mg`,doseEn:r.noteEn||`${r.doseMin}–${r.doseMax} mg`,limitsAr:`${r.mode==='mgkgday'?'mg/kg/day':r.mode==='mgkgdose'?'mg/kg/dose':'Fixed dose'} · ${r.dosesPerDay} ${r.dosesPerDay===1?'مرة يومياً':'مرات يومياً'}${r.durationDays?` · ${r.durationDays} أيام`:''}`,limitsEn:`${r.mode==='mgkgday'?'mg/kg/day':r.mode==='mgkgdose'?'mg/kg/dose':'Fixed dose'} · ${r.dosesPerDay} dose(s)/day${r.durationDays?` · ${r.durationDays} days`:''}`,source:r.source?.url,sourceTitle:r.source?.title,calculatorRule:true}))]:[];
  const groupName=g=>ar?g.ar:clinicalDrugGroupName(GROUPS.findIndex(x=>x.id===g.id),lang);
  const countFor=g=>CLINICAL_DRUG_PROFILES.filter(d=>g.terms.includes(d.id)).length;
  const groupSearch=useMemo(()=>GROUPS.filter(g=>group==='all'||g.id===group).filter(g=>!query||norm([g.ar,g.en,...g.terms].join(' ')).includes(norm(query))||CLINICAL_DRUG_PROFILES.some(d=>g.terms.includes(d.id)&&norm([d.nameAr,d.nameEn,d.generic,...(d.aliases||[]),...(d.ingredients||[])].join(' ')).includes(norm(query)))),[query,group]);
@@ -66,6 +70,9 @@ export default function ClinicalDrugIndex(){
    <section><h3>{t('موانع الاستعمال','Contraindications')}</h3>{list(text(active,'contraindications'),t('لا توجد بيانات موثقة مدخلة لهذا الحقل حالياً.','No verified information is currently recorded for this field.'))}</section>
    <section><h3>{t('الآثار الجانبية','Adverse effects')}</h3>{list(text(active,'adverse'),t('لا توجد بيانات موثقة مدخلة لهذا الحقل حالياً.','No verified information is currently recorded for this field.'))}</section>
    <section><h3>{t('الإرشاد الصيدلاني','Pharmacist counselling')}</h3>{list(text(active,'counseling'),t('لا توجد بيانات موثقة مدخلة لهذا الحقل حالياً.','No verified information is currently recorded for this field.'))}</section>
+   <section className="cdiDoseSection"><div className="cdiDoseHeading"><div><h3>{clinicalDoseLabel('doseTitle',lang)}</h3><p>{clinicalDoseLabel('doseSubtitle',lang)}</p></div><span>{doseEntries.length} {clinicalDoseLabel('doseCount',lang)}</span></div>
+    {doseEntries.length?doseEntries.map((dose,i)=><article className="cdiDoseCard" key={dose.id||i}><div className="cdiDoseCardTop"><span className="cdiPopulation">{dose.population==='pediatric'?clinicalDoseLabel('pediatric',lang):clinicalDoseLabel('adult',lang)}</span><span className={dose.calculatorRule?'cdiDoseStatus':'cdiDoseStatus reference'}>{dose.calculatorRule?clinicalDoseLabel('calculatorRule',lang):clinicalDoseLabel('referenceOnly',lang)}</span></div><h4>{ar?dose.indicationAr:dose.indicationEn}</h4><div className="cdiDoseValue">{ar?dose.doseAr:dose.doseEn}</div><p>{ar?dose.limitsAr:dose.limitsEn}</p>{dose.source&&<a href={dose.source} target="_blank" rel="noreferrer">{dose.sourceTitle||clinicalDoseLabel('openSource',lang)} <ExternalLink size={13}/></a>}</article>):<div className="cdiEmpty">{clinicalDoseLabel('noDose',lang)}</div>}
+   </section>
    <section><h3>{t('ملاحظات الجرعات','Dosing notes')}</h3><p>{ar?active.doseNoteAr:active.doseNoteEn}</p></section>
    <section><h3>{t('التداخلات الدوائية','Drug interactions')}</h3>{list(CLINICAL_DRUG_INTERACTIONS[active.id]?.[ar?'ar':'en'],t('لا توجد بيانات تداخلات مرتبطة حالياً؛ لا يعني ذلك عدم وجود تداخلات.','No interactions are currently linked; this does not mean none exist.'))}</section>
    <section className="cdiSources"><h3>{t('المراجع العلمية','Scientific sources')}</h3>{(active.sources||[]).map(s=><a key={s.url} href={s.url} target="_blank" rel="noreferrer">{s.title}<ExternalLink size={14}/></a>)}</section>
