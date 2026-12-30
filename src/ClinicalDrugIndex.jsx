@@ -11,7 +11,7 @@ import {getClinicalSubgroups} from './clinicalDrugSubgroups.js';
 import './CLINICAL_DRUG_INDEX.css';
 
 const GROUPS=[
-{id:'antibiotic',ar:'المضادات الحيوية',en:'Antibiotics',terms:['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','linezolid','trimethoprim-sulfamethoxazole']},
+{id:'antibiotic',ar:'المضادات الحيوية',en:'Antibiotics',terms:['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','linezolid','trimethoprim-sulfamethoxazole','penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','clarithromycin','erythromycin','minocycline','tetracycline','tigecycline']},
 {id:'antipyretic',ar:'خافضات الحرارة',en:'Antipyretics',terms:['paracetamol','ibuprofen']},
 {id:'analgesic',ar:'مسكنات الألم',en:'Analgesics',terms:['paracetamol','ibuprofen']},
 {id:'antiinflammatory',ar:'مضادات الالتهاب غير الستيرويدية',en:'Non-steroidal anti-inflammatory drugs',terms:['ibuprofen','naproxen','celecoxib','diclofenac','meloxicam','indomethacin']},
