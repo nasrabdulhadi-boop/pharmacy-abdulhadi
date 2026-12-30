@@ -107,8 +107,8 @@ test('lincomycin and spiramycin remain independently searchable by active ingred
 
 test('expanded NSAID class navigation exposes each chemical subgroup without duplicate profiles',()=>{
  const expected={
-  'propionic-acids':['ibuprofen','naproxen','ketoprofen','flurbiprofen'],
-  'acetic-acids':['diclofenac','indomethacin','ketorolac','sulindac'],
+  'propionic-acids':['ibuprofen','naproxen','ketoprofen','dexketoprofen','flurbiprofen'],
+  'acetic-acids':['diclofenac','indomethacin','ketorolac','sulindac','aceclofenac'],
   oxicams:['meloxicam','piroxicam','tenoxicam','lornoxicam'],
   fenamates:['mefenamic-acid'],
   salicylates:['aspirin'],
@@ -119,12 +119,12 @@ test('expanded NSAID class navigation exposes each chemical subgroup without dup
  }
  const traditional=getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory');
  assert.equal(new Set(traditional).size,traditional.length);
- assert.equal(traditional.length,17);
+ assert.equal(traditional.length,19);
  assert.ok(!traditional.includes('celecoxib'));
  assert.deepEqual(getClinicalClassDrugIds('cox2-selective','antiinflammatory'),['celecoxib','etoricoxib','parecoxib']);
 });
 test('all supplemental NSAID profiles are reachable and include formulation-specific safety notes',()=>{
- const ids=['ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib'];
+ const ids=['ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib','dexketoprofen','aceclofenac'];
  const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>ids.includes(profile.id));
  assert.equal(profiles.length,ids.length);
  for(const profile of profiles){
