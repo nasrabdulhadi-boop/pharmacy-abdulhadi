@@ -36,7 +36,7 @@ test('every guide dose card is source linked and reference-only, never implicitl
 });
 test('dose reference labels are localized in all supported system languages',()=>{
  for(const lang of ['ar','en','fr','ru','uk','tr','de','ro']){
-  for(const key of ['doseTitle','doseSubtitle','adult','pediatric','referenceOnly','openSource','noDose']){
+  for(const key of ['contentEnglish','doseTitle','doseSubtitle','adult','pediatric','referenceOnly','openSource','noDose']){
    assert.ok(clinicalDoseLabel(key,lang).length>2,lang+' '+key);
   }
  }
