@@ -58,7 +58,7 @@ test('all major antibiotic families expose their added individual medicine profi
 });
 test('cephamycins are separately classified while remaining reachable from cephalosporins',()=>{
  assert.deepEqual(getClinicalClassDrugIds('cephamycins','antibiotic'),['cefoxitin','cefotetan']);
- assert.deepEqual(getClinicalClassDrugIds('cephalosporins','antibiotic'),['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','cefdinir','ceftaroline','cefadroxil','cephradine','cefprozil','cefpirome','cefoxitin','cefotetan']);
+ assert.deepEqual(getClinicalClassDrugIds('cephalosporins','antibiotic'),['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','cefdinir','ceftaroline','cefadroxil','cephradine','cefprozil','cefpirome','cefoperazone-sulbactam','ceftriaxone-sulbactam','cefoxitin','cefotetan']);
 });
 test('all antibiotic class cards have at least one linked monograph and unique class identifiers',()=>{
  const groups=CLINICAL_DRUG_CLASSES.filter(group=>group.category==='antibiotic');
@@ -84,13 +84,13 @@ test('additional beta-lactam, macrolide and specialist antibiotic monographs are
 });
 
 test('new Syrian-market antibiotic monographs are individually reachable and carry source and formulation cautions',()=>{
- const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>['cefadroxil','cephradine','cefprozil','cefpirome','gatifloxacin','sparfloxacin'].includes(profile.id));
- assert.equal(profiles.length,6);
+ const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>['cefadroxil','cephradine','cefprozil','cefpirome','gatifloxacin','sparfloxacin','cefoperazone-sulbactam','ceftriaxone-sulbactam'].includes(profile.id));
+ assert.equal(profiles.length,8);
  for(const profile of profiles){
   assert.ok(profile.nameAr && profile.nameEn,profile.id+' missing bilingual name');
   assert.ok(profile.generic,profile.id+' missing generic ingredient');
   assert.ok(profile.doseNoteAr && profile.doseNoteEn,profile.id+' missing dose safety note');
   assert.ok(Array.isArray(profile.sources) && profile.sources.length>0,profile.id+' missing source');
  }
- assert.ok(profiles.find(profile=>profile.id==='gatifloxacin').counselingAr.some(note=>note.includes('عينياً')));
+ assert.ok(profiles.find(profile=>profile.id==='gatifloxacin').counselingAr.some(note=>note.includes('عينياً')));\n const ceftriaxoneCombo=profiles.find(profile=>profile.id==='ceftriaxone-sulbactam');\n assert.deepEqual(ceftriaxoneCombo.ingredients,['Ceftriaxone','Sulbactam']);\n assert.ok(ceftriaxoneCombo.doseNoteAr.includes('لا توجد جرعة موحدة'));
 });
