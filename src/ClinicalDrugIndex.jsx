@@ -1,6 +1,7 @@
 import React,{useEffect,useMemo,useState} from 'react';
 import {Activity,BookOpen,Search,ShieldAlert,Info,X,ExternalLink,Layers3,Pill,Filter,ArrowUpRight,SlidersHorizontal,CheckCircle2} from 'lucide-react';
-import {getSystemLanguage,getSystemDirection,useSystemLanguage,uiText} from './systemLocale.js';
+import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
+import {clinicalDrugIndexText,clinicalDrugGroupName} from './clinicalDrugIndexI18n.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from './clinicalDrugInteractions.js';
 import './CLINICAL_DRUG_INDEX.css';
@@ -41,10 +42,10 @@ const norm=v=>String(v||'').toLocaleLowerCase().normalize('NFD').replace(/[\\u03
 const list=(items,missing)=>(items?.length?<ul>{items.map((x,i)=><li key={i}>{x}</li>)}</ul>:<p className="cdiMissing">{missing}</p>);
 export default function ClinicalDrugIndex(){
  useSystemLanguage();const lang=getSystemLanguage(),ar=lang==='ar';
- const t=(a,e)=>{if(ar)return a;const translated=uiText(a);return translated!==a?translated:e;};
+ const t=(a,e)=>ar?a:clinicalDrugIndexText(e,lang);
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[active,setActive]=useState(null),[advanced,setAdvanced]=useState(false),[availability,setAvailability]=useState('all'),[sort,setSort]=useState('az');
  const text=(d,key)=>ar?(d[key+'Ar']??d[key]??[]):(d[key+'En']??d[key]??[]);
- const groupName=g=>ar?g.ar:g.en;
+ const groupName=g=>ar?g.ar:clinicalDrugGroupName(GROUPS.findIndex(x=>x.id===g.id),lang);
  const countFor=g=>CLINICAL_DRUG_PROFILES.filter(d=>g.terms.includes(d.id)).length;
  const groupSearch=useMemo(()=>GROUPS.filter(g=>group==='all'||g.id===group).filter(g=>!query||norm([g.ar,g.en,...g.terms].join(' ')).includes(norm(query))||CLINICAL_DRUG_PROFILES.some(d=>g.terms.includes(d.id)&&norm([d.nameAr,d.nameEn,d.generic,...(d.aliases||[]),...(d.ingredients||[])].join(' ')).includes(norm(query)))),[query,group]);
  const medicines=useMemo(()=>CLINICAL_DRUG_PROFILES.filter(d=>(group==='all'||GROUPS.find(g=>g.id===group)?.terms.includes(d.id))&&(!query||norm([d.nameAr,d.nameEn,d.generic,...(d.aliases||[]),...(d.ingredients||[]),d.classAr,d.classEn,...(d.indicationsAr||[]),...(d.indicationsEn||[])].join(' ')).includes(norm(query)))&&(availability==='all'||(availability==='sources'?(d.sources||[]).length>0:!(d.sources||[]).length))).sort((a,b)=>sort==='az'?String(ar?a.nameAr:a.nameEn).localeCompare(String(ar?b.nameAr:b.nameEn),lang):String(b.id).localeCompare(String(a.id))),[query,group,availability,sort,lang]);
