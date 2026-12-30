@@ -140,3 +140,14 @@ test('all supplemental NSAID profiles are reachable and include formulation-spec
  assert.ok(profiles.find(profile=>profile.id==='nimesulide').counselingAr.some(note=>note.includes('الترخيص')));
  assert.ok(profiles.find(profile=>profile.id==='parecoxib').counselingAr.some(note=>note.includes('حقني')));
 });
+
+test('all NSAID profiles are reachable from exactly one main NSAID class card',()=>{
+ const traditional=getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory');
+ const cox2=getClinicalClassDrugIds('cox2-selective','antiinflammatory');
+ const all=[...traditional,...cox2];
+ assert.equal(all.length,22);
+ assert.equal(new Set(all).size,22);
+ const expected=CLINICAL_DRUG_PROFILES.filter(profile=>profile.category==='antiinflammatory').map(profile=>profile.id);
+ expected.push('ibuprofen');
+ assert.deepEqual([...all].sort(),[...expected].sort());
+});
