@@ -46,7 +46,7 @@ test('carbapenem, aminoglycoside and glycopeptide classes expose their new monog
 });
 
 test('all major antibiotic families expose their added individual medicine profiles',()=>{
- assert.deepEqual(getClinicalClassDrugIds('fluoroquinolones','antibiotic'),['ciprofloxacin','levofloxacin','moxifloxacin','ofloxacin','norfloxacin']);
+ assert.deepEqual(getClinicalClassDrugIds('fluoroquinolones','antibiotic'),['ciprofloxacin','levofloxacin','moxifloxacin','ofloxacin','norfloxacin','gatifloxacin','sparfloxacin']);
  assert.deepEqual(getClinicalClassDrugIds('rifamycins','antibiotic'),['rifampin','rifaximin','rifabutin']);
  assert.deepEqual(getClinicalClassDrugIds('monobactams','antibiotic'),['aztreonam']);
  assert.deepEqual(getClinicalClassDrugIds('polymyxins','antibiotic'),['colistin','polymyxin-b']);
@@ -58,7 +58,7 @@ test('all major antibiotic families expose their added individual medicine profi
 });
 test('cephamycins are separately classified while remaining reachable from cephalosporins',()=>{
  assert.deepEqual(getClinicalClassDrugIds('cephamycins','antibiotic'),['cefoxitin','cefotetan']);
- assert.deepEqual(getClinicalClassDrugIds('cephalosporins','antibiotic'),['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','cefdinir','ceftaroline','cefoxitin','cefotetan']);
+ assert.deepEqual(getClinicalClassDrugIds('cephalosporins','antibiotic'),['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','cefdinir','ceftaroline','cefadroxil','cephradine','cefprozil','cefpirome','cefoxitin','cefotetan']);
 });
 test('all antibiotic class cards have at least one linked monograph and unique class identifiers',()=>{
  const groups=CLINICAL_DRUG_CLASSES.filter(group=>group.category==='antibiotic');
@@ -70,15 +70,27 @@ test('all antibiotic class cards have at least one linked monograph and unique c
 test('additional beta-lactam, macrolide and specialist antibiotic monographs are linked to their groups',()=>{
  const checks=[
   ['penicillins',['cloxacillin','nafcillin']],
-  ['cephalosporins',['cefdinir','ceftaroline']],
+  ['cephalosporins',['cefdinir','ceftaroline','cefadroxil','cephradine','cefprozil','cefpirome']],
   ['carbapenems',['ertapenem']],
   ['aminoglycosides',['tobramycin','streptomycin']],
   ['macrolides',['roxithromycin']],
-  ['fluoroquinolones',['norfloxacin']],
+  ['fluoroquinolones',['norfloxacin','gatifloxacin','sparfloxacin']],
   ['rifamycins',['rifabutin']],
   ['polymyxins',['polymyxin-b']],
   ['nitroimidazoles',['tinidazole']],
   ['oxazolidinones',['tedizolid']]
  ];
  for(const [group,ids] of checks) for(const id of ids) assert.ok(getClinicalClassDrugIds(group,'antibiotic').includes(id),group+' missing '+id);
+});
+
+test('new Syrian-market antibiotic monographs are individually reachable and carry source and formulation cautions',()=>{
+ const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>['cefadroxil','cephradine','cefprozil','cefpirome','gatifloxacin','sparfloxacin'].includes(profile.id));
+ assert.equal(profiles.length,6);
+ for(const profile of profiles){
+  assert.ok(profile.nameAr && profile.nameEn,profile.id+' missing bilingual name');
+  assert.ok(profile.generic,profile.id+' missing generic ingredient');
+  assert.ok(profile.doseNoteAr && profile.doseNoteEn,profile.id+' missing dose safety note');
+  assert.ok(Array.isArray(profile.sources) && profile.sources.length>0,profile.id+' missing source');
+ }
+ assert.ok(profiles.find(profile=>profile.id==='gatifloxacin').counselingAr.some(note=>note.includes('عينياً')));
 });
