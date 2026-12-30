@@ -9,3 +9,37 @@
 .cdiOverlay{position:fixed;z-index:10000;inset:0;display:grid;place-items:center;padding:18px;background:rgba(12,25,20,.58);backdrop-filter:blur(4px)}.cdiModal{width:min(820px,100%);max-height:min(90vh,900px);overflow:auto;border:1px solid var(--border,#dfe7e2);border-radius:16px;background:var(--card-bg,#fff);box-shadow:0 22px 70px rgba(0,0,0,.25)}.cdiModalHead{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:11px;padding:14px;border-bottom:1px solid var(--border,#e6ece8);background:#f7faf8}.cdiModalHead>div{flex:1;min-width:0}.cdiModalHead small{color:#267254;font-size:9px;font-weight:800}.cdiModalHead h2{margin:2px 0;font-size:18px}.cdiModalHead p{margin:0;color:var(--muted,#718096);font-size:10px}.cdiModalHead button{display:grid;place-items:center;width:34px;height:34px;border:1px solid var(--border,#dfe7e2);border-radius:9px;background:white;color:var(--text,#203449);cursor:pointer}.cdiMeta{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:12px}.cdiMeta>div{display:grid;gap:5px;padding:9px;border:1px solid var(--border,#e5ebe7);border-radius:9px}.cdiMeta small{color:var(--muted,#718096);font-size:9px}.cdiMeta b{font-size:10px;line-height:1.5;overflow-wrap:anywhere}.cdiModal>section{padding:12px 15px;border-bottom:1px solid var(--border,#edf0ed)}.cdiModal>section h3{margin:0 0 7px;color:#23694f;font-size:11px}.cdiModal>section p,.cdiModal li{font-size:11px;line-height:1.8}.cdiModal>section p{margin:0}.cdiModal ul{margin:0;padding-inline-start:20px}.cdiSources a{display:flex;justify-content:space-between;gap:10px;padding:7px 0;color:#267254;font-size:10px;text-decoration:none}.cdiModal footer{padding:12px 15px;color:var(--muted,#718096);font-size:10px;line-height:1.7}
 @media(max-width:760px){.cdiLayout{grid-template-columns:1fr}.cdiGroups{max-height:260px;overflow:auto}.cdiMeta{grid-template-columns:1fr 1fr}.cdiHeader{align-items:flex-start;flex-wrap:wrap}.cdiHeader>b{margin-inline-start:52px}.cdiOpen{font-size:8px}}
 @media(max-width:430px){.cdiMeta{grid-template-columns:1fr}.cdiMedicine{padding:9px}.cdiOverlay{padding:7px}.cdiModal{max-height:94vh}}
+
+/* Professional grouped index – aligned with the pharmacy's green / warm-gold admin identity */
+.cdiToolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.cdiToolbar>button,.cdiAdvanced>button,.cdiClassView>header>button{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:35px;padding:7px 11px;border:1px solid var(--border,#dfe7e2);border-radius:9px;background:var(--card-bg,#fff);color:var(--text,#203449);font:inherit;font-size:10px;font-weight:850;cursor:pointer}
+.cdiToolbar>button.active{border-color:#bca16b;background:#fbf6e9;color:#80652f}
+.cdiAdvanced{display:flex;align-items:end;gap:10px;flex-wrap:wrap;padding:12px;border:1px solid var(--border,#dfe7e2);border-radius:12px;background:var(--card-bg,#fff)}
+.cdiAdvanced label{display:grid;gap:5px;min-width:170px;flex:1}.cdiAdvanced label span{font-size:10px;color:var(--muted,#718096);font-weight:800}.cdiAdvanced select{height:36px;padding:0 9px;border:1px solid var(--border,#dfe7e2);border-radius:8px;background:var(--card-bg,#fff);color:var(--text,#203449);font:inherit;font-size:11px}
+.cdiGroupGrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;align-items:stretch}
+.cdiGroupCard{display:flex;align-items:center;gap:10px;min-width:0;min-height:76px;padding:12px;border:1px solid var(--border,#dfe7e2);border-radius:12px;background:var(--card-bg,#fff);color:var(--text,#203449);text-align:start;font:inherit;cursor:pointer;transition:border-color .16s ease,background .16s ease,transform .16s ease}
+.cdiGroupCard:hover{border-color:#a9c5b2;background:#f7fbf8;transform:translateY(-1px)}
+.cdiGroupIcon{display:grid;place-items:center;flex:0 0 38px;width:38px;height:38px;border:1px solid #dce9df;border-radius:10px;background:#edf5ef;color:#226b50}
+.cdiGroupCopy{display:grid;gap:4px;flex:1;min-width:0}.cdiGroupCopy b{font-size:11px;font-weight:900;line-height:1.45}.cdiGroupCopy small{color:var(--muted,#718096);font-size:9px}
+.cdiGroupCard>strong{display:grid;place-items:center;min-width:25px;height:25px;padding:0 5px;border:1px solid #e8dfcb;border-radius:8px;background:#fbf7ed;color:#866d3e;font-size:10px}
+.cdiGroupCard>svg:last-child{flex:0 0 auto;color:var(--muted,#718096)}
+.cdiClassView,.cdiSearchResults{min-width:0;overflow:hidden;border:1px solid var(--border,#dfe7e2);border-radius:13px;background:var(--card-bg,#fff)}
+.cdiClassView>header{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--border,#e6ece8);background:linear-gradient(110deg,#f3f8f4,#fff)}
+.cdiClassView>header>div{flex:1;min-width:0}.cdiClassView>header h3{margin:0 0 3px;font-size:14px}.cdiClassView>header p{margin:0;color:var(--muted,#718096);font-size:10px}
+.cdiClassView .cdiResultsHead,.cdiSearchResults .cdiResultsHead{border-bottom:1px solid var(--border,#e6ece8)}
+.cdiMedicine{min-height:58px}.cdiMedicine:hover{background:#f4f8f5}.cdiOpen{display:inline-flex;align-items:center;gap:4px}
+.cdiNotice{background:#f6f8f5;border-color:#dfe8df;color:#536c5c}
+.cdiSearch{min-height:46px}
+.cdiOverlay{overscroll-behavior:contain}
+.cdiModalHead{background:linear-gradient(110deg,#f4f8f4,#fff)}
+.cdiModalHead>span{border:1px solid #dce9df}
+.cdiModal>section h3{display:flex;align-items:center;gap:7px}
+.cdiModal>section h3:before{content:"";display:inline-block;width:4px;height:13px;border-radius:3px;background:#c5a15b}
+.adminDark .cdiGroupCard,.abdulhadiNight .cdiGroupCard,.adminDark .cdiAdvanced,.abdulhadiNight .cdiAdvanced,.adminDark .cdiClassView,.abdulhadiNight .cdiClassView,.adminDark .cdiSearchResults,.abdulhadiNight .cdiSearchResults{background:#172536;border-color:#34495f;color:#e7eef6}
+.adminDark .cdiGroupCard:hover,.abdulhadiNight .cdiGroupCard:hover,.adminDark .cdiMedicine:hover,.abdulhadiNight .cdiMedicine:hover{background:#20352f}
+.adminDark .cdiGroupIcon,.abdulhadiNight .cdiGroupIcon{background:#203e34;border-color:#365b4b;color:#9bd2b4}
+.adminDark .cdiGroupCopy small,.abdulhadiNight .cdiGroupCopy small,.adminDark .cdiClassView>header p,.abdulhadiNight .cdiClassView>header p{color:#aab8c8}
+.adminDark .cdiClassView>header,.abdulhadiNight .cdiClassView>header,.adminDark .cdiModalHead,.abdulhadiNight .cdiModalHead{background:linear-gradient(110deg,#1c3040,#172536)}
+.adminDark .cdiAdvanced select,.abdulhadiNight .cdiAdvanced select,.adminDark .cdiToolbar>button,.abdulhadiNight .cdiToolbar>button,.adminDark .cdiClassView>header>button,.abdulhadiNight .cdiClassView>header>button{background:#1b2c3d;border-color:#40536a;color:#e7eef6}
+@media(max-width:980px){.cdiGroupGrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.cdiGroupGrid{grid-template-columns:1fr}.cdiGroupCard{min-height:65px}.cdiClassView>header{align-items:flex-start;flex-wrap:wrap}.cdiClassView>header>button{width:100%}.cdiOpen{font-size:8px}}
