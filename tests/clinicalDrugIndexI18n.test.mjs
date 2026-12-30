@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {clinicalDrugIndexText,clinicalDrugGroupName} from '../src/clinicalDrugIndexI18n.js';
 
-const languages=['en','fr','ru','tr','de','ro'];
+const languages=['en','fr','ru','uk','tr','de','ro'];
 test('clinical drug index has localized interface labels in every supported non-Arabic language',()=>{
  assert.equal(clinicalDrugIndexText('Advanced filters','en'),'Advanced filters');
  for(const lang of languages.filter(x=>x!=='en')){
