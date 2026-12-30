@@ -40,9 +40,9 @@ test('non-antibiotic analgesic, anti-inflammatory and antidepressant classes ope
 });
 
 test('carbapenem, aminoglycoside and glycopeptide classes expose their new monographs',()=>{
- assert.deepEqual(getClinicalClassDrugIds('carbapenems','antibiotic'),['meropenem','imipenem-cilastatin']);
- assert.deepEqual(getClinicalClassDrugIds('aminoglycosides','antibiotic'),['gentamicin']);
- assert.deepEqual(getClinicalClassDrugIds('glycopeptides','antibiotic'),['vancomycin']);
+ assert.deepEqual(getClinicalClassDrugIds('carbapenems','antibiotic'),['meropenem','imipenem-cilastatin','ertapenem']);
+ assert.deepEqual(getClinicalClassDrugIds('aminoglycosides','antibiotic'),['gentamicin','amikacin','tobramycin','streptomycin']);
+ assert.deepEqual(getClinicalClassDrugIds('glycopeptides','antibiotic'),['vancomycin','teicoplanin']);
 });
 
 test('all major antibiotic families expose their added individual medicine profiles',()=>{
