@@ -34,6 +34,7 @@ export default function ClinicalDrugClasses({onSelectDrug}){
    {active?<article className="drugClassProfile">
     <header className="drugClassProfileHead"><span><Layers3 size={24}/></span><div><small>{t.family}: {field(active,"family")}</small><h2>{ar?active.nameAr:active.nameEn}</h2><p>{t.review}: {active.review}</p></div></header>
     <div className="drugClassNotice"><AlertTriangle size={17}/>{t.notDose}</div>
+    <section className="classRelated"><h4><Link2 size={16}/>{t.related} ({related.length})</h4>{related.length?<div>{related.map(d=><button type="button" className="classRelatedDrug" key={d.id} onClick={()=>onSelectDrug?.(d.id)}><b>{ar?d.nameAr:d.nameEn}</b><small>{d.generic}</small></button>)}</div>:<p>{t.noRelated}</p>}</section>
     <section><h4><Activity size={17}/>{t.mechanism}</h4><p>{field(active,"mechanism")}</p></section>
     <section><h4>{t.subgroups}</h4>{list(field(active,"subgroups"))}</section>
     <section className="generationSection"><h4>{t.generations}</h4><p>{field(active,"generations")}</p>{active.generations?.length>0&&<div className="generationCards">{active.generations.map(g=><div key={g.id}><header><b>{ar?g.nameAr:g.nameEn}</b><span>{g.drugs.length} {t.examples}</span></header><p>{ar?g.spectrumAr:g.spectrumEn}</p><small>{t.examples}: {g.drugs.join(", ")}</small><p className="generationUse"><strong>{t.indications}:</strong> {ar?g.usesAr:g.usesEn}</p></div>)}</div>}</section>
@@ -45,7 +46,7 @@ export default function ClinicalDrugClasses({onSelectDrug}){
     <section className="classDose"><h4>{t.dose}</h4><p>{field(active,"dose")}</p></section>
     <section><h4>{t.precautions}</h4>{list(field(active,"precautions"))}</section>
     <section><h4>{t.resistance}</h4><p>{field(active,"resistance")}</p></section>
-    <section className="classRelated"><h4><Link2 size={16}/>{t.related}</h4>{related.length?<div>{related.map(d=><button type="button" className="classRelatedDrug" key={d.id} onClick={()=>onSelectDrug?.(d.id)}><b>{ar?d.nameAr:d.nameEn}</b><small>{d.generic}</small></button>)}</div>:<p>{t.noRelated}</p>}</section>
+    
     <section className="classSources"><h4>{t.sources}</h4>{active.sources.map(s=><a href={s.url} target="_blank" rel="noreferrer" key={s.url}>{s.title}<ExternalLink size={14}/></a>)}</section>
    </article>:<div className="drugClassesEmpty">{t.noResults}</div>}
   </div>

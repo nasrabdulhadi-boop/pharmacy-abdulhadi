@@ -3,9 +3,9 @@ import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 
 test('clinical drug guide contains the expanded reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,112);
- assert.equal(new Set(CLINICAL_DRUG_PROFILES.map(x=>x.id)).size,112);
- for(const id of ['amoxicillin','ibuprofen','ketorolac','mefenamic-acid','nimesulide','parecoxib','spiramycin','cefpirome','amitriptyline','nortriptyline','imipramine','clomipramine','phenelzine','tranylcypromine','bupropion','mirtazapine','trazodone','vortioxetine']) assert.ok(CLINICAL_DRUG_PROFILES.some(x=>x.id===id),'missing '+id);
+ assert.equal(CLINICAL_DRUG_PROFILES.length,135);
+ assert.equal(new Set(CLINICAL_DRUG_PROFILES.map(x=>x.id)).size,135);
+ for(const id of ['amoxicillin','ibuprofen','ketorolac','mefenamic-acid','nimesulide','parecoxib','spiramycin','cefpirome','amitriptyline','nortriptyline','imipramine','clomipramine','phenelzine','tranylcypromine','bupropion','mirtazapine','trazodone','vortioxetine','neomycin','dalbavancin','oritavancin','cefiderocol','ceftolozane-tazobactam','meropenem-vaborbactam','omadacycline','eravacycline','secnidazole','netilmicin','delafloxacin','rifapentine','sulfadiazine','fenoprofen','oxaprozin','tolmetin','diflunisal','citalopram','fluvoxamine','desvenlafaxine','milnacipran','doxepin','vilazodone']) assert.ok(CLINICAL_DRUG_PROFILES.some(x=>x.id===id),'missing '+id);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -21,10 +21,10 @@ test('brand aliases and active ingredients are searchable fields',()=>{
  for(const term of ['augmentin','panadol','brufen','suprax','amoxil','acetaminophen','clavulanic acid','keflex','zinnat','flagyl','vibramycin','dalacin c','macrobid'])assert.ok(all.includes(term.toLowerCase()),'missing '+term);
 });
 test('antibiotic and antipyretic categories remain distinct',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length,73);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length,86);
  assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antipyretic').length>=2);
- assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antiinflammatory').length,21);
- assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antidepressant').length,16);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antiinflammatory').length,25);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antidepressant').length,22);
 });
 
 test('high-risk antibiotic counselling is explicitly represented',()=>{

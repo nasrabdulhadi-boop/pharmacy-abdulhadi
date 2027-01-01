@@ -12,7 +12,7 @@ test('every medicine in populated antibiotic subgroups is reachable from its mat
 });
 
 test('sulfonamide class opens the trimethoprim-sulfamethoxazole medicine profile',()=>{
- assert.deepEqual(getClinicalClassDrugIds('sulfonamides','antibiotic'),['trimethoprim-sulfamethoxazole']);
+ assert.deepEqual(getClinicalClassDrugIds('sulfonamides','antibiotic'),['trimethoprim-sulfamethoxazole','sulfadiazine']);
 });
 
 test('all currently populated antibiotic monographs are reachable through exactly one subgroup',()=>{
@@ -35,19 +35,21 @@ test('non-antibiotic analgesic, anti-inflammatory and antidepressant classes ope
  assert.ok(getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory').includes('ibuprofen'));
  assert.ok(!getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory').includes('celecoxib'));
  assert.deepEqual(getClinicalClassDrugIds('cox2-selective','antiinflammatory'),['celecoxib','etoricoxib','parecoxib']);
- assert.deepEqual(getClinicalClassDrugIds('ssri','antidepressant'),['sertraline','fluoxetine','escitalopram','paroxetine']);
- assert.deepEqual(getClinicalClassDrugIds('snri','antidepressant'),['venlafaxine','duloxetine']);
+ assert.deepEqual(getClinicalClassDrugIds('ssri','antidepressant'),['sertraline','fluoxetine','escitalopram','paroxetine','citalopram','fluvoxamine']);
+ assert.deepEqual(getClinicalClassDrugIds('snri','antidepressant'),['venlafaxine','duloxetine','desvenlafaxine','milnacipran']);
 });
 
 test('carbapenem, aminoglycoside and glycopeptide classes expose their new monographs',()=>{
- assert.deepEqual(getClinicalClassDrugIds('carbapenems','antibiotic'),['meropenem','imipenem-cilastatin','ertapenem']);
- assert.deepEqual(getClinicalClassDrugIds('aminoglycosides','antibiotic'),['gentamicin','amikacin','tobramycin','streptomycin']);
- assert.deepEqual(getClinicalClassDrugIds('glycopeptides','antibiotic'),['vancomycin','teicoplanin']);
+ assert.deepEqual(getClinicalClassDrugIds('carbapenems','antibiotic'),['meropenem','imipenem-cilastatin','ertapenem','meropenem-vaborbactam']);
+ assert.deepEqual(getClinicalClassDrugIds('aminoglycosides','antibiotic'),['gentamicin','amikacin','tobramycin','streptomycin','neomycin','netilmicin']);
+ assert.deepEqual(getClinicalClassDrugIds('glycopeptides','antibiotic'),['vancomycin','teicoplanin','dalbavancin','oritavancin']);
+ assert.ok(getClinicalClassDrugIds('fluoroquinolones','antibiotic').includes('delafloxacin'));
+ assert.ok(getClinicalClassDrugIds('rifamycins','antibiotic').includes('rifapentine'));
 });
 
 test('all major antibiotic families expose their added individual medicine profiles',()=>{
- assert.deepEqual(getClinicalClassDrugIds('fluoroquinolones','antibiotic'),['ciprofloxacin','levofloxacin','moxifloxacin','ofloxacin','norfloxacin','gatifloxacin','sparfloxacin']);
- assert.deepEqual(getClinicalClassDrugIds('rifamycins','antibiotic'),['rifampin','rifaximin','rifabutin']);
+ assert.deepEqual(getClinicalClassDrugIds('fluoroquinolones','antibiotic'),['ciprofloxacin','levofloxacin','moxifloxacin','ofloxacin','norfloxacin','gatifloxacin','sparfloxacin','delafloxacin']);
+ assert.deepEqual(getClinicalClassDrugIds('rifamycins','antibiotic'),['rifampin','rifaximin','rifabutin','rifapentine']);
  assert.deepEqual(getClinicalClassDrugIds('monobactams','antibiotic'),['aztreonam']);
  assert.deepEqual(getClinicalClassDrugIds('polymyxins','antibiotic'),['colistin','polymyxin-b']);
  assert.deepEqual(getClinicalClassDrugIds('lipopeptides','antibiotic'),['daptomycin']);
@@ -58,7 +60,7 @@ test('all major antibiotic families expose their added individual medicine profi
 });
 test('cephamycins are separately classified while remaining reachable from cephalosporins',()=>{
  assert.deepEqual(getClinicalClassDrugIds('cephamycins','antibiotic'),['cefoxitin','cefotetan']);
- assert.deepEqual(getClinicalClassDrugIds('cephalosporins','antibiotic'),['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','cefdinir','ceftaroline','cefadroxil','cephradine','cefprozil','cefpirome','cefoperazone-sulbactam','ceftriaxone-sulbactam','cefoxitin','cefotetan']);
+ assert.deepEqual(getClinicalClassDrugIds('cephalosporins','antibiotic'),['cephalexin','cefuroxime','cefixime','cefazolin','cefaclor','cefpodoxime','ceftriaxone','cefotaxime','ceftazidime','cefepime','cefdinir','ceftaroline','cefadroxil','cephradine','cefprozil','cefpirome','cefoperazone-sulbactam','ceftriaxone-sulbactam','cefiderocol','ceftolozane-tazobactam','cefoxitin','cefotetan']);
 });
 test('all antibiotic class cards have at least one linked monograph and unique class identifiers',()=>{
  const groups=CLINICAL_DRUG_CLASSES.filter(group=>group.category==='antibiotic');
@@ -74,7 +76,7 @@ test('additional beta-lactam, macrolide and specialist antibiotic monographs are
   ['carbapenems',['ertapenem']],
   ['aminoglycosides',['tobramycin','streptomycin']],
   ['macrolides',['roxithromycin']],
-  ['fluoroquinolones',['norfloxacin','gatifloxacin','sparfloxacin']],
+  ['fluoroquinolones',['norfloxacin','gatifloxacin','sparfloxacin','delafloxacin']],
   ['rifamycins',['rifabutin']],
   ['polymyxins',['polymyxin-b']],
   ['nitroimidazoles',['tinidazole']],
@@ -110,11 +112,11 @@ test('lincomycin and spiramycin remain independently searchable by active ingred
 
 test('expanded NSAID class navigation exposes each chemical subgroup without duplicate profiles',()=>{
  const expected={
-  'propionic-acids':['ibuprofen','naproxen','ketoprofen','dexketoprofen','flurbiprofen'],
-  'acetic-acids':['diclofenac','indomethacin','ketorolac','sulindac','aceclofenac'],
+  'propionic-acids':['ibuprofen','naproxen','ketoprofen','dexketoprofen','flurbiprofen','fenoprofen','oxaprozin'],
+  'acetic-acids':['diclofenac','indomethacin','ketorolac','sulindac','aceclofenac','tolmetin'],
   oxicams:['meloxicam','piroxicam','tenoxicam','lornoxicam'],
   fenamates:['mefenamic-acid'],
-  salicylates:['aspirin'],
+  salicylates:['aspirin','diflunisal'],
   'other-traditional-nsaids':['etodolac','nabumetone','nimesulide']
  };
  for(const [subgroup,ids] of Object.entries(expected)){
@@ -122,12 +124,12 @@ test('expanded NSAID class navigation exposes each chemical subgroup without dup
  }
  const traditional=getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory');
  assert.equal(new Set(traditional).size,traditional.length);
- assert.equal(traditional.length,19);
+ assert.equal(traditional.length,23);
  assert.ok(!traditional.includes('celecoxib'));
  assert.deepEqual(getClinicalClassDrugIds('cox2-selective','antiinflammatory'),['celecoxib','etoricoxib','parecoxib']);
 });
 test('all supplemental NSAID profiles are reachable and include formulation-specific safety notes',()=>{
- const ids=['ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib','dexketoprofen','aceclofenac'];
+ const ids=['ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib','dexketoprofen','aceclofenac','fenoprofen','oxaprozin','tolmetin','diflunisal'];
  const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>ids.includes(profile.id));
  assert.equal(profiles.length,ids.length);
  for(const profile of profiles){
@@ -144,21 +146,21 @@ test('all supplemental NSAID profiles are reachable and include formulation-spec
  assert.ok(profiles.find(profile=>profile.id==='parecoxib').counselingAr.some(note=>note.includes('حقني')));
 });
 
-test('all NSAID profiles are reachable from exactly one main NSAID class card',()=>{
+test('all 26 NSAID profiles are reachable from exactly one main NSAID class card',()=>{
  const traditional=getClinicalClassDrugIds('nsaid-nonselective','antiinflammatory');
  const cox2=getClinicalClassDrugIds('cox2-selective','antiinflammatory');
  const all=[...traditional,...cox2];
- assert.equal(all.length,22);
- assert.equal(new Set(all).size,22);
+ assert.equal(all.length,26);
+ assert.equal(new Set(all).size,26);
  const expected=CLINICAL_DRUG_PROFILES.filter(profile=>profile.category==='antiinflammatory').map(profile=>profile.id);
  expected.push('ibuprofen');
  assert.deepEqual([...all].sort(),[...expected].sort());
 });
 
 test('every NSAID profile has a dedicated bilingual clinical-notes section',()=>{
- const ids=['ibuprofen','naproxen','diclofenac','indomethacin','meloxicam','celecoxib','ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib','dexketoprofen','aceclofenac'];
+ const ids=['ibuprofen','naproxen','diclofenac','indomethacin','meloxicam','celecoxib','ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib','dexketoprofen','aceclofenac','fenoprofen','oxaprozin','tolmetin','diflunisal'];
  const profiles=CLINICAL_DRUG_PROFILES.filter(profile=>ids.includes(profile.id));
- assert.equal(profiles.length,22);
+ assert.equal(profiles.length,26);
  for(const profile of profiles){
   assert.ok(Array.isArray(profile.clinicalNotesAr) && profile.clinicalNotesAr.length>=2,profile.id+' missing Arabic clinical notes');
   assert.ok(Array.isArray(profile.clinicalNotesEn) && profile.clinicalNotesEn.length>=2,profile.id+' missing English clinical notes');

@@ -1,4 +1,5 @@
 import {SUPPLEMENTAL_ANTIBIOTIC_PROFILES} from './clinicalAntibioticSupplement.js';
+import {SUPPLEMENTAL_ANTIBIOTIC_CLINICAL_NOTES} from './clinicalAntibioticClinicalNotes.js';
 import {SUPPLEMENTAL_NSAID_PROFILES} from './clinicalNSAIDSupplement.js';
 import {NSAID_CLINICAL_NOTES} from './clinicalNSAIDClinicalNotes.js';
 import {SUPPLEMENTAL_ANTIDEPRESSANT_PROFILES,ANTIDEPRESSANT_CLINICAL_NOTES} from './clinicalAntidepressantData.js';
@@ -50,7 +51,7 @@ CLINICAL_DRUG_PROFILES.push(
 
 CLINICAL_DRUG_PROFILES.push(...SUPPLEMENTAL_ANTIBIOTIC_PROFILES,...SUPPLEMENTAL_NSAID_PROFILES,...SUPPLEMENTAL_ANTIDEPRESSANT_PROFILES);
 for (const profile of CLINICAL_DRUG_PROFILES) {
- const notes = NSAID_CLINICAL_NOTES[profile.id] || ANTIDEPRESSANT_CLINICAL_NOTES[profile.id];
+ const notes = NSAID_CLINICAL_NOTES[profile.id] || ANTIDEPRESSANT_CLINICAL_NOTES[profile.id] || SUPPLEMENTAL_ANTIBIOTIC_CLINICAL_NOTES[profile.id];
  if (notes) {
   profile.clinicalNotesAr = notes.ar;
   profile.clinicalNotesEn = notes.en;

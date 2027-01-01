@@ -13,11 +13,11 @@ test('every subgroup medicine id resolves to a clinical profile',()=>{
 test('antidepressant classes are separated by pharmacologic mechanism',()=>{
  const groups=getClinicalSubgroups('antidepressant');
  for(const id of ['ssri','snri','tca','maoi']) assert.ok(groups.some(x=>x.id===id));
- assert.deepEqual(groups.find(x=>x.id==='ssri').drugIds,['sertraline','fluoxetine','escitalopram','paroxetine']);
- assert.deepEqual(groups.find(x=>x.id==='snri').drugIds,['venlafaxine','duloxetine']);
- assert.deepEqual(groups.find(x=>x.id==='tca').drugIds,['amitriptyline','nortriptyline','imipramine','clomipramine']);
+ assert.deepEqual(groups.find(x=>x.id==='ssri').drugIds,['sertraline','fluoxetine','escitalopram','paroxetine','citalopram','fluvoxamine']);
+ assert.deepEqual(groups.find(x=>x.id==='snri').drugIds,['venlafaxine','duloxetine','desvenlafaxine','milnacipran']);
+ assert.deepEqual(groups.find(x=>x.id==='tca').drugIds,['amitriptyline','nortriptyline','imipramine','clomipramine','doxepin']);
  assert.deepEqual(groups.find(x=>x.id==='maoi').drugIds,['phenelzine','tranylcypromine']);
- assert.deepEqual(groups.find(x=>x.id==='atypical').drugIds,['bupropion','mirtazapine','trazodone','vortioxetine']);
+ assert.deepEqual(groups.find(x=>x.id==='atypical').drugIds,['bupropion','mirtazapine','trazodone','vortioxetine','vilazodone']);
 });
 test('antibiotic groups separate beta-lactams from non-beta-lactam classes and include expanded penicillins',()=>{
  const groups=getClinicalSubgroups('antibiotic');
@@ -26,6 +26,10 @@ test('antibiotic groups separate beta-lactams from non-beta-lactam classes and i
  assert.ok(groups.some(x=>x.id==='macrolides'));
  assert.ok(groups.some(x=>x.id==='tetracyclines'));
  for(const id of ['penicillin-v','ampicillin','dicloxacillin','piperacillin-tazobactam','flucloxacillin','benzylpenicillin','oxacillin']) assert.ok(groups.find(x=>x.id==='penicillins').drugIds.includes(id));
+ assert.ok(groups.find(x=>x.id==='aminoglycosides').drugIds.includes('netilmicin'));
+ assert.ok(groups.find(x=>x.id==='fluoroquinolones').drugIds.includes('delafloxacin'));
+ assert.ok(groups.find(x=>x.id==='rifamycins').drugIds.includes('rifapentine'));
+ assert.ok(groups.find(x=>x.id==='folate-antagonists').drugIds.includes('sulfadiazine'));
  assert.ok(groups.find(x=>x.id==='glycylcyclines').drugIds.includes('tigecycline'));
  assert.ok(!groups.find(x=>x.id==='tetracyclines').drugIds.includes('tigecycline'));
 });

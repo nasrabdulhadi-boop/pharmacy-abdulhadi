@@ -5,9 +5,9 @@ import {CLINICAL_DOSE_RULES} from '../src/clinicalDoseRules.js';
 import {CLINICAL_GUIDE_DOSE_REFERENCES,GUIDE_DOSE_SOURCE_STATUS} from '../src/clinicalGuideDoseReferences.js';
 import {clinicalDoseLabel} from '../src/clinicalDoseLabelsI18n.js';
 
-test('all 73 antibiotic monographs retain agent-specific bilingual dose notes and sources',()=>{
+test('all 86 antibiotic monographs retain agent-specific bilingual dose notes and sources',()=>{
  const antibiotics=CLINICAL_DRUG_PROFILES.filter(p=>p.category==='antibiotic');
- assert.equal(antibiotics.length,73);
+ assert.equal(antibiotics.length,86);
  for(const p of antibiotics){
   assert.ok(p.doseNoteAr?.trim() && p.doseNoteEn?.trim(),p.id+' missing agent-specific dose note');
   assert.ok(p.sources?.length>0,p.id+' missing product or clinical reference');
