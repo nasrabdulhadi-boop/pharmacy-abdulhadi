@@ -15,6 +15,9 @@ test('antidepressant classes are separated by pharmacologic mechanism',()=>{
  for(const id of ['ssri','snri','tca','maoi']) assert.ok(groups.some(x=>x.id===id));
  assert.deepEqual(groups.find(x=>x.id==='ssri').drugIds,['sertraline','fluoxetine','escitalopram','paroxetine']);
  assert.deepEqual(groups.find(x=>x.id==='snri').drugIds,['venlafaxine','duloxetine']);
+ assert.deepEqual(groups.find(x=>x.id==='tca').drugIds,['amitriptyline','nortriptyline','imipramine','clomipramine']);
+ assert.deepEqual(groups.find(x=>x.id==='maoi').drugIds,['phenelzine','tranylcypromine']);
+ assert.deepEqual(groups.find(x=>x.id==='atypical').drugIds,['bupropion','mirtazapine','trazodone','vortioxetine']);
 });
 test('antibiotic groups separate beta-lactams from non-beta-lactam classes and include expanded penicillins',()=>{
  const groups=getClinicalSubgroups('antibiotic');

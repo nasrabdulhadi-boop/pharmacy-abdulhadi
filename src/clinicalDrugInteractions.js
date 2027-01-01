@@ -1,4 +1,5 @@
 import {NSAID_INTERACTIONS} from './clinicalNSAIDInteractions.js';
+import {ANTIDEPRESSANT_INTERACTIONS} from './clinicalAntidepressantData.js';
 export const CLINICAL_DRUG_INTERACTIONS = {
  amoxicillin:{ar:["الوارفارين: راقب INR عند بدء المضاد أو إيقافه، خاصة مع المرض أو العلاج المطول.","الميثوتريكسات: قد يرتفع التعرض أو السمية؛ يلزم تقييم ومراقبة.","البروبينسيد قد يرفع تركيز الأموكسيسيلين."],en:["Warfarin: monitor INR when starting or stopping, especially with illness or prolonged treatment.","Methotrexate exposure or toxicity may increase; assess and monitor.","Probenecid may increase amoxicillin concentrations."]},
  "amoxicillin-clavulanate":{ar:["الوارفارين ومضادات التخثر: قد يتغير INR؛ راقب عند المشاركة.","الميثوتريكسات: احتمال زيادة السمية.","الألوبورينول قد يزيد حدوث الطفح."],en:["Warfarin/anticoagulants: INR may change; monitor when coadministered.","Methotrexate toxicity may increase.","Allopurinol may increase rash incidence."]},
@@ -52,4 +53,4 @@ export const CLINICAL_DRUG_INTERACTIONS = {
  oxacillin:{ar:["الوارفارين: قد ينخفض INR؛ راقب التخثر عند بدء العلاج وإيقافه.","الميثوتريكسات: راقب احتمال تغير الإطراح والتعرض."],en:["Warfarin: INR may decrease; monitor coagulation when starting or stopping therapy.","Methotrexate clearance/exposure may change; monitor."]}
 };
 
-Object.assign(CLINICAL_DRUG_INTERACTIONS, NSAID_INTERACTIONS);
+Object.assign(CLINICAL_DRUG_INTERACTIONS, NSAID_INTERACTIONS, ANTIDEPRESSANT_INTERACTIONS);
