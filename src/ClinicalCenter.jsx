@@ -1,5 +1,5 @@
 import React,{useMemo,useState} from 'react';
-import {Activity,BookOpen,Calculator,ChevronLeft,GitCompareArrows,Layers3,LibraryBig,Search,ShieldAlert,Stethoscope} from 'lucide-react';
+import {Activity,BookOpen,Calculator,ChevronLeft,GitCompareArrows,Layers3,LibraryBig,Search,ShieldAlert} from 'lucide-react';
 import {getSystemDirection,getSystemLanguage,useSystemLanguage} from './systemLocale.js';
 import {clinicalText} from './clinicalCenterI18n.js';
 import './CLINICAL_CENTER.css';
@@ -27,7 +27,7 @@ export default function ClinicalCenter(){
  const Icon=current.icon;
  return <section className="clinicalCenter" dir={getSystemDirection()} lang={language} aria-label={t('المركز الصيدلاني')}>
   <header className="clinicalHero">
-   <div className="clinicalHeroMark"><Stethoscope size={25}/></div>
+   <div className="clinicalHeroMark"><img src="/logo.png" alt={t('شعار صيدلية عبدالهادي')}/></div>
    <div className="clinicalHeroCopy"><span className="clinicalEyebrow">PHARMACY ABDULHADI · CLINICAL CENTER</span><h1>{t('المركز الصيدلاني')}</h1><p>{t('مرجع دوائي وحسابات سريرية وتداخلات وسلامة دوائية في مكان واحد.')}</p></div>
    <span className="clinicalHeroStatus"><i/> {t('وحدة مستقلة')}</span>
   </header>
