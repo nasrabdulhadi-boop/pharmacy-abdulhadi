@@ -1,3 +1,4 @@
+import {SUPPLEMENTAL_ANTISEIZURE_INTERACTIONS,SUPPLEMENTAL_ANTIHISTAMINE_INTERACTIONS} from './clinicalAntiepilepticAntihistamineData.js';
 import {NSAID_INTERACTIONS} from './clinicalNSAIDInteractions.js';
 import {ANTIDEPRESSANT_INTERACTIONS} from './clinicalAntidepressantData.js';
 import {SUPPLEMENTAL_ANTIBIOTIC_INTERACTIONS} from './clinicalAntibioticInteractions.js';
@@ -54,4 +55,4 @@ export const CLINICAL_DRUG_INTERACTIONS = {
  oxacillin:{ar:["الوارفارين: قد ينخفض INR؛ راقب التخثر عند بدء العلاج وإيقافه.","الميثوتريكسات: راقب احتمال تغير الإطراح والتعرض."],en:["Warfarin: INR may decrease; monitor coagulation when starting or stopping therapy.","Methotrexate clearance/exposure may change; monitor."]}
 };
 
-Object.assign(CLINICAL_DRUG_INTERACTIONS, NSAID_INTERACTIONS, ANTIDEPRESSANT_INTERACTIONS, SUPPLEMENTAL_ANTIBIOTIC_INTERACTIONS);
+Object.assign(CLINICAL_DRUG_INTERACTIONS, NSAID_INTERACTIONS, ANTIDEPRESSANT_INTERACTIONS, SUPPLEMENTAL_ANTIBIOTIC_INTERACTIONS, SUPPLEMENTAL_ANTISEIZURE_INTERACTIONS, SUPPLEMENTAL_ANTIHISTAMINE_INTERACTIONS);
