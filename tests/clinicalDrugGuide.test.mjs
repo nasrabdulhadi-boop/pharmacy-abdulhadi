@@ -286,3 +286,23 @@ test('thirteenth expansion batch adds five antiseizure and five H1 antihistamine
  assert.ok(byId.diphenhydramine.contraindicationsEn.some(x=>x.toLowerCase().includes('neonates')));
  assert.ok(byId.hydroxyzine.contraindicationsEn.some(x=>x.toLowerCase().includes('prolonged qt')));
 });
+
+
+test('all 81 medicine mechanisms are expanded in Arabic and English',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,81);
+ for(const p of CLINICAL_DRUG_PROFILES){
+  assert.ok(p.mechanismAr.length>=250,p.id+' Arabic mechanism is too short');
+  assert.ok(p.mechanismEn.length>=250,p.id+' English mechanism is too short');
+  assert.ok(p.mechanismAr.length<1400,p.id+' Arabic mechanism unexpectedly long');
+  assert.ok(p.mechanismEn.length<1400,p.id+' English mechanism unexpectedly long');
+ }
+});
+test('H1 antihistamine generation labels are explicit and evidence-calibrated',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(p=>[p.id,p]));
+ for(const id of ['chlorpheniramine','diphenhydramine','hydroxyzine']) assert.ok(byId[id].classAr.includes('الجيل الأول'));
+ for(const id of ['cetirizine','loratadine','fexofenadine','desloratadine']) assert.ok(byId[id].classAr.includes('الجيل الثاني'));
+ const h1=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antihistamines-h1');
+ assert.ok(h1.generationsAr.includes('لا يوجد تصنيف دوائي راسخ'));
+ assert.ok(h1.generationsEn.includes('No established or accepted fourth-generation'));
+ assert.ok(h1.mechanismAr.length>300);
+});
