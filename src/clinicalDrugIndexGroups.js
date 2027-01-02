@@ -15,7 +15,8 @@ const EXTRA_GROUP_PROFILE_IDS = {
  urology:['tamsulosin','finasteride','oxybutynin-er','solifenacin','tolterodine-er','mirabegron','vibegron'],
  oncology:['methotrexate','azathioprine','hydroxychloroquine','letrozole','tamoxifen'],
  psychiatric:['sertraline','duloxetine'],
- hematologic:['clopidogrel','apixaban','rivaroxaban','warfarin','enoxaparin','dabigatran']
+ hematologic:['clopidogrel','apixaban','rivaroxaban','warfarin','enoxaparin','dabigatran'],
+ antigout:['allopurinol']
 };
 
 export function clinicalDrugGroupProfileIds(groupId, groups, profiles, getSubgroups) {
