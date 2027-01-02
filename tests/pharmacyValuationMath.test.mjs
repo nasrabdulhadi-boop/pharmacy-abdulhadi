@@ -94,7 +94,8 @@ test('treats net customer credit balances as liabilities rather than assets',()=
     fxRate:100,
     batches:[{id:'a',product_id:'p',quantity:1,purchase_price:100,expiry_date:'2027-01-01'}],
     products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
-    debtorTransactions:[{debit:50,credit:150,currency:'SYP',amount_syp:100}]
+    debtorTransactions:[{debit:50,credit:150,currency:'SYP',amount_syp:100}],
+    today:'2026-12-31'
   });
   assert.equal(result.totals.receivablesSyp,-100);
   assert.equal(result.totals.customerCreditsSyp,100);
