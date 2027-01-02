@@ -1242,4 +1242,733 @@ export const CLINICAL_DRUG_PROFILES = [
  }
 
 
- ];
+ ,
+{
+  "id": "valproate",
+  "category": "neurologic",
+  "nameAr": "فالبروات (حمض الفالبرويك/فالبروات الصوديوم)",
+  "nameEn": "Valproate (valproic acid / sodium valproate)",
+  "generic": "Valproate",
+  "aliases": [
+    "Depakine",
+    "Depakote",
+    "Convulex",
+    "ديباكين",
+    "ديباكوت",
+    "كونفلكس"
+  ],
+  "ingredients": [
+    "Valproate"
+  ],
+  "classAr": "مضاد اختلاج واسع الطيف من مشتقات الأحماض الدهنية",
+  "classEn": "Broad-spectrum antiseizure medicine; valproate",
+  "mechanismAr": "يزيد التأثير المثبط بوساطة GABA ويؤثر في قنوات الصوديوم وقنوات الكالسيوم من النمط T؛ آليته متعددة وليست محصورة بهدف واحد.",
+  "mechanismEn": "Enhances GABA-mediated inhibition and affects voltage-gated sodium and T-type calcium channels; its antiseizure action is multimodal.",
+  "indicationsAr": [
+    "أنواع مختارة من النوبات المعممة والجزئية بحسب المستحضر والتقييم العصبي.",
+    "نوبات الغياب وبعض المتلازمات متعددة أنواع النوبات وفق النشرة.",
+    "لا يُختار تلقائياً لكل نوع اختلاج، ولا سيما عند وجود بدائل أكثر أماناً للنساء القادرات على الحمل."
+  ],
+  "indicationsEn": [
+    "Selected generalized and focal seizure disorders according to the product label and specialist assessment.",
+    "Absence seizures and selected mixed seizure syndromes where specifically indicated.",
+    "Not an automatic choice for every seizure type, particularly when safer alternatives are suitable for people who could become pregnant."
+  ],
+  "contraindicationsAr": [
+    "مرض كبدي فعال أو خلل كبدي مهم.",
+    "اضطرابات دورة اليوريا أو اضطرابات ميتوكوندرية مرتبطة بـPOLG وفق النشرة.",
+    "الحمل أو إمكانية الحمل دون تقييم اختصاصي صارم؛ يُمنع للوقاية من الشقيقة أثناء الحمل.",
+    "التهاب بنكرياس سابق مرتبط بالفالبروات أو تحسس شديد للمادة."
+  ],
+  "contraindicationsEn": [
+    "Active hepatic disease or significant hepatic dysfunction.",
+    "Urea-cycle disorders or POLG-related mitochondrial disease as specified in labeling.",
+    "Pregnancy or childbearing potential without stringent specialist risk assessment; contraindicated for migraine prevention during pregnancy.",
+    "Previous valproate-associated pancreatitis or serious hypersensitivity."
+  ],
+  "adverseAr": [
+    "غثيان وقيء وألم بطني ورعاش وزيادة وزن وتساقط شعر.",
+    "قلة صفيحات واضطرابات تخثر وفرط أمونيا الدم.",
+    "سمية كبدية قد تكون مهددة للحياة، والتهاب بنكرياس خطير.",
+    "تشوهات جنينية ومخاطر نمائية عصبية عند التعرض أثناء الحمل."
+  ],
+  "adverseEn": [
+    "Nausea, vomiting, abdominal discomfort, tremor, weight gain and alopecia.",
+    "Thrombocytopenia, coagulation abnormalities and hyperammonemia.",
+    "Potentially life-threatening hepatotoxicity and serious pancreatitis.",
+    "Major congenital malformations and adverse neurodevelopment after in-utero exposure."
+  ],
+  "counselingAr": [
+    "يجب إجراء تقييم سريري ووظائف كبد قبل البدء ومراقبتها دورياً، خصوصاً خلال الأشهر الستة الأولى؛ راقب CBC والصفائح بحسب الحالة.",
+    "ناقش مخاطر الحمل والتشوهات والبدائل ووسائل منع الحمل مع كل من يمكن أن تحمل؛ لا توقف الدواء فجأة عند وجود صرع.",
+    "قد ترفع الكاربابينيمات تركيز الفالبروات انخفاضاً شديداً وتؤدي إلى فقد السيطرة على الاختلاجات؛ تجنب المشاركة أو اطلب خطة بديلة عاجلة.",
+    "ألم بطني شديد مستمر أو قيء غير معتاد أو يرقان أو خمول/تغير وعي يستدعي تقييماً عاجلاً.",
+    "لا تخلط بين حمض الفالبرويك وفالبروات الصوديوم وديفالبروكس من حيث الشكل والتحرر والجرعة؛ راجع المستحضر المحدد."
+  ],
+  "counselingEn": [
+    "Obtain baseline liver tests and monitor frequently, especially during the first six months; assess CBC/platelets as clinically indicated.",
+    "Discuss pregnancy risks, alternatives and effective contraception with anyone who could become pregnant; do not abruptly stop antiseizure therapy.",
+    "Carbapenems can markedly lower valproate concentrations and cause loss of seizure control; avoid the combination or urgently arrange an alternative plan.",
+    "Persistent severe abdominal pain, unusual vomiting, jaundice, lethargy or altered mental status requires urgent assessment.",
+    "Do not assume valproic acid, sodium valproate and divalproex formulations are milligram-for-milligram interchangeable; verify the exact product and release form."
+  ],
+  "doseNoteAr": "لا توجد جرعة واحدة لكل الاستطبابات أو الأشكال. تذكر النشرة لغياب النوبات بدءاً مرجعياً 10–15 ملغ/كغ/اليوم مع زيادة تدريجية أسبوعية 5–10 ملغ/كغ/الأسبوع بحسب الاستجابة والتحمل، ولا تُثبت السلامة فوق 60 ملغ/كغ/اليوم. هذا المثال لا يُعمم على باقي أنواع الاختلاجات؛ يلزم تحديد المستحضر والاستطباب ومراقبة المريض.",
+  "doseNoteEn": "There is no universal dose across indications or formulations. One label regimen for absence seizures starts at 10–15 mg/kg/day with weekly 5–10 mg/kg/day increments according to response and tolerability; safety above 60 mg/kg/day is not established. This is not a regimen for every seizure type; verify the exact indication and formulation and monitor the patient.",
+  "sources": [
+    {
+      "title": "DailyMed – Valproic acid capsules prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ceb52870-76d0-4108-a1d4-ba7096fbacdd"
+    },
+    {
+      "title": "DailyMed – Divalproex sodium delayed-release prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5e59609f-d79d-414b-a6fc-7efb1ba5b200"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "phenytoin",
+  "category": "neurologic",
+  "nameAr": "فينيتوين",
+  "nameEn": "Phenytoin",
+  "generic": "Phenytoin / phenytoin sodium",
+  "aliases": [
+    "Epanutin",
+    "Dilantin",
+    "إيبانوتين",
+    "دايلانتين"
+  ],
+  "ingredients": [
+    "Phenytoin"
+  ],
+  "classAr": "مضاد اختلاج من الهيدانتوين وحاصرات قنوات الصوديوم",
+  "classEn": "Hydantoin antiseizure medicine; voltage-gated sodium-channel blocker",
+  "mechanismAr": "يثبت قنوات الصوديوم المعتمدة على الجهد في الحالة غير الفعالة، فيحد من التفريغ العصبي عالي التواتر والمستمر.",
+  "mechanismEn": "Stabilizes voltage-gated sodium channels in the inactivated state, limiting sustained high-frequency neuronal firing.",
+  "indicationsAr": [
+    "النوبات التوترية الرمعية وبعض النوبات البؤرية وفق النشرة.",
+    "حالات مختارة من الاختلاجات الحادة أو الوقاية منها في بيئة طبية؛ يختلف الشكل الوريدي عن الفموي."
+  ],
+  "indicationsEn": [
+    "Generalized tonic-clonic and selected focal seizures according to labeling.",
+    "Selected acute seizure settings or prevention in monitored clinical care; IV and oral formulations have distinct administration risks."
+  ],
+  "contraindicationsAr": [
+    "تحسس للفينيتوين أو الهيدانتوينات.",
+    "بطء جيبي أو حصار أذيني بطيني من الدرجة الثانية أو الثالثة أو متلازمة Adams–Stokes عند استخدام الشكل الوريدي.",
+    "الحذر الشديد في اضطرابات النظم والمرض الكبدي والتداخلات الكثيرة."
+  ],
+  "contraindicationsEn": [
+    "Hypersensitivity to phenytoin or hydantoins.",
+    "Sinus bradycardia, sinoatrial block, second- or third-degree AV block, or Adams–Stokes syndrome for IV phenytoin.",
+    "Major caution is required with arrhythmias, hepatic disease and extensive drug interactions."
+  ],
+  "adverseAr": [
+    "رأرأة وازدواج رؤية وترنح ودوخة ونعاس.",
+    "تضخم اللثة وفرط الشعر واعتلال أعصاب محيطية وتغيرات عظمية مع الاستخدام المزمن.",
+    "طفح جلدي شديد بما فيه SJS/TEN وDRESS، واضطرابات دموية أو كبدية نادرة.",
+    "سمية قلبية وهبوط ضغط واضطراب نظم مع التسريب الوريدي السريع."
+  ],
+  "adverseEn": [
+    "Nystagmus, diplopia, ataxia, dizziness and somnolence.",
+    "Gingival hyperplasia, hirsutism, peripheral neuropathy and bone effects with chronic use.",
+    "Serious cutaneous reactions including SJS/TEN and DRESS; rare hematologic or hepatic toxicity.",
+    "Cardiotoxicity, hypotension and arrhythmias with rapid IV administration."
+  ],
+  "counselingAr": [
+    "له حركية غير خطية ومجال علاجي ضيق؛ الزيادة الصغيرة قد ترفع التركيز بشكل غير متناسب، لذلك لا تعدل الجرعة ذاتياً.",
+    "قد يلزم قياس مستوى الفينيتوين الكلي أو الحر؛ في نقص الألبومين أو القصور الكلوي/الكبدي يكون المستوى الحر أكثر فائدة.",
+    "أملاح الصوديوم والحمض الحر والأشكال ممتدة التحرر/المعلقة قد تختلف في المحتوى والامتصاص؛ لا تبدل المستحضر دون إشراف ومراقبة المستوى.",
+    "الفينيتوين محفز إنزيمي قوي وقد يخفض فعالية موانع الحمل الهرمونية ومضادات التخثر الفموية المباشرة وأدوية كثيرة.",
+    "حافظ على نظافة الفم وراقب اللثة والطفح والحمى والتهاب الحلق أو الكدمات غير المفسرة."
+  ],
+  "counselingEn": [
+    "Phenytoin has nonlinear kinetics and a narrow therapeutic range; small dose increases can cause disproportionate concentration rises. Do not self-adjust.",
+    "Total or free levels may be needed; the unbound concentration is more informative with hypoalbuminemia or renal/hepatic disease.",
+    "Sodium salt, free-acid and extended-release/liquid formulations may differ in content or absorption; do not switch products without supervision and level monitoring.",
+    "Phenytoin is a potent enzyme inducer and may reduce hormonal contraceptive efficacy, direct oral anticoagulant exposure and many other medicines.",
+    "Maintain oral hygiene and promptly report rash, fever, sore throat or unexplained bruising."
+  ],
+  "doseNoteAr": "تُفرد الجرعة حسب نوع الاختلاج والعمر والشكل والتركيز ومستوى الدواء. المجال المرجعي الشائع للفينيتوين الكلي 10–20 ميكروغرام/مل والحر 1–2 ميكروغرام/مل، لكنه لا يغني عن التقييم السريري؛ راقب المستوى الحر عند نقص الألبومين أو القصور الكلوي/الكبدي. لا تُجرِ تعديلات متقاربة بسبب بلوغ الحالة المستقرة قد يستغرق 7–10 أيام.",
+  "doseNoteEn": "Dose is individualized by seizure type, age, formulation, product strength and serum concentration. Common reference ranges are 10–20 mcg/mL total and 1–2 mcg/mL unbound, but these do not replace clinical assessment; monitor free levels with hypoalbuminemia or renal/hepatic disease. Avoid frequent dose changes because steady state may take 7–10 days.",
+  "sources": [
+    {
+      "title": "DailyMed – Extended phenytoin sodium capsules prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=a9a1059e-63a2-486e-aa50-eda388f79525"
+    },
+    {
+      "title": "DailyMed – Phenytoin nonlinear pharmacokinetics and serum-level monitoring",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f370c2ef-6d84-4c98-ac26-ed36d225fd65"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "topiramate",
+  "category": "neurologic",
+  "nameAr": "توبيراميت",
+  "nameEn": "Topiramate",
+  "generic": "Topiramate",
+  "aliases": [
+    "Topamax",
+    "توباماكس"
+  ],
+  "ingredients": [
+    "Topiramate"
+  ],
+  "classAr": "مضاد اختلاج واسع الطيف متعدد الآليات",
+  "classEn": "Broad-spectrum multimodal antiseizure medicine",
+  "mechanismAr": "يعدل قنوات الصوديوم ويعزز النقل المثبط بوساطة GABA ويثبط مستقبلات الغلوتامات AMPA/kainate ويثبط الأنهيدراز الكربوني بدرجات مختلفة.",
+  "mechanismEn": "Modulates sodium channels, enhances GABA-mediated inhibition, antagonizes AMPA/kainate glutamate receptors and weakly inhibits carbonic anhydrase.",
+  "indicationsAr": [
+    "علاج أولي أو مساعد لأنواع محددة من النوبات البؤرية والمعممة ومتلازمة لينوكس–غاستو بحسب العمر والنشرة.",
+    "الوقاية من الشقيقة لدى الفئات العمرية المعتمدة؛ ليس علاجاً إسعافياً لنوبة الشقيقة."
+  ],
+  "indicationsEn": [
+    "Initial monotherapy or adjunctive treatment for specified focal/generalized seizures and Lennox–Gastaut syndrome according to age and labeling.",
+    "Migraine prevention in approved age groups; it is not an acute migraine rescue medicine."
+  ],
+  "contraindicationsAr": [
+    "تحسس للمادة؛ راجع موانع المستحضر المحدد.",
+    "الحذر في الحماض الاستقلابي أو حصيات الكلى أو الزرق، وفي الحمل أو احتمال الحمل.",
+    "تجنب الإيقاف المفاجئ حتى عند عدم وجود تاريخ صرع؛ قد يزيد الاختلاجات."
+  ],
+  "contraindicationsEn": [
+    "Hypersensitivity to the active ingredient; verify the specific product label.",
+    "Use caution with metabolic acidosis, nephrolithiasis, glaucoma, pregnancy or pregnancy potential.",
+    "Avoid abrupt withdrawal even in patients without a seizure history because seizures may be precipitated."
+  ],
+  "adverseAr": [
+    "تنميل الأطراف ونقص الشهية والوزن وتغير المذاق.",
+    "بطء التفكير وصعوبة إيجاد الكلمات وضعف الذاكرة والتركيز ونعاس أو دوخة.",
+    "حماض استقلابي وحصيات كلوية ونقص تعرق/ارتفاع حرارة.",
+    "قصر نظر حاد وزرق انسدادي ثانوي، وتفاعلات جلدية أو اضطرابات مزاجية نادرة."
+  ],
+  "adverseEn": [
+    "Paresthesia, reduced appetite/weight and taste disturbance.",
+    "Cognitive slowing, word-finding difficulty, memory or concentration problems, somnolence and dizziness.",
+    "Metabolic acidosis, kidney stones, reduced sweating and hyperthermia.",
+    "Acute myopia with secondary angle-closure glaucoma; rare serious skin or mood effects."
+  ],
+  "counselingAr": [
+    "عاير الجرعة تدريجياً حسب الاستطباب والتحمل؛ لا تنقل جدول معايرة الشقيقة إلى الصرع أو العكس.",
+    "راقب البيكربونات عند وجود عوامل خطر أو أعراض الحماض، وشجع الترطيب المناسب ما لم توجد موانع.",
+    "ألم عين مفاجئ أو تشوش رؤية أو احمرار يستدعي إيقافاً وتقييماً إسعافياً لاحتمال الزرق الحاد.",
+    "راجع خطر الحمل؛ قد يسبب أذى جنينياً، وقد يؤثر في فعالية موانع الحمل الهرمونية بجرعات معينة.",
+    "راقب الوظيفة الكلوية والحرارة والتعرق والوظيفة المعرفية؛ خفّض الجرعة في القصور الكلوي وفق النشرة."
+  ],
+  "counselingEn": [
+    "Titrate gradually according to indication and tolerability; migraine and epilepsy titration schedules are not interchangeable.",
+    "Monitor serum bicarbonate when risk factors or symptoms of acidosis are present; maintain appropriate hydration unless contraindicated.",
+    "Sudden eye pain, blurred vision or red eye requires urgent assessment for acute glaucoma.",
+    "Review pregnancy risk; topiramate can harm the fetus and may affect hormonal contraceptive efficacy at certain doses.",
+    "Review renal function, heat intolerance/sweating and cognitive effects; renal impairment requires label-based dose adjustment."
+  ],
+  "doseNoteAr": "تختلف جرعة البداية والمعايرة والجرعة المستهدفة بحسب النوبة أو الوقاية من الشقيقة والعمر والوظيفة الكلوية. لا توجد جرعة واحدة صالحة لكل الاستطبابات؛ راجع النشرة الخاصة بالشكل الدوائي، وخفّض الجرعة عند القصور الكلوي. لا توقفه فجأة.",
+  "doseNoteEn": "Starting dose, titration and target dose vary by seizure type or migraine prevention, age and renal function. There is no single regimen for all indications; follow the exact formulation label, adjust for renal impairment and avoid abrupt discontinuation.",
+  "sources": [
+    {
+      "title": "DailyMed – Topiramate tablets prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=690baf58-1ec9-463e-99b7-d601362ea56b"
+    },
+    {
+      "title": "DailyMed – Topiramate tablets, indications and age-specific dosing",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d55b13c0-58f4-454f-b722-34410dbad5e4"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "oxcarbazepine",
+  "category": "neurologic",
+  "nameAr": "أوكسكاربازيبين",
+  "nameEn": "Oxcarbazepine",
+  "generic": "Oxcarbazepine",
+  "aliases": [
+    "Trileptal",
+    "ترايليبتال"
+  ],
+  "ingredients": [
+    "Oxcarbazepine"
+  ],
+  "classAr": "مضاد اختلاج من مشتقات الديبنزازيبين وحاصرات قنوات الصوديوم",
+  "classEn": "Dibenzazepine antiseizure medicine; sodium-channel blocker",
+  "mechanismAr": "يحد من التفريغ العصبي المتكرر عبر تعديل قنوات الصوديوم المعتمدة على الجهد؛ يساهم المستقلب الفعال MHD في التأثير الدوائي.",
+  "mechanismEn": "Limits repetitive neuronal firing by modulating voltage-gated sodium channels; the active MHD metabolite contributes to its effect.",
+  "indicationsAr": [
+    "العلاج الأحادي أو المساعد للنوبات البؤرية بحسب العمر والنشرة.",
+    "لا يُفترض أنه مناسب لكل أنواع الاختلاجات؛ تحقق من التشخيص ونوع النوبة."
+  ],
+  "indicationsEn": [
+    "Monotherapy or adjunctive therapy for focal-onset seizures according to age and labeling.",
+    "It is not appropriate for every seizure type; verify the seizure classification."
+  ],
+  "contraindicationsAr": [
+    "تحسس للأوكسكاربازيبين أو إيسليكاربازيبين أو مكونات المستحضر.",
+    "تاريخ تفاعل تحسسي شديد مع كاربامازيبين يستلزم الحذر لاحتمال التصالب.",
+    "الحذر في نقص صوديوم الدم والقصور الكلوي والطفح الجلدي الشديد."
+  ],
+  "contraindicationsEn": [
+    "Hypersensitivity to oxcarbazepine, eslicarbazepine or product components.",
+    "A history of serious carbamazepine hypersensitivity requires caution because cross-reactivity may occur.",
+    "Use caution with hyponatremia, renal impairment and serious cutaneous reactions."
+  ],
+  "adverseAr": [
+    "دوخة ونعاس وازدواج رؤية وترنح وغثيان.",
+    "نقص صوديوم الدم وقد يكون شديداً أو متأخراً.",
+    "طفح جلدي وفرط تحسس ووذمة وعائية نادرة، واضطرابات دموية نادرة."
+  ],
+  "adverseEn": [
+    "Dizziness, somnolence, diplopia, ataxia and nausea.",
+    "Hyponatremia, which may be severe or delayed.",
+    "Rash, hypersensitivity and rare angioedema or hematologic abnormalities."
+  ],
+  "counselingAr": [
+    "قِس صوديوم الدم قبل العلاج وعند ظهور صداع أو غثيان أو خمول أو ارتباك أو زيادة الاختلاجات، وراقبه دورياً عند عوامل الخطورة.",
+    "قد يقلل فعالية موانع الحمل الهرمونية؛ ناقش وسيلة إضافية أو بديلة.",
+    "قد يلزم بدء نصف الجرعة المعتادة وزيادتها ببطء عند CrCl أقل من 30 مل/دقيقة وفق النشرة.",
+    "لا توقفه فجأة، واطلب تقييماً عاجلاً عند طفح واسع أو تورم الوجه/اللسان أو صعوبة التنفس."
+  ],
+  "counselingEn": [
+    "Check serum sodium at baseline and when headache, nausea, lethargy, confusion or worsening seizures occur; consider periodic monitoring in at-risk patients.",
+    "May reduce hormonal contraceptive effectiveness; discuss additional or alternative contraception.",
+    "For CrCl below 30 mL/min, labeling recommends a lower initial dose and slower titration.",
+    "Do not stop abruptly; seek urgent care for extensive rash, facial/tongue swelling or breathing difficulty."
+  ],
+  "doseNoteAr": "الجرعة تعتمد على العمر والوزن ونوع النوبة والشكل الفوري أو ممتد التحرر ووظيفة الكلى. جرعات الأطفال محسوبة بالوزن، والقصور الكلوي الشديد يحتاج بداية أقل ومعايرة أبطأ. لا تستبدل الشكل الفوري بممتد التحرر دون مراجعة النشرة.",
+  "doseNoteEn": "Dose depends on age, weight, seizure type, immediate- versus extended-release formulation and renal function. Pediatric dosing is weight-based; severe renal impairment requires a lower starting dose and slower titration. Do not substitute immediate- and extended-release products without label review.",
+  "sources": [
+    {
+      "title": "DailyMed – Trileptal (oxcarbazepine) prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4c5c86c8-ab7f-4fcf-bc1b-5a0b1fd0691b"
+    },
+    {
+      "title": "DailyMed – Oxcarbazepine dosage and hyponatremia precautions",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b571ee0f-3c2a-4c55-9c2b-e00014e2ec7a"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "clobazam",
+  "category": "neurologic",
+  "nameAr": "كلوبازام",
+  "nameEn": "Clobazam",
+  "generic": "Clobazam",
+  "aliases": [
+    "Frisium",
+    "Onfi",
+    "فريزيوم",
+    "أونفي"
+  ],
+  "ingredients": [
+    "Clobazam"
+  ],
+  "classAr": "بنزوديازيبين مضاد للاختلاج",
+  "classEn": "Benzodiazepine antiseizure medicine",
+  "mechanismAr": "يعزز تأثير GABA على مستقبلات GABA-A، فيزيد التثبيط العصبي؛ قد تتطور التهدئة والتحمل والاعتماد مع الاستعمال المستمر.",
+  "mechanismEn": "Enhances GABA activity at GABA-A receptors, increasing neuronal inhibition; sedation, tolerance and physical dependence may develop with continued use.",
+  "indicationsAr": [
+    "علاج مساعد للاختلاجات المرتبطة بمتلازمة لينوكس–غاستو لدى المرضى بعمر سنتين فأكثر وفق النشرة.",
+    "استعمالات أخرى قد تختلف بين البلدان وتتطلب وصفاً اختصاصياً؛ لا يُعامل كعلاج روتيني لكل أنواع الصرع."
+  ],
+  "indicationsEn": [
+    "Adjunctive treatment of seizures associated with Lennox–Gastaut syndrome in patients aged 2 years and older according to labeling.",
+    "Other uses vary by jurisdiction and require specialist prescribing; it is not a routine treatment for every epilepsy syndrome."
+  ],
+  "contraindicationsAr": [
+    "تحسس لكلوبازام أو البنزوديازيبينات.",
+    "قصور تنفسي شديد أو مشاركة غير مضبوطة مع الأفيونات/مثبطات الجهاز العصبي المركزي.",
+    "الحذر في انقطاع النفس أثناء النوم والقصور الكبدي وتعاطي المواد أو خطر الاعتماد."
+  ],
+  "contraindicationsEn": [
+    "Hypersensitivity to clobazam or benzodiazepines.",
+    "Severe respiratory compromise or unmonitored co-use with opioids/other CNS depressants.",
+    "Use caution with sleep apnea, hepatic impairment, substance-use risk and dependence."
+  ],
+  "adverseAr": [
+    "نعاس وخمول وترنح وسيلان لعاب واضطراب سلوك.",
+    "تثبيط تنفسي، خاصة عند المشاركة مع الأفيونات أو المهدئات.",
+    "تحمل واعتماد جسدي وأعراض انسحاب قد تشمل اختلاجات أو حالة صرعية عند الإيقاف السريع.",
+    "طفح جلدي شديد نادر."
+  ],
+  "adverseEn": [
+    "Somnolence, lethargy, ataxia, drooling and behavioral effects.",
+    "Respiratory depression, especially with opioids or other sedatives.",
+    "Tolerance, physical dependence and withdrawal that may include seizures or status epilepticus after rapid discontinuation.",
+    "Rare serious cutaneous reactions."
+  ],
+  "counselingAr": [
+    "يُستخدم تحت إشراف اختصاصي وبأقل جرعة فعالة؛ راقب النعاس والتنفس والسلوك.",
+    "الجمع مع الأفيونات أو الكحول أو المهدئات قد يسبب تثبيطاً تنفسياً عميقاً أو غيبوبة أو وفاة.",
+    "لا توقفه فجأة؛ يجب خفض الجرعة تدريجياً وفق خطة طبية لتجنب الانسحاب وزيادة الاختلاجات.",
+    "قد ترفع مثبطات CYP2C19 تركيز المستقلب الفعال؛ راجع التداخلات والقصور الكبدي.",
+    "الجرعات في النشرة مرتبطة بالوزن وتزاد تدريجياً لا أسرع من أسبوع؛ لا تنقلها إلى استعمالات غير معتمدة."
+  ],
+  "counselingEn": [
+    "Use under specialist supervision at the lowest effective dose; monitor sedation, respiration and behavior.",
+    "Combining with opioids, alcohol or sedatives can cause profound respiratory depression, coma or death.",
+    "Never stop abruptly; taper gradually under a clinician's plan to reduce withdrawal and seizure risk.",
+    "CYP2C19 inhibitors may increase active-metabolite exposure; review interactions and hepatic function.",
+    "Labeled dosing is weight-based and titrated no faster than weekly; do not extrapolate it to unapproved uses."
+  ],
+  "doseNoteAr": "الجرعة المعتمدة الموصوفة لمتلازمة لينوكس–غاستو تعتمد على الوزن والاستجابة والتحمل، وتُزاد تدريجياً أسبوعياً. تختلف الجرعة مع العمر والقصور الكبدي ومثبطات CYP2C19؛ لا توجد جرعة عامة لكل أنواع الصرع، ولا توقف الدواء فجأة.",
+  "doseNoteEn": "The labeled Lennox–Gastaut regimen is weight-based and titrated weekly according to response and tolerability. Dosing changes with age, hepatic impairment and CYP2C19 inhibitors; there is no universal dose for all epilepsies, and abrupt withdrawal must be avoided.",
+  "sources": [
+    {
+      "title": "DailyMed – Clobazam tablets prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=721dde68-db83-4dad-8649-8046cb455372"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "fexofenadine",
+  "category": "antihistamine",
+  "nameAr": "فيكسوفينادين",
+  "nameEn": "Fexofenadine",
+  "generic": "Fexofenadine hydrochloride",
+  "aliases": [
+    "Allegra",
+    "Telfast",
+    "أليغرا",
+    "تلفاست"
+  ],
+  "ingredients": [
+    "Fexofenadine hydrochloride"
+  ],
+  "classAr": "مضاد هيستامين H1 من الجيل الثاني",
+  "classEn": "Second-generation H1 antihistamine",
+  "mechanismAr": "مضاد/ناهض عكسي انتقائي لمستقبلات H1 المحيطية، ويعبر الحاجز الدماغي بدرجة محدودة لذلك يكون النعاس أقل عادةً.",
+  "mechanismEn": "A selective peripheral H1-receptor antagonist/inverse agonist with limited blood-brain barrier penetration and generally low sedation.",
+  "indicationsAr": [
+    "التهاب الأنف التحسسي الموسمي أو الدائم وفق العمر والشكل الدوائي.",
+    "الشرى المزمن مجهول السبب لدى الفئات العمرية المعتمدة."
+  ],
+  "indicationsEn": [
+    "Seasonal or perennial allergic rhinitis according to age and formulation.",
+    "Chronic idiopathic urticaria in approved age groups."
+  ],
+  "contraindicationsAr": [
+    "تحسس للفكسوفينادين أو مكونات المستحضر.",
+    "القصور الكلوي يستلزم مراجعة الجرعة؛ لا تفترض أن جميع الأعمار والأشكال لها نفس الجرعة."
+  ],
+  "contraindicationsEn": [
+    "Hypersensitivity to fexofenadine or product components.",
+    "Renal impairment requires dose review; do not assume the same regimen across ages and formulations."
+  ],
+  "adverseAr": [
+    "صداع ودوخة وغثيان؛ النعاس أقل من مضادات الجيل الأول لكنه ممكن.",
+    "تفاعلات فرط تحسس نادرة."
+  ],
+  "adverseEn": [
+    "Headache, dizziness and nausea; sedation is less common than with first-generation agents but can occur.",
+    "Rare hypersensitivity reactions."
+  ],
+  "counselingAr": [
+    "يؤخذ مع الماء وليس مع عصير التفاح أو البرتقال أو الجريب فروت؛ قد تخفض العصائر الامتصاص.",
+    "افصل مضادات الحموضة المحتوية على الألمنيوم أو المغنيسيوم عن الجرعة وفق النشرة.",
+    "راجع الجرعة عند القصور الكلوي وكبار السن والأطفال، وتحقق من تركيز المعلق أو القرص.",
+    "لا يعالج التأق ولا يغني عن الأدرينالين عند حدوث أعراض تحسسية جهازية."
+  ],
+  "counselingEn": [
+    "Take with water, not apple, orange or grapefruit juice; fruit juices can reduce absorption.",
+    "Separate aluminum- or magnesium-containing antacids from the dose according to the product label.",
+    "Review dosing in renal impairment, older adults and children; verify tablet or suspension strength.",
+    "It does not treat anaphylaxis and is not a substitute for epinephrine in systemic allergic reactions."
+  ],
+  "doseNoteAr": "تختلف الجرعة حسب العمر والاستطباب والشكل؛ توجد مستحضرات 60 ملغ كل 12 ساعة أو 180 ملغ مرة يومياً للبالغين في بعض النشرات، بينما تختلف جرعات الأطفال والمعلق. القصور الكلوي قد يستلزم بداية أقل. يؤخذ بالماء بعيداً عن عصائر الفاكهة ومضادات الحموضة المحتوية على الألمنيوم/المغنيسيوم.",
+  "doseNoteEn": "Dose varies by age, indication and formulation; some adult labels use 60 mg every 12 hours or 180 mg once daily, while pediatric and suspension regimens differ. Renal impairment may require a lower starting regimen. Take with water and avoid fruit juice and aluminum/magnesium antacids near the dose.",
+  "sources": [
+    {
+      "title": "DailyMed – Fexofenadine hydrochloride tablets prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e5a207e4-472b-4bf9-8cd3-a018ef3a82bb"
+    },
+    {
+      "title": "DailyMed – Allegra Allergy 24-hour label",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=2de81a41-8488-7e39-e063-6294a90a394b"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "desloratadine",
+  "category": "antihistamine",
+  "nameAr": "ديسلوراتادين",
+  "nameEn": "Desloratadine",
+  "generic": "Desloratadine",
+  "aliases": [
+    "Aerius",
+    "Clarinex",
+    "إيريوس",
+    "كلارينكس"
+  ],
+  "ingredients": [
+    "Desloratadine"
+  ],
+  "classAr": "مضاد هيستامين H1 من الجيل الثاني",
+  "classEn": "Second-generation H1 antihistamine",
+  "mechanismAr": "مضاد انتقائي لمستقبلات H1 المحيطية، وهو المستقلب الفعال للوراتادين؛ يخفف الأعراض التحسسية دون تأثير مضاد للكولين مهم عادةً.",
+  "mechanismEn": "A selective peripheral H1 antagonist and active metabolite of loratadine; it relieves allergic symptoms with little clinically meaningful anticholinergic activity.",
+  "indicationsAr": [
+    "التهاب الأنف التحسسي الموسمي والدائم.",
+    "الشرى المزمن مجهول السبب وفق العمر والنشرة."
+  ],
+  "indicationsEn": [
+    "Seasonal and perennial allergic rhinitis.",
+    "Chronic idiopathic urticaria according to age and labeling."
+  ],
+  "contraindicationsAr": [
+    "تحسس للديسلوراتادين أو اللوراتادين أو مكونات المستحضر.",
+    "القصور الكلوي أو الكبدي قد يتطلب تعديل الجرعة بحسب النشرة."
+  ],
+  "contraindicationsEn": [
+    "Hypersensitivity to desloratadine, loratadine or product components.",
+    "Renal or hepatic impairment may require label-specific dose adjustment."
+  ],
+  "adverseAr": [
+    "صداع وجفاف فم وإرهاق؛ قد يحدث نعاس لدى بعض المرضى.",
+    "تفاعلات تحسسية نادرة."
+  ],
+  "adverseEn": [
+    "Headache, dry mouth and fatigue; somnolence can occur in some patients.",
+    "Rare hypersensitivity reactions."
+  ],
+  "counselingAr": [
+    "يمكن تناوله مع الطعام أو بدونه وفق النشرة.",
+    "تحقق من العمر والشكل الدوائي؛ جرعات الشراب للأطفال ليست قابلة للاستبدال بجرعة القرص.",
+    "راجع وظائف الكلى والكبد قبل تحديد النظام عند وجود قصور.",
+    "لا تكرر الديسلوراتادين مع اللوراتادين أو مستحضرات الزكام المركبة المحتوية أحدهما دون داعٍ."
+  ],
+  "counselingEn": [
+    "May be taken with or without food according to the label.",
+    "Verify age and dosage form; pediatric oral-solution regimens are not interchangeable with tablet dosing.",
+    "Review renal and hepatic function before selecting a regimen in impairment.",
+    "Avoid unnecessary duplication with loratadine or combination cold products containing either ingredient."
+  ],
+  "doseNoteAr": "الجرعة المرجعية للبالغين والمراهقين بعمر 12 سنة فأكثر 5 ملغ مرة يومياً في النشرة المشار إليها؛ تختلف جرعات الأطفال حسب العمر والشكل. القصور الكلوي أو الكبدي قد يتطلب بدءاً متباعداً أو تعديلاً وفق النشرة المحلية.",
+  "doseNoteEn": "The referenced tablet label recommends 5 mg once daily for adults and adolescents aged 12 years and older; pediatric doses vary by age and formulation. Renal or hepatic impairment may require an altered starting schedule according to the local label.",
+  "sources": [
+    {
+      "title": "DailyMed – Desloratadine tablets prescribing information, revised 2026",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f84c8de3-a7d3-4e8b-bfb6-04259e79450a"
+    },
+    {
+      "title": "DailyMed – Clarinex desloratadine prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=c671342e-69a2-4ca5-abc2-8166ed4240d4"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "chlorpheniramine",
+  "category": "antihistamine",
+  "nameAr": "كلورفينيرامين",
+  "nameEn": "Chlorpheniramine",
+  "generic": "Chlorpheniramine maleate",
+  "aliases": [
+    "Piriton",
+    "Aller-Chlor",
+    "بيريتون",
+    "ألير-كلور"
+  ],
+  "ingredients": [
+    "Chlorpheniramine maleate"
+  ],
+  "classAr": "مضاد هيستامين H1 من الجيل الأول",
+  "classEn": "First-generation sedating H1 antihistamine",
+  "mechanismAr": "يحصر مستقبلات H1 المحيطية والمركزية ويعبر الحاجز الدماغي؛ له تأثيرات مضادة للكولين تسبب النعاس والجفاف.",
+  "mechanismEn": "Blocks peripheral and central H1 receptors and crosses the blood-brain barrier; anticholinergic activity contributes to sedation and dryness.",
+  "indicationsAr": [
+    "التخفيف المؤقت لأعراض التهاب الأنف التحسسي والعطاس وسيلان الأنف والحكة العينية.",
+    "استعمالات تحسسية أخرى وفق المستحضر؛ لا يعالج التأق."
+  ],
+  "indicationsEn": [
+    "Temporary relief of allergic rhinitis symptoms including sneezing, rhinorrhea and itchy/watery eyes.",
+    "Other product-specific allergic indications; it does not treat anaphylaxis."
+  ],
+  "contraindicationsAr": [
+    "تحسس للمادة أو مكونات المستحضر.",
+    "الحذر أو التجنب في الزرق ضيق الزاوية واحتباس البول وتضخم البروستات والمرض التنفسي المزمن.",
+    "لا يستخدم لتنويم الأطفال، وتختلف حدود العمر بين المنتجات؛ لا تعمم جرعة منتج واحد على كل الأشكال."
+  ],
+  "contraindicationsEn": [
+    "Hypersensitivity to the active ingredient or product components.",
+    "Avoid or use strong caution with narrow-angle glaucoma, urinary retention, prostatic enlargement and chronic respiratory disease.",
+    "Do not use to make children sleepy; age limits differ between products and must not be generalized."
+  ],
+  "adverseAr": [
+    "نعاس وضعف الانتباه ودوخة وجفاف الفم وتشوش الرؤية وإمساك واحتباس بول.",
+    "قد يحدث هياج عكسي لدى الأطفال.",
+    "الجرعة الزائدة قد تسبب اختلاجات واضطراب وعي واضطراب نظم."
+  ],
+  "adverseEn": [
+    "Somnolence, impaired attention, dizziness, dry mouth, blurred vision, constipation and urinary retention.",
+    "Paradoxical excitation may occur in children.",
+    "Overdose may cause seizures, altered consciousness and arrhythmias."
+  ],
+  "counselingAr": [
+    "تجنب القيادة والكحول والمهدئات؛ يزداد النعاس عند المشاركة مع الأفيونات والمنومات.",
+    "راجع الأدوية المضادة للكولين ومثبطات MAO؛ قد تزيد التأثيرات الجانبية.",
+    "تحقق من الحد العمري في النشرة المحددة؛ لا تستخدمه لتهدئة الطفل أو جعله ينام.",
+    "الحذر لدى المسنين بسبب الارتباك والسقوط والعبء المضاد للكولين."
+  ],
+  "counselingEn": [
+    "Avoid driving, alcohol and sedatives; drowsiness increases with opioids and hypnotics.",
+    "Review other anticholinergics and MAO inhibitors because adverse effects may be intensified.",
+    "Check the exact product age limit; never use it to sedate or make a child sleep.",
+    "Use caution in older adults because of confusion, falls and anticholinergic burden."
+  ],
+  "doseNoteAr": "الجرعة والفاصل والحد العمري تعتمد على الشكل والتركيز والنشرة المحلية. بعض أقراص OTC بتركيز 4 ملغ تحدد الاستخدام من عمر 6 سنوات أو 12 سنة بحسب المنتج؛ لا تعتمد جرعة موحدة للأطفال دون تحديد المستحضر.",
+  "doseNoteEn": "Dose, interval and age limits depend on formulation, strength and local labeling. Some 4 mg OTC tablet labels restrict use to children aged 6 or 12 years and older depending on the product; do not apply a universal pediatric dose without identifying the exact product.",
+  "sources": [
+    {
+      "title": "DailyMed – Chlorpheniramine maleate tablets, updated 2026",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=04ca3806-72be-47d4-9fea-5b0dee087683"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "diphenhydramine",
+  "category": "antihistamine",
+  "nameAr": "ديفينهيدرامين",
+  "nameEn": "Diphenhydramine",
+  "generic": "Diphenhydramine hydrochloride",
+  "aliases": [
+    "Benadryl",
+    "بنادريل"
+  ],
+  "ingredients": [
+    "Diphenhydramine hydrochloride"
+  ],
+  "classAr": "مضاد هيستامين H1 من الجيل الأول ذو تأثير مهدئ ومضاد للكولين",
+  "classEn": "First-generation sedating and anticholinergic H1 antihistamine",
+  "mechanismAr": "يحصر مستقبلات H1 المركزية والمحيطية ويملك تأثيراً مضاداً للمسكارين؛ يعبر الحاجز الدماغي ويسبب تهدئة واضحة.",
+  "mechanismEn": "Blocks central and peripheral H1 receptors and has antimuscarinic activity; it crosses the blood-brain barrier and commonly causes sedation.",
+  "indicationsAr": [
+    "التخفيف المؤقت لأعراض الحساسية وفق النشرة والشكل.",
+    "استطبابات محددة مثل دوار الحركة أو بعض الاستخدامات الدوائية الأخرى وفق المنتج؛ ليس علاجاً إسعافياً للتأق."
+  ],
+  "indicationsEn": [
+    "Temporary relief of allergic symptoms according to the product label and formulation.",
+    "Specific indications such as motion sickness or other labeled uses; it is not emergency treatment for anaphylaxis."
+  ],
+  "contraindicationsAr": [
+    "يمنع في حديثي الولادة والخدج، ومع التحسس للمادة أو مضادات هيستامين مشابهة.",
+    "الحذر في الزرق ضيق الزاوية واحتباس البول وتضخم البروستات والربو وبعض أمراض القلب.",
+    "لا يستخدم لجعل الطفل ينام، ولا يكرر مع مستحضرات أخرى تحتوي ديفينهيدرامين حتى الموضعية."
+  ],
+  "contraindicationsEn": [
+    "Contraindicated in neonates and premature infants and in patients with hypersensitivity to diphenhydramine or similar antihistamines.",
+    "Use caution with narrow-angle glaucoma, urinary retention, prostatic enlargement, asthma and selected cardiovascular conditions.",
+    "Do not use to make a child sleep and avoid duplicate diphenhydramine from other oral or topical products."
+  ],
+  "adverseAr": [
+    "نعاس شديد وضعف الانتباه وجفاف الفم واحتباس البول وتشوش الرؤية.",
+    "قد يسبب هياجاً عكسياً لدى الأطفال، ودوخة وهبوط ضغط لدى المسنين.",
+    "الجرعة الزائدة قد تسبب هذياناً وهلوسة واختلاجات واضطراب نظم أو وفاة."
+  ],
+  "adverseEn": [
+    "Marked sedation, impaired alertness, dry mouth, urinary retention and blurred vision.",
+    "Paradoxical excitation may occur in children; dizziness and hypotension are more likely in older adults.",
+    "Overdose can cause delirium, hallucinations, seizures, arrhythmias or death."
+  ],
+  "counselingAr": [
+    "تجنب القيادة والكحول والأفيونات والمنومات والمهدئات؛ التأثير المثبط للجهاز العصبي مركزي تراكمي.",
+    "لا تستخدمه لتنويم الأطفال أو تهدئتهم؛ راجع العمر والوزن والشكل قبل أي استخدام أطفال.",
+    "لا يعطى لحديثي الولادة أو الخدج، ولا تجمعه مع مستحضر آخر يحتوي المادة حتى لو كان كريمًا.",
+    "الجرعة الزائدة حالة إسعافية حتى لو لم تظهر الأعراض مباشرة."
+  ],
+  "counselingEn": [
+    "Avoid driving, alcohol, opioids, hypnotics and sedatives because CNS depression is additive.",
+    "Never use it to make children sleep or calm them; verify age, weight and exact formulation before pediatric use.",
+    "Do not give to neonates or premature infants, and do not combine with another product containing diphenhydramine, including topical products.",
+    "Suspected overdose requires urgent emergency assessment even before symptoms appear."
+  ],
+  "doseNoteAr": "تختلف الجرعة بحسب الاستطباب والعمر والشكل والتركيز؛ لا تستخدم جرعة واحدة لكل شراب أو قرص. النشرة المرجعية للمحلول تذكر 25–50 ملغ للبالغين و12.5–25 ملغ للأطفال في سياقات محددة، لكنها لا تبرر الاستخدام الروتيني للأطفال أو استعماله كمساعد نوم.",
+  "doseNoteEn": "Dose varies by indication, age, formulation and strength; do not apply one regimen to every tablet or liquid. A referenced solution label lists 25–50 mg for adults and 12.5–25 mg for children in specific settings, but this does not justify routine pediatric use or use as a sleep aid.",
+  "sources": [
+    {
+      "title": "DailyMed – Diphenhydramine hydrochloride oral solution prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8944f3c-acef-4ebe-9633-7d641ae95edf"
+    },
+    {
+      "title": "DailyMed – Diphenhydramine contraindications, pediatric toxicity and interactions",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f808ee14-fccf-4abe-b53a-a40b0b3bba03"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "hydroxyzine",
+  "category": "antihistamine",
+  "nameAr": "هيدروكسيزين",
+  "nameEn": "Hydroxyzine",
+  "generic": "Hydroxyzine hydrochloride / hydroxyzine pamoate",
+  "aliases": [
+    "Atarax",
+    "Vistaril",
+    "أتاراكس",
+    "فيستاريل"
+  ],
+  "ingredients": [
+    "Hydroxyzine"
+  ],
+  "classAr": "مضاد هيستامين H1 من الجيل الأول ومشتق بيبيرازيني",
+  "classEn": "First-generation piperazine H1 antihistamine",
+  "mechanismAr": "يحصر مستقبلات H1 ويملك تأثيرات مضادة للكولين ومهدئة مركزياً؛ له استعمالات محددة للحكة وبعض الاستطبابات الأخرى وفق النشرة.",
+  "mechanismEn": "Blocks H1 receptors and has central sedative and anticholinergic effects; it has specific labeled uses for pruritus and other indications.",
+  "indicationsAr": [
+    "الحكة التحسسية وبعض الأمراض الجلدية الحاكة وفق النشرة.",
+    "استطبابات أخرى مثل القلق قصير الأمد أو التهدئة قبل الإجراءات في بعض البلدان وتحت إشراف طبي؛ تختلف الموافقات بين الدول."
+  ],
+  "indicationsEn": [
+    "Allergic pruritus and selected itchy dermatoses according to labeling.",
+    "Other uses such as short-term anxiety or procedural sedation are jurisdiction-specific and require medical supervision."
+  ],
+  "contraindicationsAr": [
+    "إطالة QT المعروفة أو عوامل خطر اضطراب النظم البطيني؛ يمنع عند QT مطول وفق النشرة.",
+    "تحسس للهيدروكسيزين أو السيتريزين أو ليفوسيتريزين.",
+    "الحمل المبكر وفق النشرة المشار إليها؛ راجع توصيات الحمل المحلية.",
+    "الحذر مع المهدئات والأفيونات ومضادات الكولين وكبار السن."
+  ],
+  "contraindicationsEn": [
+    "Known prolonged QT or important ventricular-arrhythmia risk; contraindicated with prolonged QT in the referenced label.",
+    "Hypersensitivity to hydroxyzine, cetirizine or levocetirizine.",
+    "Early pregnancy is contraindicated in the referenced label; verify current local pregnancy guidance.",
+    "Use caution with sedatives, opioids, anticholinergics and older adults."
+  ],
+  "adverseAr": [
+    "نعاس ودوخة وجفاف فم وتشوش رؤية واحتباس بول.",
+    "إطالة QT واضطراب نظم بطيني نادر لكنه خطير.",
+    "قد يحدث ارتباك أو هبوط ضغط، خصوصاً مع المهدئات أو لدى المسنين."
+  ],
+  "adverseEn": [
+    "Somnolence, dizziness, dry mouth, blurred vision and urinary retention.",
+    "QT prolongation and rare but serious ventricular arrhythmia.",
+    "Confusion or hypotension may occur, especially with sedatives or in older adults."
+  ],
+  "counselingAr": [
+    "راجع تخطيط القلب والشوارد وعوامل الخطر والأدوية المطيلة لـQT قبل الاستخدام عند المرضى المعرضين؛ تجنب الجمع غير المبرر.",
+    "لا تجمعه مع الكحول أو الأفيونات أو البنزوديازيبينات أو المنومات دون خطة طبية.",
+    "استخدم أقل جرعة فعالة لأقصر مدة مناسبة؛ قد يزيد النعاس والارتباك وخطر السقوط.",
+    "تحقق من شكل الملح (هيدروكلوريد/باموات) والتركيز؛ لا تستبدل الملليغرامات بين المنتجات دون مراجعة."
+  ],
+  "counselingEn": [
+    "Review ECG, electrolytes, risk factors and QT-prolonging medicines in susceptible patients; avoid unnecessary combinations.",
+    "Do not combine with alcohol, opioids, benzodiazepines or hypnotics without a clinical plan.",
+    "Use the lowest effective dose for the shortest appropriate duration; sedation, confusion and falls may increase.",
+    "Verify the salt form (hydrochloride/pamoate) and strength; do not substitute milligram doses between products without review."
+  ],
+  "doseNoteAr": "الجرعة تختلف بشدة حسب الاستطباب والعمر والملح والشكل الدوائي والبلد؛ لا توجد جرعة موحدة للحكة والقلق والتهدئة. يمنع عند QT المطول وفق النشرة، ويستلزم خفض الجرعة أو تجنب الاستخدام لدى المسنين والقصور الكلوي/الكبدي بحسب المرجع المحلي.",
+  "doseNoteEn": "Dose varies substantially by indication, age, salt form, formulation and jurisdiction; there is no universal regimen for pruritus, anxiety and sedation. Avoid in prolonged QT per labeling, and review dose reduction or avoidance in older adults and renal/hepatic impairment according to local guidance.",
+  "sources": [
+    {
+      "title": "DailyMed – Hydroxyzine hydrochloride oral solution prescribing information",
+      "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=083e3545-8fa9-418c-ad42-5b2186c26816"
+    }
+  ],
+  "review": "2027-01-02"
+}
+];
