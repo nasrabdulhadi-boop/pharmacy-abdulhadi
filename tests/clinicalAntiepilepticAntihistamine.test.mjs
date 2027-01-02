@@ -7,8 +7,8 @@ import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
 const groups=[{id:'antiepileptic',terms:[]},{id:'antihistamine',terms:[]}];
 test('antiepileptic and antihistamine category counts resolve from actual monographs',()=>{
- assert.equal(clinicalDrugGroupProfileIds('antiepileptic',groups,CLINICAL_DRUG_PROFILES,getClinicalSubgroups).length,27);
- assert.equal(clinicalDrugGroupProfileIds('antihistamine',groups,CLINICAL_DRUG_PROFILES,getClinicalSubgroups).length,22);
+ assert.equal(clinicalDrugGroupProfileIds('antiepileptic',groups,CLINICAL_DRUG_PROFILES,getClinicalSubgroups).length,31);
+ assert.equal(clinicalDrugGroupProfileIds('antihistamine',groups,CLINICAL_DRUG_PROFILES,getClinicalSubgroups).length,27);
 });
 test('every new subgroup medicine ID resolves to exactly one profile within its category',()=>{
  for(const category of ['antiepileptic','antihistamine']){
@@ -30,8 +30,8 @@ test('every new subgroup medicine ID resolves to exactly one profile within its 
  }
 });
 test('antiepileptic and antihistamine profiles do not silently add dose calculator rules',()=>{
- const ids=new Set(['valproate','levetiracetam','lamotrigine','carbamazepine','oxcarbazepine','phenytoin','ethosuximide','topiramate','zonisamide','lacosamide','gabapentin','pregabalin','phenobarbital','clobazam','brivaracetam','perampanel','rufinamide','vigabatrin','tiagabine','felbamate','cenobamate','eslicarbazepine','primidone','clonazepam','cannabidiol','fenfluramine','stiripentol','diphenhydramine','chlorpheniramine','promethazine','hydroxyzine','dimenhydrinate','meclizine','doxylamine','cyproheptadine','cetirizine','levocetirizine','loratadine','desloratadine','fexofenadine','bilastine','rupatadine','ebastine','azelastine','olopatadine','famotidine','cimetidine','nizatidine','ranitidine']);
- assert.equal(ids.size,49);
+ const ids=new Set(['valproate','levetiracetam','lamotrigine','carbamazepine','oxcarbazepine','phenytoin','ethosuximide','topiramate','zonisamide','lacosamide','gabapentin','pregabalin','phenobarbital','clobazam','brivaracetam','perampanel','rufinamide','vigabatrin','tiagabine','felbamate','cenobamate','eslicarbazepine','primidone','clonazepam','cannabidiol','fenfluramine','stiripentol','fosphenytoin','midazolam','diazepam','lorazepam','diphenhydramine','chlorpheniramine','promethazine','hydroxyzine','dimenhydrinate','meclizine','doxylamine','cyproheptadine','cetirizine','levocetirizine','loratadine','desloratadine','fexofenadine','bilastine','rupatadine','ebastine','azelastine','olopatadine','famotidine','cimetidine','nizatidine','ranitidine','ketotifen','bepotastine','alcaftadine','epinastine','emedastine']);
+ assert.equal(ids.size,58);
  for(const id of ids){
   const profile=CLINICAL_DRUG_PROFILES.find(p=>p.id===id);
   assert.ok(profile);
