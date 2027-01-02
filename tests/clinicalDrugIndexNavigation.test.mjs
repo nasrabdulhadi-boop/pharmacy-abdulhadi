@@ -18,3 +18,11 @@ test('class profile exposes the exact linked medicine count and puts medicines b
  assert.match(classes,/related\.length/);
  assert.ok(index.includes('cdiSubgroupPageHead'));
 });
+
+test('category cards and category medicine lists use resolved subgroup profile IDs, and subgroup heading has a defined selection',()=>{
+ assert.match(index,/const idsFor=g=>clinicalDrugGroupProfileIds/);
+ assert.match(index,/const countFor=g=>idsFor\(g\)\.length/);
+ assert.match(index,/const activeSubgroup=subgroup\?/);
+ assert.doesNotMatch(index,/g\.terms\.includes\(d\.id\)/);
+ assert.match(index,/clinicalDrugSubgroupProfileIds\(group,subgroup/);
+});
