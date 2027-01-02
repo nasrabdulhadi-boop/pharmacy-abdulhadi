@@ -26,7 +26,7 @@ test('groups without standardized generations explicitly say so',()=>{
   assert.ok(/no |لا توجد|لا تُقسم/i.test(g.generationsEn+' '+g.generationsAr),id);
  }
 });
-test('all twelve existing medicine profiles have interaction notes in Arabic and English',()=>{
+test('all current medicine profiles have interaction notes in Arabic and English',()=>{
  assert.equal(Object.keys(CLINICAL_DRUG_INTERACTIONS).length,CLINICAL_DRUG_PROFILES.length);
  for(const d of CLINICAL_DRUG_PROFILES){
   const item=CLINICAL_DRUG_INTERACTIONS[d.id];
@@ -125,4 +125,90 @@ test('cardiovascular profiles retain critical contraindication and interaction s
  assert.ok(ap.precautionsEn.some(x=>x.toLowerCase().includes('stent')));
  const ac=CLINICAL_DRUG_CLASSES.find(x=>x.id==='anticoagulants');
  assert.ok(ac.contraEn.some(x=>x.toLowerCase().includes('mechanical heart valve')));
+});
+
+test('SGLT2 and SSRI/SNRI class references are sourced, bilingual and linked to individual medicines',()=>{
+ for(const id of ['sglt2-inhibitors','ssri-snri-antidepressants']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=2);
+ }
+ assert.ok(CLINICAL_DRUG_CLASSES.find(x=>x.id==='sglt2-inhibitors').doseEn.includes('No class-wide dose'));
+ assert.ok(CLINICAL_DRUG_CLASSES.find(x=>x.id==='ssri-snri-antidepressants').doseEn.includes('No class-wide dose'));
+});
+
+test('new ACE inhibitor, MRA, gabapentinoid and sulfonylurea class profiles are complete',()=>{
+ for(const id of ['ace-inhibitors','mineralocorticoid-receptor-antagonists','gabapentinoids','sulfonylureas']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
+
+test('sixth expansion batch adds sourced BPH and sodium-channel antiseizure class references',()=>{
+ for(const id of ['bph-pharmacotherapy','antiepileptic-sodium-channel-blockers']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
+
+test('seventh expansion batch adds sourced basal insulin, urate, SNRI and SV2A class references',()=>{
+ for(const id of ['basal-insulin-analogues','xanthine-oxidase-inhibitors','sv2a-antiseizure-medicines']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
+
+test('eighth expansion batch adds sourced DPP-4 and 5-HT3 class references with linked medicines',()=>{
+ for(const id of ['dpp4-inhibitors','serotonin-5ht3-antagonists']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
+
+
+test('tenth expansion batch adds five unique immunology and oncology class references',()=>{
+ for(const id of ['antimetabolite-dmards','thiopurine-immunosuppressants','4-aminoquinoline-dmards','aromatase-inhibitors','selective-estrogen-receptor-modulators']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
+
+
+test('twelfth expansion batch adds unique antimuscarinic and beta-3 class references',()=>{
+ for(const id of ['bladder-antimuscarinics','beta3-adrenergic-agonists-oab']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+});
+
+
+test('thirteenth expansion batch adds broad-spectrum and benzodiazepine antiseizure class references',()=>{
+ for(const id of ['broad-spectrum-antiseizure-medicines','benzodiazepine-antiseizure-medicines']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+ const h1=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antihistamines-h1');
+ assert.ok(h1.contraEn.some(x=>x.toLowerCase().includes('hydroxyzine')));
 });

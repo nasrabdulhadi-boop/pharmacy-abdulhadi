@@ -26,7 +26,7 @@ export const CLINICAL_DRUG_CLASSES = [
 {"id":"corticosteroids-systemic","category":"corticosteroid","nameAr":"الكورتيكوستيرويدات الجهازية","nameEn":"Systemic corticosteroids","familyAr":"ناهضات مستقبلات الغلوكوكورتيكويد","familyEn":"Glucocorticoid receptor agonists","mechanismAr":"ترتبط بمستقبلات داخل الخلية وتعدل التعبير الجيني، فتثبط السيتوكينات والوسائط الالتهابية والمناعة. تختلف الفعالية الغلوكوكورتيكويدية والمعدنية ونصف العمر بين الأدوية.","mechanismEn":"Bind intracellular receptors and alter gene transcription, suppressing cytokines, inflammatory mediators and immune activity. Glucocorticoid potency, mineralocorticoid activity and duration differ among agents.","subgroupsAr":["قصيرة المفعول: هيدروكورتيزون، كورتيزون.","متوسطة المفعول: بريدنيزون، بريدنيزولون، ميثيل بريدنيزولون، تريامسينولون.","طويلة المفعول: ديكساميثازون، بيتاميثازون.","معدنية التأثير أساساً: فلودروكورتيزون (ليس بديلاً مضاداً للالتهاب عن بقية الفئة)."],"subgroupsEn":["Short-acting: hydrocortisone, cortisone.","Intermediate-acting: prednisone, prednisolone, methylprednisolone, triamcinolone.","Long-acting: dexamethasone, betamethasone.","Predominantly mineralocorticoid: fludrocortisone (not an interchangeable anti-inflammatory substitute)."],"generationsAr":"لا توجد أجيال معيارية؛ تصنف حسب مدة التأثير والفعالية النسبية والنشاط المعدني القشري.","generationsEn":"No standardized generations; classify by duration, relative glucocorticoid potency and mineralocorticoid activity.","examplesAr":["بريدنيزولون في حالات التهابية/تحسسية محددة.","ديكساميثازون في استطبابات مختارة تتطلب تأثيراً طويل المفعول.","هيدروكورتيزون في تعويض قصور الكظر وبعض الحالات الحادة."],"examplesEn":["Prednisolone for selected inflammatory/allergic conditions.","Dexamethasone for selected indications requiring long action.","Hydrocortisone for adrenal replacement and selected acute conditions."],"indicationsAr":["نوبات الربو وبعض الأمراض الالتهابية والمناعية والحساسية الشديدة وفق البروتوكول.","تعويض قصور الكظر؛ هنا الإيقاف المفاجئ خطر.","استطبابات أورام/وذمة دماغية/مضادة للقيء ضمن نظم تخصصية."],"indicationsEn":["Asthma exacerbations and selected inflammatory, autoimmune and severe allergic conditions according to protocol.","Adrenal replacement; abrupt discontinuation is dangerous in this context.","Oncology, cerebral edema and antiemetic indications within specialist regimens."],"contraAr":["عدوى فطرية جهازية غير معالجة؛ الحذر الشديد في العدوى النشطة.","تحسس للمادة؛ اللقاحات الحية مع جرعات مثبطة للمناعة ممنوعة عادة.","السكري، ارتفاع الضغط، الزرق، هشاشة العظام، القرحة واضطرابات المزاج تتطلب تقييم المخاطر.","لا توقف علاجاً طويل الأمد فجأة؛ خطر كبت محور HPA وقصور كظري."],"contraEn":["Untreated systemic fungal infection; major caution with active infections.","Hypersensitivity; live vaccines are generally contraindicated with immunosuppressive doses.","Diabetes, hypertension, glaucoma, osteoporosis, peptic ulcer and mood disorders require risk assessment.","Do not abruptly stop prolonged therapy; HPA-axis suppression and adrenal insufficiency may occur."],"adverseAr":["ارتفاع السكر والضغط واحتباس السوائل وزيادة الشهية والوزن.","هشاشة العظام وضعف العضلات وترقق الجلد وتأخر الالتئام.","زيادة العدوى أو إخفاء علاماتها؛ اضطرابات النوم والمزاج والذهان.","قرحة/نزف هضمي، ساد وزرق، كبت كظري وتأخر نمو الأطفال مع التعرض المزمن."],"adverseEn":["Hyperglycemia, hypertension, fluid retention, increased appetite and weight gain.","Osteoporosis, myopathy, skin thinning and impaired wound healing.","Infection risk/masking, insomnia, mood changes and psychosis.","GI ulcer/bleeding, cataracts/glaucoma, adrenal suppression and impaired childhood growth with chronic exposure."],"interactionsAr":["NSAIDs والأسبرين: زيادة القرحة والنزف الهضمي.","اللقاحات الحية: خطر عدوى لقاحية مع الجرعات المثبطة للمناعة.","محفزات CYP3A4 مثل ريفامبين قد تخفض التعرض؛ مثبطات قوية قد ترفعه.","مضادات السكري: قد تتطلب تعديل العلاج ومراقبة السكر؛ المدرات قد تزيد نقص البوتاسيوم."],"interactionsEn":["NSAIDs/aspirin: increased GI ulceration and bleeding.","Live vaccines: risk of vaccine-associated infection with immunosuppressive doses.","CYP3A4 inducers such as rifampin may lower exposure; strong inhibitors may increase it.","Antidiabetics may need adjustment/glucose monitoring; diuretics can worsen hypokalemia."],"doseAr":"لا توجد جرعة فئوية. الجرعة المكافئة والمدة وخطة الخفض تختلف حسب المرض والدواء وشدة الحالة والتعرض السابق؛ لا تستبدل الأدوية على أساس mg متساوٍ ولا تضع خطة خفض تلقائية.","doseEn":"No class-wide dose. Equivalent dose, duration and taper depend on disease, agent, severity and prior exposure; milligram-for-milligram substitution and automatic taper plans are unsafe.","precautionsAr":["وثّق مدة العلاج والجرعة التراكمية والتعرض السابق للستيروئيدات.","راقب السكر والضغط والوزن والعظام والعين والعدوى بحسب المدة والجرعة.","ناقش خطة خفض تدريجي عند الحاجة، وتثقيف المريض حول قصور الكظر."],"precautionsEn":["Document duration, cumulative dose and prior steroid exposure.","Monitor glucose, blood pressure, weight, bone, eye and infection risk according to dose/duration.","Plan tapering when indicated and counsel about adrenal insufficiency."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ قد تسبب تثبيط المناعة تفاقم العدوى أو إخفاء مظاهرها.","resistanceEn":"Antimicrobial resistance does not apply; immunosuppression may worsen infection or mask its signs.","sources":[{"title":"NHS – Steroid tablets","url":"https://www.nhs.uk/conditions/steroid-tablets/"},{"title":"Endocrine Society – Glucocorticoid-induced adrenal insufficiency","url":"https://www.endocrine.org/clinical-practice-guidelines/glucocorticoid-induced-adrenal-insufficiency"},{"title":"DailyMed – Prednisone labeling","url":"https://dailymed.nlm.nih.gov/dailymed/"}],"review":"2026-12-23"},
 {"id":"opioid-analgesics","category":"opioid","nameAr":"المسكنات الأفيونية","nameEn":"Opioid analgesics","familyAr":"ناهضات مستقبلات الأفيون","familyEn":"Opioid receptor agonists/modulators","mechanismAr":"تنشط مستقبلات μ أساساً (وبدرجات مختلفة κ وδ) في الجهاز العصبي، فتثبط نقل الإشارات الألمية. تختلف الأدوية في الفعالية والحرائك والاستقلاب وخطر تثبيط التنفس.","mechanismEn":"Act mainly at μ-opioid receptors (with variable κ/δ activity) in the nervous system to inhibit nociceptive transmission. Agents differ in potency, pharmacokinetics, metabolism and respiratory-depression risk.","subgroupsAr":["ناهضات كاملة: مورفين، أوكسيكودون، هيدرومورفون، فنتانيل، ميثادون.","ناهضات جزئية/مختلطة: بوبرينورفين، بوتورفانول، نالبوفين.","أفيونات أضعف/مركبة: كوديين، ترامادول؛ لها مخاطر وتداخلات إضافية.","مضادات: نالوكسون (إنقاذ الجرعة الزائدة)، نالتريكسون (اضطرابات استخدام الأفيونات)."],"subgroupsEn":["Full agonists: morphine, oxycodone, hydromorphone, fentanyl, methadone.","Partial/mixed agonists: buprenorphine, butorphanol, nalbuphine.","Weaker/atypical agents: codeine, tramadol; with additional risks/interactions.","Antagonists: naloxone (overdose reversal), naltrexone (opioid-use disorder)."],"generationsAr":"لا توجد أجيال معيارية؛ التصنيف حسب نوع الارتباط بالمستقبل والفعالية وطريق الإعطاء والحرائك.","generationsEn":"No standardized generations; classify by receptor activity, efficacy, route and pharmacokinetics.","examplesAr":["مورفين وأوكسيكودون للألم الشديد ضمن خطة مراقبة.","فنتانيل لصيغ واستطبابات تخصصية؛ اللصاقات ليست لعلاج ألم حاد أو لمريض غير متحمل للأفيونات.","بوبرينورفين لعلاج الألم أو اضطراب استخدام الأفيونات حسب المستحضر.","نالوكسون لعكس تثبيط التنفس مع طلب الإسعاف."],"examplesEn":["Morphine and oxycodone for severe pain within a monitored plan.","Fentanyl formulations have specialist indications; patches are not for acute pain or opioid-naive patients.","Buprenorphine for pain or opioid-use disorder according to formulation.","Naloxone reverses respiratory depression; emergency services are still required."],"indicationsAr":["ألم حاد شديد أو ألم سرطاني/تلطيفي عندما تكون الفائدة المتوقعة أكبر من المخاطر.","بعض نظم علاج اضطراب استخدام الأفيونات (ميثادون/بوبرينورفين) ضمن برامج مرخصة.","ليس خياراً روتينياً للألم المزمن غير السرطاني دون تقييم متعدد الوسائط."],"indicationsEn":["Severe acute, cancer or palliative pain when expected benefit outweighs risk.","Treatment of opioid-use disorder with methadone/buprenorphine in authorized programs.","Not a routine choice for chronic non-cancer pain without multimodal assessment."],"contraAr":["تثبيط تنفسي مهم أو ربو حاد غير مراقب؛ انسداد/شلل أمعاء لبعض المستحضرات.","الحذر الشديد مع الكحول والبنزوديازيبينات والمهدئات، انقطاع النفس النومي وكبار السن.","لا تستخدم لصاقة فنتانيل لدى غير المتحمل للأفيونات أو للألم الحاد.","ترامادول/كوديين: قيود عمرية وتنفسية واستقلابية تختلف حسب البلد والنشرة."],"contraEn":["Significant respiratory depression or acute unmonitored asthma; ileus/obstruction for relevant products.","Extreme caution with alcohol, benzodiazepines/sedatives, sleep apnea and older adults.","Do not use fentanyl patches in opioid-naive patients or for acute pain.","Tramadol/codeine have age-, respiratory- and metabolism-related restrictions that vary by label/jurisdiction."],"adverseAr":["تثبيط التنفس والنعاس والدوخة والغيبوبة والوفاة في الجرعة الزائدة.","إمساك وغثيان وقيء وحكة واحتباس بول.","تحمل واعتماد جسدي واضطراب استخدام؛ انسحاب عند الإيقاف المفاجئ.","ترامادول: اختلاجات ومتلازمة السيروتونين؛ ميثادون: إطالة QT."],"adverseEn":["Respiratory depression, sedation, dizziness, coma and fatal overdose.","Constipation, nausea, vomiting, pruritus and urinary retention.","Tolerance, physical dependence and opioid-use disorder; withdrawal with abrupt cessation.","Tramadol: seizures/serotonin syndrome; methadone: QT prolongation."],"interactionsAr":["بنزوديازيبينات، كحول، غابابنتينويدات ومهدئات أخرى: تثبيط تنفسي عميق وقد يكون قاتلاً.","مثبطات CYP3A4 قد ترفع بعض الأفيونات ومحفزاته قد تخفضها/تسبب انسحاباً؛ التأثير يعتمد على الدواء.","ترامادول مع SSRIs/SNRIs/MAOIs أو أدوية تخفض عتبة الاختلاج: متلازمة سيروتونين/اختلاجات.","ميثادون مع أدوية تطيل QT أو تغير استقلابه: اضطراب نظم/تراكم."],"interactionsEn":["Benzodiazepines, alcohol, gabapentinoids and other sedatives: profound, potentially fatal respiratory depression.","CYP3A4 inhibitors may raise and inducers may lower some opioid concentrations/trigger withdrawal; agent-specific effects apply.","Tramadol with SSRIs/SNRIs/MAOIs or seizure-threshold-lowering drugs: serotonin syndrome/seizures.","Methadone with QT-prolonging drugs or metabolic modifiers: arrhythmia/accumulation."],"doseAr":"لا توجد جرعة فئوية أو تحويل مكافئ آمن دون تقييم. الجرعة تعتمد على المادة والطريق والتحمل السابق ووظائف الأعضاء والتداخلات؛ لا تستخدم جداول تحويل أفيونية آلياً ولا توصي ببدء ذاتي.","doseEn":"No class-wide dose or universally safe conversion. Dosing depends on agent, route, prior opioid tolerance, organ function and interactions; do not automate opioid conversions or recommend self-initiation.","precautionsAr":["صرف ومتابعة وفق القوانين المحلية والوصفة المعتمدة؛ تحقق من هوية المريض وخطر سوء الاستخدام.","قيّم التنفس والوعي وخطر الجرعة الزائدة، ووفّر تثقيف النالوكسون حيث يوصى به.","لا توقف العلاج المزمن فجأة؛ خفض تدريجي فردي عند الحاجة.","حفظ آمن بعيداً عن الأطفال والتخلص الآمن من المتبقي."],"precautionsEn":["Dispense and monitor under local controlled-drug law and valid prescription; assess misuse risk.","Assess respiration, alertness and overdose risk; provide naloxone education/access where recommended.","Do not abruptly stop chronic therapy; individualized gradual taper when appropriate.","Store securely away from children and dispose of leftovers safely."],"resistanceAr":"لا تنطبق مقاومة جرثومية؛ قد يحدث تحمل دوائي واعتماد جسدي، وهما ليسا مرادفين لاضطراب استخدام الأفيونات.","resistanceEn":"Antimicrobial resistance does not apply; pharmacologic tolerance and physical dependence may develop and are not synonymous with opioid-use disorder.","sources":[{"title":"CDC – Clinical Practice Guideline for Prescribing Opioids for Pain","url":"https://www.cdc.gov/overdose-prevention/hcp/clinical-guidance/index.html"},{"title":"FDA – Opioid analgesic safety","url":"https://www.fda.gov/drugs/information-drug-class/opioid-medications"},{"title":"DailyMed – Naloxone labeling","url":"https://dailymed.nlm.nih.gov/dailymed/"}],"review":"2026-12-23"}
 ,
-{"id":"antihistamines-h1","category":"allergy","nameAr":"مضادات الهيستامين H1","nameEn":"H1 antihistamines","familyAr":"حاصرات مستقبلات الهيستامين H1","familyEn":"Histamine H1 receptor inverse agonists","mechanismAr":"تثبط التأثيرات المعتمدة على مستقبل H1؛ الأدوية من الجيل الأول تعبر الحاجز الدماغي غالباً وتسبب النعاس وتأثيرات مضادة للكولين، بينما الجيل الثاني أقل عبوراً وتهدئة عموماً.","mechanismEn":"Block/inversely agonize H1 receptors. First-generation agents commonly cross the blood-brain barrier and cause sedation/anticholinergic effects; second-generation agents are generally less sedating.","subgroupsAr":["الجيل الأول: ديفينهيدرامين، كلورفينيرامين، هيدروكسيزين، بروميثازين؛ تختلف التهدئة والتأثيرات المضادة للكولين.","الجيل الثاني: سيتريزين، ليفوسيتريزين، لوراتادين، ديسلوراتادين، فيكسوفينادين؛ أقل تهدئة عموماً.","مضادات H1 الأنفية: أزيلاستين، أولوباتادين؛ بدء تأثير أسرع موضعياً."],"subgroupsEn":["First generation: diphenhydramine, chlorpheniramine, hydroxyzine, promethazine; sedation/anticholinergic burden varies.","Second generation: cetirizine, levocetirizine, loratadine, desloratadine, fexofenadine; generally less sedating.","Intranasal H1 agents: azelastine, olopatadine; faster local onset."],"generationsAr":"تصنيف الجيل الأول والثاني شائع ومعتمد وصفياً؛ لا يعني أن أدوية الجيل الواحد متطابقة في الجرعة أو الأمان.","generationsEn":"First/second-generation classification is commonly used, but agents within a generation are not dose- or safety-interchangeable.","examplesAr":["سيتريزين أو لوراتادين لأعراض التهاب الأنف التحسسي والشرى وفق العمر والنشرة.","ديفينهيدرامين قد يسبب نعاساً واضحاً؛ لا يفضّل روتينياً عند كبار السن.","أزيلاستين بخاخ أنفي لأعراض الأنف التحسسية."],"examplesEn":["Cetirizine or loratadine for allergic rhinitis/urticaria according to age and label.","Diphenhydramine can cause marked sedation and is generally not preferred routinely in older adults.","Intranasal azelastine for allergic nasal symptoms."],"indicationsAr":["التهاب الأنف والملتحمة التحسسي؛ مضادات H1 الأنفية أو الفموية حسب الأعراض والتفضيل.","الشرى والحكة التحسسية؛ لا تعالج هذه الأدوية سبب التأق ولا تغني عن الأدرينالين.","بعض أدوية الجيل الأول لها استطبابات نوعية للغثيان/دوار الحركة، وليست بديلاً متبادلاً."],"indicationsEn":["Allergic rhinitis/conjunctivitis; oral or intranasal agent selected by symptoms and preference.","Urticaria/pruritus; these agents do not treat anaphylaxis or replace epinephrine.","Some first-generation agents have specific nausea/motion-sickness indications and are not interchangeable."],"contraAr":["تحسس للمادة؛ الزرق ضيق الزاوية واحتباس البول وتضخم البروستات تستلزم الحذر خصوصاً مع الجيل الأول.","النعاس وخطر السقوط والقيادة؛ تجنب الكحول والمهدئات مع الأدوية المسببة للنعاس.","تعديل الجرعة أو الاختيار في القصور الكلوي/الكبدي بحسب المادة.","لا تستخدم مضادات H1 المهدئة لتنويم الأطفال أو تهدئتهم."],"contraEn":["Hypersensitivity; narrow-angle glaucoma, urinary retention and prostatic enlargement require caution, especially with first-generation agents.","Sedation, falls and driving impairment; avoid alcohol/other sedatives with sedating agents.","Renal/hepatic impairment may require agent-specific dose adjustment.","Do not use sedating antihistamines to make children sleep or calm them."],"adverseAr":["نعاس وضعف الانتباه وجفاف الفم وتشوش الرؤية والإمساك واحتباس البول، خاصة الجيل الأول.","قد يحدث هياج عكسي عند بعض الأطفال؛ الجرعة الزائدة قد تسبب اختلاجات واضطراب نظم.","الجيل الثاني أقل تهدئة عموماً لكن السيتريزين قد يسبب نعاساً لدى بعض المرضى."],"adverseEn":["Somnolence, impaired attention, dry mouth, blurred vision, constipation and urinary retention, especially first generation.","Paradoxical excitation may occur in children; overdose can cause seizures/arrhythmias.","Second-generation agents are generally less sedating, though cetirizine may cause drowsiness."],"interactionsAr":["الكحول والأفيونات والبنزوديازيبينات والمنومات: زيادة التهدئة وتثبيط الجهاز العصبي.","مضادات الكولين الأخرى: زيادة احتباس البول والإمساك وتشوش الرؤية.","بعض مضادات الهيستامين القديمة قد تطيل QT أو تتداخل مع أدوية تطيله؛ راجع المادة المحددة."],"interactionsEn":["Alcohol, opioids, benzodiazepines and hypnotics: additive CNS depression/sedation.","Other anticholinergics: increased urinary retention, constipation and blurred vision.","Some older antihistamines may prolong QT or interact with QT-prolonging drugs; check the specific agent."],"doseAr":"لا توجد جرعة موحدة للفئة. الجرعة والفاصل والحد العمري تختلف حسب المادة والشكل والاستطباب ووظائف الكلى والكبد؛ اعتمد النشرة المحلية ولا تحول بين الأدوية mg مقابل mg.","doseEn":"No class-wide dose. Dose, interval and age limits vary by agent, formulation, indication and renal/hepatic function; follow the local label and do not convert milligram-for-milligram.","precautionsAr":["في التهاب الأنف التحسسي، الكورتيكوستيرويد الأنفي غالباً أكثر فعالية للأعراض الأنفية المستمرة من مضاد H1 الفموي؛ الاختيار حسب شدة الأعراض وتفضيل المريض.","الشرى المزمن قد يحتاج استراتيجية مختلفة ومراجعة اختصاصية إذا لم يستجب للجرعة المرخصة.","التأق حالة إسعافية: الأدرينالين العضلي هو العلاج الأول، ومضاد H1 علاج مساعد فقط."],"precautionsEn":["For persistent allergic rhinitis, intranasal corticosteroids are generally more effective for nasal symptoms than oral H1 antihistamines; tailor choice to symptoms/preferences.","Chronic urticaria may require a different strategy and specialist review if not controlled at licensed doses.","Anaphylaxis is an emergency: IM epinephrine is first-line; H1 antihistamines are adjunctive only."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"ARIA-EAACI 2024–2025 intranasal guideline","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13040648/"},{"title":"ARIA-EAACI 2024–2025 oral and ocular guideline","url":"https://onlinelibrary.wiley.com/doi/full/10.1111/all.70305"},{"title":"NHS – Antihistamines","url":"https://www.nhs.uk/conditions/antihistamines/"}],"review":"2026-12-23"},
+{"id":"antihistamines-h1","category":"allergy","nameAr":"مضادات الهيستامين H1","nameEn":"H1 antihistamines","familyAr":"حاصرات مستقبلات الهيستامين H1","familyEn":"Histamine H1 receptor inverse agonists","mechanismAr":"تعمل مضادات H1 غالباً كناهضات عكسية تثبت المستقبل في حالته غير النشطة، فتقلل إشارات Gq/PLC/IP3 والكالسيوم داخل الخلية الناتجة عن الهيستامين. يحد ذلك من توسع الأوعية ونفاذيتها والحكة والعطاس والإفرازات. الجيل الأول يعبر الحاجز الدموي الدماغي بسهولة نسبياً ويؤثر في H1 المركزي، كما قد يحصر مستقبلات مسكارينية وأدرينرجية وسيروتونينية بدرجات متفاوتة؛ أما الجيل الثاني فأكثر انتقائية محيطية وأقل دخولاً للدماغ غالباً. يجب التمييز بين آلية حصر H1 وبين التأثيرات المضادة للكولين والتهدئة ومخاطر القلب الخاصة بكل مادة.","mechanismEn":"Most H1 antihistamines act as inverse agonists that stabilize the receptor's inactive state and reduce histamine-driven Gq/PLC/IP3 and intracellular calcium signalling. This limits vasodilation, vascular permeability, itch, sneezing and secretions. First-generation agents enter the CNS more readily and block central H1 receptors; they may also antagonize muscarinic, adrenergic and serotonergic receptors to varying degrees. Second-generation agents are more peripherally selective and generally have lower CNS penetration. H1 blockade must be distinguished from anticholinergic/sedative effects and agent-specific cardiac risks.","subgroupsAr":["الجيل الأول: ديفينهيدرامين، كلورفينيرامين، هيدروكسيزين، بروميثازين؛ تعبر الدماغ غالباً وتختلف في التهدئة والعبء المضاد للكولين.","الجيل الثاني: سيتريزين، ليفوسيتريزين، لوراتادين، ديسلوراتادين، فيكسوفينادين؛ أقل تهدئة عموماً. قد تسمي بعض المراجع مستقلبات/متماكبات مختارة جيلاً ثالثاً اصطلاحياً لا تصنيفاً موحداً.","مضادات H1 الأنفية: أزيلاستين، أولوباتادين؛ بدء تأثير أسرع موضعياً."],"subgroupsEn":["First generation: diphenhydramine, chlorpheniramine, hydroxyzine and promethazine; CNS penetration and sedative/anticholinergic burden vary.","Second generation: cetirizine, levocetirizine, loratadine, desloratadine and fexofenadine; generally less sedating. Some sources use third-generation terminology for selected metabolites/enantiomers, but it is not standardized.","Intranasal H1 agents: azelastine, olopatadine; faster local onset."],"generationsAr":"التصنيف السريري الراسخ عملياً هو الجيل الأول والجيل الثاني. الجيل الأول: كلورفينيرامين وديفينهيدرامين وهيدروكسيزين وبروميثازين؛ تعبر الدماغ غالباً وتختلف في التهدئة والعبء المضاد للكولين. الجيل الثاني: سيتريزين ولوراتادين وفيكسوفينادين وديسلوراتادين وليفوسيتريزين؛ أقل تهدئة عموماً بسبب الانتقائية المحيطية وضعف عبور الحاجز الدماغي، مع بقاء فروق خاصة بكل مادة. تسمية الجيل الثالث تُستخدم في بعض المراجع لوصف مستقلبات أو متماكبات الجيل الثاني مثل ديسلوراتادين وفيكسوفينادين وليفوسيتريزين، لكنها ليست تصنيفاً موحداً مستقلاً متفقاً عليه. لا يوجد تصنيف دوائي راسخ أو جيل رابع معتمد لمضادات H1؛ لا ينبغي اختراع أجيال إضافية.","generationsEn":"The established practical clinical classification is first and second generation. First generation: chlorpheniramine, diphenhydramine, hydroxyzine and promethazine; CNS penetration and sedative/anticholinergic burden vary. Second generation: cetirizine, loratadine, fexofenadine, desloratadine and levocetirizine; these are generally less sedating due to peripheral selectivity and lower blood-brain barrier penetration, although agent-specific differences remain. Some references use 'third generation' for active metabolites or enantiomers of second-generation drugs, such as desloratadine, fexofenadine and levocetirizine, but this is not a universally standardized independent generation. No established or accepted fourth-generation H1 antihistamine class exists; do not invent additional generations.","examplesAr":["سيتريزين أو لوراتادين لأعراض التهاب الأنف التحسسي والشرى وفق العمر والنشرة.","ديفينهيدرامين قد يسبب نعاساً واضحاً؛ لا يفضّل روتينياً عند كبار السن.","أزيلاستين بخاخ أنفي لأعراض الأنف التحسسية."],"examplesEn":["Cetirizine or loratadine for allergic rhinitis/urticaria according to age and label.","Diphenhydramine can cause marked sedation and is generally not preferred routinely in older adults.","Intranasal azelastine for allergic nasal symptoms."],"indicationsAr":["التهاب الأنف والملتحمة التحسسي؛ مضادات H1 الأنفية أو الفموية حسب الأعراض والتفضيل.","الشرى والحكة التحسسية؛ لا تعالج هذه الأدوية سبب التأق ولا تغني عن الأدرينالين.","بعض أدوية الجيل الأول لها استطبابات نوعية للغثيان/دوار الحركة، وليست بديلاً متبادلاً."],"indicationsEn":["Allergic rhinitis/conjunctivitis; oral or intranasal agent selected by symptoms and preference.","Urticaria/pruritus; these agents do not treat anaphylaxis or replace epinephrine.","Some first-generation agents have specific nausea/motion-sickness indications and are not interchangeable."],"contraAr":["تحسس للمادة؛ الزرق ضيق الزاوية واحتباس البول وتضخم البروستات تستلزم الحذر خصوصاً مع الجيل الأول.","النعاس وخطر السقوط والقيادة؛ تجنب الكحول والمهدئات. هيدروكسيزين ممنوع عند إطالة QT المعروفة وفق نشرته ويحتاج مراجعة عوامل الخطر القلبية.","تعديل الجرعة أو الاختيار في القصور الكلوي/الكبدي بحسب المادة.","لا تستخدم مضادات H1 المهدئة لتنويم الأطفال أو تهدئتهم."],"contraEn":["Hypersensitivity; narrow-angle glaucoma, urinary retention and prostatic enlargement require caution, especially with first-generation agents.","Sedation, falls and driving impairment; avoid alcohol/other sedatives with sedating agents.","Renal/hepatic impairment may require agent-specific dose adjustment.","Do not use sedating antihistamines to make children sleep or calm them.","Hydroxyzine is contraindicated in patients with known prolonged QT in the referenced product label; review cardiac risk and concomitant QT-prolonging medicines."],"adverseAr":["نعاس وضعف الانتباه وجفاف الفم وتشوش الرؤية والإمساك واحتباس البول، خاصة الجيل الأول.","قد يحدث هياج عكسي عند بعض الأطفال؛ الجرعة الزائدة قد تسبب اختلاجات واضطراب نظم.","الجيل الثاني أقل تهدئة عموماً لكن السيتريزين قد يسبب نعاساً لدى بعض المرضى."],"adverseEn":["Somnolence, impaired attention, dry mouth, blurred vision, constipation and urinary retention, especially first generation.","Paradoxical excitation may occur in children; overdose can cause seizures/arrhythmias.","Second-generation agents are generally less sedating, though cetirizine may cause drowsiness."],"interactionsAr":["الكحول والأفيونات والبنزوديازيبينات والمنومات: زيادة التهدئة وتثبيط الجهاز العصبي.","مضادات الكولين الأخرى: زيادة احتباس البول والإمساك وتشوش الرؤية.","بعض مضادات الهيستامين القديمة قد تطيل QT أو تتداخل مع أدوية تطيله؛ راجع المادة المحددة."],"interactionsEn":["Alcohol, opioids, benzodiazepines and hypnotics: additive CNS depression/sedation.","Other anticholinergics: increased urinary retention, constipation and blurred vision.","Hydroxyzine is contraindicated with known prolonged QT in its referenced label; review QT-prolonging drugs and cardiac risk before use. Other older antihistamines also require agent-specific review."],"doseAr":"لا توجد جرعة موحدة للفئة. الجرعة والفاصل والحد العمري تختلف حسب المادة والشكل والاستطباب ووظائف الكلى والكبد؛ اعتمد النشرة المحلية ولا تحول بين الأدوية mg مقابل mg.","doseEn":"No class-wide dose. Dose, interval and age limits vary by agent, formulation, indication and renal/hepatic function; follow the local label and do not convert milligram-for-milligram.","precautionsAr":["في التهاب الأنف التحسسي، الكورتيكوستيرويد الأنفي غالباً أكثر فعالية للأعراض الأنفية المستمرة من مضاد H1 الفموي؛ الاختيار حسب شدة الأعراض وتفضيل المريض.","الشرى المزمن قد يحتاج استراتيجية مختلفة ومراجعة اختصاصية إذا لم يستجب للجرعة المرخصة.","التأق حالة إسعافية: الأدرينالين العضلي هو العلاج الأول، ومضاد H1 علاج مساعد فقط."],"precautionsEn":["For persistent allergic rhinitis, intranasal corticosteroids are generally more effective for nasal symptoms than oral H1 antihistamines; tailor choice to symptoms/preferences.","Chronic urticaria may require a different strategy and specialist review if not controlled at licensed doses.","Anaphylaxis is an emergency: IM epinephrine is first-line; H1 antihistamines are adjunctive only."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"ARIA-EAACI 2024–2025 intranasal guideline","url":"https://pmc.ncbi.nlm.nih.gov/articles/PMC13040648/"},{"title":"ARIA-EAACI 2024–2025 oral and ocular guideline","url":"https://onlinelibrary.wiley.com/doi/full/10.1111/all.70305"},{"title":"NHS – Antihistamines","url":"https://www.nhs.uk/conditions/antihistamines/"}],"review":"2026-12-23"},
 {"id":"asthma-beta2-agonists","category":"respiratory","nameAr":"ناهضات مستقبلات بيتا-2 الأدرينرجية","nameEn":"Beta-2 adrenergic agonists","familyAr":"موسعات قصبية بمحاكاة مستقبلات β2","familyEn":"β2-adrenergic bronchodilators","mechanismAr":"تنشط مستقبلات β2 في العضلات الملساء القصبية وترفع cAMP فتسبب ارتخاء القصبات. القصيرة سريعة/قصيرة التأثير، والطويلة للصيانة؛ في الربو لا يستخدم LABA دون علاج يحوي ICS.","mechanismEn":"Stimulate β2 receptors in bronchial smooth muscle, increasing cAMP and causing bronchodilation. Short-acting agents provide rapid/short relief; long-acting agents are for maintenance. In asthma, LABA must not be used without ICS-containing therapy.","subgroupsAr":["SABA: سالبوتامول/ألبوتيرول، ليفوسالبوتامول، تيربوتالين.","LABA: فورموتيرول (بداية سريعة)، سالمتيرول (بداية أبطأ)، إنداكاتيرول، أولوداتيرول، فيلانترول.","التركيبات: ICS-LABA للربو؛ LABA-LAMA أو ICS-LABA-LAMA في COPD وفق النمط والاستطباب."],"subgroupsEn":["SABA: salbutamol/albuterol, levalbuterol, terbutaline.","LABA: formoterol (rapid onset), salmeterol (slower onset), indacaterol, olodaterol, vilanterol.","Combinations: ICS-LABA in asthma; LABA-LAMA or ICS-LABA-LAMA in COPD according to phenotype/indication."],"generationsAr":"لا توجد أجيال موحدة؛ التصنيف الأهم مدة التأثير والانتقائية وطريق الإعطاء. لا تتبادل أجهزة الاستنشاق أو التركيبات دون مراجعة الجرعة والجهاز.","generationsEn":"No standardized generations; clinically relevant classification is duration, selectivity and route. Inhalers/combinations are not interchangeable without checking dose and device.","examplesAr":["سالبوتامول للإغاثة السريعة وفق خطة الربو/الاستطباب.","فورموتيرول مع بوديزونيد أو بيكلوميتازون ضمن نظام AIR/MART المحدد من GINA.","سالمتيرول لا يستخدم كمسعف سريع، ولا يستخدم منفرداً في الربو."],"examplesEn":["Salbutamol for rapid relief according to the asthma/action plan and indication.","Formoterol with budesonide or beclometasone in the specific GINA AIR/MART regimens.","Salmeterol is not a rapid reliever and must not be used alone in asthma."],"indicationsAr":["تخفيف التشنج القصبي في الربو وCOPD حسب الدواء وخطة العلاج.","LABA للصيانة وليس وحده للربو؛ في COPD يكون غالباً ضمن موسع طويل المفعول أو تركيبة.","فورموتيرول مع ICS فقط في التركيبات والجرعات التي تدعمها الإرشادات والنشرة كمسعف ومداومة."],"indicationsEn":["Relief/prevention of bronchospasm in asthma/COPD according to agent and treatment plan.","LABA is maintenance, not monotherapy, in asthma; in COPD it is commonly part of long-acting bronchodilator therapy.","Formoterol with ICS is used as reliever/maintenance only in guideline- and label-supported products/doses."],"contraAr":["تحسس للمادة؛ الحذر في اضطراب النظم، مرض قلبي إقفاري، فرط الدرقية ونقص البوتاسيوم.","لا تستخدم LABA منفرداً في الربو أو تستبدل ICS به.","لا تكرر جرعات المسعف فوق خطة العمل؛ تزايد الحاجة للمسعف علامة سوء سيطرة تستدعي تقييماً."],"contraEn":["Hypersensitivity; caution with arrhythmias, ischemic heart disease, hyperthyroidism and hypokalemia.","Do not use LABA alone in asthma or substitute it for ICS.","Do not exceed the reliever action plan; increasing reliever need signals poor control and warrants assessment."],"adverseAr":["رجفان وخفقان وتسرع قلب ورعاش وصداع وتشنجات عضلية.","نقص بوتاسيوم الدم، ارتفاع سكر عابر، واضطراب نظم خاصة مع الجرعات العالية/التشارك.","قد يحدث تشنج قصبي عكسي نادراً بعد الاستنشاق."],"adverseEn":["Tremor, palpitations, tachycardia, headache and muscle cramps.","Hypokalemia, transient hyperglycemia and arrhythmia, especially with high doses/combinations.","Rare paradoxical bronchospasm after inhalation."],"interactionsAr":["حاصرات بيتا غير الانتقائية قد تعاكس التأثير وتسبب تشنجاً قصبياً؛ اختيارها يحتاج مراجعة.","مدرات ناقصة البوتاسيوم، كورتيكوستيرويدات جهازية وزانثينات: قد تزيد نقص البوتاسيوم.","محفزات/مثبطات CYP3A4 قد تغير التعرض لبعض LABA، خصوصاً التركيبات المحتوية فيلانترول."],"interactionsEn":["Non-selective beta-blockers may antagonize effects and provoke bronchospasm; review agent-specific risk.","Potassium-depleting diuretics, systemic corticosteroids and xanthines may worsen hypokalemia.","CYP3A4 inducers/inhibitors can alter exposure to some LABAs, particularly vilanterol-containing products."],"doseAr":"الجرعة تعتمد على المادة والجهاز والتركيز وعدد البخات والاستطباب. لا توجد جرعة فئوية؛ لا تحسب بخات جهاز على جهاز آخر. اتبع خطة الربو والحدود المعتمدة للمنتج.","doseEn":"Dose depends on agent, device, strength, inhalations and indication. No class-wide dose; do not transfer puff counts between devices. Follow the asthma action plan and product-specific limits.","precautionsAr":["وفق GINA 2026 يفضل للبالغين والمراهقين غالباً مسار ICS-formoterol كمسعف مضاد للالتهاب إذا كان متاحاً ومناسباً؛ ليس كل ICS-LABA يصلح لذلك.","لا يستخدم SABA وحده كعلاج ربو طويل الأمد؛ العلاج المحتوي على ICS يقلل خطر التفاقم الشديد.","تحقق من تقنية الاستنشاق، المباعد، تنظيف الجهاز، والالتزام؛ فرط استخدام المسعف يستوجب مراجعة عاجلة."],"precautionsEn":["GINA 2026 generally prefers the ICS-formoterol anti-inflammatory reliever track for adults/adolescents when available and appropriate; not every ICS-LABA can be used this way.","SABA-only long-term asthma treatment is not recommended; ICS-containing treatment reduces severe exacerbation risk.","Check inhaler technique, spacer use, device care and adherence; excessive reliever use warrants prompt review."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"GINA 2026 Strategy Report","url":"https://www.ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"},{"title":"GINA 2026 Summary Guide","url":"https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"},{"title":"GOLD 2026 Report","url":"https://goldcopd.org/wp-content/uploads/2025/12/GOLD-REPORT-2026-v1.3-8Dec2025_WMV.pdf"}],"review":"2026-12-23"},
 {"id":"inhaled-antimuscarinics","category":"respiratory","nameAr":"مضادات المسكارين المستنشقة","nameEn":"Inhaled muscarinic antagonists","familyAr":"موسعات قصبية مضادة للمستقبلات المسكارينية","familyEn":"Inhaled anticholinergic bronchodilators","mechanismAr":"تحجب مستقبلات muscarinic، خصوصاً M3 في العضلات الملساء القصبية، فتقلل التقبض القصبي بوساطة العصب المبهم. تختلف مدة التأثير بين SAMA وLAMA.","mechanismEn":"Block muscarinic receptors, particularly M3 in airway smooth muscle, reducing vagally mediated bronchoconstriction. Duration differs between SAMA and LAMA.","subgroupsAr":["SAMA: إبراتروبيوم؛ قصير المفعول ويستخدم في سياقات محددة للربو وCOPD.","LAMA: تيوتروبيوم، أوميكليدينيوم، غليكوبيرونيوم، أكليدينيوم، ريفيناسين؛ صيانة طويلة المفعول.","تركيبات LABA-LAMA، وثلاثية ICS-LABA-LAMA وفق الاستطباب."],"subgroupsEn":["SAMA: ipratropium; short-acting, used in selected asthma/COPD settings.","LAMA: tiotropium, umeclidinium, glycopyrronium, aclidinium, revefenacin; long-acting maintenance.","LABA-LAMA and triple ICS-LABA-LAMA combinations according to indication."],"generationsAr":"لا توجد أجيال معيارية؛ تصنف حسب مدة التأثير والانتقائية والجهاز.","generationsEn":"No standardized generations; classify by duration, selectivity and device.","examplesAr":["إبراتروبيوم مع SABA في بعض نوبات COPD/الربو الحادة حسب البروتوكول.","تيوتروبيوم للصيانة في COPD، ومساعداً في بعض حالات الربو غير المضبوط مع ICS.","لا تستخدم LAMA دون ICS في الربو."],"examplesEn":["Ipratropium with SABA in selected acute COPD/asthma protocols.","Tiotropium for COPD maintenance and add-on in selected uncontrolled asthma patients receiving ICS.","Do not use LAMA without ICS in asthma."],"indicationsAr":["توسيع القصبات والصيانة في COPD؛ LAMA عنصر أساسي لدى كثير من المرضى.","إضافة علاجية لبعض مرضى الربو غير المضبوط رغم العلاج المحتوي على ICS.","إبراتروبيوم مساعد في التفاقمات الحادة وفق تقييم وبروتوكول."],"indicationsEn":["Bronchodilation/maintenance in COPD; LAMA is foundational for many patients.","Add-on treatment in selected asthma patients uncontrolled despite ICS-containing therapy.","Ipratropium as adjunct in acute exacerbations according to assessment/protocol."],"contraAr":["تحسس للمادة أو لمشتقات الأتروبين؛ الحذر في الزرق ضيق الزاوية وتضخم البروستات واحتباس البول.","تجنب وصول الرذاذ للعين خصوصاً مع بعض أجهزة الإبراتروبيوم؛ قد يفاقم الزرق.","لا تستخدم لعلاج نوبة الربو وحدها ولا تؤخر المسعف المناسب."],"contraEn":["Hypersensitivity to agent/atropine derivatives; caution with narrow-angle glaucoma, prostatic enlargement and urinary retention.","Avoid ocular exposure, particularly with some ipratropium devices, as it may worsen glaucoma.","Not a stand-alone rescue treatment for an asthma attack; do not delay appropriate reliever care."],"adverseAr":["جفاف الفم وتهيج الحلق والسعال.","احتباس بول، إمساك، تشوش رؤية أو تفاقم زرق عند وصول الدواء للعين.","خفقان نادر وتفاعلات تحسسية أو تشنج قصبي عكسي نادر."],"adverseEn":["Dry mouth, throat irritation and cough.","Urinary retention, constipation, blurred vision or glaucoma worsening with ocular exposure.","Rare palpitations, hypersensitivity or paradoxical bronchospasm."],"interactionsAr":["مضادات الكولين الأخرى قد تزيد جفاف الفم واحتباس البول وتشوش الرؤية.","تركيبات مضادات المسكارين المزدوجة غير مبررة عادة؛ تجنب تكرار LAMA/SAMA دون خطة.","الحذر مع أدوية ذات عبء مضاد للكولين لدى كبار السن."],"interactionsEn":["Other anticholinergics may increase dry mouth, urinary retention and blurred vision.","Duplicate muscarinic antagonists are generally unjustified; avoid overlapping LAMA/SAMA without a plan.","Use caution with high anticholinergic-burden medicines in older adults."],"doseAr":"لا توجد جرعة فئوية. تختلف الجرعة وعدد البخات/الاستنشاقات حسب المادة والجهاز؛ بعض المستحضرات مرة يومياً وأخرى مرتين، ولا يجوز استبدال الأجهزة مباشرة.","doseEn":"No class-wide dose. Dose and inhalations vary by agent/device; some are once daily and others twice daily. Devices are not directly interchangeable.","precautionsAr":["في الربو، تستخدم LAMA إضافة إلى علاج يحوي ICS؛ لا تستخدم منفردة بسبب مخاطر التفاقم.","في COPD، توصي GOLD غالباً بموسعات طويلة المفعول LABA/LAMA للصيانة بحسب الأعراض والتفاقمات.","راجع تقنية الجهاز ووظيفة الكلى عند المنتجات التي تتطلب ذلك والنشرة المحلية."],"precautionsEn":["In asthma, LAMA is an add-on to ICS-containing therapy, not monotherapy, due to exacerbation risk.","In COPD, GOLD generally favors long-acting LABA/LAMA maintenance according to symptoms/exacerbations.","Review device technique, renal considerations where relevant and local product labeling."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"GINA 2026 Strategy Report","url":"https://www.ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"},{"title":"GOLD 2026 Report","url":"https://goldcopd.org/wp-content/uploads/2025/12/GOLD-REPORT-2026-v1.3-8Dec2025_WMV.pdf"},{"title":"DailyMed – Tiotropium labeling","url":"https://dailymed.nlm.nih.gov/dailymed/"}],"review":"2026-12-23"},
 {"id":"inhaled-corticosteroids","category":"respiratory","nameAr":"الكورتيكوستيرويدات المستنشقة ICS","nameEn":"Inhaled corticosteroids (ICS)","familyAr":"مضادات التهاب موضعية للمجرى التنفسي","familyEn":"Local airway anti-inflammatory glucocorticoids","mechanismAr":"ترتبط بمستقبلات الغلوكوكورتيكويد وتخفض الالتهاب اليوزيني والوسائط الالتهابية وفرط الاستجابة القصبية؛ تقلل التفاقمات وتحسن السيطرة، وليست موسعات قصبية إسعافية فورية.","mechanismEn":"Activate glucocorticoid receptors and suppress eosinophilic inflammation, inflammatory mediators and airway hyperresponsiveness. They reduce exacerbations and improve control but are not immediate bronchodilator relievers.","subgroupsAr":["بيكلوميتازون، بوديزونيد، سيكليسونيد، فلوتيكازون بروبيونات/فوروات، موميتازون.","أجهزة pMDI وDPI ومحاليل رذاذ لبعض المواد؛ الترسب الرئوي والجرعة يختلفان حسب الجهاز.","تركيبات ICS-LABA وICS-LABA-LAMA؛ ليست كل التركيبات مناسبة كمسعف."],"subgroupsEn":["Beclometasone, budesonide, ciclesonide, fluticasone propionate/furoate, mometasone.","pMDI, DPI and nebulized solutions for selected agents; lung deposition and dose vary by device.","ICS-LABA and ICS-LABA-LAMA combinations; not every combination is a reliever."],"generationsAr":"لا توجد أجيال معيارية؛ تصنف حسب الجزيء والفعالية والجرعة المنخفضة/المتوسطة/العالية الخاصة بكل مستحضر وجهاز.","generationsEn":"No standardized generations; classify by molecule, potency and product/device-specific low/medium/high dose ranges.","examplesAr":["بوديزونيد/فورموتيرول ضمن أنظمة MART/AIR المعتمدة.","فلوتيكازون أو بيكلوميتازون كعلاج صيانة بحسب خطة الربو.","ICS وحده لا يعالج COPD روتينياً؛ يضاف لفئات مختارة مع موسعات قصبية."],"examplesEn":["Budesonide/formoterol in approved MART/AIR regimens.","Fluticasone or beclometasone as maintenance according to asthma plan.","ICS alone is not routine COPD therapy; add for selected phenotypes alongside bronchodilators."],"indicationsAr":["العلاج المضاد للالتهاب الأساسي للربو لدى الأطفال والبالغين ضمن خطة متدرجة.","في COPD يضاف لبعض المرضى حسب تاريخ التفاقمات واليوزينوفيلات أو الربو المرافق، عادة ضمن تركيبة مع LABA/LAMA.","بعض المستحضرات الأنفية/الموضعية لها استطبابات مختلفة ولا تخلط مع ICS الرئوي."],"indicationsEn":["Core anti-inflammatory asthma treatment in children/adults within a stepwise plan.","In COPD, add for selected patients based on exacerbations/eosinophils or concomitant asthma, generally with LABA/LAMA.","Nasal/topical steroid products have different indications and must not be confused with pulmonary ICS."],"contraAr":["تحسس للمادة؛ لا توقف علاج الربو المحتوي على ICS دون خطة طبية.","الحذر في السل الرئوي/العدوى الفطرية أو الجرثومية غير المعالجة؛ تقييم حسب الجرعة والحالة.","الجرعات العالية طويلة الأمد قد تسبب آثاراً جهازية؛ لا تستخدم ICS وحده في COPD عند الحاجة إلى علاج موسع."],"contraEn":["Hypersensitivity; do not stop ICS-containing asthma therapy without a clinical plan.","Caution with active pulmonary TB or untreated fungal/bacterial infection; assess individually.","Prolonged high doses may cause systemic effects; ICS alone is not appropriate COPD bronchodilator therapy."],"adverseAr":["فطريات الفم والبلعوم وبحة الصوت والسعال؛ تقل مع المضمضة والبصق بعد الاستنشاق.","جرعات عالية/تعرض طويل: كبت كظري، هشاشة، ساد/زرق، كدمات وتأثير محتمل على نمو الأطفال.","في COPD يرتبط الاستخدام بزيادة خطر ذات الرئة لدى بعض المرضى."],"adverseEn":["Oral candidiasis, dysphonia and cough; rinse/gargle and spit after inhalation to reduce risk.","High/prolonged exposure: adrenal suppression, osteoporosis, cataract/glaucoma, bruising and possible childhood growth effects.","In COPD, ICS use is associated with increased pneumonia risk in some patients."],"interactionsAr":["مثبطات CYP3A4 القوية مثل ريتونافير/كوبيسيستات قد ترفع التعرض الجهازي لبعض الستيروئيدات المستنشقة.","الجمع مع كورتيكوستيرويدات أخرى يزيد العبء الجهازي.","لا تخلط مستحضرات/أجهزة مختلفة في جرعات مكافئة دون جداول التحويل المعتمدة."],"interactionsEn":["Strong CYP3A4 inhibitors such as ritonavir/cobicistat may increase systemic exposure to some inhaled steroids.","Concomitant corticosteroids increase cumulative systemic steroid burden.","Do not assume equivalent doses across molecules/devices without validated conversion tables."],"doseAr":"لا توجد جرعة فئوية أو تحويل مكافئ عام. جداول منخفض/متوسط/عالٍ تختلف حسب الجزيء والعمر والجهاز والبلد؛ لا تحول الميكروغرام بين الأجهزة تلقائياً.","doseEn":"No class-wide dose or universal equivalence. Low/medium/high ranges vary by molecule, age, device and jurisdiction; do not automatically convert micrograms across devices.","precautionsAr":["وفق GINA 2026، علاج الربو يجب أن يتضمن ICS؛ مسار ICS-formoterol المفضل للبالغين والمراهقين إذا توافرت الصيغة المناسبة.","ليس كل LABA مع ICS يصلح كمسعف؛ فورموتيرول تحديداً ضمن التركيبات والجرعات المدروسة.","راقب النمو لدى الأطفال عند العلاج الطويل، وعلّم المضمضة وتقنية الاستنشاق."],"precautionsEn":["GINA 2026 recommends ICS-containing treatment for asthma; ICS-formoterol Track 1 is preferred for adults/adolescents when the appropriate product is available.","Not every ICS-LABA can be used as a reliever; formoterol is specific to studied/approved combinations and doses.","Monitor growth in children on prolonged therapy; teach rinsing and inhaler technique."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ تثبيط المناعة الموضعي قد يزيد المبيضات الفموية.","resistanceEn":"Antimicrobial resistance does not apply; local immunosuppression may promote oral candidiasis.","sources":[{"title":"GINA 2026 Summary Guide","url":"https://ginasthma.org/wp-content/uploads/2026/07/GINA-Summary-Guide-2026-WEB-WMS.pdf"},{"title":"GINA 2026 Strategy Report","url":"https://www.ginasthma.org/wp-content/uploads/2026/05/GINA-2026-Strategy-Report-WMS.pdf"},{"title":"GOLD 2026 Report","url":"https://goldcopd.org/wp-content/uploads/2025/12/GOLD-REPORT-2026-v1.3-8Dec2025_WMV.pdf"}],"review":"2026-12-23"},
@@ -38,4 +38,818 @@ export const CLINICAL_DRUG_CLASSES = [
  {"id":"diuretics","category":"cardiovascular","nameAr":"مدرات البول","nameEn":"Diuretics","familyAr":"أدوية تؤثر في نقل الشوارد الكلوية","familyEn":"Renal electrolyte transport modifiers","mechanismAr":"تزيد طرح الصوديوم والماء عبر استهداف نواقل مختلفة في النفرون؛ تختلف آثارها على البوتاسيوم والصوديوم والمغنيسيوم والكالسيوم والحمض-القاعدة بحسب الموقع والفئة.","mechanismEn":"Increase sodium and water excretion by targeting different nephron transporters; effects on potassium, sodium, magnesium, calcium and acid-base balance vary by site and class.","subgroupsAr":["ثيازيدية/شبيهة بالثيازيد: هيدروكلوروثيازيد، كلورتاليدون، إنداباميد.","عروة: فوروسيميد، تورسيميد، بوميتانيد.","حافظة للبوتاسيوم/مضادة للألدوستيرون: سبيرونولاكتون، إبليرينون؛ وحاصرات ENaC مثل أميلورايد.","مثبط الأنهيدراز الكربوني: أسيتازولاميد؛ ومدرات أسموزية مثل مانيتول لاستطبابات اختصاصية."],"subgroupsEn":["Thiazide/thiazide-like: hydrochlorothiazide, chlorthalidone, indapamide.","Loop: furosemide, torsemide, bumetanide.","Potassium-sparing/aldosterone antagonists: spironolactone, eplerenone; ENaC blockers such as amiloride.","Carbonic anhydrase inhibitor: acetazolamide; osmotic agents such as mannitol for specialist indications."],"generationsAr":"لا توجد أجيال موحدة؛ تصنيفها حسب موقع العمل والناقل الكلوي.","generationsEn":"No standardized generations; classify by nephron site and transporter target.","examplesAr":["كلورتاليدون/إنداباميد للضغط في حالات مختارة؛ فوروسيميد للاحتقان والوذمة؛ سبيرونولاكتون لفرط الألدوستيرون وبعض مرضى HFrEF."],"examplesEn":["Chlorthalidone/indapamide for selected hypertension; furosemide for congestion/edema; spironolactone for hyperaldosteronism and selected HFrEF patients."],"indicationsAr":["ارتفاع ضغط الدم: ثيازيد/شبيه ثيازيد غالباً ضمن الخيارات الأولية.","احتقان قصور القلب والوذمة: مدرات العروة بحسب الحالة.","قصور القلب HFrEF وفرط الألدوستيرون: مضادات مستقبل الألدوستيرون لمرضى مختارين ومراقبة دقيقة.","وذمة دماغية/ارتفاع ضغط داخل القحف أو الزرق لبعض الأدوية ضمن رعاية اختصاصية."],"indicationsEn":["Hypertension: thiazide/thiazide-like agents are common first-line options.","Heart-failure congestion and edema: loop diuretics according to clinical status.","HFrEF and hyperaldosteronism: mineralocorticoid receptor antagonists in selected patients with close monitoring.","Raised intracranial pressure/glaucoma or other specialist uses for selected agents."],"contraAr":["فرط بوتاسيوم أو قصور كلوي متقدم لبعض المدرات الحافظة للبوتاسيوم.","نقص حجم/تجفاف أو اضطراب شوارد شديد دون تصحيح.","حساسية السلفوناميد: تقييم نوع التفاعل؛ لا تعمم منع كل مدرات العروة/الثيازيد تلقائياً.","مانيتول: انعدام البول أو احتقان/وذمة رئوية بحسب الحالة."],"contraEn":["Hyperkalemia or advanced renal impairment for selected potassium-sparing agents.","Volume depletion/dehydration or severe electrolyte disturbance until corrected.","Sulfonamide allergy requires reaction-specific assessment; do not automatically prohibit every loop/thiazide agent.","Mannitol may be inappropriate in anuria or pulmonary congestion depending on context."],"adverseAr":["ثيازيدية: نقص صوديوم/بوتاسيوم، ارتفاع حمض البول والغلوكوز، تجفاف.","العروة: نقص بوتاسيوم/مغنيسيوم، قلاء استقلابي، تجفاف؛ سمية أذنية خاصة بجرعات وريدية عالية/سريعة.","سبيرونولاكتون: فرط بوتاسيوم وتثدي واضطرابات هرمونية؛ إبليرينون أقل تأثيراً هرمونياً.","تغيرات وظائف الكلى وهبوط ضغط وضعي."],"adverseEn":["Thiazides: hyponatremia/hypokalemia, increased uric acid/glucose and volume depletion.","Loops: hypokalemia/hypomagnesemia, metabolic alkalosis and dehydration; ototoxicity especially with high/rapid IV dosing.","Spironolactone: hyperkalemia, gynecomastia and endocrine effects; eplerenone has fewer hormonal effects.","Renal-function changes and orthostatic hypotension."],"interactionsAr":["ACEI/ARB مع سبيرونولاكتون أو مكملات البوتاسيوم: فرط بوتاسيوم.","NSAIDs: تقليل التأثير المدر ورفع خطر الأذية الكلوية.","الديجوكسين: نقص البوتاسيوم/المغنيسيوم يزيد السمية واضطراب النظم.","الليثيوم: قد ترتفع مستوياته مع الثيازيدات وبعض المدرات؛ راقب المستوى."],"interactionsEn":["ACEI/ARB with spironolactone or potassium supplements: hyperkalemia.","NSAIDs may reduce diuretic effect and increase kidney injury risk.","Digoxin toxicity/arrhythmia risk increases with low potassium or magnesium.","Lithium concentrations may rise with thiazides and selected diuretics; monitor levels."],"doseAr":"لا توجد جرعة فئوية. تختلف الجرعة كثيراً حسب الفئة والاستطباب والاستجابة والوظيفة الكلوية؛ لا تستبدل جرعة مدر عروة بجرعة ثيازيد أو مضاد ألدوستيرون.","doseEn":"No class-wide dose. Dosing varies widely by class, indication, response and renal function; loop, thiazide and aldosterone-antagonist doses are not interchangeable.","precautionsAr":["راقب الوزن والوذمة والضغط والمدخول/الإطراح عند المرضى المعرضين.","افحص Na/K/Mg والكرياتينين بعد البدء أو تعديل الجرعة وفق الخطر.","علّم المريض علامات التجفاف وهبوط الضغط، وناقش توقيت الجرعة لتقليل التبول الليلي.","راقب البوتاسيوم والكرياتينين بدقة مع سبيرونولاكتون/إبليرينون."],"precautionsEn":["Monitor weight, edema, blood pressure and fluid balance in at-risk patients.","Check sodium, potassium, magnesium and creatinine after initiation/dose changes according to risk.","Counsel on dehydration/orthostasis and dose timing to reduce nocturia.","Closely monitor potassium and creatinine with spironolactone/eplerenone."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ قد تحدث ظاهرة كبح التعويض الكلوي أو مقاومة مدرات في حالات قصور القلب/الكلية.","resistanceEn":"Antimicrobial resistance does not apply; diuretic resistance may occur in heart or kidney failure.","sources":[{"title":"2025 AHA/ACC High Blood Pressure Guideline","url":"https://www.jacc.org/doi/10.1016/j.jacc.2025.05.007"},{"title":"2022 AHA/ACC/HFSA Heart Failure Guideline","url":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001063"},{"title":"2026 VA/DoD Hypertension CPG","url":"https://www.healthquality.va.gov/HEALTHQUALITY/guidelines/CD/htn/HTN-CPG_2026-Guideline_final_20260827.pdf"}],"review":"2026-12-23"},
  {"id":"antiplatelets","category":"cardiovascular","nameAr":"مضادات الصفيحات","nameEn":"Antiplatelet agents","familyAr":"مثبطات تنشيط الصفيحات وتجمعها","familyEn":"Platelet activation and aggregation inhibitors","mechanismAr":"تثبط مسارات تنشيط الصفيحات: الأسبرين يثبط COX-1 بشكل غير عكوس، مثبطات P2Y12 تمنع إشارات ADP، ومثبطات GP IIb/IIIa تمنع الارتباط النهائي بالفيبرينوجين. الاختيار والمدة يعتمدان على التشخيص وخطر النزف.","mechanismEn":"Inhibit platelet activation pathways: aspirin irreversibly inhibits COX-1, P2Y12 inhibitors block ADP signaling, and GP IIb/IIIa inhibitors prevent final fibrinogen-mediated aggregation. Agent and duration depend on diagnosis and bleeding risk.","subgroupsAr":["مثبط COX-1: أسبرين.","مثبطات P2Y12: كلوبيدوغريل، براسوغريل، تيكاغريلور؛ كانغريلور وريدي.","مثبط GP IIb/IIIa: إبتيفيباتيد، تيروفيبان، أبسيكسيماب (حقني/مستشفى).","مثبط PDE/موسع وعائي: سيلوستازول؛ ديبيريدامول في استطبابات محددة."],"subgroupsEn":["COX-1 inhibitor: aspirin.","P2Y12 inhibitors: clopidogrel, prasugrel, ticagrelor; intravenous cangrelor.","GP IIb/IIIa inhibitors: eptifibatide, tirofiban and abciximab (hospital use).","PDE inhibitor/vasodilator: cilostazol; dipyridamole for selected indications."],"generationsAr":"لا توجد أجيال معيارية؛ التصنيف حسب الهدف الجزيئي وطريق الإعطاء.","generationsEn":"No standardized generations; classify by molecular target and route.","examplesAr":["أسبرين منخفض الجرعة وكلوبيدوغريل للوقاية الثانوية في استطبابات محددة.","براسوغريل/تيكاغريلور ضمن خطط DAPT مختارة بعد ACS/PCI.","GP IIb/IIIa استخدامات إجرائية مستشفوية منتقاة."],"examplesEn":["Low-dose aspirin and clopidogrel for secondary prevention in selected indications.","Prasugrel/ticagrelor within selected DAPT strategies after ACS/PCI.","GP IIb/IIIa inhibitors for selected procedural hospital settings."],"indicationsAr":["الوقاية الثانوية بعد احتشاء/سكتة إقفارية/مرض شرياني محيطي وفق الحالة.","متلازمات الشريان التاجي الحادة وبعد PCI/الدعامة ضمن علاج مزدوج محدد المدة.","سيلوستازول لأعراض العرج المتقطع في مرضى مختارين؛ ليس بديلاً عاماً لمضادات الصفيحات."],"indicationsEn":["Secondary prevention after MI, ischemic stroke or PAD according to the condition.","Acute coronary syndromes and after PCI/stenting as part of time-limited dual antiplatelet therapy.","Cilostazol for intermittent claudication in selected patients; not a universal antiplatelet substitute."],"contraAr":["نزف فعال مهم أو نزف داخل القحف سابق لبعض المواد/الاستطبابات.","براسوغريل: تاريخ سكتة أو TIA مانع مهم؛ راجع العمر والوزن وخطر النزف.","سيلوستازول ممنوع في قصور القلب.","حساسية الأسبرين/ربو محرض بالأسبرين؛ تقييم طبي قبل الاستخدام."],"contraEn":["Active significant bleeding or prior intracranial hemorrhage for selected agents/indications.","Prasugrel: prior stroke/TIA is a key contraindication; review age, weight and bleeding risk.","Cilostazol is contraindicated in heart failure.","Aspirin hypersensitivity/aspirin-exacerbated respiratory disease requires clinical assessment."],"adverseAr":["نزف هضمي/جلدي/أنفي أو نزف شديد؛ كدمات وفرفرية.","الأسبرين: عسر هضم وقرحة وتشنج قصبي/تحسس لدى فئات.","تيكاغريلور: ضيق نفس وبطء قلب أحياناً؛ براسوغريل/كلوبيدوغريل: نزف.","قلة صفيحات نادرة، وTTP نادر جداً مع كلوبيدوغريل."],"adverseEn":["GI, skin or nasal bleeding, bruising and potentially major hemorrhage.","Aspirin: dyspepsia, ulceration and bronchospasm/hypersensitivity in susceptible patients.","Ticagrelor: dyspnea and sometimes bradycardia; prasugrel/clopidogrel: bleeding.","Rare thrombocytopenia; very rare TTP with clopidogrel."],"interactionsAr":["مضادات التخثر وNSAIDs والكورتيكوستيرويدات الجهازية وSSRIs/SNRIs قد تزيد النزف.","كلوبيدوغريل: أوميبرازول/إيزوميبرازول قد يقللان تفعيله عبر CYP2C19؛ راجع البديل.","تيكاغريلور يتأثر بمثبطات/محرضات CYP3A4؛ تجنب التراكيب القوية وفق النشرة.","لا توقف DAPT بعد الدعامة دون تواصل عاجل مع طبيب القلب."],"interactionsEn":["Anticoagulants, NSAIDs, systemic corticosteroids and SSRIs/SNRIs may increase bleeding.","Clopidogrel: omeprazole/esomeprazole may reduce activation via CYP2C19; review alternatives.","Ticagrelor is affected by strong CYP3A4 inhibitors/inducers; follow labeling.","Do not stop DAPT after stenting without urgent cardiology advice."],"doseAr":"لا توجد جرعة فئوية أو مدة موحدة. تختلف الجرعة التحميلية/الصيانة والمدة حسب ACS أو PCI أو سكتة أو PAD، نوع الدعامة وخطر النزف؛ لا تستنتج مدة DAPT من المجموعة.","doseEn":"No class-wide dose or duration. Loading/maintenance regimens and duration vary by ACS, PCI, stroke or PAD, stent type and bleeding risk; never infer DAPT duration from the class alone.","precautionsAr":["تحقق من سبب العلاج وتاريخ الدعامة/الاحتشاء وخطة المدة قبل أي إيقاف.","قيّم النزف السابق والقرحة والوزن والعمر ووظائف الكلى/الكبد والأدوية المصاحبة.","علّم علامات النزف الخطير وضرورة طلب الرعاية.","في مرض الشرايين المحيطية، لا تستخدم مضاد تخثر بجرعة علاجية كاملة دون استطباب مستقل."],"precautionsEn":["Confirm the indication, stent/MI history and planned duration before any interruption.","Assess prior bleeding, ulcer, age, weight, renal/hepatic function and concomitant medicines.","Counsel on major bleeding warning signs and when to seek care.","In PAD, do not use full-intensity anticoagulation without a separate indication."],"resistanceAr":"قد يحدث ضعف استجابة كلوبيدوغريل بسبب متغيرات CYP2C19 أو التداخلات والالتزام؛ لا يساوي ذلك مقاومة جرثومية ولا يبرر التبديل ذاتياً.","resistanceEn":"Clopidogrel response may be reduced by CYP2C19 variation, interactions or nonadherence; this is not antimicrobial resistance and does not justify self-switching.","sources":[{"title":"2025 ACC/AHA Acute Coronary Syndromes Guideline","url":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309"},{"title":"2024 ACC/AHA Peripheral Artery Disease Guideline","url":"https://www.jacc.org/doi/10.1016/j.jacc.2024.02.013"},{"title":"2021 AHA/ASA Secondary Stroke Prevention Guideline","url":"https://www.ahajournals.org/doi/10.1161/STR.0000000000000375"}],"review":"2026-12-23"},
  {"id":"anticoagulants","category":"cardiovascular","nameAr":"مضادات التخثر","nameEn":"Anticoagulants","familyAr":"مثبطات شلال التخثر","familyEn":"Coagulation cascade inhibitors","mechanismAr":"تثبط عوامل التخثر أو تصنيعها: الوارفارين يثبط VKORC1 ويقلل عوامل II وVII وIX وX والبروتينين C/S؛ الهيبارينات تعزز مضاد الثرومبين؛ DOACs تثبط الثرومبين IIa أو العامل Xa مباشرة. لا تتبادل هذه الأدوية في الجرعة أو المراقبة.","mechanismEn":"Inhibit coagulation factors or their synthesis: warfarin blocks VKORC1 and reduces factors II, VII, IX, X and proteins C/S; heparins potentiate antithrombin; DOACs directly inhibit thrombin (IIa) or factor Xa. Doses and monitoring are not interchangeable.","subgroupsAr":["مضادات فيتامين K: وارفارين، أسينوكومارول.","هيبارين غير مجزأ UFH وهيبارينات منخفضة الوزن الجزيئي LMWH مثل إينوكسابارين ودالتيبارين.","مثبطات العامل Xa الفموية: أبيكسابان، ريفاروكسابان، إدوكسابان.","مثبط الثرومبين المباشر الفموي: دابيغاتران؛ والحقني: أرجاتروبان/بيفاليرودين."],"subgroupsEn":["Vitamin K antagonists: warfarin, acenocoumarol.","Unfractionated heparin (UFH) and LMWH such as enoxaparin/dalteparin.","Oral factor Xa inhibitors: apixaban, rivaroxaban, edoxaban.","Oral direct thrombin inhibitor: dabigatran; parenteral agents include argatroban/bivalirudin."],"generationsAr":"لا توجد أجيال معيارية؛ تصنف حسب الهدف وطريق الإعطاء والحاجة لمراقبة INR أو اختبارات أخرى.","generationsEn":"No standardized generations; classify by target, route and need for INR or other laboratory monitoring.","examplesAr":["وارفارين يحتاج INR ومراقبة تداخلات غذائية ودوائية.","أبيكسابان/ريفاروكسابان/دابيغاتران للرجفان الأذيني غير الصمامي أو VTE في حالات مختارة وفق الملصق.","إينوكسابارين للوقاية/العلاج في سياقات محددة مع ضبط كلوي."],"examplesEn":["Warfarin requires INR monitoring and review of food/drug interactions.","Apixaban/rivaroxaban/dabigatran for nonvalvular AF or VTE in selected patients according to labeling.","Enoxaparin for prophylaxis/treatment in selected settings with renal adjustment."],"indicationsAr":["الوقاية من السكتة في الرجفان الأذيني غير الصمامي بحسب الأهلية.","علاج والوقاية من الخثار الوريدي العميق والصمة الرئوية.","الوقاية من الخثار بعد جراحات/حالات عالية الخطورة.","الوارفارين في الصمامات الميكانيكية وبعض الحالات التي لا تناسبها DOACs؛ لا تستخدم DOAC للصمام الميكانيكي."],"indicationsEn":["Stroke prevention in eligible nonvalvular atrial fibrillation.","Treatment and prevention of DVT and pulmonary embolism.","Thromboprophylaxis after surgery or in selected high-risk settings.","Warfarin for mechanical valves and selected situations unsuitable for DOACs; DOACs are not for mechanical valves."],"contraAr":["نزف فعال مهم أو خطورة نزف غير مقبولة؛ نزف داخل القحف حديث بحسب الحالة.","الصمام الميكانيكي: DOACs غير مناسبة؛ الوارفارين هو الخيار المعتمد عادةً.","الحمل: الوارفارين ممنوع غالباً بسبب سمية الجنين؛ الهيبارين هو المفضل في حالات كثيرة وتحت إشراف متخصص.","قصور كلوي/كبدي شديد، وزن متطرف، تداخلات قوية أو متلازمة أضداد الفوسفوليبيد عالية الخطورة: اختيار متخصص."],"contraEn":["Active major bleeding or unacceptable bleeding risk; recent intracranial hemorrhage requires specialist assessment.","Mechanical heart valve: DOACs are unsuitable; warfarin is generally the established option.","Pregnancy: warfarin is generally contraindicated due to fetal toxicity; heparin is preferred in many settings under specialist care.","Severe renal/hepatic impairment, extremes of body weight, strong interactions or high-risk antiphospholipid syndrome require specialist selection."],"adverseAr":["نزف بسيط إلى مهدد للحياة، كدمات وفقر دم.","وارفارين: نخر جلدي نادر، متلازمة إصبع أرجواني، تشوهات جنينية.","هيبارين: HIT ونقص صفيحات وهشاشة مع الاستخدام الطويل؛ LMWH أقل لكن ليس صفراً.","دابيغاتران: عسر هضم؛ مضادات Xa: نزف هضمي/أخرى."],"adverseEn":["Minor to life-threatening bleeding, bruising and anemia.","Warfarin: rare skin necrosis, purple-toe syndrome and fetal abnormalities.","Heparin: HIT/thrombocytopenia and osteoporosis with prolonged use; lower but nonzero risk with LMWH.","Dabigatran: dyspepsia; factor Xa inhibitors: GI and other bleeding."],"interactionsAr":["مضادات الصفيحات وNSAIDs وSSRIs/SNRIs والكحول وبعض المضادات الحيوية تزيد النزف أو تغير التأثير.","وارفارين يتداخل مع أدوية وأطعمة كثيرة؛ أي بدء/إيقاف دواء يتطلب خطة INR.","DOACs تتأثر بناقل P-gp وCYP3A4 بحسب المادة؛ تحقق من مثبطات/محرضات قوية.","لا تجمع مضادين للتخثر إلا لاستطباب انتقالي محدد وخطة واضحة."],"interactionsEn":["Antiplatelets, NSAIDs, SSRIs/SNRIs, alcohol and selected antibiotics may increase bleeding or alter effect.","Warfarin has numerous drug/food interactions; any medicine start/stop requires an INR plan.","DOACs are affected by P-gp and, for selected agents, CYP3A4 inhibitors/inducers.","Do not combine anticoagulants except for a defined transition/indication with a clear plan."],"doseAr":"لا توجد جرعة فئوية. الجرعة تعتمد على الاستطباب والوزن والعمر والكلية والكبد والتداخلات؛ تختلف نظم الوقاية عن العلاج، ولا يجوز تحويل جرعة وارفارين إلى DOAC أو العكس. يلزم الرجوع للنشرة والبروتوكول.","doseEn":"No class-wide dose. Dosing depends on indication, weight, age, renal/hepatic function and interactions; prophylaxis and treatment regimens differ. Never convert warfarin to a DOAC by dose equivalence; use product labeling and protocols.","precautionsAr":["تحقق من الاستطباب الدقيق والجرعة والالتزام وآخر جرعة قبل أي إجراء أو وصفة جديدة.","افحص CBC ووظائف الكلى والكبد؛ INR للوارفارين فقط وليس لمراقبة فعالية DOAC.","قيّم النزف والسقوط والحمل والتداخلات والوزن؛ راجع وظائف الكلى دورياً.","لا توقف مضاد التخثر ذاتياً؛ خطر السكتة/الخثار قد يرتفع. خطط الإيقاف والعكس اختصاصية."],"precautionsEn":["Confirm exact indication, dose, adherence and last dose before procedures or new prescriptions.","Check CBC and renal/hepatic function; INR is for warfarin, not for measuring DOAC effect.","Assess bleeding/falls, pregnancy, interactions and weight; reassess renal function periodically.","Do not stop anticoagulation independently; stroke/thrombosis risk may rise. Interruption and reversal require a clinical plan."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ فشل العلاج قد يرتبط بالالتزام أو الجرعة أو التداخلات أو تشخيص/استطباب غير مناسب.","resistanceEn":"Antimicrobial resistance does not apply; apparent treatment failure may reflect adherence, dosing, interactions or an incorrect diagnosis/indication.","sources":[{"title":"2023 ACC/AHA/ACCP/HRS Atrial Fibrillation Guideline","url":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001193"},{"title":"2025 ACC/AHA Acute Coronary Syndromes Guideline","url":"https://www.ahajournals.org/doi/10.1161/CIR.0000000000001309"},{"title":"ASH Guidelines – Venous Thromboembolism","url":"https://www.hematology.org/education/clinicians/guidelines-and-quality-care/clinical-practice-guidelines/venous-thromboembolism-guidelines"}],"review":"2026-12-23"}
+,
+
+ {id:"sglt2-inhibitors",category:"metabolic",nameAr:"مثبطات ناقل الصوديوم والغلوكوز المشترك 2 (SGLT2)",nameEn:"SGLT2 inhibitors",familyAr:"أدوية خافضة للسكر ذات فوائد قلبية وكلوية",familyEn:"Glucose-lowering agents with cardiorenal benefits",mechanismAr:"تثبط ناقل SGLT2 في النبيب القريب، فتقلل إعادة امتصاص الغلوكوز والصوديوم وتزيد طرحهما البولي؛ ولها فوائد قلبية وكلوية في مجموعات محددة.",mechanismEn:"Inhibit proximal tubular SGLT2, reducing glucose and sodium reabsorption and increasing urinary excretion; they have cardiorenal benefits in selected populations.",subgroupsAr:["داباغليفلوزين وإمباغليفلوزين وكاناغليفلوزين وإرتوغليفلوزين؛ تختلف الاستطبابات وحدود eGFR حسب المادة والبلد.","التراكيب الثابتة مع الميتفورمين أو مثبطات DPP-4 لها تعليمات منفصلة."],subgroupsEn:["Dapagliflozin, empagliflozin, canagliflozin and ertugliflozin; indications and eGFR thresholds vary by agent and jurisdiction.","Fixed combinations with metformin or DPP-4 inhibitors have separate product instructions."],generationsAr:"لا توجد أجيال معيارية؛ الاختلافات الأساسية في الأدلة والاستطبابات وحدود الوظيفة الكلوية لكل مادة.",generationsEn:"No standardized generations; differences are mainly evidence, indications and agent-specific renal thresholds.",examplesAr:["داباغليفلوزين: ملف فردي موجود في دليل الأدوية.","إمباغليفلوزين له بيانات قلبية وكلوية خاصة؛ لا تفترض تطابق الملصقات."],examplesEn:["Dapagliflozin: an individual profile is available in the medicine guide.","Empagliflozin has agent-specific cardiorenal evidence; do not assume labels are identical."],indicationsAr:["السكري من النمط الثاني وفق eGFR والاستطباب المحلي.","قصور القلب وفق المادة والدليل.","مرض الكلى المزمن لدى مرضى مختارين."],indicationsEn:["Type 2 diabetes according to eGFR and local indication.","Heart failure according to agent-specific evidence and labeling.","Selected chronic kidney disease populations."],contraAr:["تحسس شديد للمادة أو السواغات.","لا تستخدم لتحسين ضبط السكر في السكري من النمط الأول؛ خطر الحماض الكيتوني.","صحح نقص الحجم الشديد قبل البدء؛ تختلف الحدود الكلوية حسب المادة والاستطباب."],contraEn:["Serious hypersensitivity to the agent or excipients.","Not for glycemic control in type 1 diabetes; ketoacidosis risk is important.","Correct severe volume depletion before initiation; renal thresholds differ by agent and indication."],adverseAr:["التهابات فطرية تناسلية والتهابات بولية.","نقص حجم وهبوط ضغط وتجفاف.","حماض كيتوني قد يحدث دون ارتفاع كبير للغلوكوز؛ غرغرينا فورنييه نادرة وخطيرة.","قد يزيد نقص السكر مع الإنسولين أو محفزات إفرازه."],adverseEn:["Genital mycotic and urinary tract infections.","Volume depletion, hypotension and dehydration.","Ketoacidosis can occur without marked hyperglycemia; Fournier gangrene is rare but serious.","Hypoglycemia risk may increase with insulin or secretagogues."],interactionsAr:["الإنسولين والسلفونيل يوريا قد يتطلبان خفض الجرعة لتقليل نقص السكر.","مدرات العروة والثيازيد قد تزيد نقص الحجم وهبوط الضغط.","الليثيوم: قد يتغير تركيزه؛ راقب المستوى."],interactionsEn:["Insulin and sulfonylureas may require dose reduction to reduce hypoglycemia.","Loop and thiazide diuretics may increase volume depletion and hypotension.","Lithium concentrations may change; monitor levels."],doseAr:"لا توجد جرعة فئوية واحدة. تختلف الجرعة وحدود eGFR حسب المادة والاستطباب؛ لا تنقل جرعة الداباغليفلوزين إلى بقية أفراد الفئة.",doseEn:"No class-wide dose. Dose and eGFR thresholds depend on agent and indication; do not transfer dapagliflozin dosing to other class members.",precautionsAr:["قيّم eGFR وحالة الحجم والضغط قبل البدء وراجع المدرات.","علّم أعراض الحماض الكيتوني والتهابات الأعضاء التناسلية.","أوقف مؤقتاً قبل الجراحة أو الصيام المطول وفق نشرة المادة.","لا تعتمد eGFR واحداً لكل أفراد الفئة."],precautionsEn:["Assess eGFR, volume status and blood pressure before initiation; review diuretics.","Counsel on ketoacidosis and genital infection symptoms.","Withhold before surgery or prolonged fasting according to the specific agent label.","Do not apply one eGFR threshold to every agent."],resistanceAr:"لا ينطبق مفهوم المقاومة الجرثومية؛ ضعف التأثير الخافض للسكر قد يرتبط بانخفاض eGFR أو عدم الالتزام أو تقدم المرض.",resistanceEn:"Antimicrobial resistance does not apply; reduced glycemic effect may relate to low eGFR, adherence or disease progression.",sources:[{title:"DailyMed – FARXIGA prescribing information, 06/2026",url:"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=72ad22ae-efe6-4cd6-a302-98aaee423d69"},{title:"KDIGO 2024 CKD Guideline",url:"https://kdigo.org/guidelines/ckd-evaluation-and-management/"}],review:"2026-12-25"},
+ {id:"ssri-snri-antidepressants",category:"psychiatric",nameAr:"مثبطات استرداد السيروتونين الانتقائية ومثبطات السيروتونين والنورأدرينالين (SSRIs/SNRIs)",nameEn:"SSRIs and SNRIs",familyAr:"مضادات الاكتئاب",familyEn:"Antidepressants",mechanismAr:"تزيد النقل العصبي أحادي الأمين عبر تثبيط ناقلات السيروتونين (SSRIs) أو السيروتونين والنورأدرينالين (SNRIs). تختلف الحرائك والتداخلات بين المواد.",mechanismEn:"Enhance monoaminergic neurotransmission by inhibiting serotonin transport (SSRIs) or serotonin and norepinephrine transport (SNRIs); pharmacokinetics and interactions vary by agent.",subgroupsAr:["SSRIs: سيرترالين، إسيتالوبرام، سيتالوبرام، فلوكسيتين، باروكسيتين، فلوفوكسامين.","SNRIs: فينلافاكسين، ديسفينلافاكسين، دولوكسيتين، ليفوميلناسيبران."],subgroupsEn:["SSRIs: sertraline, escitalopram, citalopram, fluoxetine, paroxetine and fluvoxamine.","SNRIs: venlafaxine, desvenlafaxine, duloxetine and levomilnacipran."],generationsAr:"لا توجد أجيال معيارية؛ الاختيار حسب التشخيص والعمر والأمراض المصاحبة والتداخلات والحرائك.",generationsEn:"No standardized generations; selection depends on diagnosis, age, comorbidities, interactions and pharmacokinetics.",examplesAr:["سيرترالين: ملف فردي موجود في دليل الأدوية.","دولوكستين قد يفيد في بعض حالات الألم العصبي.","فينلافاكسين يحتاج انتباهاً لأعراض الانقطاع والضغط."],examplesEn:["Sertraline: an individual profile is available in the medicine guide.","Duloxetine may help selected neuropathic pain conditions.","Venlafaxine requires attention to withdrawal symptoms and blood pressure."],indicationsAr:["الاكتئاب واضطرابات القلق والوسواس والهلع والرهاب واضطراب ما بعد الصدمة حسب المادة والنشرة.","بعض المواد لها استطبابات للألم العصبي أو الألم العضلي الليفي؛ لا تعممها على الفئة."],indicationsEn:["Depression, anxiety disorders, OCD, panic, phobias and PTSD depending on agent and label.","Some agents have neuropathic pain or fibromyalgia indications; these are not class-wide."],contraAr:["مشاركة مثبطات MAO أو فترات الفصل غير الكافية قد تسبب متلازمة سيروتونين خطيرة.","الحذر في الاضطراب ثنائي القطب والهوس ونقص الصوديوم واضطرابات النزف والصرع وإطالة QT لبعض المواد.","خطر الأفكار الانتحارية لدى الأطفال والمراهقين والشباب يتطلب مراقبة."],contraEn:["MAOI coadministration or inadequate washout may cause serious serotonin syndrome.","Use caution in bipolar disorder/mania, hyponatremia, bleeding disorders, seizures and QT prolongation with selected agents.","Suicidal thoughts and behavior risk in children, adolescents and young adults requires monitoring."],adverseAr:["غثيان واضطرابات هضمية وصداع وتعرق واضطراب نوم.","خلل جنسي وتأخر القذف أو نقص الرغبة.","متلازمة السيروتونين ونقص الصوديوم والنزف والهوس وأعراض الانقطاع؛ تختلف حسب المادة."],adverseEn:["Nausea, gastrointestinal symptoms, headache, sweating and sleep disturbance.","Sexual dysfunction, delayed ejaculation or reduced libido.","Serotonin syndrome, hyponatremia, bleeding, mania and discontinuation symptoms; risk varies by agent."],interactionsAr:["MAOIs واللينيزوليد والميثيلين الأزرق وبعض الأدوية السيروتونينية قد تسبب متلازمة السيروتونين.","NSAIDs والأسبرين ومضادات التخثر قد تزيد النزف.","تثبيط CYP يختلف حسب المادة؛ فلوكسيتين وباروكسيتين مثبطان قويان لـCYP2D6."],interactionsEn:["MAOIs, linezolid, methylene blue and other serotonergic drugs may cause serotonin syndrome.","NSAIDs, aspirin and anticoagulants may increase bleeding.","CYP inhibition varies by agent; fluoxetine and paroxetine are strong CYP2D6 inhibitors."],doseAr:"لا توجد جرعة فئوية. تختلف جرعات البدء والمعايرة والحد الأقصى حسب المادة والاستطباب والعمر ووظائف الكلى والكبد؛ لا تحول جرعة سيرترالين إلى مادة أخرى.",doseEn:"No class-wide dose. Starting, titration and maximum doses vary by agent, indication, age and renal/hepatic function; never convert sertraline dosing to another agent.",precautionsAr:["قيّم خطر الانتحار والهوس والتداخلات قبل البدء وراقب بعد البدء أو تعديل الجرعة.","لا توقف فجأة؛ ضع خطة خفض تدريجي خاصة مع باروكسيتين وفينلافاكسين.","راقب الصوديوم لدى المسنين أو مستخدمي المدرات عند وجود عوامل خطورة.","راجع الحمل والرضاعة والتشخيص وخطة العلاج الشاملة."],precautionsEn:["Assess suicidality, mania and interactions before initiation; monitor after starting or dose changes.","Do not stop abruptly; plan tapering, particularly with paroxetine and venlafaxine.","Monitor sodium in older adults or diuretic users when risk factors are present.","Review pregnancy, lactation, diagnosis and the broader treatment plan."],resistanceAr:"لا توجد مقاومة جرثومية؛ عدم الاستجابة قد يتصل بالتشخيص أو الالتزام أو الجرعة أو مدة التجربة أو الاضطرابات المصاحبة.",resistanceEn:"Antimicrobial resistance does not apply; nonresponse may relate to diagnosis, adherence, dose, trial duration or comorbidities.",sources:[{title:"DailyMed – Sertraline tablets prescribing information",url:"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=687ebdc4-6946-454e-8d46-3207488ccf32"},{title:"NICE NG222 – Depression in adults",url:"https://www.nice.org.uk/guidance/ng222"}],review:"2026-12-25"}
+
+,
+ {id:"mineralocorticoid-receptor-antagonists",category:"cardiovascular",nameAr:"مضادات مستقبلات القشرانيات المعدنية",nameEn:"Mineralocorticoid receptor antagonists",familyAr:"مدرات البول وأدوية منظومة الرينين-أنجيوتنسين",familyEn:"Diuretics and renin–angiotensin system medicines",mechanismAr:"تثبط مستقبلات الألدوستيرون في الكلية، فتقلل احتباس الصوديوم والماء وفقد البوتاسيوم؛ تختلف الانتقائية والآثار الهرمونية.",mechanismEn:"Block renal aldosterone receptors, reducing sodium/water retention and potassium loss; selectivity and endocrine effects differ.",subgroupsAr:["سبيرونولاكتون: أقل انتقائية وله تأثيرات هرمونية.","إبليرينون: أكثر انتقائية لمستقبل القشرانيات المعدنية."],subgroupsEn:["Spironolactone: less selective, with endocrine effects.","Eplerenone: more selective for the mineralocorticoid receptor."],generationsAr:"لا يوجد تقسيم أجيال موحد؛ الفرق الأساسي الانتقائية والتأثيرات الهرمونية.",generationsEn:"No standardized generation scheme; main differences are selectivity and endocrine effects.",examplesAr:["سبيرونولاكتون: ملف فردي موجود في الدليل.","إبليرينون: فرد من الفئة وله نشرة مستقلة."],examplesEn:["Spironolactone: an individual profile is available.","Eplerenone: a class member with its own label."],indicationsAr:["قصور القلب لدى مرضى مختارين.","فرط الألدوستيرونية الأولي.","الوذمة وارتفاع الضغط المقاوم في حالات مختارة."],indicationsEn:["Heart failure in selected patients.","Primary hyperaldosteronism.","Edema and resistant hypertension in selected settings."],contraAr:["فرط بوتاسيوم أو قصور كلوي شديد بحسب المادة.","داء أديسون.","مشاركة أدوية رافعة للبوتاسيوم تتطلب مراقبة دقيقة."],contraEn:["Hyperkalemia or severe renal impairment according to agent.","Addison's disease.","Potassium-raising combinations require close monitoring."],adverseAr:["فرط بوتاسيوم وتدهور كلوي وهبوط ضغط.","تثدي واضطرابات طمث مع سبيرونولاكتون.","تجفاف واضطرابات شوارد."],adverseEn:["Hyperkalemia, renal impairment and hypotension.","Gynecomastia and menstrual effects with spironolactone.","Dehydration and electrolyte disturbances."],interactionsAr:["ACEI/ARB ومكملات البوتاسيوم قد تسبب فرط بوتاسيوم خطيراً.","NSAIDs قد تزيد الأذية الكلوية.","تجنب الجمع بين سبيرونولاكتون وإبليرينون."],interactionsEn:["ACEIs/ARBs and potassium supplements may cause serious hyperkalemia.","NSAIDs may increase renal injury.","Avoid combining spironolactone with eplerenone."],doseAr:"لا توجد جرعة فئوية؛ تختلف حسب الاستطباب ووظائف الكلى والبوتاسيوم.",doseEn:"No class-wide dose; varies by indication, renal function and potassium.",precautionsAr:["افحص البوتاسيوم والكرياتينين قبل البدء وخلال أسبوع ثم دورياً.","راجع eGFR والأدوية المصاحبة قبل رفع الجرعة.","راقب التثدي واضطرابات الطمث مع سبيرونولاكتون."],precautionsEn:["Check potassium and creatinine before initiation, within one week and periodically.","Review eGFR and concomitant medicines before titration.","Monitor gynecomastia and menstrual effects with spironolactone."],resistanceAr:"لا ينطبق مفهوم المقاومة الجرثومية؛ تتأثر الاستجابة بنشاط الألدوستيرون والحالة الكلوية.",resistanceEn:"Antimicrobial resistance does not apply; response depends on aldosterone activity and renal status.",sources:[{title:"DailyMed – Spironolactone prescribing information",url:"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=b68235bb-0940-4810-bbf4-2a7a0881de68"}],review:"2026-12-26"},
+ {id:"gabapentinoids",category:"neurologic",nameAr:"الغابابنتينويدات",nameEn:"Gabapentinoids",familyAr:"معدلات النقل العصبي ومضادات الاختلاج",familyEn:"Neuromodulators and anticonvulsants",mechanismAr:"ترتبط بالوحدة α2δ لقنوات الكالسيوم المعتمدة على الجهد وتقلل إطلاق نواقل استثارية؛ ليست ناهضات مباشرة لمستقبلات GABA.",mechanismEn:"Bind the α2δ subunit of voltage-gated calcium channels and reduce excitatory neurotransmitter release; they are not direct GABA agonists.",subgroupsAr:["غابابنتين وبريغابالين؛ تختلف الاستطبابات والحرائك والتوافر الحيوي.","الجرعات ليست متكافئة ميليغراماً بميليغرام."],subgroupsEn:["Gabapentin and pregabalin; indications and pharmacokinetics differ.","Doses are not milligram-for-milligram interchangeable."],generationsAr:"لا توجد أجيال معيارية؛ الاختلافات الدوائية والسريرية مهمة بين المادتين.",generationsEn:"No standardized generations; clinically important differences exist between agents.",examplesAr:["بريغابالين وغابابنتين: ملفان فرديان في الدليل."],examplesEn:["Pregabalin and gabapentin: individual profiles are available."],indicationsAr:["ألم الاعتلال العصبي في استطبابات محددة.","علاج مساعد لبعض النوبات الجزئية حسب المادة والعمر.","الألم العضلي الليفي للبريغابالين وفق النشرة."],indicationsEn:["Neuropathic pain in selected indications.","Adjunctive therapy for selected partial-onset seizures.","Fibromyalgia for pregabalin according to labeling."],contraAr:["تحسس معروف للمادة.","القصور الكلوي يستلزم تعديل الجرعة والفواصل.","الحذر مع الأفيونات ومثبطات CNS والمرض التنفسي."],contraEn:["Known hypersensitivity.","Renal impairment requires dose and interval adjustment.","Use caution with opioids, CNS depressants and respiratory disease."],adverseAr:["دوخة ونعاس وترنح وتشوش الرؤية.","وذمة محيطية وزيادة وزن.","تثبيط تنفسي مع الأفيونات؛ أعراض انسحاب عند الإيقاف السريع."],adverseEn:["Dizziness, somnolence, ataxia and blurred vision.","Peripheral edema and weight gain.","Respiratory depression with opioids; withdrawal with rapid discontinuation."],interactionsAr:["الأفيونات والبنزوديازيبينات والكحول تزيد التهدئة وتثبيط التنفس.","مضادات الحموضة Al/Mg تقلل امتصاص الغابابنتين ويجب الفصل.","بيوغليتازون قد يزيد الوذمة مع بريغابالين."],interactionsEn:["Opioids, benzodiazepines and alcohol increase sedation and respiratory depression.","Al/Mg antacids reduce gabapentin absorption; separate doses.","Pioglitazone may increase edema with pregabalin."],doseAr:"لا توجد جرعة فئوية ولا تحويل مباشر بين غابابنتين وبريغابالين؛ تختلف الجرعة حسب المادة والاستطباب ووظيفة الكلى.",doseEn:"No class-wide dose or direct gabapentin-to-pregabalin conversion; dosing varies by agent, indication and renal function.",precautionsAr:["قيّم وظائف الكلى قبل البدء.","حذر من القيادة حتى معرفة أثر النعاس والدوخة.","لا توقف فجأة؛ خفض تدريجي.","راقب تثبيط التنفس مع الأفيونات."],precautionsEn:["Assess renal function before initiation.","Warn about driving until sedation and dizziness are known.","Do not stop abruptly; taper gradually.","Monitor respiratory depression with opioids."],resistanceAr:"لا ينطبق مفهوم المقاومة الجرثومية؛ قد يتراجع الأثر بسبب عدم الالتزام أو تقدم المرض أو جرعة غير ملائمة للكلية.",resistanceEn:"Antimicrobial resistance does not apply; reduced response may reflect adherence, disease progression or renal dosing.",sources:[{title:"DailyMed – Pregabalin prescribing information",url:"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=d8ca08a5-92a1-4efa-9ecd-c228a1fb63a3"},{title:"DailyMed – Gabapentin prescribing information",url:"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=507bf6d0-e7a2-413d-9848-cd2445a1411d"}],review:"2026-12-26"},
+ {id:"sulfonylureas",category:"metabolic",nameAr:"السلفونيل يوريا",nameEn:"Sulfonylureas",familyAr:"محفزات إفراز الإنسولين",familyEn:"Insulin secretagogues",mechanismAr:"ترتبط بمستقبل SUR1 في قنوات KATP بخلايا بيتا البنكرياسية وتغلقها، فتحفز إفراز الإنسولين؛ يعتمد التأثير على وظيفة خلايا بيتا.",mechanismEn:"Bind SUR1 on pancreatic beta-cell KATP channels, closing them and stimulating insulin release; efficacy depends on beta-cell function.",subgroupsAr:["غليبيزيد وغليميبيريد وغليكلازيد من أفراد الجيل الثاني.","غليبوريد/غليبينكلاميد قد يسبب نقص سكر مطولاً خاصة لدى المسنين أو القصور الكلوي."],subgroupsEn:["Glipizide, glimepiride and gliclazide are second-generation agents.","Glyburide/glibenclamide may cause prolonged hypoglycemia, especially in older adults or renal impairment."],generationsAr:"التقسيم إلى جيل أول وثانٍ تاريخي ولا يثبت وحده الأفضلية أو السلامة.",generationsEn:"First/second-generation terminology is historical and does not by itself establish superiority or safety.",examplesAr:["غليبيزيد: ملف فردي موجود في الدليل.","غليكلازيد وغليميبيريد: أفراد آخرون مع اختلاف تعليمات كل مادة."],examplesEn:["Glipizide: an individual profile is available.","Gliclazide and glimepiride are other members with agent-specific instructions."],indicationsAr:["السكري من النمط الثاني عند وجود وظيفة متبقية لخلايا بيتا.","لا تستخدم في السكري من النمط الأول أو الحماض الكيتوني."],indicationsEn:["Type 2 diabetes when residual beta-cell function is present.","Not for type 1 diabetes or diabetic ketoacidosis."],contraAr:["السكري من النمط الأول والحماض الكيتوني.","نقص سكر متكرر أو خطر مرتفع لا يمكن ضبطه.","الحذر في القصور الكلوي والكبدي وكبار السن."],contraEn:["Type 1 diabetes and diabetic ketoacidosis.","Recurrent hypoglycemia or unmitigated high risk.","Use caution in renal/hepatic impairment and older adults."],adverseAr:["نقص سكر قد يكون شديداً أو مطولاً.","زيادة وزن.","اضطرابات هضمية وطفح؛ تفاعلات دموية أو كبدية نادرة."],adverseEn:["Hypoglycemia, potentially severe or prolonged.","Weight gain.","Gastrointestinal symptoms and rash; rare hematologic or hepatic reactions."],interactionsAr:["الكحول وبعض مضادات الفطريات والماكروليدات قد تزيد نقص السكر.","حاصرات بيتا قد تخفي أعراض نقص السكر.","الكورتيكوستيرويدات ومدرات الثيازيد قد ترفع السكر."],interactionsEn:["Alcohol and selected antifungals or macrolides may increase hypoglycemia.","Beta-blockers may mask hypoglycemia symptoms.","Corticosteroids and thiazides may raise glucose."],doseAr:"لا توجد جرعة فئوية؛ تختلف حسب المادة والشكل والوجبات ووظائف الكلى والكبد. لا تنقل جرعة غليبيزيد إلى مادة أخرى.",doseEn:"No class-wide dose; varies by agent, formulation, meals and renal/hepatic function. Do not transfer glipizide dosing to another agent.",precautionsAr:["راجع انتظام الوجبات وقدرة المريض على التعرف على نقص السكر.","اختر بحذر لدى المسنين والقصور الكلوي.","راجع التداخلات عند بدء أو إيقاف مضاد حيوي أو فطري.","راقب HbA1c والسكر وخطر نقص السكر."],precautionsEn:["Review meal regularity and ability to recognize hypoglycemia.","Use caution in older adults and renal impairment.","Review interactions when antibiotics or antifungals are started or stopped.","Monitor HbA1c, glucose and hypoglycemia risk."],resistanceAr:"لا ينطبق مفهوم المقاومة الجرثومية؛ قد تقل الفعالية مع تراجع وظيفة خلايا بيتا.",resistanceEn:"Antimicrobial resistance does not apply; efficacy may decline as beta-cell function deteriorates.",sources:[{title:"DailyMed – Glipizide tablets prescribing information",url:"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ccfa5a38-3f90-48f4-b226-51e91497c06f"}],review:"2026-12-26"}
+,
+ {"id":"bph-pharmacotherapy","category":"urologic","nameAr":"العلاج الدوائي لتضخم البروستاتا الحميد","nameEn":"Benign prostatic hyperplasia pharmacotherapy","familyAr":"أدوية أعراض المسالك البولية السفلية","familyEn":"Lower urinary tract symptom medicines","mechanismAr":"تستهدف العلاجات مكونين مختلفين: حاصرات ألفا-1 تخفف التوتر العضلي الديناميكي في البروستاتا وعنق المثانة، ومثبطات 5-ألفا ريدكتاز تقلل DHT وتؤدي إلى انكماش تدريجي للبروستاتا المتضخمة. لا تتبادل المجموعتان الجرعات أو سرعة بدء التأثير.","mechanismEn":"Therapy targets two different components: alpha-1 blockers reduce dynamic smooth-muscle tone in the prostate/bladder neck, while 5-alpha-reductase inhibitors reduce DHT and gradually shrink enlarged prostate tissue. Their doses and onset are not interchangeable.","subgroupsAr":["حاصرات ألفا-1: تامسولوسين وألفوزوسين ودوكسازوسين؛ تخفف الأعراض بسرعة نسبية ولا تصغر البروستاتا.","مثبطات 5-ألفا ريدكتاز: فيناستيرايد ودوتاستيرايد؛ تحتاج أشهراً وقد تقلل خطر الاحتباس والجراحة لدى مرضى مختارين.","العلاج المركب قد يفيد عند وجود تضخم واضح وأعراض مزعجة، بعد تقييم الضغط والآثار الجنسية."],"subgroupsEn":["Alpha-1 blockers: tamsulosin, alfuzosin and doxazosin; provide relatively faster symptom relief but do not shrink the prostate.","5-alpha-reductase inhibitors: finasteride and dutasteride; require months and may reduce retention/surgery risk in selected men.","Combination therapy may benefit men with demonstrable enlargement and bothersome symptoms after reviewing blood pressure and sexual adverse effects."],"generationsAr":"لا يوجد تقسيم موحد إلى أجيال؛ التصنيف السريري بحسب آلية العمل ودرجة الانتقائية ووجود تضخم البروستاتا.","generationsEn":"There is no universal generation system; classify by mechanism, receptor selectivity and prostate enlargement.","examplesAr":["تامسولوسين: حاصر ألفا-1A؛ انتبه لهبوط الضغط ومتلازمة القزحية المرنة.","فيناستيرايد: مثبط 5-ألفا ريدكتاز؛ راقب PSA وناقش التأخر في بدء التأثير."],"examplesEn":["Tamsulosin: alpha-1A blocker; consider hypotension and intraoperative floppy iris syndrome.","Finasteride: 5-alpha-reductase inhibitor; account for PSA changes and delayed onset."],"indicationsAr":["أعراض تضخم البروستاتا الحميد بعد تقييم سريري واستبعاد الأسباب الأخرى.","قد يستخدم العلاج المركب عند تضخم البروستاتا وخطر تقدم الأعراض."],"indicationsEn":["BPH symptoms after clinical assessment and exclusion of other causes.","Combination treatment may be considered with prostate enlargement and progression risk."],"contraAr":["احتباس بول حاد أو بيلة دموية أو عدوى متكررة أو ألم/قصور كلوي يستلزم تقييماً عاجلاً وليس الاكتفاء بالعلاج العرضي.","الحذر مع هبوط الضغط والإغماء لدى حاصرات ألفا.","فيناستيرايد غير مخصص للنساء أو الأطفال ومضاد استطباب في الحمل."],"contraEn":["Acute urinary retention, hematuria, recurrent infection, pain or renal impairment requires assessment rather than symptomatic treatment alone.","Use alpha-blockers cautiously with orthostatic hypotension or syncope.","Finasteride is not for females or children and is contraindicated in pregnancy."],"adverseAr":["حاصرات ألفا: دوخة وهبوط ضغط واضطراب القذف؛ وقد تؤثر في جراحة الساد.","مثبطات 5-ألفا ريدكتاز: اضطرابات جنسية أو ثديية وانخفاض PSA."],"adverseEn":["Alpha-blockers: dizziness, hypotension and ejaculatory dysfunction; may affect cataract surgery.","5-alpha-reductase inhibitors: sexual or breast adverse effects and reduced PSA."],"interactionsAr":["حاصرات ألفا مع مثبطات PDE5 أو خافضات الضغط قد تسبب هبوط ضغط عرضياً.","مثبطات CYP3A4 قد ترفع تعرض بعض حاصرات ألفا.","فيناستيرايد يغير قراءة PSA ويجب تفسيرها وفق ذلك."],"interactionsEn":["Alpha-blockers with PDE5 inhibitors or antihypertensives may cause symptomatic hypotension.","CYP3A4 inhibitors may increase exposure to selected alpha-blockers.","Finasteride alters PSA interpretation and results must be adjusted clinically."],"doseAr":"لا توجد جرعة فئوية؛ لكل مادة ونشرة جرعة مستقلة. لا تخلط تامسولوسين 0.4 mg مع فيناستيرايد 5 mg ولا تعتبرهما بديلين.","doseEn":"No class-wide dose; each agent has its own label and regimen. Do not confuse tamsulosin 0.4 mg with finasteride 5 mg or treat them as interchangeable.","precautionsAr":["استبعد سرطان البروستاتا والأسباب الأخرى للأعراض حسب العمر والفحص وPSA.","اسأل عن جراحة الساد الحالية أو المخطط لها قبل حاصرات ألفا.","اشرح أن مثبطات 5-ألفا ريدكتاز تحتاج أشهراً لظهور الفائدة.","راجع ضغط الدم والوظيفة الجنسية وPSA والمتابعة."],"precautionsEn":["Assess for prostate cancer and alternative causes using age-appropriate examination and PSA evaluation.","Ask about current or planned cataract surgery before alpha-blockers.","Explain that 5-alpha-reductase inhibitors take months to provide benefit.","Review blood pressure, sexual function, PSA and follow-up."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ قد تتغير الاستجابة مع تقدم المرض أو عدم الالتزام.","resistanceEn":"Antimicrobial resistance does not apply; response may change with disease progression or adherence.","sources":[{"title":"DailyMed – Tamsulosin prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=13a5032d-0be1-4001-916e-459f0b1a051d"},{"title":"DailyMed – Finasteride prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=a7a3af01-de3f-4cd4-ba05-a41ca0544ac2"}],"review":"2026-12-26"},
+ {"id":"antiepileptic-sodium-channel-blockers","category":"neurologic","nameAr":"مضادات الاختلاج الحاصرة لقنوات الصوديوم","nameEn":"Sodium-channel-blocking antiseizure medicines","familyAr":"مضادات الاختلاج","familyEn":"Antiseizure medicines","mechanismAr":"تقلل التفريغ العصبي المتكرر عبر تثبيت قنوات الصوديوم المعتمدة على الجهد في الحالة غير الفعالة. تختلف المواد في طيف الاختلاجات والاستقلاب والتداخلات والمخاطر الوراثية؛ ولا تعني آلية مشتركة أنها قابلة للاستبدال.","mechanismEn":"Reduce repetitive neuronal firing by stabilizing voltage-gated sodium channels in the inactivated state. Agents differ in seizure spectrum, metabolism, interactions and pharmacogenetic risks; a shared mechanism does not make them interchangeable.","subgroupsAr":["كاربامازيبين وأوكسكاربازيبين: مشتقات dibenzazepine مع تحريض إنزيمي وتداخلات مهمة.","لاموتريجين: يحتاج معايرة بطيئة لتقليل خطر الطفح الجلدي الشديد.","فينيـتوين: حركية غير خطية ومجال علاجي ضيق ومراقبة مستويات."],"subgroupsEn":["Carbamazepine and oxcarbazepine: dibenzazepine derivatives with important enzyme-induction and interaction effects.","Lamotrigine: requires slow titration to reduce serious rash risk.","Phenytoin: nonlinear kinetics, narrow therapeutic range and level monitoring."],"generationsAr":"لا يوجد تقسيم عالمي ثابت إلى أجيال؛ التصنيف بحسب البنية والطيف والحرائك والتداخلات.","generationsEn":"There is no universally accepted generation scheme; classification is based on structure, spectrum, pharmacokinetics and interactions.","examplesAr":["كاربامازيبين: للنوبات المحددة وألم العصب ثلاثي التوائم؛ يتطلب مراجعة الدم والكبد والشوارد والتداخلات.","لاموتريجين وفينيتوين وأوكسكاربازيبين: لكل منها استطبابات ومعايرة وتحذيرات مختلفة."],"examplesEn":["Carbamazepine: selected seizures and trigeminal neuralgia; requires hematologic, hepatic, electrolyte and interaction review.","Lamotrigine, phenytoin and oxcarbazepine have distinct indications, titration and safety requirements."],"indicationsAr":["أنواع مختارة من الاختلاجات وفق المادة الفعالة والتصنيف التشخيصي.","بعض آلام الأعصاب مثل ألم العصب ثلاثي التوائم مع مواد محددة."],"indicationsEn":["Selected seizure types according to the agent and seizure classification.","Selected neuropathic pain disorders such as trigeminal neuralgia with specific agents."],"contraAr":["لا تستخدم الفئة ككتلة واحدة؛ تحقق من نوع الاختلاج، فبعض المواد قد تفاقم أنماطاً معينة.","الحذر عند اضطرابات الدم أو الكبد أو القلب والتداخلات الدوائية.","تتطلب بعض المواد تقييماً دوائياً وراثياً بحسب الأصل السكاني."],"contraEn":["Do not treat the class as interchangeable; verify seizure type because some agents worsen particular seizure syndromes.","Use caution with hematologic, hepatic or cardiac disease and interacting medicines.","Some agents require ancestry-informed pharmacogenetic assessment."],"adverseAr":["دوخة ونعاس وازدواج رؤية وترنح.","طفح جلدي وقد تحدث تفاعلات جلدية مهددة للحياة.","نقص صوديوم أو اضطرابات دموية أو كبدية بحسب المادة."],"adverseEn":["Dizziness, somnolence, diplopia and ataxia.","Rash, including potentially life-threatening cutaneous reactions.","Hyponatremia and agent-specific hematologic or hepatic toxicity."],"interactionsAr":["الكاربامازيبين محفز إنزيمي قوي وقد يخفض فعالية أدوية كثيرة وموانع الحمل.","مثبطات CYP3A4 قد ترفع مستويات الكاربامازيبين.","الجمع بين مضادات الاختلاج قد يغير المستويات والسمية؛ راجع النشرة لكل تركيبة."],"interactionsEn":["Carbamazepine is a strong enzyme inducer and may reduce the effectiveness of many drugs and contraceptives.","CYP3A4 inhibitors may increase carbamazepine concentrations.","Antiseizure combinations may alter levels and toxicity; review each combination against its label."],"doseAr":"لا توجد جرعة فئوية؛ تختلف حسب نوع الاختلاج والعمر والشكل ووظائف الأعضاء والتداخلات. لا توقف مضاد الاختلاج فجأة ولا تنقل جداول المعايرة بين المواد.","doseEn":"No class-wide dose; regimens vary by seizure type, age, formulation, organ function and interactions. Never stop antiseizure therapy abruptly or transfer titration schedules between agents.","precautionsAr":["صنف نوع الاختلاج قبل اختيار المادة.","راجع التداخلات والالتزام وخطر الحمل والفعالية على موانع الحمل.","راقب الدم والكبد والصوديوم والمستويات الدوائية حسب المادة.","اطلب تقييماً عاجلاً عند طفح شديد أو تقرحات مخاطية أو أعراض دموية."],"precautionsEn":["Classify seizure type before selecting an agent.","Review interactions, adherence, pregnancy risk and effects on contraceptive efficacy.","Monitor CBC, liver tests, sodium and drug levels according to the specific agent.","Urgently assess severe rash, mucosal lesions or hematologic symptoms."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ فشل العلاج يستدعي مراجعة التشخيص والالتزام والجرعة والتداخلات.","resistanceEn":"Antimicrobial resistance does not apply; treatment failure requires review of diagnosis, adherence, dose and interactions.","sources":[{"title":"DailyMed – Carbamazepine tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=6183e248-76a7-9a35-e063-6294a90a527d"}],"review":"2026-12-26"},
+ {"id":"basal-insulin-analogues","category":"metabolic","nameAr":"نظائر الإنسولين القاعدي طويلة المفعول","nameEn":"Long-acting basal insulin analogues","familyAr":"الإنسولينات","familyEn":"Insulins","mechanismAr":"تنشط مستقبل الإنسولين وتوفر تغطية قاعدية ممتدة لتقليل إنتاج الغلوكوز الكبدي وضبط سكر الصيام. تختلف المستحضرات في التركيز ومدة التأثير والخصائص الحركية ولا تتبادل وحداتها تلقائياً.","mechanismEn":"Activate insulin receptors and provide prolonged basal coverage to reduce hepatic glucose output and control fasting glucose. Products differ in concentration, duration and pharmacokinetics; units are not automatically interchangeable.","subgroupsAr":["إنسولين غلارجين U-100: مستحضرات مثل Lantus وBasaglar وفق تسجيل البلد.","إنسولين غلارجين U-300: تركيز أعلى وخصائص حركية مختلفة؛ لا تحول الأقلام دون تعليمات المنتج.","إنسولين ديتيمير وديغلوديك: نظائر قاعدية أخرى تختلف في المدة والتوقيت."],"subgroupsEn":["Insulin glargine U-100: products such as Lantus and Basaglar where locally approved.","Insulin glargine U-300: higher concentration with different pharmacokinetics; do not convert pens without product instructions.","Insulin detemir and degludec are other basal analogues with different duration and timing."],"generationsAr":"لا يوجد تصنيف أجيال موحد؛ الأفضل التصنيف بحسب الجزيء والتركيز ومدة التأثير.","generationsEn":"No universal generation scheme; classify by molecule, concentration and duration of action.","examplesAr":["إنسولين غلارجين: تغطية قاعدية طويلة؛ لا يستخدم لعلاج الحماض الكيتوني أو نقص السكر الحاد."],"examplesEn":["Insulin glargine: long basal coverage; not for diabetic ketoacidosis or acute hypoglycemia."],"indicationsAr":["السكري من النمط الأول مع إنسولين وجبات مناسب.","السكري من النمط الثاني عندما تستدعي السيطرة إضافة إنسولين قاعدي."],"indicationsEn":["Type 1 diabetes with appropriate mealtime insulin.","Type 2 diabetes when basal insulin is required for glycemic control."],"contraAr":["نقص سكر الدم الحالي أو تحسس شديد.","عدم التحقق من التركيز والقلم قد يؤدي إلى أخطاء جرعات خطيرة."],"contraEn":["Current hypoglycemia or serious hypersensitivity.","Failure to verify concentration and pen may cause serious dosing errors."],"adverseAr":["نقص سكر الدم وزيادة الوزن وتفاعلات موضع الحقن.","نقص بوتاسيوم الدم والحثل الشحمي."],"adverseEn":["Hypoglycemia, weight gain and injection-site reactions.","Hypokalemia and lipodystrophy."],"interactionsAr":["حاصرات بيتا قد تخفي أعراض نقص السكر.","الكورتيكوستيرويدات والثيازيدات قد ترفع السكر.","الكحول وأدوية خفض السكر الأخرى قد تزيد نقص السكر."],"interactionsEn":["Beta-blockers may mask hypoglycemia symptoms.","Corticosteroids and thiazides may raise glucose.","Alcohol and other glucose-lowering agents may increase hypoglycemia."],"doseAr":"لا توجد جرعة فئوية؛ الجرعة فردية بحسب نوع السكري والوزن والإنسولين السابق وسكر الدم. تحقق من التركيز والمنتج ولا تحول U-100 إلى U-300 تلقائياً.","doseEn":"No class-wide dose; individualize by diabetes type, weight, prior insulin and glucose. Verify product concentration and never automatically convert U-100 to U-300.","precautionsAr":["تثقيف المريض حول نقص السكر وخطة أيام المرض.","تدوير مواضع الحقن وعدم مشاركة الأقلام.","مراجعة الخطة عند تغير الغذاء أو النشاط أو وظيفة الكلى."],"precautionsEn":["Educate on hypoglycemia and sick-day plans.","Rotate injection sites and never share pens.","Review regimen when diet, activity or renal function changes."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"DailyMed – Basaglar (insulin glargine) prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=0ad21db3-2b1c-4ed9-a687-bdd6a74d0aae"}],"review":"2026-12-26"},
+ {"id":"xanthine-oxidase-inhibitors","category":"musculoskeletal","nameAr":"مثبطات أوكسيداز الزانثين","nameEn":"Xanthine oxidase inhibitors","familyAr":"خافضات اليورات","familyEn":"Urate-lowering medicines","mechanismAr":"تثبط إنزيم أوكسيداز الزانثين فتقلل تصنيع حمض البول. تستخدم للخفض المزمن لليورات وليست مسكنات فورية لنوبة النقرس.","mechanismEn":"Inhibit xanthine oxidase to reduce uric acid production. They are used for chronic urate lowering, not immediate analgesia for an acute gout flare.","subgroupsAr":["ألوبورينول: خيار شائع يبدأ بجرعة منخفضة ويعاير حتى هدف حمض البول.","فيبوكسوستات: بديل مثبط لأوكسيداز الزانثين مع اعتبارات قلبية وعائية ونشرة خاصة."],"subgroupsEn":["Allopurinol: common option started low and titrated to serum-urate target.","Febuxostat: alternative xanthine oxidase inhibitor with specific cardiovascular considerations and labeling."],"generationsAr":"لا يوجد تقسيم أجيال؛ التصنيف بحسب المادة الفعالة وملف السلامة.","generationsEn":"No generation system; classify by active agent and safety profile.","examplesAr":["ألوبورينول: النقرس المزمن وفرط اليورات المحدد الاستطباب."],"examplesEn":["Allopurinol: chronic gout and selected urate-related indications."],"indicationsAr":["النقرس المزمن عند تحقق استطباب خفض اليورات.","فرط حمض البول المرتبط بعلاج الأورام أو حالات محددة من الحصيات وفق النشرة."],"indicationsEn":["Chronic gout when urate-lowering therapy is indicated.","Tumor-therapy-associated hyperuricemia or selected stone disease according to labeling."],"contraAr":["تحسس شديد سابق للألوبورينول.","الحذر في القصور الكلوي والطفح وتاريخ فرط التحسس.","لا يعالج ألم نوبة النقرس فورياً."],"contraEn":["Prior serious allopurinol hypersensitivity.","Use caution with renal impairment, rash or hypersensitivity history.","Does not provide immediate relief of acute gout pain."],"adverseAr":["طفح جلدي وقد تحدث تفاعلات جلدية أو جهازية خطيرة.","اضطرابات كبدية أو دموية نادرة.","نوبات نقرس في بداية العلاج."],"adverseEn":["Rash, including rare severe cutaneous or systemic reactions.","Rare hepatic or hematologic abnormalities.","Gout flares when treatment is initiated."],"interactionsAr":["أزاثيوبرين وميركابتوبورين: تداخل خطير قد يسبب تثبيط نقي العظم.","أموكسيسيلين أو أمبيسيلين قد يزيد الطفح.","الثيازيدات مع القصور الكلوي قد تزيد خطر فرط التحسس."],"interactionsEn":["Azathioprine and mercaptopurine: serious interaction with bone-marrow suppression risk.","Amoxicillin or ampicillin may increase rash.","Thiazides in renal impairment may increase hypersensitivity risk."],"doseAr":"لا توجد جرعة فئوية؛ الألوبورينول يبدأ منخفضاً ويعاير بحسب حمض البول والكلية، بينما تختلف جرعات فيبوكسوستات ومخاطره.","doseEn":"No class-wide dose; allopurinol is started low and titrated to urate and renal function, while febuxostat has a different regimen and risk profile.","precautionsAr":["قياس حمض البول ووظائف الكلى والكبد قبل العلاج وخلاله.","النظر في HLA-B*58:01 وفق عوامل الخطورة والأصل.","الوقاية من نوبات البدء وفق الإرشادات."],"precautionsEn":["Measure serum urate and renal/hepatic function before and during treatment.","Consider HLA-B*58:01 according to risk factors and ancestry.","Use flare prophylaxis at initiation according to guidelines."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"DailyMed – Allopurinol tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=19a138b8-d225-03e6-f762-abe71560204b"}],"review":"2026-12-26"},
+ {"id":"sv2a-antiseizure-medicines","category":"neurologic","nameAr":"مضادات الاختلاج المرتبطة ببروتين SV2A","nameEn":"SV2A-binding antiseizure medicines","familyAr":"مضادات الاختلاج","familyEn":"Antiseizure medicines","mechanismAr":"ترتبط ببروتين الحويصلات المشبكية SV2A وتعدل إطلاق النواقل العصبية؛ تختلف المواد في الطيف والاستقلاب والطرح الكلوي.","mechanismEn":"Bind synaptic vesicle protein SV2A and modulate neurotransmitter release; agents differ in spectrum, metabolism and renal elimination.","subgroupsAr":["ليفيتيراسيتام: طيف واسع نسبياً مع تداخلات استقلابية محدودة، لكنه قد يؤثر في المزاج والسلوك.","بريفيراسيتام: عامل آخر يرتبط بـSV2A وله ملف حرائك واستطبابات مختلف."],"subgroupsEn":["Levetiracetam: relatively broad spectrum with few metabolic interactions, but may affect mood and behavior.","Brivaracetam: another SV2A ligand with distinct pharmacokinetics and indications."],"generationsAr":"لا يوجد تصنيف أجيال موحد؛ التصنيف بحسب الارتباط بـSV2A والمادة والاستطباب.","generationsEn":"No standardized generation scheme; classify by SV2A binding, agent and indication.","examplesAr":["ليفيتيراسيتام: يحتاج تعديل الجرعة في القصور الكلوي ومراقبة السلوك والمزاج."],"examplesEn":["Levetiracetam: requires renal dose adjustment and monitoring of mood and behavior."],"indicationsAr":["أنواع محددة من النوبات الجزئية والمعممة والرمعية العضلية بحسب العمر والنشرة."],"indicationsEn":["Selected partial-onset, generalized tonic-clonic and myoclonic seizure types according to age and labeling."],"contraAr":["تحسس للمادة الفعالة.","القصور الكلوي يستلزم تعديل جرعة ليفيتيراسيتام.","الحذر مع اضطرابات المزاج أو السلوك."],"contraEn":["Hypersensitivity to the active agent.","Renal impairment requires levetiracetam dose adjustment.","Use caution with mood or behavioral disorders."],"adverseAr":["نعاس ودوخة ووهن واضطراب تناسق.","تغيرات مزاجية وسلوكية وعدوانية أو اكتئاب.","طفح أو فرط تحسس نادر."],"adverseEn":["Somnolence, dizziness, asthenia and coordination problems.","Mood and behavioral changes, aggression or depression.","Rare rash or hypersensitivity."],"interactionsAr":["تداخلات استقلابية أقل من كثير من مضادات الاختلاج؛ راجع المهدئات والكحول.","بروبينسيد قد يؤثر في طرح مستقلب ليفيتيراسيتام."],"interactionsEn":["Fewer metabolic interactions than many antiseizure drugs; review sedatives and alcohol.","Probenecid may affect clearance of a levetiracetam metabolite."],"doseAr":"لا توجد جرعة فئوية؛ ليفيتيراسيتام يحدد بحسب نوع النوبة والعمر والوزن والكلية والشكل الدوائي.","doseEn":"No class-wide dose; levetiracetam dosing depends on seizure type, age, weight, renal function and formulation.","precautionsAr":["لا توقف العلاج فجأة.","راقب تغير المزاج والسلوك والأفكار الانتحارية.","عدل الجرعة بحسب تصفية الكرياتينين."],"precautionsEn":["Do not stop treatment abruptly.","Monitor mood, behavior and suicidal ideation.","Adjust dose according to creatinine clearance."],"resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية.","resistanceEn":"Antimicrobial resistance does not apply.","sources":[{"title":"DailyMed – Levetiracetam tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e31c6830-4647-4481-b4f1-494a52c48b1b"}],"review":"2026-12-26"}
+,
+ {
+  "id": "dpp4-inhibitors",
+  "category": "metabolic",
+  "nameAr": "مثبطات إنزيم ديبيبتيديل ببتيداز-4 (DPP-4)",
+  "nameEn": "Dipeptidyl peptidase-4 (DPP-4) inhibitors",
+  "familyAr": "أدوية خفض سكر الدم المعتمدة على الإنكريتين",
+  "familyEn": "Incretin-based glucose-lowering medicines",
+  "mechanismAr": "تثبط إنزيم DPP-4 المسؤول عن تعطيل هرموني GLP-1 وGIP، فتزيد إفراز الإنسولين المعتمد على الغلوكوز وتخفض الغلوكاغون. تأثيرها على الوزن وخطر نقص السكر محدود عند استخدامها منفردة.",
+  "mechanismEn": "Inhibit DPP-4, the enzyme that degrades GLP-1 and GIP, thereby increasing glucose-dependent insulin secretion and reducing glucagon. Weight effects and hypoglycemia risk are generally modest when used alone.",
+  "subgroupsAr": [
+   "سيتاغلبتين: يحتاج تعديل الجرعة بحسب eGFR.",
+   "ليناغلبتين: لا يحتاج عادة تعديل جرعة كلوية.",
+   "ساكساغلبتين وألوغلبتين: لهما اعتبارات قلبية/كلوية خاصة بحسب النشرة."
+  ],
+  "subgroupsEn": [
+   "Sitagliptin: dose adjustment is required according to eGFR.",
+   "Linagliptin: generally does not require renal dose adjustment.",
+   "Saxagliptin and alogliptin have agent-specific heart-failure and renal considerations."
+  ],
+  "generationsAr": "لا يوجد تصنيف أجيال معتمد؛ تصنف بحسب المادة والحرائك والطرح الكلوي.",
+  "generationsEn": "No standardized generations; classify by molecule, pharmacokinetics and renal elimination.",
+  "examplesAr": [
+   "سيتاغلبتين، ليناغلبتين، ساكساغلبتين، ألوغلبتين."
+  ],
+  "examplesEn": [
+   "Sitagliptin, linagliptin, saxagliptin and alogliptin."
+  ],
+  "indicationsAr": [
+   "السكري من النمط الثاني لدى البالغين كإضافة للحمية والنشاط البدني، منفردة أو مع أدوية أخرى وفق النشرة."
+  ],
+  "indicationsEn": [
+   "Type 2 diabetes in adults as an adjunct to diet and exercise, alone or with other agents according to labeling."
+  ],
+  "contraAr": [
+   "لا تستخدم لعلاج السكري من النمط الأول أو الحماض الكيتوني.",
+   "فرط التحسس للمادة؛ راجع تاريخ التهاب البنكرياس وأعراضه.",
+   "تختلف تحذيرات قصور القلب والجرعات الكلوية بحسب المادة."
+  ],
+  "contraEn": [
+   "Not for type 1 diabetes or diabetic ketoacidosis.",
+   "Hypersensitivity; review pancreatitis history and symptoms.",
+   "Heart-failure warnings and renal dosing differ by individual agent."
+  ],
+  "adverseAr": [
+   "التهاب أنف وبلعوم وصداع.",
+   "التهاب بنكرياس حاد نادر لكنه مهم.",
+   "ألم مفاصل شديد أو فقاع جلدي أو وذمة وعائية نادرة.",
+   "نقص سكر عند المشاركة مع الإنسولين أو السلفونيل يوريا."
+  ],
+  "adverseEn": [
+   "Nasopharyngitis and headache.",
+   "Rare but important acute pancreatitis.",
+   "Uncommon severe arthralgia, bullous pemphigoid or angioedema.",
+   "Hypoglycemia when combined with insulin or sulfonylureas."
+  ],
+  "interactionsAr": [
+   "الإنسولين والسلفونيل يوريا يزيدان نقص السكر؛ قد تحتاج جرعاتهما إلى خفض.",
+   "بعض المواد تتأثر بمثبطات أو محفزات ناقلات/إنزيمات محددة؛ راجع النشرة لكل دواء."
+  ],
+  "interactionsEn": [
+   "Insulin and sulfonylureas increase hypoglycemia risk; their doses may need reduction.",
+   "Some agents are affected by specific transporter/enzyme inhibitors or inducers; check each product label."
+  ],
+  "doseAr": "لا توجد جرعة فئوية؛ الجرعة وتعديلها الكلوي خاصان بكل مادة فعالة.",
+  "doseEn": "No class-wide dose; dosing and renal adjustment are molecule-specific.",
+  "precautionsAr": [
+   "راقب أعراض التهاب البنكرياس وأوقف الدواء عند الاشتباه حتى التقييم.",
+   "راجع eGFR والجرعة لكل مادة على حدة.",
+   "لا تجمع روتينياً DPP-4 inhibitor مع GLP-1 receptor agonist لغياب فائدة إضافية مثبتة عادة."
+  ],
+  "precautionsEn": [
+   "Assess for pancreatitis symptoms and withhold treatment if suspected pending evaluation.",
+   "Review eGFR and dosing for each molecule individually.",
+   "Do not routinely combine a DPP-4 inhibitor with a GLP-1 receptor agonist because additional benefit is generally not established."
+  ],
+  "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+  "resistanceEn": "Antimicrobial resistance does not apply.",
+  "sources": [
+   {
+    "title": "DailyMed – Sitagliptin prescribing information",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=1fcc6005-bf54-4212-859c-8358c23e9358&type=display"
+   },
+   {
+    "title": "FDA – Drugs@FDA / Januvia label information",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=021995"
+   }
+  ],
+  "review": "2026-12-26"
+ },
+ {
+  "id": "serotonin-5ht3-antagonists",
+  "category": "gastrointestinal",
+  "nameAr": "مضادات مستقبلات السيروتونين 5-HT3",
+  "nameEn": "Serotonin 5-HT3 receptor antagonists",
+  "familyAr": "مضادات الإقياء",
+  "familyEn": "Antiemetic medicines",
+  "mechanismAr": "تحصر مستقبلات 5-HT3 في النهايات المبهمية المحيطية والمسارات المركزية المرتبطة بمنعكس القيء، فتقلل الغثيان والإقياء الناجمين عن محفزات محددة.",
+  "mechanismEn": "Block 5-HT3 receptors on peripheral vagal afferents and central emetic pathways, reducing nausea and vomiting triggered by selected stimuli.",
+  "subgroupsAr": [
+   "أوندانسيترون: فموي ووريدي وأشكال أخرى بحسب البلد.",
+   "غرانيسيترون وبالونو سيترون: اختلافات في مدة التأثير والاستطبابات.",
+   "دولاسيترون: استعماله محدود في بعض البلدان بسبب اعتبارات قلبية."
+  ],
+  "subgroupsEn": [
+   "Ondansetron: oral, IV and other formulations depending on country.",
+   "Granisetron and palonosetron: differ in duration and approved indications.",
+   "Dolasetron: use is restricted in some countries because of cardiac considerations."
+  ],
+  "generationsAr": "لا يوجد تقسيم أجيال موحد؛ قارن نصف العمر والاستطباب والطريق وخطر QT.",
+  "generationsEn": "No standardized generation scheme; compare half-life, indication, route and QT risk.",
+  "examplesAr": [
+   "أوندانسيترون، غرانيسيترون، بالونوسيترون، دولاسيترون."
+  ],
+  "examplesEn": [
+   "Ondansetron, granisetron, palonosetron and dolasetron."
+  ],
+  "indicationsAr": [
+   "الوقاية من الغثيان والإقياء المرتبطين بالعلاج الكيميائي أو الشعاعي وفق مستوى الإحداث والنشرة.",
+   "استطبابات ما بعد الجراحة أو غيرها بحسب المادة والنشرة والبروتوكول."
+  ],
+  "indicationsEn": [
+   "Prevention of chemotherapy- or radiotherapy-associated nausea and vomiting according to emetogenic risk and labeling.",
+   "Postoperative and other uses depend on the molecule, label and protocol."
+  ],
+  "contraAr": [
+   "تحسس للمادة أو مضادات 5-HT3.",
+   "الأوندانسيترون مع أبومورفين مضاد للاستطباب.",
+   "الحذر في إطالة QT واضطرابات الشوارد وبطء القلب."
+  ],
+  "contraEn": [
+   "Hypersensitivity to the agent or 5-HT3 antagonists.",
+   "Ondansetron with apomorphine is contraindicated.",
+   "Use caution with QT prolongation, electrolyte abnormalities and bradycardia."
+  ],
+  "adverseAr": [
+   "صداع وإمساك ودوخة.",
+   "إطالة QT واضطراب نظم لدى المعرضين.",
+   "تفاعلات تحسسية أو ارتفاع إنزيمات كبدية.",
+   "احتمال متلازمة السيروتونين عند المشاركة مع أدوية سيروتونينية."
+  ],
+  "adverseEn": [
+   "Headache, constipation and dizziness.",
+   "QT prolongation and arrhythmia in susceptible patients.",
+   "Hypersensitivity or elevated liver enzymes.",
+   "Possible serotonin syndrome with concomitant serotonergic agents."
+  ],
+  "interactionsAr": [
+   "أبومورفين مع أوندانسيترون: يمنع الجمع بسبب هبوط ضغط عميق وفقد الوعي.",
+   "الأدوية المطيلة لـQT تزيد خطر اضطراب النظم.",
+   "الأدوية السيروتونينية قد تزيد خطر متلازمة السيروتونين."
+  ],
+  "interactionsEn": [
+   "Apomorphine with ondansetron: contraindicated because of profound hypotension and loss of consciousness.",
+   "QT-prolonging medicines increase arrhythmia risk.",
+   "Serotonergic medicines may increase serotonin-syndrome risk."
+  ],
+  "doseAr": "لا توجد جرعة فئوية؛ تختلف الجرعة بحسب المادة والاستطباب والطريق وشدة الإقياء والعمر.",
+  "doseEn": "No class-wide dose; dosing varies by agent, indication, route, emetogenic risk and age.",
+  "precautionsAr": [
+   "صحح نقص البوتاسيوم والمغنيسيوم وراجع QT لدى المرضى المعرضين.",
+   "لا تستخدم جرعة الوقاية من العلاج الكيميائي لاستطباب آخر دون مراجعة.",
+   "تحقق من الجرعة القصوى في القصور الكبدي بحسب المادة."
+  ],
+  "precautionsEn": [
+   "Correct hypokalemia and hypomagnesemia and review QT risk in susceptible patients.",
+   "Do not transfer chemotherapy prophylaxis regimens to other indications without verification.",
+   "Check molecule-specific maximum dosing in hepatic impairment."
+  ],
+  "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+  "resistanceEn": "Antimicrobial resistance does not apply.",
+  "sources": [
+   {
+    "title": "DailyMed – Ondansetron tablets prescribing information",
+    "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=416be720-82e8-4a6d-8531-c1a29869daae"
+   },
+   {
+    "title": "FDA – Ondansetron safety and labeling information",
+    "url": "https://www.accessdata.fda.gov/scripts/cder/daf/index.cfm?event=overview.process&ApplNo=020007"
+   }
+  ],
+  "review": "2026-12-26"
+ },
+
+  {
+    "id": "antimetabolite-dmards",
+    "category": "immunology",
+    "nameAr": "مضادات الاستقلاب المعدّلة للمناعة",
+    "nameEn": "Antimetabolite immunomodulators",
+    "familyAr": "الأدوية المعدّلة لسير المرض ومثبطات المناعة",
+    "familyEn": "Disease-modifying and immunosuppressive medicines",
+    "mechanismAr": "تؤثر في تصنيع النوكليوتيدات أو مسارات الفولات والبيورينات، فتقلل تكاثر الخلايا المناعية أو الورمية. يختلف الهدف والجرعة والمراقبة بين الأدوية.",
+    "mechanismEn": "Interfere with nucleotide synthesis or folate/purine pathways, reducing immune-cell or malignant-cell proliferation. Targets, doses and monitoring differ by agent.",
+    "subgroupsAr": [
+      "الميثوتركسات: مضاد فولات ومعدّل مناعي؛ في الأمراض الالتهابية يُعطى عادة أسبوعياً وليس يومياً.",
+      "تختلف أنظمة الاستعمال الورمي جذرياً عن الجرعات المناعية."
+    ],
+    "subgroupsEn": [
+      "Methotrexate: antifolate and immunomodulator; for inflammatory disease it is generally given weekly, not daily.",
+      "Oncology regimens differ substantially from immunologic dosing."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال؛ التصنيف حسب الهدف الجزيئي والاستطباب والجرعة.",
+    "generationsEn": "No standardized generations; classify by molecular target, indication and regimen.",
+    "examplesAr": [
+      "ميثوتركسات."
+    ],
+    "examplesEn": [
+      "Methotrexate."
+    ],
+    "indicationsAr": [
+      "التهاب المفاصل الروماتويدي والصدفية والتهاب المفاصل الشبابي وبعض الأورام ضمن بروتوكول اختصاصي."
+    ],
+    "indicationsEn": [
+      "Rheumatoid arthritis, psoriasis, juvenile idiopathic arthritis and selected malignancies under specialist protocols."
+    ],
+    "contraAr": [
+      "الحمل في الاستطبابات غير الورمية، واضطرابات الدم أو الكبد أو الكلى الشديدة بحسب النشرة.",
+      "خطأ إعطاء الميثوتركسات يومياً بدلاً من أسبوعياً قد يكون قاتلاً."
+    ],
+    "contraEn": [
+      "Pregnancy for non-malignant indications and severe hematologic, hepatic or renal disorders according to labeling.",
+      "Daily administration instead of weekly methotrexate dosing can be fatal."
+    ],
+    "adverseAr": [
+      "تثبيط نقي العظم وسمية كبدية وكلوية ورئوية ومخاطية وعدوى."
+    ],
+    "adverseEn": [
+      "Bone-marrow suppression, hepatic, renal, pulmonary and mucosal toxicity, and infection."
+    ],
+    "interactionsAr": [
+      "NSAIDs وtrimethoprim/co-trimoxazole وبعض المضادات الحيوية قد تزيد السمية أو تقلل الإطراح."
+    ],
+    "interactionsEn": [
+      "NSAIDs, trimethoprim/co-trimoxazole and selected antibiotics may increase toxicity or reduce clearance."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ جرعة الميثوتركسات أسبوعية في الاستطبابات الالتهابية وتختلف جذرياً في الأورام.",
+    "doseEn": "No class-wide dose; methotrexate is weekly for inflammatory indications and differs substantially in oncology.",
+    "precautionsAr": [
+      "اكتب يوم الجرعة الأسبوعية بوضوح وتحقق منه عند كل صرف.",
+      "تابع CBC ووظائف الكبد والكلى، وراجع التداخلات والحمل."
+    ],
+    "precautionsEn": [
+      "Clearly document the weekly dosing day and verify it at every dispensing.",
+      "Monitor CBC, liver and renal function; review interactions and pregnancy."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+    "resistanceEn": "Antimicrobial resistance does not apply.",
+    "sources": [
+      {
+        "title": "DailyMed – Methotrexate tablets prescribing information",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=757d6cef-6696-7a1c-8074-01258aaa8bdd"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "thiopurine-immunosuppressants",
+    "category": "immunology",
+    "nameAr": "مثبطات المناعة من زمرة الثيوبيورينات",
+    "nameEn": "Thiopurine immunosuppressants",
+    "familyAr": "مثبطات المناعة ومعدّلات الاستقلاب",
+    "familyEn": "Immunosuppressants and antimetabolites",
+    "mechanismAr": "تتحول إلى مستقلبات ثيوغوانين فعالة تعيق تصنيع البيورينات وتكاثر الخلايا اللمفاوية؛ تتأثر السمية بإنزيمي TPMT وNUDT15 وبمثبطات أوكسيداز الزانثين.",
+    "mechanismEn": "Converted to active thioguanine metabolites that disrupt purine synthesis and lymphocyte proliferation; toxicity is affected by TPMT, NUDT15 and xanthine-oxidase inhibitors.",
+    "subgroupsAr": [
+      "أزاثيوبرين: طليعة دوائية تتحول إلى 6-ميركابتوبورين.",
+      "6-ميركابتوبورين: ثيوبورين فعال لاستطبابات محددة."
+    ],
+    "subgroupsEn": [
+      "Azathioprine: prodrug converted to 6-mercaptopurine.",
+      "6-mercaptopurine: active thiopurine used in selected protocols."
+    ],
+    "generationsAr": "لا توجد أجيال معتمدة؛ تختلف المواد في الاستطباب والحرائك والتحمل.",
+    "generationsEn": "No accepted generations; agents differ by indication, pharmacokinetics and tolerability.",
+    "examplesAr": [
+      "أزاثيوبرين، 6-ميركابتوبورين."
+    ],
+    "examplesEn": [
+      "Azathioprine, 6-mercaptopurine."
+    ],
+    "indicationsAr": [
+      "زرع الأعضاء وبعض الأمراض المناعية والالتهابية المختارة."
+    ],
+    "indicationsEn": [
+      "Organ transplantation and selected autoimmune/inflammatory diseases."
+    ],
+    "contraAr": [
+      "تثبيط نقي شديد أو عدوى خطيرة أو تحسس للمادة.",
+      "نقص TPMT أو NUDT15 الشديد يتطلب علاجاً بديلاً أو خفضاً كبيراً للجرعة."
+    ],
+    "contraEn": [
+      "Severe marrow suppression, serious infection or hypersensitivity.",
+      "Severe TPMT or NUDT15 deficiency requires alternative therapy or major dose reduction."
+    ],
+    "adverseAr": [
+      "قلة الكريات والصفائح وعدوى خطيرة وسمية كبدية والتهاب بنكرياس.",
+      "ارتفاع خطر بعض الأورام مع التثبيط المناعي الطويل."
+    ],
+    "adverseEn": [
+      "Cytopenias, serious infection, hepatotoxicity and pancreatitis.",
+      "Increased risk of selected malignancies with prolonged immunosuppression."
+    ],
+    "interactionsAr": [
+      "allopurinol يتطلب خفضاً كبيراً لجرعة الأزاثيوبرين؛ febuxostat لا يُنصح بجمعه معه."
+    ],
+    "interactionsEn": [
+      "Allopurinol requires major azathioprine dose reduction; febuxostat coadministration is not recommended."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ الجرعة تعتمد على الاستطباب والوزن والتعداد الدموي وTPMT/NUDT15.",
+    "doseEn": "No class-wide dose; dosing depends on indication, weight, blood counts and TPMT/NUDT15 status.",
+    "precautionsAr": [
+      "اختبارات TPMT/NUDT15 لا تغني عن CBC المتكرر.",
+      "راقب وظائف الكبد والعدوى والتداخلات طوال العلاج."
+    ],
+    "precautionsEn": [
+      "TPMT/NUDT15 testing does not replace serial CBC monitoring.",
+      "Monitor liver function, infection and interactions throughout therapy."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية.",
+    "resistanceEn": "Antimicrobial resistance does not apply.",
+    "sources": [
+      {
+        "title": "DailyMed – Imuran (azathioprine) prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=4d62b6e4-a9d4-4818-e063-6394a90aa208"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "4-aminoquinoline-dmards",
+    "category": "immunology",
+    "nameAr": "مشتقات 4-أمينوكينولين المعدّلة للمناعة",
+    "nameEn": "4-aminoquinoline antimalarials and DMARDs",
+    "familyAr": "مضادات الملاريا والأدوية المعدّلة للمناعة",
+    "familyEn": "Antimalarial and disease-modifying medicines",
+    "mechanismAr": "تتراكم في الجسيمات الحالّة وتعدل معالجة المستضدات والإشارات المناعية، كما تؤثر في أطوار دموية من المتصورة الحساسة.",
+    "mechanismEn": "Accumulate in lysosomes and modulate antigen processing and immune signaling; they also affect erythrocytic stages of susceptible Plasmodium.",
+    "subgroupsAr": [
+      "هيدروكسي كلوروكين: استعمال مناعي طويل الأمد مع مراقبة شبكية وقلبية.",
+      "كلوروكين: مضاد ملاريا أقدم وله اعتبارات سمية مختلفة."
+    ],
+    "subgroupsEn": [
+      "Hydroxychloroquine: long-term immunomodulatory use requiring retinal and cardiac risk monitoring.",
+      "Chloroquine: older antimalarial with distinct toxicity considerations."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال؛ يجب التفريق بين المواد والاستطبابات.",
+    "generationsEn": "No standardized generations; distinguish individual agents and indications.",
+    "examplesAr": [
+      "هيدروكسي كلوروكين، كلوروكين."
+    ],
+    "examplesEn": [
+      "Hydroxychloroquine, chloroquine."
+    ],
+    "indicationsAr": [
+      "الذئبة والتهاب المفاصل الروماتويدي والملاريا الحساسة وفق النشرة والمقاومة المحلية."
+    ],
+    "indicationsEn": [
+      "Lupus, rheumatoid arthritis and susceptible malaria according to labeling and local resistance."
+    ],
+    "contraAr": [
+      "اعتلال شبكية أو تحسس لمشتقات 4-أمينوكينولين.",
+      "إطالة QT واضطرابات الشوارد أو اعتلال عضلة القلب تتطلب تجنباً أو تقييماً دقيقاً."
+    ],
+    "contraEn": [
+      "Retinal disease or hypersensitivity to 4-aminoquinolines.",
+      "QT prolongation, electrolyte abnormalities or cardiomyopathy require avoidance or careful assessment."
+    ],
+    "adverseAr": [
+      "اعتلال شبكية قد يكون غير عكوس واضطرابات نظم قلبية ونقص سكر.",
+      "اضطرابات هضمية وطفح وتغيرات جلدية أو عصبية عضلية."
+    ],
+    "adverseEn": [
+      "Potentially irreversible retinopathy, cardiac arrhythmias and hypoglycemia.",
+      "Gastrointestinal symptoms, rash, skin changes or neuromuscular effects."
+    ],
+    "interactionsAr": [
+      "الأدوية المطيلة لـQT تزيد خطر اضطراب النظم؛ digoxin قد ترتفع مستوياته؛ tamoxifen يزيد خطر سمية الشبكية."
+    ],
+    "interactionsEn": [
+      "QT-prolonging drugs increase arrhythmia risk; digoxin levels may rise; tamoxifen increases retinopathy risk."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ هيدروكسي كلوروكين المزمن لا يتجاوز عادة 5 ملغ/كغ/يوم من الوزن الفعلي لتقليل سمية الشبكية.",
+    "doseEn": "No class-wide dose; chronic hydroxychloroquine is generally limited to 5 mg/kg/day actual body weight to reduce retinal toxicity.",
+    "precautionsAr": [
+      "فحص عيني أساسي ودوري، مع تعزيز المتابعة عند القصور الكلوي أو مشاركة tamoxifen.",
+      "راجع ECG والشوارد وعوامل الخطورة القلبية عند الحاجة."
+    ],
+    "precautionsEn": [
+      "Baseline and periodic retinal screening; intensify monitoring with renal impairment or concomitant tamoxifen.",
+      "Review ECG, electrolytes and cardiac risk factors when indicated."
+    ],
+    "resistanceAr": "تنطبق مقاومة المتصورة على الاستعمال المضاد للملاريا، وتختلف حسب المنطقة.",
+    "resistanceEn": "Plasmodium resistance is relevant to antimalarial use and varies by region.",
+    "sources": [
+      {
+        "title": "DailyMed – Hydroxychloroquine sulfate prescribing information",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=96f613f3-bc73-45e9-8327-cabb54a40c0f"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "aromatase-inhibitors",
+    "category": "oncology",
+    "nameAr": "مثبطات الأروماتاز",
+    "nameEn": "Aromatase inhibitors",
+    "familyAr": "العلاج الهرموني لسرطان الثدي",
+    "familyEn": "Endocrine therapy for breast cancer",
+    "mechanismAr": "تثبط إنزيم الأروماتاز المسؤول عن تحويل الأندروجينات إلى إستروجينات، فتخفض الإستروجين المحيطي لدى النساء بعد سن اليأس.",
+    "mechanismEn": "Inhibit aromatase, which converts androgens to estrogens, reducing peripheral estrogen in postmenopausal women.",
+    "subgroupsAr": [
+      "ليتروزول وأناستروزول: مثبطات غير ستيروئيدية عكوسة.",
+      "إكسيميستان: مثبط ستيروئيدي غير عكوس."
+    ],
+    "subgroupsEn": [
+      "Letrozole and anastrozole: reversible nonsteroidal inhibitors.",
+      "Exemestane: irreversible steroidal inhibitor."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال موحد؛ قارن البنية وآلية التثبيط والاستطباب.",
+    "generationsEn": "No standardized generations; compare structure, inhibition mechanism and indication.",
+    "examplesAr": [
+      "ليتروزول، أناستروزول، إكسيميستان."
+    ],
+    "examplesEn": [
+      "Letrozole, anastrozole, exemestane."
+    ],
+    "indicationsAr": [
+      "العلاج المساعد أو الممتد والعلاج المتقدم لسرطان الثدي الإيجابي للمستقبلات الهرمونية لدى النساء بعد سن اليأس."
+    ],
+    "indicationsEn": [
+      "Adjuvant, extended adjuvant and advanced treatment of hormone-receptor-positive breast cancer in postmenopausal women."
+    ],
+    "contraAr": [
+      "الحمل والتحسس للمادة.",
+      "الاستخدام قبل سن اليأس دون كبح وظيفة المبيض غير مناسب عادة."
+    ],
+    "contraEn": [
+      "Pregnancy and hypersensitivity.",
+      "Use before menopause without ovarian suppression is generally inappropriate."
+    ],
+    "adverseAr": [
+      "ألم مفاصل وعضلات وهبات ساخنة وتعب.",
+      "نقص كثافة العظم وهشاشة وكسور وارتفاع الكوليسترول."
+    ],
+    "adverseEn": [
+      "Arthralgia, myalgia, hot flashes and fatigue.",
+      "Reduced bone density, osteoporosis, fractures and hypercholesterolemia."
+    ],
+    "interactionsAr": [
+      "الإستروجينات والتاموكسيفين قد تعاكس استراتيجية خفض الإستروجين؛ لا تجمع أو تبدل دون بروتوكول."
+    ],
+    "interactionsEn": [
+      "Estrogens and tamoxifen may counteract the estrogen-suppression strategy; do not combine or switch without protocol."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ جرعة ليتروزول المرجعية 2.5 ملغ يومياً، وتختلف المواد الأخرى.",
+    "doseEn": "No class-wide dose; the labeled letrozole dose is 2.5 mg daily, while other agents differ.",
+    "precautionsAr": [
+      "راقب كثافة العظم والكسور والكوليسترول.",
+      "تحقق من القصور الكبدي وتعديلات الجرعة الخاصة بكل مادة."
+    ],
+    "precautionsEn": [
+      "Monitor bone density, fractures and cholesterol.",
+      "Check hepatic impairment and agent-specific dose modifications."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية؛ قد تظهر مقاومة ورمية أو تقدم مرضي.",
+    "resistanceEn": "Antimicrobial resistance does not apply; tumor resistance or disease progression may occur.",
+    "sources": [
+      {
+        "title": "DailyMed – Letrozole tablets prescribing information",
+        "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=63e54b62-a30d-4a56-9215-75e7a0b0bf02"
+      }
+    ],
+    "review": "2026-12-26"
+  },
+  {
+    "id": "selective-estrogen-receptor-modulators",
+    "category": "oncology",
+    "nameAr": "المعدّلات الانتقائية لمستقبلات الإستروجين",
+    "nameEn": "Selective estrogen receptor modulators (SERMs)",
+    "familyAr": "العلاج الهرموني للأورام",
+    "familyEn": "Endocrine oncology therapy",
+    "mechanismAr": "تعمل كناهض أو مضاد لمستقبلات الإستروجين بحسب النسيج؛ التاموكسيفين مضاد في نسيج الثدي وله تأثيرات جزئية ناهضة في أنسجة أخرى.",
+    "mechanismEn": "Act as estrogen-receptor agonists or antagonists depending on tissue; tamoxifen antagonizes breast tissue with partial agonist effects elsewhere.",
+    "subgroupsAr": [
+      "تاموكسيفين: لعلاج سرطان الثدي وتقليل خطره في فئات مختارة.",
+      "رالوكسيفين: لاستطبابات عظمية وخفض خطر سرطان الثدي في فئات محددة."
+    ],
+    "subgroupsEn": [
+      "Tamoxifen: treatment of breast cancer and risk reduction in selected populations.",
+      "Raloxifene: bone indications and breast-cancer risk reduction in selected populations."
+    ],
+    "generationsAr": "لا يوجد تقسيم أجيال موحد؛ تختلف التأثيرات النسيجية والاستطبابات بين المواد.",
+    "generationsEn": "No standardized generations; tissue effects and indications differ among agents.",
+    "examplesAr": [
+      "تاموكسيفين، رالوكسيفين."
+    ],
+    "examplesEn": [
+      "Tamoxifen, raloxifene."
+    ],
+    "indicationsAr": [
+      "العلاج المساعد أو علاج سرطان الثدي المتقدم وتقليل خطره في فئات عالية الخطورة وفق النشرة."
+    ],
+    "indicationsEn": [
+      "Adjuvant or advanced breast-cancer treatment and risk reduction in selected high-risk populations according to labeling."
+    ],
+    "contraAr": [
+      "الحمل والرضاعة بحسب النشرة.",
+      "الخثار الوريدي السابق أو الصمة الرئوية موانع مهمة في بعض استطبابات الوقاية."
+    ],
+    "contraEn": [
+      "Pregnancy and breastfeeding according to labeling.",
+      "Prior venous thrombosis or pulmonary embolism is an important contraindication in some risk-reduction indications."
+    ],
+    "adverseAr": [
+      "هبات ساخنة وإفرازات مهبلية وتغيرات دورة.",
+      "خثار وريدي وصمة رئوية وسكتة نادرة.",
+      "تغيرات بطانة الرحم وساد واضطرابات بصرية."
+    ],
+    "adverseEn": [
+      "Hot flashes, vaginal discharge and menstrual changes.",
+      "Venous thrombosis, pulmonary embolism and rare stroke.",
+      "Endometrial changes, cataracts and visual disturbances."
+    ],
+    "interactionsAr": [
+      "مثبطات CYP2D6 القوية قد تخفض مستقلب التاموكسيفين الفعال؛ تجنب paroxetine وfluoxetine وbupropion إن أمكن.",
+      "warfarin قد يزيد خطر النزف أو يتطلب مراقبة لصيقة وفق الاستطباب."
+    ],
+    "interactionsEn": [
+      "Strong CYP2D6 inhibitors may reduce active tamoxifen metabolite; avoid paroxetine, fluoxetine and bupropion when possible.",
+      "Warfarin may increase bleeding risk or require close monitoring depending on indication."
+    ],
+    "doseAr": "لا توجد جرعة فئوية؛ جرعة التاموكسيفين الشائعة في العلاج المساعد 20 ملغ يومياً، ويختلف النظام حسب المادة والاستطباب.",
+    "doseEn": "No class-wide dose; a common adjuvant tamoxifen regimen is 20 mg daily, with agent- and indication-specific differences.",
+    "precautionsAr": [
+      "قيّم خطر الخثار وبطانة الرحم، وراجع أي نزف رحمي غير معتاد.",
+      "تجنب مثبطات CYP2D6 القوية قدر الإمكان بالتنسيق مع الفريق المعالج."
+    ],
+    "precautionsEn": [
+      "Assess thromboembolic and endometrial risks; investigate unusual uterine bleeding.",
+      "Avoid strong CYP2D6 inhibitors where possible in coordination with the treating team."
+    ],
+    "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية؛ قد يحدث تقدم أو مقاومة ورمية.",
+    "resistanceEn": "Antimicrobial resistance does not apply; tumor progression or endocrine resistance may occur.",
+    "sources": [
+      {
+        "title": "DailyMed – Tamoxifen citrate tablets prescribing information",
+        "url": "https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=8c0eb763-420a-4106-ba56-526b53a7f72b"
+      },
+      {
+        "title": "eMC – Tamoxifen 20 mg SmPC",
+        "url": "https://www.medicines.org.uk/emc/product/30769/smpc"
+      }
+    ],
+    "review": "2026-12-26"
+  }
+,
+ {
+  "id":"bladder-antimuscarinics","category":"urologic","nameAr":"مضادات المسكارين لفرط نشاط المثانة","nameEn":"Bladder antimuscarinics","familyAr":"أدوية أعراض المسالك البولية السفلية","familyEn":"Lower urinary tract symptom medicines",
+  "mechanismAr":"تحصر المستقبلات المسكارينية في العضلة النافصة، فتقلل تقلصاتها غير الملائمة خلال طور الامتلاء وتخفف الإلحاح والتواتر والسلس الإلحاحي. تختلف الأدوية في الانتقائية والعبور إلى الجهاز العصبي المركزي ونصف العمر والاستقلاب؛ لا يعني اشتراك الآلية تساوي العبء المضاد للكولين.",
+  "mechanismEn":"Block muscarinic receptors in the detrusor, reducing involuntary contractions during bladder filling and improving urgency, frequency and urge incontinence. Agents differ in receptor selectivity, CNS penetration, half-life and metabolism; shared mechanism does not imply equal anticholinergic burden.",
+  "subgroupsAr":["أوكسيبوتينين: مضاد مسكاريني غير انتقائي نسبياً، مع عبء مركزي ومحيطي ملحوظ.","سوليفيناسين: انتقائية وظيفية نسبية للمثانة، مع حدود جرعة في القصور الكلوي/الكبدي ومثبطات CYP3A4.","تولتيرودين/مستقلبه الفعال: مستحضر فوري أو ممتد التحرر؛ تتغير الجرعة مع القصور ومثبطات CYP3A4."],
+  "subgroupsEn":["Oxybutynin: relatively nonselective antimuscarinic with meaningful central and peripheral burden.","Solifenacin: relative functional bladder selectivity, with dose limits in renal/hepatic impairment and with strong CYP3A4 inhibitors.","Tolterodine/active metabolite: immediate- or extended-release products; dosing changes with organ impairment and strong CYP3A4 inhibitors."],
+  "generationsAr":"لا يوجد تقسيم موحد إلى أجيال؛ تقارن الأدوية بحسب المستقبلات والعبور الدماغي والتحمل والحرائك والشكل الدوائي.",
+  "generationsEn":"There is no standardized generation system; compare agents by receptor profile, CNS penetration, tolerability, pharmacokinetics and formulation.",
+  "examplesAr":["أوكسيبوتينين ممتد التحرر: 5–10 ملغ يومياً بدايةً، مع معايرة حسب النشرة.","سوليفيناسين: 5 ملغ يومياً وقد يرفع إلى 10 ملغ إذا سمحت الوظائف والتحمل.","تولتيرودين ممتد التحرر: 4 ملغ يومياً؛ تخفض الجرعة في حالات محددة."],
+  "examplesEn":["Oxybutynin ER: commonly starts at 5–10 mg daily and is titrated per product label.","Solifenacin: 5 mg daily, potentially increased to 10 mg when organ function and tolerability allow.","Tolterodine ER: 4 mg daily; reduce in specified impairment or interaction settings."],
+  "indicationsAr":["فرط نشاط المثانة بعد تقييم أسباب الإلحاح والتواتر، واستبعاد العدوى والاحتباس والأسباب الأخرى.","بعض حالات فرط نشاط النافصة العصبي ضمن منتجات محددة وتحت إشراف اختصاصي."],
+  "indicationsEn":["Overactive bladder after assessing urgency/frequency and excluding infection, retention and other causes.","Selected neurogenic detrusor-overactivity indications for specific products under specialist supervision."],
+  "contraAr":["احتباس البول أو المعدة والزرق ضيق الزاوية غير المضبوط موانع مهمة لعدد من أفراد المجموعة.","الحذر في تضخم البروستاتا/انسداد المخرج، الإمساك الشديد، بطء الأمعاء، الخرف، باركنسون والوهن العضلي.","قد تزيد الأدوية ذات العبء المضاد للكولين خطر الارتباك والسقوط لدى المسنين."],
+  "contraEn":["Urinary or gastric retention and uncontrolled narrow-angle glaucoma are important contraindications for several agents.","Use caution with BPH/outlet obstruction, severe constipation, reduced gut motility, dementia, Parkinson disease and myasthenia gravis.","High cumulative anticholinergic burden may increase confusion and falls in older adults."],
+  "adverseAr":["جفاف الفم، الإمساك، تشوش الرؤية وجفاف العين.","نعاس ودوخة واضطراب معرفي أو ارتباك؛ تختلف المخاطر بين المواد.","احتباس البول وقد يتفاقم الزرق أو بطء حركة الأمعاء."],
+  "adverseEn":["Dry mouth, constipation, blurred vision and dry eyes.","Somnolence, dizziness and cognitive effects/confusion; risk varies by agent.","Urinary retention; may worsen glaucoma or reduced gastrointestinal motility."],
+  "interactionsAr":["مضادات الكولين الأخرى (مضادات الهيستامين المهدئة، مضادات الاكتئاب ثلاثية الحلقات، بعض مضادات الذهان) تزيد العبء والآثار.","مثبطات CYP3A4 القوية قد ترفع التعرض لسوليفيناسين وتولتيرودين وبعض مستحضرات أوكسيبوتينين.","مثبطات الكولين إستيراز قد تتعارض دوائياً مع التأثير المضاد للكولين."],
+  "interactionsEn":["Other anticholinergics (sedating antihistamines, tricyclic antidepressants and selected antipsychotics) increase cumulative burden and adverse effects.","Strong CYP3A4 inhibitors may increase exposure to solifenacin, tolterodine and some oxybutynin products.","Cholinesterase inhibitors may pharmacodynamically oppose antimuscarinic effects."],
+  "doseAr":"لا توجد جرعة فئوية. يجب تحديد المادة والشكل (فوري/ممتد التحرر) ثم مراجعة العمر والوظيفة الكلوية والكبدية والتداخلات. لا تُستبدل الجرعات mg-for-mg بين الأدوية أو الأشكال.",
+  "doseEn":"No class-wide dose. Identify the agent and formulation (immediate vs extended release), then review age, renal/hepatic function and interactions. Do not substitute doses milligram-for-milligram across agents or formulations.",
+  "precautionsAr":["استبعد التهاب المسالك والاحتباس وارتفاع البول المتبقي عند اللزوم قبل وصف علاج عرضي.","قيّم العبء المضاد للكولين الكلي، خصوصاً لدى كبار السن ومرضى الخرف.","أعد التقييم بعد بدء العلاج: الفائدة، الإمساك، الإدراك، ضغط الدم/التبول والالتزام.","اجمع العلاج السلوكي وتدريب المثانة وتعديل الكافيين والسوائل بحسب الحالة."],
+  "precautionsEn":["Exclude UTI and retention; assess post-void residual when clinically indicated before symptomatic therapy.","Review total anticholinergic burden, especially in older adults and people with dementia.","Reassess benefit, constipation, cognition, voiding and adherence after initiation.","Combine with bladder training and individualized caffeine/fluid measures where appropriate."],
+  "resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ قد تفشل الاستجابة بسبب تشخيص غير صحيح أو عدم الالتزام أو استمرار السبب المحرض أو ضعف التحمل.",
+  "resistanceEn":"Antimicrobial resistance does not apply; apparent treatment failure may reflect misdiagnosis, nonadherence, persistent triggers or poor tolerability.",
+  "sources":[{"title":"DailyMed – Oxybutynin ER prescribing information","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=5dca4b55-5a94-4487-8a31-d15e98edab26"},{"title":"DailyMed – Solifenacin succinate prescribing information","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=56026679-4002-a6c6-e063-6294a90a7b55"},{"title":"DailyMed – Tolterodine ER prescribing information","url":"https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e4b9ef09-c750-4e35-96fc-e759ba4849d8"}],"review":"2026-12-26"
+ },
+ {
+  "id":"beta3-adrenergic-agonists-oab","category":"urologic","nameAr":"ناهضات بيتا-3 لفرط نشاط المثانة","nameEn":"Beta-3 agonists for overactive bladder","familyAr":"أدوية أعراض المسالك البولية السفلية","familyEn":"Lower urinary tract symptom medicines",
+  "mechanismAr":"تنشط مستقبلات β3 في عضلة النافصة، فتزيد ارتخاء المثانة خلال طور التخزين والسعة الوظيفية. لا تسبب العبء المضاد للكولين نفسه، لكنها قد تسبب احتباس البول، ولها تداخلات ومحددات مختلفة.",
+  "mechanismEn":"Activate β3 receptors in the detrusor to promote relaxation during storage and increase functional capacity. They do not carry the same anticholinergic burden, but may cause urinary retention and have distinct interactions and limitations.",
+  "subgroupsAr":["ميرابيغرون: مثبط متوسط لـCYP2D6؛ يحتاج مراقبة الضغط ومراجعة الأدوية الركيزة.","فيبيغرون: 75 ملغ يومياً عادةً؛ تداخل مهم مع الديجوكسين ومراقبة احتباس البول."],
+  "subgroupsEn":["Mirabegron: moderate CYP2D6 inhibitor; monitor blood pressure and review substrate medicines.","Vibegron: usually 75 mg daily; important digoxin interaction and urinary-retention monitoring."],
+  "generationsAr":"لا يوجد تقسيم إلى أجيال؛ الفروق الأساسية في الاستقلاب والتداخلات والقصور الكلوي/الكبدي والنشرات المعتمدة.",
+  "generationsEn":"No generation system is established; key differences involve metabolism, interactions, renal/hepatic limits and approved labeling.",
+  "examplesAr":["ميرابيغرون 25 ملغ يومياً بدايةً، وقد يرفع إلى 50 ملغ بعد 4–8 أسابيع.","فيبيغرون 75 ملغ مرة يومياً."],
+  "examplesEn":["Mirabegron 25 mg daily initially, potentially increased to 50 mg after 4–8 weeks.","Vibegron 75 mg once daily."],
+  "indicationsAr":["فرط نشاط المثانة لدى البالغين مع الإلحاح والتواتر والسلس الإلحاحي.","قد توجد استطبابات إضافية محددة في بعض المنتجات مثل فرط نشاط النافصة العصبي أو المشاركة مع علاج تضخم البروستاتا؛ راجع النشرة الخاصة بالمنتج."],
+  "indicationsEn":["Adult overactive bladder with urgency, frequency and urge urinary incontinence.","Some products have additional specific indications, such as neurogenic detrusor overactivity or use with BPH pharmacotherapy; verify the exact product label."],
+  "contraAr":["ارتفاع الضغط الشديد غير المضبوط مانع لاستخدام ميرابيغرون وفق نشرته.","الحذر في انسداد مخرج المثانة أو عند المشاركة بمضاد مسكاريني بسبب احتباس البول.","تجنب الاستنتاج بأن عدم وجود تأثير مضاد للكولين يعني خلو الدواء من المخاطر."],
+  "contraEn":["Severe uncontrolled hypertension is a reason to avoid mirabegron under its labeling.","Use caution with bladder-outlet obstruction or antimuscarinic combinations because of urinary-retention risk.","Absence of anticholinergic activity does not mean absence of clinically important risks."],
+  "adverseAr":["ارتفاع ضغط الدم والصداع والخفقان مع ميرابيغرون.","صداع أو أعراض هضمية أو التهاب بولي مع فيبيغرون.","احتباس البول وتفاعلات فرط الحساسية نادرة لكنها مهمة."],
+  "adverseEn":["Increased blood pressure, headache and palpitations with mirabegron.","Headache, gastrointestinal symptoms or UTI with vibegron.","Urinary retention and hypersensitivity reactions are uncommon but important."],
+  "interactionsAr":["ميرابيغرون يثبط CYP2D6 وقد يرفع تركيز ميتوبرولول وفليكاينيد وبروبافينون ومضادات اكتئاب ثلاثية الحلقات؛ راجع المراقبة والجرعة.","ميرابيغرون وفيبيغرون قد يرفعان تعرض الديجوكسين؛ قِس المستوى وراقب حسب النشرة.","الجمع مع مضادات المسكارين قد يزيد خطر احتباس البول رغم عدم وجود تداخل حرائكي مهم في بعض التركيبات."],
+  "interactionsEn":["Mirabegron inhibits CYP2D6 and may increase metoprolol, flecainide, propafenone and tricyclic antidepressant exposure; review monitoring and dose.","Mirabegron and vibegron can increase digoxin exposure; measure and monitor levels according to labeling.","Combination with antimuscarinics may increase urinary-retention risk even when a major pharmacokinetic interaction is not expected."],
+  "doseAr":"لا توجد جرعة فئوية. ميرابيغرون: 25–50 ملغ يومياً مع حدود قصور كلوي/كبدي وضغط الدم. فيبيغرون: 75 ملغ يومياً، مع حدود خاصة للقصور الكلوي الشديد جداً والكبدي الشديد. لا تستبدل الدواءين تلقائياً.",
+  "doseEn":"No class-wide dose. Mirabegron: 25–50 mg daily with renal/hepatic and blood-pressure limits. Vibegron: 75 mg daily, with restrictions in very severe renal or severe hepatic impairment. Do not automatically substitute the two agents.",
+  "precautionsAr":["قِس ضغط الدم قبل ميرابيغرون وخلال العلاج.","راجع eGFR وChild-Pugh لكل مادة وفق نشرتها لا وفق افتراض فئوي.","راقب احتباس البول، خصوصاً لدى الرجال المصابين بتضخم البروستاتا وعند الجمع مع مضاد مسكاريني.","راجع مستوى الديجوكسين قبل البدء وبعد التعديل أو الإيقاف حسب المستحضر."],
+  "precautionsEn":["Measure blood pressure before and during mirabegron therapy.","Check eGFR and Child-Pugh status against each agent's own label rather than a class assumption.","Monitor urinary retention, especially in men with BPH and with antimuscarinic combinations.","Review digoxin levels before initiation and after changes or discontinuation as directed by the product label."],
+  "resistanceAr":"لا ينطبق مفهوم المقاومة الجرثومية؛ عدم الاستجابة يستدعي إعادة تقييم التشخيص والالتزام والعوامل المسببة للأعراض.",
+  "resistanceEn":"Antimicrobial resistance does not apply; lack of response should prompt reassessment of diagnosis, adherence and symptom drivers.",
+  "sources":[{"title":"DailyMed – Mirabegron extended-release tablets prescribing information","url":"https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e597023d-6dcc-4d9e-8ce0-2d28a5d862f3"},{"title":"DailyMed – GEMTESA (vibegron) prescribing information","url":"https://dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=25f21d25-14f8-4fda-91f6-7aa8b68aa1c8&type=display"}],"review":"2026-12-26"
+ }
+
+
+ ,
+{
+  "id": "broad-spectrum-antiseizure-medicines",
+  "category": "neurologic",
+  "nameAr": "مضادات الاختلاج واسعة الطيف متعددة الآليات",
+  "nameEn": "Broad-spectrum multimodal antiseizure medicines",
+  "familyAr": "مضادات الاختلاج",
+  "familyEn": "Antiseizure medicines",
+  "mechanismAr": "تضم مواد تؤثر في أكثر من مسار عصبي، مثل تعزيز GABA وتعديل قنوات الصوديوم والكالسيوم أو خفض النقل الغلوتاماتي. تختلف الآليات بين المواد ولا يعني وصفها واسعة الطيف أنها مناسبة لكل أنواع النوبات.",
+  "mechanismEn": "Includes agents acting on multiple neuronal pathways, such as GABA enhancement, sodium/calcium-channel modulation and reduced glutamatergic transmission. Mechanisms differ by drug; broad-spectrum does not mean suitable for every seizure type.",
+  "subgroupsAr": [
+    "فالبروات: متعدد الآليات؛ فعال في أنواع معممة مختارة، لكن له مخاطر كبدية وبنكرياسية وجنينية مهمة.",
+    "توبيراميت: متعدد الآليات ويستخدم في أنواع محددة من الصرع والوقاية من الشقيقة؛ قد يسبب حماضاً وحصيات كلوية وتأثيرات معرفية.",
+    "اختيار الدواء يعتمد على نوع النوبة والعمر والحمل والوظائف العضوية والتداخلات."
+  ],
+  "subgroupsEn": [
+    "Valproate: multimodal agent for selected generalized seizure types, with major hepatic, pancreatic and fetal risks.",
+    "Topiramate: multimodal agent for specified epilepsy syndromes and migraine prevention; may cause acidosis, nephrolithiasis and cognitive effects.",
+    "Selection depends on seizure type, age, pregnancy potential, organ function and interactions."
+  ],
+  "generationsAr": "لا يوجد تقسيم موحد إلى أجيال؛ التصنيف بحسب الآلية والطيف والاستطبابات والنشرة الخاصة بكل مادة.",
+  "generationsEn": "No standardized generation system; classify by mechanism, seizure spectrum, indications and agent-specific labeling.",
+  "examplesAr": [
+    "الفالبروات: لا يستخدم دون تقييم خطر الحمل ووظائف الكبد ومراقبة الصفائح.",
+    "توبيراميت: يحتاج معايرة تدريجية ومراجعة الكلى والبيكربونات والوظيفة المعرفية."
+  ],
+  "examplesEn": [
+    "Valproate: requires pregnancy-risk assessment, liver monitoring and platelet review.",
+    "Topiramate: requires gradual titration and review of renal function, bicarbonate and cognition."
+  ],
+  "indicationsAr": [
+    "أنواع محددة من النوبات المعممة والبؤرية بحسب المادة؛ يجب تصنيف النوبة قبل الاختيار.",
+    "الوقاية من الشقيقة لتوبيراميت في الفئات العمرية المعتمدة، وليس لعلاج النوبة الحادة."
+  ],
+  "indicationsEn": [
+    "Specific generalized and focal seizure types depending on the agent; classify the seizure before selection.",
+    "Topiramate migraine prevention in approved age groups, not acute migraine treatment."
+  ],
+  "contraAr": [
+    "الفالبروات: مرض كبدي، اضطرابات دورة اليوريا أو POLG، ومخاطر الحمل/التشوهات الجنينية.",
+    "توبيراميت: الحذر في الحماض الاستقلابي وحصيات الكلى والزرق والحمل.",
+    "لا توقف مضادات الاختلاج فجأة؛ لا تستخدم جداول معايرة مادة مكان أخرى."
+  ],
+  "contraEn": [
+    "Valproate: hepatic disease, urea-cycle or POLG disorders, and major pregnancy/teratogenic risks.",
+    "Topiramate: caution with metabolic acidosis, kidney stones, glaucoma and pregnancy.",
+    "Do not stop antiseizure medicines abruptly or transfer one agent's titration schedule to another."
+  ],
+  "adverseAr": [
+    "الفالبروات: زيادة الوزن والرعاش وقلة الصفيحات وسمية كبدية والتهاب بنكرياس.",
+    "توبيراميت: تنميل ونقص وزن وبطء معرفي وحماض وحصيات كلوية وزرق حاد نادر.",
+    "تختلف الآثار حسب المادة والجرعة والسرعة في المعايرة."
+  ],
+  "adverseEn": [
+    "Valproate: weight gain, tremor, thrombocytopenia, hepatotoxicity and pancreatitis.",
+    "Topiramate: paresthesia, weight loss, cognitive slowing, acidosis, kidney stones and rare acute glaucoma.",
+    "Adverse effects depend on the specific agent, dose and titration rate."
+  ],
+  "interactionsAr": [
+    "الفالبروات مع الكاربابينيمات قد يسبب هبوطاً شديداً في تركيزه؛ ومع لاموتريجين يزيد خطر الطفح؛ ومع توبيراميت قد يحدث فرط أمونيا الدم.",
+    "توبيراميت قد يؤثر في فعالية موانع الحمل الهرمونية بجرعات معينة؛ ومثبطات الأنهيدراز الكربوني تزيد الحماض والحصيات.",
+    "راجع جميع مضادات الاختلاج المصاحبة وموانع الحمل والأدوية المؤثرة في الاستقلاب."
+  ],
+  "interactionsEn": [
+    "Valproate with carbapenems can cause profound concentration reduction; with lamotrigine it increases rash risk; with topiramate it may cause hyperammonemia.",
+    "Topiramate may affect hormonal contraceptive efficacy at certain doses; other carbonic anhydrase inhibitors increase acidosis and stone risk.",
+    "Review all concomitant antiseizure medicines, contraceptives and metabolism-altering drugs."
+  ],
+  "doseAr": "لا توجد جرعة فئوية؛ جرعة الفالبروات وتوبيراميت تختلف بحسب نوع النوبة أو الوقاية من الشقيقة والعمر والوزن والشكل ووظائف الأعضاء. استخدم نشرة المادة المحددة فقط.",
+  "doseEn": "No class-wide dose; valproate and topiramate regimens differ by seizure type or migraine prevention, age, weight, formulation and organ function. Use the exact agent-specific label.",
+  "precautionsAr": [
+    "قيّم الحمل المحتمل والبدائل قبل الفالبروات وناقش المخاطر بوضوح.",
+    "راقب وظائف الكبد والصفائح والأعراض الهضمية/العصبية مع الفالبروات.",
+    "راقب البيكربونات والكلية والعين والتعرق والوظيفة المعرفية مع توبيراميت.",
+    "لا توقف العلاج فجأة؛ اطلب تقييماً عند تغير الوعي أو ألم بطني شديد أو أعراض عينية حادة."
+  ],
+  "precautionsEn": [
+    "Assess pregnancy potential and alternatives before valproate and discuss risks clearly.",
+    "Monitor liver tests, platelets and gastrointestinal/neurologic symptoms with valproate.",
+    "Monitor bicarbonate, renal function, eyes, sweating and cognition with topiramate.",
+    "Do not stop treatment abruptly; assess altered mental status, severe abdominal pain or acute eye symptoms urgently."
+  ],
+  "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية؛ فشل السيطرة على النوبات يستدعي مراجعة التشخيص والالتزام والجرعة والتداخلات.",
+  "resistanceEn": "Antimicrobial resistance does not apply; breakthrough seizures require review of diagnosis, adherence, dose and interactions.",
+  "sources": [
+    {
+      "title": "DailyMed – Valproic acid capsules prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=ceb52870-76d0-4108-a1d4-ba7096fbacdd"
+    },
+    {
+      "title": "DailyMed – Topiramate tablets prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=690baf58-1ec9-463e-99b7-d601362ea56b"
+    }
+  ],
+  "review": "2027-01-02"
+},
+{
+  "id": "benzodiazepine-antiseizure-medicines",
+  "category": "neurologic",
+  "nameAr": "البنزوديازيبينات المستخدمة كمضادات اختلاج",
+  "nameEn": "Benzodiazepine antiseizure medicines",
+  "familyAr": "مضادات الاختلاج",
+  "familyEn": "Antiseizure medicines",
+  "mechanismAr": "تعزز تأثير الناقل المثبط GABA على مستقبلات GABA-A، فتزيد تواتر فتح قناة الكلوريد وتقلل الاستثارة العصبية. تختلف مدة التأثير والاستطبابات وخطر الاعتماد بين المواد.",
+  "mechanismEn": "Enhance GABA action at GABA-A receptors, increasing chloride-channel opening frequency and reducing neuronal excitability. Duration, indications and dependence risk vary by agent.",
+  "subgroupsAr": [
+    "كلوبازام: مساعد في متلازمة لينوكس–غاستو لدى فئات عمرية محددة وفق النشرة.",
+    "كلونازيبام وديازيبام ولورازيبام لها استعمالات مختلفة؛ لا تُعد جرعاتها أو طرقها قابلة للاستبدال.",
+    "الاستخدام المزمن قد يؤدي إلى التحمل والاعتماد وأعراض انسحاب خطيرة."
+  ],
+  "subgroupsEn": [
+    "Clobazam: adjunctive therapy for Lennox–Gastaut syndrome in specified age groups according to labeling.",
+    "Clonazepam, diazepam and lorazepam have distinct uses; doses and routes are not interchangeable.",
+    "Chronic use may cause tolerance, dependence and serious withdrawal."
+  ],
+  "generationsAr": "لا يوجد تقسيم إلى أجيال؛ المقارنة تكون حسب مدة التأثير والاستطباب والشكل وخطر الاعتماد.",
+  "generationsEn": "No generation system; compare by duration, indication, formulation and dependence risk.",
+  "examplesAr": [
+    "كلوبازام: معايرة مرتبطة بالوزن ومتلازمة محددة، مع خفض تدريجي عند الإيقاف."
+  ],
+  "examplesEn": [
+    "Clobazam: weight-based titration for a specific syndrome, with gradual tapering when discontinued."
+  ],
+  "indicationsAr": [
+    "علاج مساعد لبعض المتلازمات الصرعية المحددة وفق النشرة.",
+    "بعض البنزوديازيبينات تستخدم إسعافياً لحالات اختلاج حادة ضمن بروتوكولات الطوارئ؛ تختلف عن العلاج المزمن."
+  ],
+  "indicationsEn": [
+    "Adjunctive treatment for selected epilepsy syndromes according to labeling.",
+    "Some benzodiazepines are used acutely for seizures under emergency protocols; this differs from chronic maintenance therapy."
+  ],
+  "contraAr": [
+    "قصور تنفسي شديد أو انقطاع نفس أثناء النوم غير مضبوط أو مشاركة غير مضبوطة مع الأفيونات.",
+    "الحذر في المرض الكبدي وكبار السن وخطر السقوط والاعتماد أو سوء الاستخدام.",
+    "لا توقف العلاج المزمن فجأة بسبب خطر الانسحاب والحالة الصرعية."
+  ],
+  "contraEn": [
+    "Severe respiratory impairment, uncontrolled sleep apnea or unmonitored co-use with opioids.",
+    "Use caution with hepatic disease, older age, falls and risk of dependence or misuse.",
+    "Never abruptly stop chronic therapy because withdrawal may precipitate status epilepticus."
+  ],
+  "adverseAr": [
+    "نعاس ودوخة وترنح وضعف ذاكرة وسيلان لعاب.",
+    "تثبيط تنفسي وهبوط ضغط، خاصة مع الأفيونات والكحول.",
+    "تحمل واعتماد وأعراض انسحاب قد تشمل اختلاجات."
+  ],
+  "adverseEn": [
+    "Somnolence, dizziness, ataxia, memory impairment and drooling.",
+    "Respiratory depression and hypotension, especially with opioids or alcohol.",
+    "Tolerance, dependence and withdrawal that may include seizures."
+  ],
+  "interactionsAr": [
+    "الأفيونات والكحول والمنومات والمهدئات الأخرى تزيد التثبيط التنفسي وقد تسبب غيبوبة أو وفاة.",
+    "مثبطات CYP2C19 قد ترفع تعرض كلوبازام ومستقلبه الفعال.",
+    "راجع الجمع مع مضادات الاختلاج المهدئة ومضادات الهيستامين المهدئة."
+  ],
+  "interactionsEn": [
+    "Opioids, alcohol, hypnotics and other sedatives increase respiratory depression and may cause coma or death.",
+    "CYP2C19 inhibitors may increase clobazam and active-metabolite exposure.",
+    "Review combinations with sedating antiseizure medicines and first-generation antihistamines."
+  ],
+  "doseAr": "لا توجد جرعة فئوية؛ تختلف الجرعات حسب المادة والاستطباب والوزن والعمر ووظائف الكبد والتداخلات. لا تنقل نظام كلوبازام الخاص بمتلازمة لينوكس–غاستو إلى بنزوديازيبين آخر.",
+  "doseEn": "No class-wide dose; regimens differ by agent, indication, weight, age, hepatic function and interactions. Do not transfer the clobazam Lennox–Gastaut regimen to another benzodiazepine.",
+  "precautionsAr": [
+    "استخدم أقل جرعة فعالة ولأقصر مدة مناسبة مع تقييم مستمر للفائدة والضرر.",
+    "راقب التنفس والوعي وخطر السقوط، خصوصاً عند الجمع مع الأفيونات أو المهدئات.",
+    "خطط لخفض تدريجي فردي عند الإيقاف؛ لا توقف فجأة.",
+    "قيّم خطر الاعتماد وسوء الاستخدام وقدم إرشادات التخزين الآمن."
+  ],
+  "precautionsEn": [
+    "Use the lowest effective dose for the shortest appropriate duration and reassess benefit and harm.",
+    "Monitor respiration, consciousness and falls, especially with opioids or sedatives.",
+    "Plan an individualized gradual taper; do not stop abruptly.",
+    "Assess dependence/misuse risk and counsel on secure storage."
+  ],
+  "resistanceAr": "لا ينطبق مفهوم المقاومة الجرثومية؛ نقص الاستجابة قد يرتبط بالتحمل أو تطور المرض أو عدم الالتزام.",
+  "resistanceEn": "Antimicrobial resistance does not apply; reduced response may reflect tolerance, disease progression or nonadherence.",
+  "sources": [
+    {
+      "title": "DailyMed – Clobazam tablets prescribing information",
+      "url": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=721dde68-db83-4dad-8649-8046cb455372"
+    },
+    {
+      "title": "FDA – Benzodiazepine class safety communication",
+      "url": "https://www.fda.gov/drugs/drug-safety-and-availability/fda-requiring-boxed-warning-updated-improve-safe-use-benzodiazepine-drug-class"
+    }
+  ],
+  "review": "2027-01-02"
+}
 ];

@@ -38,7 +38,8 @@ test('calculates net financial value with cash, receivables, supplier debt and s
     products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
     cashBalance:500,
     debtorTransactions:[{debit:200,credit:50,currency:'SYP',amount_syp:150}],
-    supplierBalances:[{currency:'SYP',net_balance:100},{currency:'USD',net_balance:-2}]
+    supplierBalances:[{currency:'SYP',net_balance:100},{currency:'USD',net_balance:-2}],
+    today:'2026-12-06'
   });
   assert.equal(result.totals.supplierPayablesSyp,100);
   assert.equal(result.totals.supplierAdvancesSyp,200);
@@ -48,7 +49,8 @@ test('calculates net financial value with cash, receivables, supplier debt and s
 test('flags unpriced stock instead of inventing a sale value',()=>{
   const result=calculatePharmacyValuation({
     batches:[{id:'a',product_id:'p',quantity:3,purchase_price:80,expiry_date:'2027-01-01'}],
-    products:[{id:'p',name:'Unpriced',sale_price:0,sale_currency:'SYP'}]
+    products:[{id:'p',name:'Unpriced',sale_price:0,sale_currency:'SYP'}],
+    today:'2026-12-06'
   });
   assert.equal(result.totals.stockCostSyp,240);
   assert.equal(result.totals.saleValueSyp,0);
@@ -81,7 +83,8 @@ test('counts supplier refunds as a receivable and flags negative batches',()=>{
       {id:'negative',product_id:'p',quantity:-2,purchase_price:100,expiry_date:'2027-01-01'}
     ],
     products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
-    supplierBalances:[{currency:'SYP',net_balance:100,refund_due:25}]
+    supplierBalances:[{currency:'SYP',net_balance:100,refund_due:25}],
+    today:'2026-12-06'
   });
   assert.equal(result.totals.supplierRefundReceivablesSyp,25);
   assert.equal(result.totals.netFinancialValueSyp,25);
@@ -94,7 +97,8 @@ test('treats net customer credit balances as liabilities rather than assets',()=
     fxRate:100,
     batches:[{id:'a',product_id:'p',quantity:1,purchase_price:100,expiry_date:'2027-01-01'}],
     products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
-    debtorTransactions:[{debit:50,credit:150,currency:'SYP',amount_syp:100}]
+    debtorTransactions:[{debit:50,credit:150,currency:'SYP',amount_syp:100}],
+    today:'2026-12-06'
   });
   assert.equal(result.totals.receivablesSyp,-100);
   assert.equal(result.totals.customerCreditsSyp,100);
