@@ -2,6 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
+import {CLINICAL_DRUG_CLASSES} from '../src/clinicalDrugClassesData.js';
 
 test('clinical drug guide contains the seventy-one current reference profiles',()=>{
  assert.equal(CLINICAL_DRUG_PROFILES.length,81);
