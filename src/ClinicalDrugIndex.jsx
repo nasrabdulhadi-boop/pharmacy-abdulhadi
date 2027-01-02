@@ -31,6 +31,7 @@ const GROUPS=[
 {id:'cardiac',ar:'أدوية القلب واضطراب النظم',en:'Cardiovascular and antiarrhythmic medicines',terms:[]},
 {id:'anticoagulant',ar:'مضادات التخثر والصفيحات',en:'Anticoagulants and antiplatelets',terms:[]},
 {id:'lipid',ar:'خافضات الشحوم',en:'Lipid-lowering medicines',terms:[]},
+{id:'antigout',ar:'أدوية النقرس',en:'Antigout medicines',terms:[]},
 {id:'antidiabetic',ar:'أدوية السكري',en:'Antidiabetic medicines',terms:[]},
 {id:'gastro',ar:'أدوية الجهاز الهضمي والحموضة',en:'Gastrointestinal medicines',terms:[]},
 {id:'corticosteroid',ar:'الكورتيكوستيرويدات',en:'Corticosteroids',terms:[]},
@@ -51,7 +52,7 @@ export default function ClinicalDrugIndex({requestedDrugId}){
  const [query,setQuery]=useState(''),[group,setGroup]=useState('all'),[subgroup,setSubgroup]=useState(null),[active,setActive]=useState(null),[advanced,setAdvanced]=useState(false),[availability,setAvailability]=useState('all'),[sort,setSort]=useState('az');
  const text=(d,key)=>ar?(d[key+'Ar']??d[key]??[]):(d[key+'En']??d[key]??[]);
  const doseEntries=active?[...(CLINICAL_GUIDE_DOSE_REFERENCES[active.id]||[]),...CLINICAL_DOSE_RULES.filter(r=>r.drugId===active.id).map(r=>({id:r.id,population:r.population,indicationAr:r.indicationAr,indicationEn:r.indicationEn,doseAr:r.noteAr||`${r.doseMin}–${r.doseMax} mg`,doseEn:r.noteEn||`${r.doseMin}–${r.doseMax} mg`,limitsAr:`${r.mode==='mgkgday'?'mg/kg/day':r.mode==='mgkgdose'?'mg/kg/dose':'Fixed dose'} · ${r.dosesPerDay} ${r.dosesPerDay===1?'مرة يومياً':'مرات يومياً'}${r.durationDays?` · ${r.durationDays} أيام`:''}`,limitsEn:`${r.mode==='mgkgday'?'mg/kg/day':r.mode==='mgkgdose'?'mg/kg/dose':'Fixed dose'} · ${r.dosesPerDay} dose(s)/day${r.durationDays?` · ${r.durationDays} days`:''}`,source:r.source?.url,sourceTitle:r.source?.title,calculatorRule:true}))]:[];
- const groupName=g=>ar?g.ar:clinicalDrugGroupName(GROUPS.findIndex(x=>x.id===g.id),lang);
+ const groupName=g=>ar?g.ar:(clinicalDrugGroupName(GROUPS.findIndex(x=>x.id===g.id),lang)||g.en);
  const idsFor=g=>clinicalDrugGroupProfileIds(g.id,GROUPS,CLINICAL_DRUG_PROFILES,getClinicalSubgroups);
  const countFor=g=>idsFor(g).length;
  const activeSubgroup=subgroup?getClinicalSubgroups(group).find(s=>s.id===subgroup)||null:null;
