@@ -49,7 +49,8 @@ test('calculates net financial value with cash, receivables, supplier debt and s
 test('flags unpriced stock instead of inventing a sale value',()=>{
   const result=calculatePharmacyValuation({
     batches:[{id:'a',product_id:'p',quantity:3,purchase_price:80,expiry_date:'2027-01-01'}],
-    products:[{id:'p',name:'Unpriced',sale_price:0,sale_currency:'SYP'}]
+    products:[{id:'p',name:'Unpriced',sale_price:0,sale_currency:'SYP'}],
+    today:'2026-12-31'
   });
   assert.equal(result.totals.stockCostSyp,240);
   assert.equal(result.totals.saleValueSyp,0);
