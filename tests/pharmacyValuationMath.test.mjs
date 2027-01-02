@@ -38,7 +38,8 @@ test('calculates net financial value with cash, receivables, supplier debt and s
     products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
     cashBalance:500,
     debtorTransactions:[{debit:200,credit:50,currency:'SYP',amount_syp:150}],
-    supplierBalances:[{currency:'SYP',net_balance:100},{currency:'USD',net_balance:-2}]
+    supplierBalances:[{currency:'SYP',net_balance:100},{currency:'USD',net_balance:-2}],
+    today:'2026-12-31'
   });
   assert.equal(result.totals.supplierPayablesSyp,100);
   assert.equal(result.totals.supplierAdvancesSyp,200);
@@ -81,7 +82,8 @@ test('counts supplier refunds as a receivable and flags negative batches',()=>{
       {id:'negative',product_id:'p',quantity:-2,purchase_price:100,expiry_date:'2027-01-01'}
     ],
     products:[{id:'p',name:'A',sale_price:150,sale_currency:'SYP'}],
-    supplierBalances:[{currency:'SYP',net_balance:100,refund_due:25}]
+    supplierBalances:[{currency:'SYP',net_balance:100,refund_due:25}],
+    today:'2026-12-31'
   });
   assert.equal(result.totals.supplierRefundReceivablesSyp,25);
   assert.equal(result.totals.netFinancialValueSyp,25);
