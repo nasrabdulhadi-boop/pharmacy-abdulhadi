@@ -72,4 +72,10 @@ mk('ranitidine','رانيتيدين','Ranitidine','Ranitidine hydrochloride',['Z
 ];
 
 export const SUPPLEMENTAL_ANTISEIZURE_INTERACTIONS=Object.fromEntries(SUPPLEMENTAL_ANTIEPILEPTIC_PROFILES.map(p=>[p.id,{ar:[p.clinicalNotesAr],en:[p.clinicalNotesEn]}]));
+SUPPLEMENTAL_ANTIEPILEPTIC_PROFILES.find(p=>p.id==='valproate').sources=[{title:'FDA Depakote Prescribing Information (2025)',url:'https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/018723s070lbl.pdf'}];
+SUPPLEMENTAL_ANTIEPILEPTIC_PROFILES.find(p=>p.id==='lamotrigine').sources=[{title:'FDA Lamictal Prescribing Information (2025)',url:'https://www.accessdata.fda.gov/drugsatfda_docs/label/2025/020241s068s069%2C020764s061s062%2C022251s032s033lbl.pdf'}];
+SUPPLEMENTAL_ANTIEPILEPTIC_PROFILES.find(p=>p.id==='cannabidiol').sources=[{title:'DailyMed Epidiolex Prescribing Information',url:'https://www.dailymed.nlm.nih.gov/dailymed/fda/fdaDrugXsl.cfm?setid=8bf27097-4870-43fb-94f0-f3d0871d1eec&type=display'}];
+SUPPLEMENTAL_ANTIHISTAMINE_PROFILES.find(p=>p.id==='promethazine').sources=[{title:'DailyMed Promethazine Hydrochloride Prescribing Information',url:'https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=e16238dc-9292-49ac-b80f-8afeccb88bc5'}];
+SUPPLEMENTAL_ANTIHISTAMINE_PROFILES.find(p=>p.id==='hydroxyzine').sources=[{title:'DailyMed Hydroxyzine Hydrochloride Prescribing Information',url:'https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=57e9cb6c-4718-7821-e053-2991aa0afa6b'}];
+SUPPLEMENTAL_ANTIHISTAMINE_PROFILES.find(p=>p.id==='diphenhydramine').sources=[{title:'DailyMed Diphenhydramine Hydrochloride Prescribing Information',url:'https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=f808ee14-fccf-4abe-b53a-a40b0b3bba03'}];
 export const SUPPLEMENTAL_ANTIHISTAMINE_INTERACTIONS=Object.fromEntries(SUPPLEMENTAL_ANTIHISTAMINE_PROFILES.map(p=>[p.id,{ar:[p.clinicalNotesAr],en:[p.clinicalNotesEn]}]));
