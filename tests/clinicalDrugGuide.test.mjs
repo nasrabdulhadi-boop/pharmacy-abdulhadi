@@ -4,8 +4,8 @@ import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 import {CLINICAL_DRUG_INTERACTIONS} from '../src/clinicalDrugInteractions.js';
 
 test('clinical drug guide contains the seventy-one current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,71);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin','metformin','omeprazole','cetirizine','loratadine','amlodipine','losartan','atorvastatin','pantoprazole','albuterol','montelukast','diclofenac','fluconazole','levothyroxine','clopidogrel','apixaban','bisoprolol','valsartan','dapagliflozin','sertraline','ramipril','spironolactone','pregabalin','gabapentin','glipizide','tamsulosin','finasteride','furosemide','hydrochlorothiazide','carbamazepine','insulin-glargine','lamotrigine','allopurinol','duloxetine','levetiracetam', 'sitagliptin', 'empagliflozin', 'carvedilol', 'diltiazem', 'ondansetron','rivaroxaban','warfarin','linagliptin','budesonide-inhalation','tiotropium','methotrexate','azathioprine','hydroxychloroquine','letrozole','tamoxifen','ceftriaxone','cefpodoxime','enoxaparin','dabigatran','vancomycin-injection','oxybutynin-er','solifenacin','tolterodine-er','mirabegron','vibegron']);
+ assert.equal(CLINICAL_DRUG_PROFILES.length,81);
+ assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),["amoxicillin","amoxicillin-clavulanate","azithromycin","cefixime","paracetamol","ibuprofen","cephalexin","cefuroxime","metronidazole","doxycycline","clindamycin","nitrofurantoin","metformin","omeprazole","cetirizine","loratadine","amlodipine","losartan","atorvastatin","pantoprazole","albuterol","montelukast","diclofenac","fluconazole","levothyroxine","clopidogrel","apixaban","bisoprolol","valsartan","dapagliflozin","sertraline","ramipril","spironolactone","pregabalin","gabapentin","glipizide","tamsulosin","finasteride","furosemide","hydrochlorothiazide","carbamazepine","insulin-glargine","lamotrigine","allopurinol","duloxetine","levetiracetam","sitagliptin","empagliflozin","carvedilol","diltiazem","ondansetron","rivaroxaban","warfarin","linagliptin","budesonide-inhalation","tiotropium","methotrexate","azathioprine","hydroxychloroquine","letrozole","tamoxifen","ceftriaxone","cefpodoxime","enoxaparin","dabigatran","vancomycin-injection","oxybutynin-er","solifenacin","tolterodine-er","mirabegron","vibegron","valproate","phenytoin","topiramate","oxcarbazepine","clobazam","fexofenadine","desloratadine","chlorpheniramine","diphenhydramine","hydroxyzine"]);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -259,4 +259,30 @@ test('metformin interaction profile retains bilingual iodinated-contrast precaut
  const notes=CLINICAL_DRUG_INTERACTIONS.metformin;
  assert.ok(notes.ar.some(x=>x.includes('مواد التباين اليودية')));
  assert.ok(notes.en.some(x=>x.includes('Iodinated contrast')));
+});
+
+
+test('thirteenth expansion batch adds five antiseizure and five H1 antihistamine profiles with interaction coverage',()=>{
+ const byId=Object.fromEntries(CLINICAL_DRUG_PROFILES.map(x=>[x.id,x]));
+ const neurologic=['valproate','phenytoin','topiramate','oxcarbazepine','clobazam'];
+ const antihistamines=['fexofenadine','desloratadine','chlorpheniramine','diphenhydramine','hydroxyzine'];
+ for(const id of [...neurologic,...antihistamines]){
+  assert.ok(byId[id],id+' missing');
+  assert.ok(byId[id].sources.length>=1,id+' missing source');
+  assert.ok(byId[id].doseNoteAr && byId[id].doseNoteEn,id+' missing dose note');
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2,id+' missing Arabic interactions');
+  assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2,id+' missing English interactions');
+ }
+ for(const id of neurologic) assert.equal(byId[id].category,'neurologic');
+ for(const id of antihistamines) assert.equal(byId[id].category,'antihistamine');
+ assert.ok(byId.valproate.counselingEn.some(x=>x.toLowerCase().includes('carbapenem')));
+ assert.ok(byId.phenytoin.counselingEn.some(x=>x.toLowerCase().includes('nonlinear')));
+ assert.ok(byId.topiramate.counselingEn.some(x=>x.toLowerCase().includes('glaucoma')));
+ assert.ok(byId.oxcarbazepine.counselingEn.some(x=>x.toLowerCase().includes('sodium')));
+ assert.ok(byId.clobazam.counselingEn.some(x=>x.toLowerCase().includes('respiratory depression')));
+ assert.ok(byId.fexofenadine.counselingEn.some(x=>x.toLowerCase().includes('fruit')));
+ assert.ok(byId.desloratadine.doseNoteEn.includes('5 mg once daily'));
+ assert.ok(byId.chlorpheniramine.counselingEn.some(x=>x.toLowerCase().includes('make a child sleep')));
+ assert.ok(byId.diphenhydramine.contraindicationsEn.some(x=>x.toLowerCase().includes('neonates')));
+ assert.ok(byId.hydroxyzine.contraindicationsEn.some(x=>x.toLowerCase().includes('prolonged qt')));
 });
