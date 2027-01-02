@@ -25,6 +25,8 @@ test('antibiotic and antipyretic categories remain distinct',()=>{
  assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antipyretic').length>=2);
  assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antiinflammatory').length,25);
  assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antidepressant').length,22);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antiepileptic').length,27);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antihistamine').length,22);
 });
 
 test('high-risk antibiotic counselling is explicitly represented',()=>{
