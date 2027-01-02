@@ -19,7 +19,12 @@ for (const language of ['en','fr','tr','ro','ru']) {
 test('Arabic remains the source language',()=>{
  for(const key of required) assert.equal(clinicalText(key,'ar'),key);
 });
-test('clinical center shell stays isolated from database writes',async()=>{
- const source=await readFile(new URL('../src/ClinicalCenter.jsx',import.meta.url),'utf8');
- assert.doesNotMatch(source,/createClient|supabase|\.from\(|\.rpc\(|fetch\(/i);
+test('clinical ingredient catalog is read-only and unverified items cannot calculate',async()=>{
+ const center=await readFile(new URL('../src/ClinicalCenter.jsx',import.meta.url),'utf8');
+ const calculator=await readFile(new URL('../src/ClinicalDoseCalculator.jsx',import.meta.url),'utf8');
+ assert.ok(center.includes('<ClinicalDoseCalculator supabase={supabase}/>'));
+ assert.doesNotMatch(center,/createClient|\.insert\(|\.update\(|\.delete\(|\.rpc\(/i);
+ assert.match(calculator,/from\('clinical_ingredient_catalog'\)\.select/);
+ assert.doesNotMatch(calculator,/\.insert\(|\.update\(|\.delete\(|\.rpc\(/i);
+ assert.match(calculator,/setResult\(\{ok:false,errors:\['noVerifiedRule'\]\}\)/);
 });

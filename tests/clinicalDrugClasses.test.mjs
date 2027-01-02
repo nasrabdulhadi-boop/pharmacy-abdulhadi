@@ -26,13 +26,15 @@ test('groups without standardized generations explicitly say so',()=>{
   assert.ok(/no |لا توجد|لا تُقسم/i.test(g.generationsEn+' '+g.generationsAr),id);
  }
 });
-test('all twelve existing medicine profiles have interaction notes in Arabic and English',()=>{
- assert.equal(Object.keys(CLINICAL_DRUG_INTERACTIONS).length,CLINICAL_DRUG_PROFILES.length);
- for(const d of CLINICAL_DRUG_PROFILES){
-  const item=CLINICAL_DRUG_INTERACTIONS[d.id];
-  assert.ok(item?.ar?.length>=2,d.id+' missing Arabic interaction notes');
-  assert.ok(item?.en?.length>=2,d.id+' missing English interaction notes');
+test('curated interaction records are bilingual, refer to known profiles, and cover all NSAIDs',()=>{
+ const ids=new Set(CLINICAL_DRUG_PROFILES.map(d=>d.id));
+ for(const [id,item] of Object.entries(CLINICAL_DRUG_INTERACTIONS)){
+  assert.ok(ids.has(id),id+' interaction record has no medicine profile');
+  assert.ok(item?.ar?.length>=2,id+' missing Arabic interaction notes');
+  assert.ok(item?.en?.length>=2,id+' missing English interaction notes');
  }
+ const nsaids=['ibuprofen','naproxen','diclofenac','indomethacin','meloxicam','celecoxib','ketoprofen','ketorolac','aspirin','piroxicam','tenoxicam','lornoxicam','mefenamic-acid','etodolac','sulindac','nabumetone','nimesulide','flurbiprofen','etoricoxib','parecoxib','dexketoprofen','aceclofenac'];
+ for(const id of nsaids) assert.ok(CLINICAL_DRUG_INTERACTIONS[id]?.ar?.length>=2 && CLINICAL_DRUG_INTERACTIONS[id]?.en?.length>=2,id+' missing NSAID interaction notes');
 });
 
 test('antifungal, antiviral and antitubercular class sections are present and sourced',()=>{

@@ -11,7 +11,7 @@ export const ENGLISH_INTERFACE=Object.freeze({
  ...Object.fromEntries(Object.values(CAPABILITY_LABELS))
 });
 const dictionaries={en:ENGLISH_INTERFACE},pending={};
-const loaders={ru:()=>import('./locales/ru.js'),tr:()=>import('./locales/tr.js'),ro:()=>import('./locales/ro.js'),fr:()=>import('./locales/fr.js'),de:()=>import('./locales/de.js')};
+const loaders={ru:()=>import('./locales/ru.js'),uk:()=>import('./locales/uk.js'),tr:()=>import('./locales/tr.js'),ro:()=>import('./locales/ro.js'),fr:()=>import('./locales/fr.js'),de:()=>import('./locales/de.js')};
 const sourceByEnglish=new Map();
 const sourceByNormalized=new Map();
 const reverse=new Map();

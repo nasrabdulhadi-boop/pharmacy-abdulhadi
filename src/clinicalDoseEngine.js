@@ -3,8 +3,8 @@ import {CLINICAL_DOSE_RULES,CLINICAL_DRUGS} from './clinicalDoseRules.js';
 export function calculateClinicalDose(input){
  const errors=[];
  const ageMonths=Number(input.ageMonths),weightKg=Number(input.weightKg);
- if(!Number.isFinite(ageMonths)||ageMonths<0)errors.push("age");
- if(!Number.isFinite(weightKg)||weightKg<=0)errors.push("weight");
+ if(!Number.isFinite(ageMonths)||ageMonths<0||!Number.isInteger(ageMonths))errors.push("age");
+ if(!Number.isFinite(weightKg)||weightKg<=0||weightKg>250)errors.push("weight");
  const drug=CLINICAL_DRUGS.find(x=>x.id===input.drugId);
  if(!drug)errors.push("drug");
  const riskKeys=["allergy","duplicateIngredient","renal","hepatic"];
@@ -57,11 +57,15 @@ export function calculateClinicalDose(input){
  const clavulanateDailyMaxMg=rule.requiresDualConcentration?clavulanateDoseMaxMg*rule.dosesPerDay:null;
  if(rule.requiresDualConcentration&&clavulanateDailyMaxMg>weightKg*rule.maxDailyClavulanateMgPerKg+0.01)return {ok:false,errors:["clavulanateExposureExceeded"]};
  const phases=(rule.phases??[]).map(p=>{
-  const rawDose=p.mode==="mgkgdose"?weightKg*p.dose:p.dose;
-  const phaseDose=Math.min(rawDose,p.maxDoseMg??Infinity);
-  return {days:p.days,doseMg:phaseDose,volumeMl:input.formulation==="liquid"&&concentration>0?phaseDose*5/concentration:null,tablets:input.formulation==="tablet"&&tabletStrength>0?phaseDose/tabletStrength:null};
+  const rawDose=p.mode==="mgkgday"
+   ? (weightKg*p.dose)/(p.dosesPerDay??rule.dosesPerDay)
+   : p.mode==="mgkgdose" ? weightKg*p.dose : p.dose;
+  const phaseFrequency=p.dosesPerDay??rule.dosesPerDay;
+  const phaseDose=Math.min(rawDose,p.maxDoseMg??Infinity,maxDailyDose/phaseFrequency);
+  const phaseDaily=phaseDose*phaseFrequency;
+  return {days:p.days,doseMg:phaseDose,dailyMg:phaseDaily,volumeMl:input.formulation==="liquid"&&concentration>0?phaseDose*5/concentration:null,tablets:input.formulation==="tablet"&&tabletStrength>0?phaseDose/tabletStrength:null};
  });
- return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,
+ return {ok:true,drug,rule,population,weightKg,ageMonths,doseMinMg:minMg,doseMaxMg:maxMg,dailyMinMg,dailyMaxMg,maxDailyDoseMg:Number.isFinite(maxDailyDose)?maxDailyDose:null,dailyLimitApplied:dailyMaxMg>=maxDailyDose-0.01,
   dosesPerDay:rule.dosesPerDay,intervalHours:rule.intervalHours,intervalMaxHours:rule.intervalMaxHours??null,intervalMinimumOnly:!!rule.intervalMinimumOnly,durationDays:rule.durationDays??null,phases,
   volumeMinMl,volumeMaxMl,tabletsMin,tabletsMax,clavulanateDoseMinMg,clavulanateDoseMaxMg,clavulanateDailyMaxMg,source:rule.source,noteAr:rule.noteAr,noteEn:rule.noteEn};
 }

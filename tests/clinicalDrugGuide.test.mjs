@@ -2,9 +2,10 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {CLINICAL_DRUG_PROFILES} from '../src/clinicalDrugGuideData.js';
 
-test('clinical drug guide contains the twelve current reference profiles',()=>{
- assert.equal(CLINICAL_DRUG_PROFILES.length,12);
- assert.deepEqual(CLINICAL_DRUG_PROFILES.map(x=>x.id),['amoxicillin','amoxicillin-clavulanate','azithromycin','cefixime','paracetamol','ibuprofen','cephalexin','cefuroxime','metronidazole','doxycycline','clindamycin','nitrofurantoin']);
+test('clinical drug guide contains the expanded reference profiles',()=>{
+ assert.equal(CLINICAL_DRUG_PROFILES.length,193);
+ assert.equal(new Set(CLINICAL_DRUG_PROFILES.map(x=>x.id)).size,193);
+ for(const id of ['amoxicillin','ibuprofen','ketorolac','mefenamic-acid','nimesulide','parecoxib','spiramycin','cefpirome','amitriptyline','nortriptyline','imipramine','clomipramine','phenelzine','tranylcypromine','bupropion','mirtazapine','trazodone','vortioxetine','neomycin','dalbavancin','oritavancin','cefiderocol','ceftolozane-tazobactam','meropenem-vaborbactam','omadacycline','eravacycline','secnidazole','netilmicin','delafloxacin','rifapentine','sulfadiazine','fenoprofen','oxaprozin','tolmetin','diflunisal','citalopram','fluvoxamine','desvenlafaxine','milnacipran','doxepin','vilazodone','valproate','levetiracetam','lamotrigine','carbamazepine','oxcarbazepine','phenytoin','ethosuximide','topiramate','zonisamide','lacosamide','gabapentin','pregabalin','phenobarbital','clobazam','brivaracetam','perampanel','rufinamide','vigabatrin','tiagabine','felbamate','cenobamate','eslicarbazepine','primidone','clonazepam','cannabidiol','fenfluramine','stiripentol','fosphenytoin','midazolam','diazepam','lorazepam','diphenhydramine','chlorpheniramine','promethazine','hydroxyzine','dimenhydrinate','meclizine','doxylamine','cyproheptadine','cetirizine','levocetirizine','loratadine','desloratadine','fexofenadine','bilastine','rupatadine','ebastine','azelastine','olopatadine','famotidine','cimetidine','nizatidine','ranitidine','ketotifen','bepotastine','alcaftadine','epinastine','emedastine']) assert.ok(CLINICAL_DRUG_PROFILES.some(x=>x.id===id),'missing '+id);
 });
 test('every medicine profile has bilingual core sections and a source URL',()=>{
  for(const drug of CLINICAL_DRUG_PROFILES){
@@ -20,8 +21,12 @@ test('brand aliases and active ingredients are searchable fields',()=>{
  for(const term of ['augmentin','panadol','brufen','suprax','amoxil','acetaminophen','clavulanic acid','keflex','zinnat','flagyl','vibramycin','dalacin c','macrobid'])assert.ok(all.includes(term.toLowerCase()),'missing '+term);
 });
 test('antibiotic and antipyretic categories remain distinct',()=>{
- assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length>=10);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antibiotic').length,86);
  assert.ok(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antipyretic').length>=2);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antiinflammatory').length,25);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antidepressant').length,22);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antiepileptic').length,31);
+ assert.equal(CLINICAL_DRUG_PROFILES.filter(x=>x.category==='antihistamine').length,27);
 });
 
 test('high-risk antibiotic counselling is explicitly represented',()=>{

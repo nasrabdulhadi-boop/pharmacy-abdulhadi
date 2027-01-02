@@ -3,6 +3,8 @@ import {Activity,BookOpen,Search,ShieldAlert,Layers3,ExternalLink,ChevronDown,Ch
 import {getSystemLanguage,getSystemDirection,useSystemLanguage} from './systemLocale.js';
 import {CLINICAL_DRUG_CLASSES} from './clinicalDrugClassesData.js';
 import {CLINICAL_DRUG_PROFILES} from './clinicalDrugGuideData.js';
+import {getClinicalClassDrugIds} from './clinicalDrugClassMedicineMap.js';
+import {clinicalClassListItems} from './clinicalDrugClassPresentation.js';
 import './CLINICAL_DRUG_CLASSES_REF.css';
 
 const UI={
@@ -13,16 +15,16 @@ const UI={
  ro:{title:"Referință pentru clase farmacologice",sub:"Clasificare, subclase, generații, mecanisme și utilizare clinică",search:"Caută clasă, medicament sau generație...",all:"Toate clasele",count:"clase documentate",family:"Familia principală",mechanism:"Mecanism de acțiune",subgroups:"Subclase",generations:"Generații și clasificare",examples:"Exemple de medicamente",indications:"Indicații",contra:"Contraindicații și precauții",adverse:"Reacții adverse",interactions:"Interacțiuni importante",dose:"Principii de dozare",precautions:"Note practice",resistance:"Mecanisme de rezistență",sources:"Referințe științifice",review:"Ultima revizuire",noResults:"Nu există clase potrivite.",related:"Medicamente din ghid",noRelated:"Nu există medicamente asociate.",notDose:"Notele de dozare sunt generale, nu reprezintă o doză pentru eliberare. Verificați prospectul și protocolul specific indicației.",generationCaution:"Numărul generațiilor nu este standardizat pentru toate clasele.",scope:"Această versiune include și clase analgezice, antipiretice, antiinflamatoare, corticosteroide, opioide, antihistaminice, respiratorii și cardiovasculare, inclusiv antiagregante plachetare și anticoagulante. Referința este extinsă etapizat și nu reprezintă prescripție."},
  ru:{title:"Справочник фармакологических групп",sub:"Классификация, подгруппы, поколения, механизмы и клиническое применение",search:"Поиск группы, препарата или поколения...",all:"Все группы",count:"описанных групп",family:"Основное семейство",mechanism:"Механизм действия",subgroups:"Подгруппы",generations:"Поколения и классификация",examples:"Примеры препаратов",indications:"Показания",contra:"Противопоказания и меры предосторожности",adverse:"Побочные эффекты",interactions:"Важные взаимодействия",dose:"Принципы дозирования",precautions:"Практические заметки фармацевту",resistance:"Механизмы устойчивости",sources:"Научные источники",review:"Последняя проверка",noResults:"Группы не найдены.",related:"Препараты в справочнике",noRelated:"Связанные препараты пока отсутствуют.",notDose:"Примечания по дозированию общие и не являются готовым назначением. Проверяйте инструкцию и протокол для конкретного показания.",generationCaution:"Число поколений не стандартизировано для всех классов.",scope:"Эта версия также охватывает обезболивающие, жаропонижающие, противовоспалительные, кортикостероидные, опиоидные, антигистаминные, респираторные и сердечно-сосудистые группы, включая антиагреганты и антикоагулянты. Справочник расширяется поэтапно и не является назначением."}
 };
-const list=(items)=><ul>{(items||[]).map((x,i)=><li key={i}>{x}</li>)}</ul>;
-export default function ClinicalDrugClasses(){
+const list=(items)=><ul>{clinicalClassListItems(items).map((x,i)=><li key={i}>{x}</li>)}</ul>;
+export default function ClinicalDrugClasses({onSelectDrug}){
  useSystemLanguage();
  const lang=getSystemLanguage(),ar=lang==="ar",t=UI[lang]||UI.en;
  const [query,setQuery]=useState(""),[selected,setSelected]=useState("cephalosporins");
  const filtered=useMemo(()=>CLINICAL_DRUG_CLASSES.filter(g=>!query.trim()||[g.nameAr,g.nameEn,g.familyAr,g.familyEn,g.mechanismAr,g.mechanismEn,...(g.subgroupsAr||[]),...(g.subgroupsEn||[]),...(g.examplesAr||[]),...(g.examplesEn||[]),...(g.generations||[]).flatMap(x=>[x.nameAr,x.nameEn,...x.drugs])].join(" ").toLowerCase().includes(query.trim().toLowerCase())),[query]);
  const active=filtered.find(g=>g.id===selected)||filtered[0]||null;
  const field=(d,key)=>ar?d[key+"Ar"]:d[key+"En"];
- const RELATED={penicillins:["amoxicillin","amoxicillin-clavulanate"],cephalosporins:["cephalexin","cefuroxime","cefixime"],macrolides:["azithromycin"],tetracyclines:["doxycycline"],nitroimidazoles:["metronidazole"],lincosamides:["clindamycin"],nitrofurans:["nitrofurantoin"]};
- const related=(RELATED[active?.id]||[]).map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean);
+ const relatedIds=getClinicalClassDrugIds(active?.id,active?.category);
+ const related=relatedIds.map(id=>CLINICAL_DRUG_PROFILES.find(d=>d.id===id)).filter(Boolean);
  return <section className="drugClasses" dir={getSystemDirection()} lang={lang}>
   <header className="drugClassesIntro"><span><Layers3 size={22}/></span><div><h3>{t.title}</h3><p>{t.sub}</p></div><b>{CLINICAL_DRUG_CLASSES.length} {t.count}</b></header>
   <div className="drugClassesScope"><BookOpen size={17}/><span>{t.scope}</span></div>
@@ -32,6 +34,7 @@ export default function ClinicalDrugClasses(){
    {active?<article className="drugClassProfile">
     <header className="drugClassProfileHead"><span><Layers3 size={24}/></span><div><small>{t.family}: {field(active,"family")}</small><h2>{ar?active.nameAr:active.nameEn}</h2><p>{t.review}: {active.review}</p></div></header>
     <div className="drugClassNotice"><AlertTriangle size={17}/>{t.notDose}</div>
+    <section className="classRelated"><h4><Link2 size={16}/>{t.related} ({related.length})</h4>{related.length?<div>{related.map(d=><button type="button" className="classRelatedDrug" key={d.id} onClick={()=>onSelectDrug?.(d.id)}><b>{ar?d.nameAr:d.nameEn}</b><small>{d.generic}</small></button>)}</div>:<p>{t.noRelated}</p>}</section>
     <section><h4><Activity size={17}/>{t.mechanism}</h4><p>{field(active,"mechanism")}</p></section>
     <section><h4>{t.subgroups}</h4>{list(field(active,"subgroups"))}</section>
     <section className="generationSection"><h4>{t.generations}</h4><p>{field(active,"generations")}</p>{active.generations?.length>0&&<div className="generationCards">{active.generations.map(g=><div key={g.id}><header><b>{ar?g.nameAr:g.nameEn}</b><span>{g.drugs.length} {t.examples}</span></header><p>{ar?g.spectrumAr:g.spectrumEn}</p><small>{t.examples}: {g.drugs.join(", ")}</small><p className="generationUse"><strong>{t.indications}:</strong> {ar?g.usesAr:g.usesEn}</p></div>)}</div>}</section>
@@ -43,7 +46,7 @@ export default function ClinicalDrugClasses(){
     <section className="classDose"><h4>{t.dose}</h4><p>{field(active,"dose")}</p></section>
     <section><h4>{t.precautions}</h4>{list(field(active,"precautions"))}</section>
     <section><h4>{t.resistance}</h4><p>{field(active,"resistance")}</p></section>
-    <section className="classRelated"><h4><Link2 size={16}/>{t.related}</h4>{related.length?<div>{related.map(d=><span key={d.id}>{ar?d.nameAr:d.nameEn}</span>)}</div>:<p>{t.noRelated}</p>}</section>
+    
     <section className="classSources"><h4>{t.sources}</h4>{active.sources.map(s=><a href={s.url} target="_blank" rel="noreferrer" key={s.url}>{s.title}<ExternalLink size={14}/></a>)}</section>
    </article>:<div className="drugClassesEmpty">{t.noResults}</div>}
   </div>

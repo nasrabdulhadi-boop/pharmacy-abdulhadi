@@ -128,7 +128,7 @@ export const CLINICAL_DOSE_RULES = [
   minAgeMonths:1,maxAgeMonths:215,mode:"mgkgdose",doseMin:10,doseMax:15,dosesPerDay:4,intervalHours:4,intervalMinimumOnly:true,intervalMaxHours:6,maxDoseMg:1000,maxDailyDoseMgPerKg:60,maxDailyDoseMg:4000,
   noteAr:"حد أقصى 60 mg/kg خلال 24 ساعة، وبحد أعلى 1000 mg للجرعة و4000 mg يومياً. حديثو الولادة دون شهر خارج هذه القاعدة.",
   noteEn:"Maximum 60 mg/kg in 24 hours, capped at 1000 mg per dose and 4000 mg/day. Neonates under 1 month are outside this rule.",
-  source:{title:"Kinderformularium – Paracetamol",url:"https://kinderformularium.nl/geneesmiddel/21/paracetamol/",accessed:"2026-12-21"}
+  source:{title:"Kinderformularium – Paracetamol",url:"https://kinderformularium.nl/geneesmiddel/21/paracetamol/",accessed:"2026-12-21"},secondarySource:{title:"MSF Medical Guidelines – Paracetamol (oral), updated October 2024",url:"https://medicalguidelines.msf.org/en/viewport/EssDr/english/paracetamol-acetaminophen-oral-16684400.html",accessed:"2026-12-29"}
  },
  {
   id:"paracetamol-adult-oral",drugId:"paracetamol",category:"antipyretic",nameAr:"باراسيتامول",nameEn:"Paracetamol / Acetaminophen",
@@ -144,7 +144,7 @@ export const CLINICAL_DOSE_RULES = [
   minAgeMonths:3,maxAgeMonths:215,minWeightKg:5,mode:"mgkgdose",doseMin:5,doseMax:10,dosesPerDay:3,intervalHours:6,intervalMaxHours:8,maxDoseMg:400,maxDailyDoseMgPerKg:30,maxDailyDoseMg:1200,
   noteAr:"لا يُستخدم بعمر 3–6 أشهر إلا بتقييم مختص، ويُمنع عند التجفاف أو القصور الكلوي أو قرحة/نزف هضمي أو تحسس NSAIDs. لا يُستخدم بجدري الماء.",
   noteEn:"Use at 3–6 months only with professional assessment. Avoid with dehydration, renal impairment, GI ulcer/bleeding, NSAID allergy or chickenpox.",
-  source:{title:"IWK Health – Pediatric ibuprofen dosing guidelines",url:"https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped",accessed:"2026-12-21"},secondarySource:{title:"NHS – Ibuprofen for children: precautions",url:"https://www.nhs.uk/medicines/ibuprofen-for-children/"}
+  source:{title:"IWK Health – Pediatric ibuprofen dosing guidelines",url:"https://www.dir.iwk.nshealth.ca/Home/DDGDetails/1a660526-aa83-e911-80f2-005056b200d2?PatientPopulation=Ped",accessed:"2026-12-21"},secondarySource:{title:"MSF Medical Guidelines – Ibuprofen (oral)",url:"https://medicalguidelines.msf.org/en/viewport/EssDr/english/ibuprofen-oral-16683877.html",accessed:"2026-12-29"}
  },
  {
   id:"ibuprofen-adult-oral",drugId:"ibuprofen",category:"antipyretic",nameAr:"إيبوبروفين",nameEn:"Ibuprofen",
@@ -152,7 +152,7 @@ export const CLINICAL_DOSE_RULES = [
   minAgeMonths:216,minWeightKg:40,mode:"fixed",doseMin:200,doseMax:400,dosesPerDay:3,intervalHours:4,intervalMinimumOnly:true,maxDoseMg:400,maxDailyDoseMg:1200,
   noteAr:"جرعة OTC للبالغين؛ يُفضّل مع/بعد الطعام. يُمنع أو يحتاج تقييماً عند القرحة والنزف والقصور الكلوي/القلبي/الكبدي والحمل والتحسس من NSAIDs.",
   noteEn:"OTC adult regimen; take with/after food. Avoid or assess carefully with ulcer/bleeding, renal/cardiac/hepatic disease, pregnancy or NSAID allergy.",
-  source:{title:"NHS – Ibuprofen for adults",url:"https://www.nhs.uk/medicines/ibuprofen-for-adults/",accessed:"2026-12-21"}
+  source:{title:"NHS – Ibuprofen for adults",url:"https://www.nhs.uk/medicines/ibuprofen-for-adults/",accessed:"2026-12-21"},secondarySource:{title:"MSF Medical Guidelines – Ibuprofen (oral)",url:"https://medicalguidelines.msf.org/en/viewport/EssDr/english/ibuprofen-oral-16683877.html",accessed:"2026-12-29"}
  }
 ];
 
