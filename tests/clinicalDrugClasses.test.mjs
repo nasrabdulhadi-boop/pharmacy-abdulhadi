@@ -199,3 +199,16 @@ test('twelfth expansion batch adds unique antimuscarinic and beta-3 class refere
   assert.ok(g.doseEn.includes('No class-wide dose'));
  }
 });
+
+
+test('thirteenth expansion batch adds broad-spectrum and benzodiazepine antiseizure class references',()=>{
+ for(const id of ['broad-spectrum-antiseizure-medicines','benzodiazepine-antiseizure-medicines']){
+  const g=CLINICAL_DRUG_CLASSES.find(x=>x.id===id);
+  assert.ok(g,id+' missing');
+  for(const key of ['nameAr','nameEn','mechanismAr','mechanismEn','subgroupsAr','subgroupsEn','indicationsAr','indicationsEn','contraAr','contraEn','adverseAr','adverseEn','interactionsAr','interactionsEn','doseAr','doseEn','precautionsAr','precautionsEn','sources'])assert.ok(g[key],id+' missing '+key);
+  assert.ok(g.sources.length>=1);
+  assert.ok(g.doseEn.includes('No class-wide dose'));
+ }
+ const h1=CLINICAL_DRUG_CLASSES.find(x=>x.id==='antihistamines-h1');
+ assert.ok(h1.contraEn.some(x=>x.toLowerCase().includes('hydroxyzine')));
+});
